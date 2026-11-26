@@ -439,3 +439,13 @@ versões candidatas à produção, homologação ou alterações com risco trans
 - Compilar e gerar o executável ao final, sem que o empacotamento dispare a suíte (`-DskipTests`).
 - Ampliar a verificação somente quando houver impacto transversal ou risco à integridade dos dados.
 - Informar no relatório os testes executados, os resultados, a validação física realizada ou pendente e as limitações.
+
+## Controle de versão
+
+- Preservar versões estáveis por meio de commits e tags no Git.
+- Utilizar branches específicas para alterações experimentais ou de risco relevante.
+- Integrar alterações à branch principal após a validação funcional.
+- Não realizar commits para cada pequena alteração. Priorizar commits que representem entregas funcionais e coerentes.
+- Não utilizar comandos destrutivos que possam eliminar alterações do usuário.
+- Nunca versionar credenciais, dados pessoais, bancos de produção ou templates biométricos.
+- Utilizar o Git como mecanismo de recuperação do código, sem confundi-lo com o backup dos dados operacionais.
