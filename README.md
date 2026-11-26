@@ -4,7 +4,7 @@ Sistema desktop de gestão de uma academia de Jiu-Jitsu, com cadastro de alunos,
 
 ## Estado atual — fase 4.4.5
 
-A centralização do leitor está consolidada no `BiometricDeviceManager`. A fase 4.4.5 corrigiu o conflito de reserva que impedia excluir digitais com o monitoramento ativo: operações compostas reutilizam o mesmo handoff e só retomam o monitor ao final. A exclusão de digitais, o cadastro com monitoramento ativo, o cancelamento, a conferência de vínculos e a retomada automática da identificação foram validados fisicamente pelo operador. A alternância temporária do buzzer foi removida após relato de regressão de reconhecimento; a recuperação das digitais ainda depende de validação física. O registro manual de presença apresentou falha relatada pelo operador, prevista para a fase 4.4.6.
+A centralização do leitor está consolidada no `BiometricDeviceManager`. A fase 4.4.5 corrigiu o conflito de reserva que impedia excluir digitais com o monitoramento ativo: operações compostas reutilizam o mesmo handoff e só retomam o monitor ao final. A exclusão de digitais, o cadastro com monitoramento ativo, o cancelamento, a conferência de vínculos e a retomada automática da identificação foram validados fisicamente pelo operador. Após a recuperação manual das digitais pelo operador, a última tentativa de buzzer temporário foi validada em 26/11/2026: os três sinais de cadastro funcionaram, as quatro digitais permaneceram reconhecidas após reconexão e reinício completo, e os ciclos ociosos ficaram silenciosos. O registro manual de presença apresentou falha relatada pelo operador, prevista para a fase 4.4.6.
 
 | Fase | Entrega | Estado |
 |---|---|---|
@@ -17,7 +17,7 @@ A centralização do leitor está consolidada no `BiometricDeviceManager`. A fas
 | 4.4.2 | Correção da identificação física | Validada manualmente |
 | 4.4.3 | Sinalização sonora | Validada manualmente |
 | 4.4.4 | Gerenciamento central do leitor | Implementada; validação física incompleta |
-| 4.4.5 | Correção das operações biométricas e feedback de captura | Correção sem buzzer temporário; reconhecimento em investigação |
+| 4.4.5 | Correção das operações biométricas e feedback de captura | Buzzer temporário validado no leitor de teste em 26/11/2026 |
 | 4.4.6 | Correção da frequência manual | Planejada |
 | 4.5 | Consolidação acadêmica e geração automática de aulas | Proposta |
 | 5 | Gestão financeira | Futura |
@@ -162,13 +162,13 @@ Em **Configurações da Academia → Leitor biométrico**, consultar estado, mod
 
 Em **Configurações da Academia → Sinalização sonora**, habilitar efeitos, ajustar volume e testar som. Padrão: habilitado, 50%. Salvar para aplicar. O `SoundService` utiliza arquivos WAV/MP3 em `src/main/resources/sounds/`, com licenças em `LICENSES.md`. Substituir arquivos exige nova build.
 
-O buzzer físico é desabilitado após inicialização, com confirmação por leitura. Pode ser habilitado explicitamente com `--wadahouse.biometric.buzzer-enabled=true` ou `WADAHOUSE_BIOMETRIC_BUZZER_ENABLED=true`. Durante o cadastro não há consulta, escrita ou reaplicação de parâmetros. A configuração do buzzer permanece somente na inicialização. Preservar o timeout natural. Falhas de áudio não podem interromper a biometria ou frequência.
+O buzzer físico é desabilitado após inicialização, com confirmação por leitura. Pode ser habilitado explicitamente com `--wadahouse.biometric.buzzer-enabled=true` ou `WADAHOUSE_BIOMETRIC_BUZZER_ENABLED=true`. No cadastro, sob a reserva existente do gerenciador, o valor atual de BUZZER_ON é preservado, habilitado somente se necessário e restaurado após o retorno nativo e eventual cancelamento. A restauração precisa ser confirmada antes de liberar identificação; falhas usam a recuperação da conexão existente. Preservar o timeout natural. Falhas de áudio não podem interromper a biometria ou frequência.
 
 Os efeitos de resultado de presença, identificação, conexão e cadastro foram validados manualmente pelo operador. Ciclos ociosos e tentativas repetidas de reconexão devem permanecer silenciosos. Transições operacionais normais do gerenciador (reserva, retomada, cadastro e manutenção) não emitem `READER_DISCONNECTED` nem `READER_RECONNECTED`; esses sons ficam restritos a falhas e reconexões reais.
 
 O cadastro usa `enrollment-success.mp3` após a persistência e `enrollment-error.mp3` em falha definitiva. Rejeições recuperáveis da captura (amostras não combinadas, dedo não detectado ou tempo de captura esgotado) usam `enrollment-capture-error.mp3`, sem preencher a tela como se o cadastro tivesse sido concluído. Cancelamento e espera pelo leitor permanecem silenciosos. `enrollment-capture-success.mp3` está provisionado para quando houver sinal confiável de cada captura.
 
-**Sinalização das capturas:** o SDK Control iD 1.7.0 não expõe retorno intermediário de `CaptureAndEnroll`; não há como saber com segurança quando cada uma das três amostras é aceita. A sinalização intermediária pelo buzzer foi removida por estabilidade; não há alternância de parâmetros em torno do cadastro. `enrollment-capture-success.mp3` e o progresso visual por amostra permanecem provisionados para quando houver um evento oficial do fabricante. Não simular progresso com temporizadores.
+**Sinalização das capturas:** o SDK Control iD 1.7.0 não expõe retorno intermediário de `CaptureAndEnroll`; não há como saber com segurança quando cada uma das três amostras é aceita. A última tentativa utiliza o buzzer nativo durante o cadastro, com restauração confirmada do valor original, e foi validada fisicamente em 26/11/2026. `enrollment-capture-success.mp3` e o progresso visual por amostra permanecem provisionados para quando houver um evento oficial do fabricante. Não simular progresso com temporizadores.
 
 ## Configurações, conta e interface
 
@@ -233,7 +233,7 @@ Os relatórios históricos detalham decisões, testes e procedimentos de cada en
 - [Relatório 4.4.4](docs/phase4-4-4-delivery-report.md)
 - [Relatório 4.4.5](docs/phase4-4-5-delivery-report.md)
 
-### Diagnóstico da regressão de reconhecimento — 4.4.5
+### Histórico do diagnóstico da regressão de reconhecimento — 4.4.5
 
 Com a aplicação fechada e o leitor livre, execute:
 
@@ -258,3 +258,41 @@ templates. A causa e a recuperação continuam não confirmadas; não considerar
 regressão resolvida. Não excluir, recadastrar ou alterar parâmetros para tentar
 recuperação. Os detalhes técnicos para avaliação pelo fabricante constam do
 relatório da fase 4.4.5.
+
+### Última tentativa de buzzer nativo — validada em 26/11/2026
+
+Desenvolvida na branch `experiment/phase445-final-buzzer-20261126`; critérios
+físicos aprovados pelo operador no iDBio Pro 1.6.4. Restauração do código:
+`restore/phase445-before-final-buzzer-20261126` (commit `cd618a8`). JAR funcional
+preservado em `verification/restore-points/20261126-native-buzzer/`.
+
+Nesta branch o cadastro usa a reserva existente do `BiometricDeviceManager`,
+aguarda a captura anterior naturalmente, preserva `BUZZER_ON`, habilita somente
+se necessário e restaura/confirma o original após captura e cancelamento nativos.
+Uma restauração não confirmada bloqueia identificação; a recuperação utiliza a
+reconexão/configuração existente. Sons finais do WadaHouse permanecem.
+
+Antes do ensaio físico, fechar o aplicativo, confirmar três digitais distintas e
+executar `./biometric-test/BackupTemplates.ps1`. O backup usa `GetTemplate` oficial
+em formato ICS, dupla leitura e DPAPI Windows por usuário, com ACL privada, em
+`biometric-test/private-backups/` (ignorado pelo Git). O modo `--backup-export` é
+um canal binário interno do script: não executá-lo em console nem redirecioná-lo
+para logs. A restauração oficial via `SaveTemplate` é individual, sem garantia
+atômica documentada; não há importação ou recuperação automática nesta tentativa.
+
+A aprovação exige nova digital e antigas reconhecidas após cadastro, reconexão
+e reinício físico completo; ciclos ociosos silenciosos. Em qualquer reincidência,
+interromper o ensaio, preservar evidências e reverter apenas esta tentativa.
+Não experimentar outros ajustes do buzzer.
+
+Para o ensaio assistido já preparado em 26/11/2026, abra na sessão do operador:
+`./biometric-test/IniciarValidacaoBuzzer.cmd`. O iniciador usa o banco isolado
+previamente criado e registra a validação em `target/phase445-final-buzzer-operator.log`;
+não utilizar o JAR de `restore-points` para testar o buzzer experimental.
+
+Resultado do ensaio: três digitais reconhecidas antes do cadastro; nova digital
+556886592 e três antigas reconhecidas após cadastro, reconexão e reinício completo;
+três ciclos ociosos consecutivos silenciosos. IDs anteriores preservados.
+O novo vínculo existe apenas no banco isolado; seu template permanece no leitor.
+O banco habitual não foi alterado pelo ensaio. A causa da regressão anterior não
+foi comprovada e a restauração de templates a partir do backup não foi ensaiada.

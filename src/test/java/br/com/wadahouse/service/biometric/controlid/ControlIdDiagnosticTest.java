@@ -64,4 +64,22 @@ class ControlIdDiagnosticTest {
         org.assertj.core.api.Assertions.assertThat(output.toString()).contains("ERROR_NOT_IDENTIFIED","SUCCESS id=900001","caracteres=15").doesNotContain("SECRET_TEMPLATE","LIVE_SAMPLE");
         verify(sdk,never()).setBuzzer(anyString());verify(sdk,never()).enroll(anyLong());verify(sdk,never()).deleteTemplate(anyLong());verify(sdk,never()).cancelCapture();verify(sdk).terminate();
     }
+
+    @Test void backupExportsOnlyAfterDoubleReadingTemplatesAndNeverWritesDevice() throws Exception {
+        var sdk=mock(ControlIdSdk.class);
+        when(sdk.setSerialPort("COM5")).thenReturn(CIDBio.RetCode.SUCCESS);when(sdk.initialize()).thenReturn(CIDBio.RetCode.SUCCESS);
+        when(sdk.information()).thenReturn(new CIDBio.DeviceInfo(CIDBio.RetCode.SUCCESS,"test","serial","mock"));
+        when(sdk.getParameter(CIDBio.ConfigParam.TEMPLATE_FORMAT)).thenReturn(new CIDBio.ParameterResult(CIDBio.RetCode.SUCCESS,"ICS"));
+        when(sdk.templateIds()).thenReturn(new CIDBio.TemplateIDs(CIDBio.RetCode.SUCCESS,new long[]{900001}));
+        when(sdk.template(900001)).thenReturn(new CIDBio.Template(CIDBio.RetCode.SUCCESS,"SECRET_TEMPLATE"));
+        when(sdk.terminate()).thenReturn(CIDBio.RetCode.SUCCESS);
+        var output=new ByteArrayOutputStream();ControlIdDiagnostic.exportBackup(sdk,"COM5",output);
+        var data=new DataInputStream(new ByteArrayInputStream(output.toByteArray()));
+        org.assertj.core.api.Assertions.assertThat(data.readUTF()).isEqualTo("WADAHOUSE-CIDBIO-ICS-1");
+        org.assertj.core.api.Assertions.assertThat(data.readUTF()).isEqualTo("serial");
+        org.assertj.core.api.Assertions.assertThat(data.readInt()).isEqualTo(1);
+        org.assertj.core.api.Assertions.assertThat(data.readLong()).isEqualTo(900001);
+        org.assertj.core.api.Assertions.assertThat(data.readUTF()).isEqualTo("SECRET_TEMPLATE");
+        verify(sdk,times(2)).template(900001);verify(sdk,never()).setBuzzer(anyString());verify(sdk,never()).enroll(anyLong());verify(sdk,never()).deleteTemplate(anyLong());
+    }
 }

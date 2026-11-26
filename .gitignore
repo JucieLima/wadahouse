@@ -9,3 +9,6 @@
 .env
 .env.*
 /bootstrap.properties
+
+/verification/restore-points/
+/biometric-test/private-backups/

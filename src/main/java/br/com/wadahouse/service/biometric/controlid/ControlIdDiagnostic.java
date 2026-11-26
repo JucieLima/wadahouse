@@ -14,6 +14,10 @@ public final class ControlIdDiagnostic {
     private ControlIdDiagnostic() { }
 
     public static void main(String[] args) throws IOException {
+        if(args.length>0 && "--backup-export".equals(args[0])){
+            exportBackup(new NativeControlIdSdk(),args.length>1?args[1]:"COM5",System.out);
+            return;
+        }
         if(args.length>0 && "--read-only".equals(args[0])){
             runReadOnly(new NativeControlIdSdk(),args.length>1?args[1]:"COM5",
                 new BufferedReader(new InputStreamReader(System.in,StandardCharsets.UTF_8)),System.out);
@@ -23,6 +27,31 @@ public final class ControlIdDiagnostic {
         try (var reader = new ControlIdBiometricReader(port)) {
             run(reader, new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)), System.out);
         }
+    }
+
+    /** Binary pipe exclusively for BackupTemplates.ps1. Never use this mode in a console/log. */
+    static void exportBackup(ControlIdSdk sdk,String port,java.io.OutputStream destination)throws IOException {
+        if(sdk.setSerialPort(port)!=CIDBio.RetCode.SUCCESS || sdk.initialize()!=CIDBio.RetCode.SUCCESS)
+            throw new IOException("Não foi possível iniciar o backup; libere o leitor.");
+        byte[] bytes=null;
+        try(var memory=new java.io.ByteArrayOutputStream();var data=new java.io.DataOutputStream(memory)){
+            var info=sdk.information();var format=sdk.getParameter(CIDBio.ConfigParam.TEMPLATE_FORMAT);var ids=sdk.templateIds();
+            if(info.getRetCode()!=CIDBio.RetCode.SUCCESS || format.getRetCode()!=CIDBio.RetCode.SUCCESS || !"ICS".equals(format.getValue())
+                    || ids.getRetCode()!=CIDBio.RetCode.SUCCESS || ids.getIDs()==null)throw new IOException("Backup exige leitura íntegra dos IDs e formato ICS.");
+            data.writeUTF("WADAHOUSE-CIDBIO-ICS-1");data.writeUTF(info.getSerialNumber());data.writeInt(ids.getIDs().length);
+            for(long id:ids.getIDs()){
+                var value=sdk.template(id);var second=sdk.template(id);
+                if(value.getRetCode()!=CIDBio.RetCode.SUCCESS || second.getRetCode()!=CIDBio.RetCode.SUCCESS || value.getTemplate()==null
+                        || value.getTemplate().isBlank() || !value.getTemplate().equals(second.getTemplate()))throw new IOException("Backup não confirmado; nenhum arquivo válido gerado.");
+                data.writeLong(id);data.writeUTF(value.getTemplate());
+            }
+            var after=sdk.templateIds();
+            if(after.getRetCode()!=CIDBio.RetCode.SUCCESS || !java.util.Arrays.equals(ids.getIDs(),after.getIDs()))throw new IOException("IDs mudaram durante backup.");
+            data.flush();bytes=memory.toByteArray();
+        }finally{
+            if(sdk.terminate()!=CIDBio.RetCode.SUCCESS){if(bytes!=null)java.util.Arrays.fill(bytes,(byte)0);throw new IOException("Encerramento do backup não confirmado.");}
+        }
+        try{destination.write(bytes);destination.flush();}finally{java.util.Arrays.fill(bytes,(byte)0);}
     }
 
     /** Raw SDK comparison path: no parameter writes, enrollment, cancellation or database access. */

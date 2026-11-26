@@ -231,3 +231,118 @@ reconhecidas. Permanecem pendentes os critérios físicos de novo cadastro, leit
 das antigas e da nova após reconexão e reinício completo, e confirmação auditiva
 do silêncio ocioso nesta execução. O ciclo natural de 30 s foi observado, sem
 cancelamento periódico. O teste encerrou a sessão nativa com `Terminate SUCCESS`.
+
+## Última tentativa de buzzer nativo — 26/11/2026 (experimental)
+
+O operador informou que excluiu e recadastrou as digitais e recuperou o
+reconhecimento. Isso foi uma intervenção manual anterior a esta tentativa.
+Não houve exclusão/recadastro automático pelo código.
+
+Preservação antes de alterar código:
+- Tag `restore/phase445-before-final-buzzer-20261126`, commit `cd618a8`, incluindo
+  a alteração preexistente do usuário em `AGENTS.md`, sem sobrescrevê-la.
+- Branch `experiment/phase445-final-buzzer-20261126`, sem integração à principal.
+- JAR funcional fora de target: `verification/restore-points/20261126-native-buzzer/wadahouse-0.1.0-SNAPSHOT.jar`.
+  SHA-256: `4A683B358E35FCBAC48533FDF34D02E6D9B11809EE2883E8DCB9C9AB5698D2B4`.
+
+Revisão: o estado inicial já não continha o buzzer temporário; não há evidência
+suficiente para atribuir a regressão anterior a uma sequência nativa específica.
+A tentativa atual trata explicitamente dois riscos: restauração concorrente com
+cancelamento ainda em execução e retomada de identificação sem readback válido.
+Nenhum worker, reserva ou refatoração do gerenciador foi criado.
+
+O cadastro registra IDs antes/depois, preserva o valor original, evita escrever
+se já habilitado, executa `CaptureAndEnroll` na reserva existente e restaura no
+`finally`, após retorno nativo e eventual cancelamento. Se houver falha de escrita,
+a restauração continua necessária porque o comando pode ter alcançado o leitor.
+A pendência só é limpa após confirmação; enquanto existir, identificação é
+recusada com erro de comunicação. A conexão existente tenta recuperar/restaurar
+antes de liberar identificação, sem reinicializar durante o cadastro saudável.
+Os efeitos sonoros finais e regras acadêmicas foram preservados.
+
+Backup: a documentação oficial oferece `GetTemplate` e `SaveTemplate` para ICS,
+mas não um backup/restauração atômicos homologados do dispositivo. Foi adicionado
+`BackupTemplates.ps1`, exportando por pipe apenas em memória e cifrando por DPAPI
+CurrentUser, com ACL privada, sem conteúdo biométrico em logs/Git/disco em claro.
+Há dupla leitura dos templates, conferência dos IDs e decifragem de verificação.
+O backup contém serial, IDs e templates; não é cópia do SQLite. A recuperação
+individual por `SaveTemplate` não foi testada e não é executada automaticamente.
+Referência: https://www.controlid.com.br/docs/idbio-pt/2_c_reference/.
+
+Testes direcionados:
+- `ControlIdBiometricReaderTest,ControlIdDiagnosticTest,BiometricDeviceManagerTest,StudentBiometricServiceTest`: 79 aprovados.
+- Após acrescentar as proteções de teste para cancelamento nativo e exportação,
+  somente `ControlIdBiometricReaderTest,ControlIdDiagnosticTest`: 38 aprovados.
+  Total de 81 casos distintos aprovados; nenhuma suíte completa ou UI intocada.
+- Empacotamento com `-DskipTests package`, nome habitual do executável.
+
+Pré-validação: o leitor funcional tinha apenas dois IDs (597020994, 957872785),
+ambos legíveis. O operador foi orientado a cadastrar a terceira digital pela
+versão funcional preservada antes do ensaio. Nenhum cadastro experimental foi
+iniciado sem os três reconhecimentos prévios.
+
+Revisão final da recuperação: quando o valor original já era 1 e o equipamento
+muda esse valor durante a operação, restaura 1 apenas após constatar a divergência.
+Teste específico aprovado com a classe do adaptador (34 casos); nenhum módulo
+intocado foi repetido. Total final: 82 casos distintos aprovados. JAR empacotado
+com sucesso; primeiro empacotamento foi bloqueado na renomeação pelo sandbox e
+foi repetido com autorização, sem testes adicionais. O JAR funcional preservado
+continua com o SHA-256 original conferido.
+
+A exportação cifrada dos templates e o ensaio experimental aguardam a conclusão
+do terceiro cadastro funcional pelo operador e a liberação do leitor. A aprovação
+física não foi presumida. O script de backup exige PowerShell 7 e a mesma conta
+Windows para decifrar; sua cifragem/decifragem foi conferida com dados sintéticos,
+sem acessar o leitor durante o cadastro realizado pelo operador.
+
+### Resultado final do ensaio físico assistido — aprovado em 26/11/2026
+
+Ambiente: iDBio Pro, firmware 1.6.4, SDK Java 1.7.0, COM5; banco SQLite isolado.
+O operador confirmou os sinais auditivos e a desconexão/reconexão física do USB.
+Os logs nativos confirmaram IDs, cadastro, retomada e identificações.
+
+| Critério | Resultado observado |
+| --- | --- |
+| Três digitais antes do cadastro | SUCCESS: 597020994 (score 16208/qualidade 76), 957872785 (19292/83), 160378936 (15208/76) |
+| Um cadastro experimental | Novo ID 556886592; CaptureAndEnroll SUCCESS |
+| Três sinais nativos | Confirmados pelo operador |
+| Buzzer | Get/Set/retornos SUCCESS; 0 → 1 → 0, readback de 0 antes da retomada |
+| IDs preservados | Antes: 160378936, 597020994, 957872785. Depois: os três mais 556886592 |
+| Quatro digitais após cadastro | SUCCESS para os quatro IDs no log, confirmado pelo operador |
+| Reconexão lógica pelo sistema | Desconexão/inicialização SUCCESS; quatro IDs novamente reconhecidos |
+| Aplicativo e USB reiniciados | Encerramento SUCCESS, novo processo e quatro IDs reconhecidos; power cycle confirmado pelo operador |
+| Três ciclos ociosos após reinício | Timeouts naturais consecutivos às 00:38:02, 00:38:33 e 00:39:05, cada um seguido de comunicação positiva; operador confirmou silêncio no intervalo completo |
+
+Backup realizado antes de qualquer cadastro experimental:
+`biometric-test/private-backups/templates-20261126-002119-764.dpapi`.
+Cifragem/decifragem conferidas; pasta com herança desabilitada e somente a conta
+Windows atual com FullControl. O script foi ajustado para a limpeza de buffer
+compatível com PowerShell e para não reaplicar uma ACL privada já válida. O
+primeiro arquivo foi cifrado/verificado, mas o encerramento do script falhou;
+a execução final concluiu sem erros. Conteúdo biométrico não foi exibido em logs.
+Backup/SQLite e JAR funcional permanecem ignorados pelo Git. Não houve importação
+ou restauração de templates; esse mecanismo não está homologado.
+
+A cópia consistente do SQLite foi criada por conexão somente leitura na origem,
+com `PRAGMA integrity_check` aprovado, em
+`biometric-test/private-backups/validation-final-buzzer-20261126/`.
+O novo vínculo de teste existe somente nessa cópia; o template 556886592 permanece
+no leitor. Nenhum vínculo do banco habitual foi alterado pelo ensaio. O ID legado
+900001 não constava do leitor antes do teste e não foi criado, alterado ou excluído.
+
+A primeira inicialização por processo auxiliar não expôs janela no desktop; foi
+encerrada por Platform.exit com cancelamento e encerramento nativos SUCCESS.
+O ensaio efetivo foi iniciado pelo operador com `IniciarValidacaoBuzzer.cmd`,
+que exige o banco isolado e registra em `target/phase445-final-buzzer-operator.log`.
+Não foram criados workers/reservas na arquitetura nem modificadas regras acadêmicas.
+
+82 casos automatizados distintos aprovados na implementação, suíte completa não
+executada. Nesta rodada física, somente o script de backup e o iniciador foram
+ajustados; não houve alteração Java nem repetição de testes de módulos intactos.
+Executável validado: `target/wadahouse-0.1.0-SNAPSHOT.jar`.
+SHA-256: `5AB3E90587C0A4F8C91A63249FCBBCCE8F1571DBBC7BF3C63D1827AF3836E158`.
+
+Conclusão limitada ao ensaio: nenhuma reincidência observada neste leitor após o
+recadastro manual anterior realizado pelo operador. Isso não estabelece a causa
+da regressão passada nem garante outras combinações de firmware/equipamento.
+A validação foi encerrada sem novos experimentos de buzzer ou alterações da fase 4.4.6.

@@ -22,6 +22,8 @@ class ControlIdBiometricReaderTest {
         when(sdk.initialize()).thenReturn(RetCode.SUCCESS);
         when(sdk.terminate()).thenReturn(RetCode.SUCCESS);
         reader.initialize().join();
+        when(sdk.getBuzzer()).thenReturn(new ParameterResult(RetCode.SUCCESS,"0"),new ParameterResult(RetCode.SUCCESS,"1"),new ParameterResult(RetCode.SUCCESS,"0"));
+        when(sdk.setBuzzer(anyString())).thenReturn(RetCode.SUCCESS);
     }
 
     private static void fails(CompletableFuture<?> operation, BiometricException.Reason reason) {
@@ -278,7 +280,7 @@ class ControlIdBiometricReaderTest {
         verify(sdk).terminate();
     }
 
-    @Test void enrollmentNeverChangesDeviceParametersDuringOrAfterCapture() {
+    @Test void enrollmentRestoresBuzzerBeforeOldAndNewIdentification() {
         initialize();
         clearInvocations(sdk);
         when(sdk.templateIds()).thenReturn(new TemplateIDs(RetCode.WARNING_NO_IDS_ON_DEVICE,null));
@@ -290,8 +292,61 @@ class ControlIdBiometricReaderTest {
         assertThat(reader.identify().join()).hasValue(1234);
 
         verify(sdk).enroll(1234);
-        verify(sdk,never()).getBuzzer();
-        verify(sdk,never()).setBuzzer(anyString());
+        var order=inOrder(sdk);
+        order.verify(sdk).getBuzzer();order.verify(sdk).setBuzzer("1");order.verify(sdk).getBuzzer();
+        order.verify(sdk).enroll(1234);order.verify(sdk).setBuzzer("0");order.verify(sdk).getBuzzer();
+        order.verify(sdk,times(2)).identify();
         verify(sdk,never()).getParameter(any(ConfigParam.class));
+    }
+
+    @Test void failedRestoreBlocksIdentificationUntilConnectionRecovery(){
+        initialize();clearInvocations(sdk);
+        when(sdk.templateIds()).thenReturn(new TemplateIDs(RetCode.SUCCESS,new long[0]));
+        when(sdk.enroll(1234)).thenReturn(RetCode.SUCCESS);
+        when(sdk.setBuzzer("0")).thenReturn(RetCode.ERROR_COMM_USB);
+        fails(reader.enroll(1234),COMMUNICATION);
+        fails(reader.identify(),COMMUNICATION);verify(sdk,never()).identify();
+        reader.disconnect().join();
+        when(sdk.setBuzzer("0")).thenReturn(RetCode.SUCCESS);
+        when(sdk.getBuzzer()).thenReturn(new ParameterResult(RetCode.SUCCESS,"0"));
+        when(sdk.information()).thenReturn(new DeviceInfo(RetCode.SUCCESS,"test","test","mock"));
+        reader.initialize().join();
+        when(sdk.identify()).thenReturn(new IdentifyResult(RetCode.SUCCESS,900001,20000,90));
+        assertThat(reader.identify().join()).hasValue(900001);
+    }
+    @Test void failedEnrollmentStillRestoresAndAlreadyEnabledBuzzerIsNeverWritten(){
+        initialize();clearInvocations(sdk);
+        when(sdk.templateIds()).thenReturn(new TemplateIDs(RetCode.SUCCESS,new long[0]));
+        when(sdk.enroll(1234)).thenReturn(RetCode.ERROR_CAPTURE_CANCELED);
+        fails(reader.enroll(1234),CANCELED);verify(sdk).setBuzzer("0");
+        clearInvocations(sdk);
+        when(sdk.getBuzzer()).thenReturn(new ParameterResult(RetCode.SUCCESS,"1"));
+        when(sdk.enroll(1234)).thenReturn(RetCode.SUCCESS);
+        reader.enroll(1234).join();verify(sdk,never()).setBuzzer(anyString());
+    }
+
+    @Test void enrollmentRestorationWaitsForNativeCancellationReturn() throws Exception {
+        initialize();clearInvocations(sdk);
+        when(sdk.templateIds()).thenReturn(new TemplateIDs(RetCode.SUCCESS,new long[0]));
+        var captureEntered=new CountDownLatch(1);var cancelEntered=new CountDownLatch(1);var release=new CountDownLatch(1);
+        when(sdk.enroll(1234)).thenAnswer(i->{captureEntered.countDown();assertThat(cancelEntered.await(3,TimeUnit.SECONDS)).isTrue();return RetCode.ERROR_CAPTURE_CANCELED;});
+        when(sdk.cancelCapture()).thenAnswer(i->{cancelEntered.countDown();assertThat(release.await(3,TimeUnit.SECONDS)).isTrue();return RetCode.SUCCESS;});
+        var enrollment=reader.enroll(1234);
+        try {
+            assertThat(captureEntered.await(3,TimeUnit.SECONDS)).isTrue();var cancel=reader.cancelCapture();
+            assertThat(cancelEntered.await(3,TimeUnit.SECONDS)).isTrue();
+            assertThat(enrollment).isNotDone();verify(sdk,never()).setBuzzer("0");
+            release.countDown();cancel.get(3,TimeUnit.SECONDS);fails(enrollment,CANCELED);verify(sdk).setBuzzer("0");
+        }finally{release.countDown();}
+    }
+
+    @Test void restoresOriginalEnabledValueOnlyIfDeviceChangedIt(){
+        initialize();clearInvocations(sdk);
+        when(sdk.templateIds()).thenReturn(new TemplateIDs(RetCode.SUCCESS,new long[0]));
+        when(sdk.getBuzzer()).thenReturn(new ParameterResult(RetCode.SUCCESS,"1"),new ParameterResult(RetCode.SUCCESS,"0"),new ParameterResult(RetCode.SUCCESS,"1"));
+        when(sdk.enroll(1234)).thenReturn(RetCode.SUCCESS);
+        reader.enroll(1234).join();
+        var order=inOrder(sdk);order.verify(sdk).enroll(1234);order.verify(sdk).setBuzzer("1");
+        verify(sdk,never()).setBuzzer("0");
     }
 }

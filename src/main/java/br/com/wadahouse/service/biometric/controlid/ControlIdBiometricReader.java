@@ -35,6 +35,7 @@ public final class ControlIdBiometricReader implements BiometricReader {
     private final boolean buzzerEnabled;
     private String originalBuzzer;
     private boolean buzzerChanged;
+    private String pendingEnrollmentBuzzer;
 
     public ControlIdBiometricReader(String serialPort) { this(serialPort,false); }
     public ControlIdBiometricReader(String serialPort,boolean buzzerEnabled){this(new NativeControlIdSdk(),serialPort,buzzerEnabled);}
@@ -55,7 +56,7 @@ public final class ControlIdBiometricReader implements BiometricReader {
 
     @Override public CompletableFuture<Void> initialize() {
         return submit("inicializar", false, () -> {
-            if (initialized) return null;
+            if (initialized) { restoreEnrollmentBuzzer(); return null; }
             if (!OWNER.compareAndSet(null, this)) throw error(BUSY, "inicializar", "SESSION_IN_USE");
             try {
                 log.info("Leitor Control iD: abrindo a porta serial {}", serialPort);
@@ -63,6 +64,7 @@ public final class ControlIdBiometricReader implements BiometricReader {
                 // ALREADY_INIT is not our session: do not adopt or terminate someone else's connection.
                 check(sdk.initialize(), "inicializar");
                 initialized = true;
+                restoreEnrollmentBuzzer();
                 configureBuzzer();
                 log.info("Leitor Control iD inicializado na porta {}", serialPort);
                 return null;
@@ -131,11 +133,64 @@ public final class ControlIdBiometricReader implements BiometricReader {
         if (templateId <= 0) return CompletableFuture.failedFuture(error(INVALID_ID, "cadastrar", "POSITIVE_ID_REQUIRED"));
         return submit("cadastrar", true, () -> {
             // Fail closed if listing is unsupported; never blindly overwrite an existing ID.
-            if (readIds().contains(templateId)) throw error(ID_OCCUPIED, "cadastrar", "ID_OCCUPIED");
-            check(capture(() -> sdk.enroll(templateId)), "cadastrar");
-            log.info("Cadastro biométrico concluído no leitor: template={}", templateId);
+            var before=readIds();
+            log.info("Cadastro template={} IDs antes={}",templateId,new java.util.TreeSet<>(before));
+            if (before.contains(templateId)) throw error(ID_OCCUPIED, "cadastrar", "ID_OCCUPIED");
+            String original=readBuzzer("antes do cadastro");
+            pendingEnrollmentBuzzer=original;
+            Throwable primary=null;
+            try {
+                if(original.equals("0")){
+                    writeEnrollmentBuzzer("1");
+                    if(!readBuzzer("durante cadastro").equals("1"))throw error(COMMUNICATION,"habilitar buzzer","BUZZER_NOT_CONFIRMED");
+                }
+                var code=capture(() -> sdk.enroll(templateId));
+                log.info("CaptureAndEnroll template={} retCode={}",templateId,code);
+                check(code, "cadastrar");
+                log.info("Cadastro biométrico concluído no leitor: template={}", templateId);
+            }catch(RuntimeException | Error failure){primary=failure;throw failure;}
+            finally {
+                try {
+                    awaitNativeCancellation();
+                    restoreEnrollmentBuzzer();
+                    log.info("Cadastro template={} IDs depois={}",templateId,new java.util.TreeSet<>(readIds()));
+                }catch(RuntimeException failure){if(primary!=null)failure.addSuppressed(primary);throw failure;}
+            }
             return null;
         });
+    }
+
+    private void writeEnrollmentBuzzer(String value){
+        var code=sdk.setBuzzer(value);log.info("SetParameter BUZZER_ON={} retCode={}",value,code);
+        check(code,"configurar buzzer do cadastro");
+    }
+    private String readBuzzer(String context){
+        var value=sdk.getBuzzer();
+        log.info("GetParameter BUZZER_ON {} retCode={}",context,value==null?null:value.getRetCode());
+        check(value==null?null:value.getRetCode(),"consultar buzzer "+context);
+        if(!"0".equals(value.getValue()) && !"1".equals(value.getValue()))throw error(COMMUNICATION,"consultar buzzer","INVALID_BUZZER_VALUE");
+        log.info("BUZZER_ON {}: {}",context,value.getValue());return value.getValue();
+    }
+    private void restoreEnrollmentBuzzer(){
+        if(pendingEnrollmentBuzzer==null)return;
+        try {
+            // A failed SetParameter may have reached the device; the original remains pending until readback.
+            if(pendingEnrollmentBuzzer.equals("0"))writeEnrollmentBuzzer("0");
+            String confirmed=readBuzzer("após cadastro/recuperação");
+            if(pendingEnrollmentBuzzer.equals("1") && !confirmed.equals("1")){
+                writeEnrollmentBuzzer("1");confirmed=readBuzzer("após restauração do original habilitado");
+            }
+            if(!pendingEnrollmentBuzzer.equals(confirmed))throw error(COMMUNICATION,"restaurar buzzer","BUZZER_NOT_RESTORED");
+            pendingEnrollmentBuzzer=null;
+        }catch(RuntimeException | LinkageError failure){
+            log.warn("Buzzer não restaurado; identificação bloqueada até recuperação da conexão.");
+            throw error(COMMUNICATION,"restaurar buzzer","BUZZER_RESTORE_PENDING");
+        }
+    }
+    private void awaitNativeCancellation(){
+        boolean interrupted=false;
+        synchronized(state){while(cancelInProgress){try{state.wait();}catch(InterruptedException failure){interrupted=true;}}}
+        if(interrupted)Thread.currentThread().interrupt();
     }
 
     @Override public CompletableFuture<Void> deleteTemplate(long templateId) {
@@ -156,7 +211,7 @@ public final class ControlIdBiometricReader implements BiometricReader {
     private TimedIdentification identifyInside(java.util.function.Supplier<java.time.Instant> clock) {
         var result=capture(sdk::identify);
         var identifiedAt=clock.get();
-        log.debug("Identificação 1:N: retCode={} id={}", result.getRetCode(), result.getId());
+        log.info("Identificação 1:N: retCode={} id={}", result.getRetCode(), result.getId());
         if(result.getRetCode()==RetCode.ERROR_NOT_IDENTIFIED)return new TimedIdentification(OptionalLong.empty(),identifiedAt);
         check(result.getRetCode(),"identificar");
         return new TimedIdentification(OptionalLong.of(result.getId()),identifiedAt);
@@ -190,11 +245,13 @@ public final class ControlIdBiometricReader implements BiometricReader {
                     synchronized (state) {
                         if (closing) throw error(CLOSED, operation, "CLOSED");
                     }
+                    if(pendingEnrollmentBuzzer!=null && !operation.equals("inicializar") && !operation.equals("desconectar"))
+                        throw error(COMMUNICATION,operation,"BUZZER_RESTORE_PENDING");
                     value = action.get();
                 } catch (LinkageError e) {
                     failure = error(NATIVE_LIBRARY, operation, "NATIVE_LOAD_OR_LINK_FAILED");
                 } catch (Throwable e) {
-                    if(operation.equals("identificar") && e instanceof BiometricException bio
+                    if(pendingEnrollmentBuzzer==null && operation.equals("identificar") && e instanceof BiometricException bio
                             && bio.reason()!=TIMEOUT && bio.reason()!=CAPTURE && bio.reason()!=CANCELED)restoreBuzzer();
                     failure = e;
                 } finally {
