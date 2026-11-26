@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-primary-container": "#f3fffd",
+          "inverse-primary": "#7dd6ce",
+          "surface-bright": "#f7f9fd",
+          "surface-container-high": "#e6e8ec",
+          "surface-container-highest": "#e0e3e6",
+          "on-tertiary-fixed-variant": "#005236",
+          "secondary": "#515f78",
+          "on-primary-fixed-variant": "#00504c",
+          "on-secondary": "#ffffff",
+          "primary": "#006762",
+          "primary-fixed": "#99f2ea",
+          "on-tertiary": "#ffffff",
+          "primary-fixed-dim": "#7dd6ce",
+          "surface-dim": "#d8dade",
+          "on-secondary-fixed-variant": "#3a475f",
+          "on-surface-variant": "#3e4948",
+          "outline": "#6e7978",
+          "on-tertiary-container": "#f5fff6",
+          "primary-container": "#1e827c",
+          "inverse-surface": "#2d3134",
+          "on-primary-fixed": "#00201e",
+          "on-error-container": "#93000a",
+          "surface-container": "#eceef2",
+          "tertiary": "#006947",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f2f4f8",
+          "on-error": "#ffffff",
+          "surface-tint": "#006a65",
+          "on-secondary-fixed": "#0d1c31",
+          "tertiary-container": "#00855b",
+          "secondary-fixed": "#d6e3ff",
+          "tertiary-fixed-dim": "#4edea3",
+          "on-surface": "#191c1f",
+          "background": "#f7f9fd",
+          "error": "#ba1a1a",
+          "on-tertiary-fixed": "#002113",
+          "on-primary": "#ffffff",
+          "on-secondary-container": "#55637c",
+          "secondary-fixed-dim": "#b9c7e4",
+          "outline-variant": "#bdc9c7",
+          "on-background": "#191c1f",
+          "secondary-container": "#d2e0fe",
+          "surface-variant": "#e0e3e6",
+          "surface": "#f7f9fd",
+          "inverse-on-surface": "#eff1f5",
+          "tertiary-fixed": "#6ffbbe",
+          "error-container": "#ffdad6"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "margin": "1.5rem",
+          "space-md": "0.75rem",
+          "space-xl": "1.5rem",
+          "space-sm": "0.5rem",
+          "margin-panel": "1.25rem",
+          "space-lg": "1rem",
+          "space-xs": "0.25rem",
+          "gutter": "1rem",
+          "gutter-dense": "0.5rem"
+        },
+        "fontFamily": {
+          "display-sm": [
+            "Inter"
+          ],
+          "display-lg": [
+            "Inter"
+          ],
+          "label-lg": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "data-mono": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "headline-sm": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "display-sm": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "fontWeight": "700"
+            }
+          ],
+          "label-lg": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "data-mono": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-md": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-lg": [
+            "15px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-md": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-inverse-surface z-50 flex flex-col justify-between select-none shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-14 px-space-xl flex items-center gap-space-md bg-inverse-surface"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary font-headline-md text-headline-md"><span class="material-symbols-outlined text-[20px]">sports_martial_arts</span></div><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-surface-bright tracking-tight leading-none truncate">WadaHouse</span><span class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-wider leading-none mt-space-xs">BJJ ACADEMY OS</span></div></div><div class="px-space-md py-space-sm"><div class="px-space-md pt-space-md pb-space-xs font-label-sm text-label-sm text-outline-variant uppercase tracking-wider">MENU OPERACIONAL</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm rounded-lg"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="painel-geral" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span>Painel Geral</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="alunos-matriculas" href="#"><span class="material-symbols-outlined text-[18px]">group</span><span>Alunos &amp; Matrículas</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="graduacoes-faixas" href="#"><span class="material-symbols-outlined text-[18px]">military_tech</span><span>Graduações &amp; Faixas</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="turmas-horarios" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span>Turmas &amp; Horários</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="financeiro" href="#"><span class="material-symbols-outlined text-[18px]">payments</span><span>Financeiro</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="relatorios" href="#"><span class="material-symbols-outlined text-[18px]">bar_chart</span><span>Relatórios</span></a></nav></div><div class="px-space-md py-space-xs"><div class="px-space-md pt-space-md pb-space-xs font-label-sm text-label-sm text-outline-variant uppercase tracking-wider">SISTEMA</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm rounded-lg"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="minha-conta" href="#"><span class="material-symbols-outlined text-[18px]">badge</span><span>Minha Conta</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="configuracoes" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-[18px]">settings</span><span>Configurações</span></div><span class="font-label-sm text-label-sm text-primary-fixed">Dados</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="login" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span>Sair</span></a></nav></div></div><div class="p-space-md bg-inverse-surface"><div class="rounded-lg bg-surface-variant p-space-sm flex flex-col gap-space-xs"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim inline-block animate-pulse"></span><span class="font-label-sm text-label-sm text-surface-container-lowest font-medium truncate">Base SQLite Conectada</span></div><div class="flex flex-col font-body-sm text-body-sm text-outline-variant"><span class="truncate">Servidor Local Ativo</span><span class="truncate">JVM: 428MB / 1024MB</span><span class="font-label-sm text-label-sm text-outline mt-space-xs">v2.4.1-STABLE</span></div></div></div></aside><div class="pl-64 flex flex-col min-h-screen"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-margin"><div class="flex items-center gap-space-md min-w-0"><div class="flex items-center gap-space-sm text-on-surface-variant font-label-md text-label-md"><span class="text-secondary hover:text-on-surface cursor-pointer">Sistema</span><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="text-secondary hover:text-on-surface cursor-pointer">Configurações</span><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="font-headline-sm text-headline-sm text-primary font-semibold truncate">Dados da Academia</span></div><span class="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Dojo Principal Ativo</span></div><div class="flex items-center gap-space-xl"><div class="hidden lg:flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px] text-outline">event</span><span>Semestre Letivo 2024.2 • Quarta-Feira</span></div><div class="flex items-center gap-space-md"><div class="flex flex-col text-right"><span class="font-label-lg text-label-lg text-on-surface leading-tight">Prof. Carlos Eduardo</span><span class="font-label-sm text-label-sm text-primary font-semibold leading-tight">ADMIN</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 pb-margin px-margin bg-background flex-1"><div class="flex flex-col w-full pb-16">
+<!-- Top Workspace Header Strip -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-xl">
+<div>
+<div class="flex items-center gap-space-sm mb-space-xs">
+<h1 class="font-display-sm text-display-sm text-on-surface tracking-tight">Configurações da Academia</h1>
+<span class="inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container text-secondary font-data-mono text-label-sm">DOJO_UID: 001-PR</span>
+</div>
+<p class="font-body-md text-body-md text-secondary">Gerencie as informações institucionais, cadastrais e a identidade operacional da sua academia.</p>
+</div>
+<!-- Sync Timestamp Badge -->
+<div class="flex items-center self-start md:self-auto gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-fixed-dim opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+<span class="font-label-md text-label-md text-on-surface">Configurações atualizadas</span>
+<span class="text-outline-variant font-data-mono text-label-sm">|</span>
+<span class="font-data-mono text-label-sm text-secondary">Última atualização: 14/10/2024 às 11:20</span>
+</div>
+</div>
+<!-- 1. Cartão de Identidade Institucional (Prévia e Logotipo) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm mb-space-xl">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-xl">
+<!-- Brand Avatar + Actions Container -->
+<div class="flex items-center gap-space-lg w-full lg:w-auto">
+<div class="relative w-[88px] h-[88px] rounded-xl bg-inverse-surface flex-shrink-0 flex items-center justify-center p-2 shadow-inner overflow-hidden">
+<div class="w-full h-full rounded-lg bg-surface-variant flex flex-col items-center justify-center text-center p-1">
+<span class="material-symbols-outlined text-[30px] text-primary" style="font-variation-settings: 'FILL' 1;">sports_martial_arts</span>
+<span class="font-label-sm text-[9px] leading-tight text-on-surface uppercase font-bold tracking-tight">WadaHouse</span>
+<span class="font-label-sm text-[8px] leading-none text-outline">BJJ 2012</span>
+</div>
+<!-- BJJ Rank Strip Marker on Emblem -->
+<div class="absolute bottom-0 inset-x-0 h-1.5 bg-error flex justify-end pr-1">
+<div class="h-full w-3 bg-inverse-surface"></div>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface font-semibold">
+<span>Brasão Oficial do Dojo</span>
+<span class="material-symbols-outlined text-[15px] text-tertiary" title="Ativo em documentos">verified</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">Resolução recomendada: 512×512px (PNG ou SVG).</p>
+<div class="flex items-center gap-space-sm mt-space-xs">
+<button class="h-[32px] px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-space-xs transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">file_upload</span>
+<span>Alterar Logotipo</span>
+</button>
+<button class="h-[32px] px-space-sm text-secondary hover:text-error font-label-md text-label-md flex items-center gap-space-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span>Remover</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Preview of Academy Metadata (Document Simulation) -->
+<div class="flex-1 w-full lg:max-w-2xl bg-surface-container-low rounded-xl p-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-space-xs mb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight">WadaHouse BJJ Central</span>
+<span class="px-space-xs py-0.5 rounded bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm font-semibold">MATRIZ</span>
+</div>
+<span class="font-data-mono text-label-sm text-outline">CNPJ: 18.234.567/0001-89</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mb-space-md">
+<span class="font-medium text-on-surface">Razão Social:</span> Carlos E. R. Wada Treinamentos Esportivos ME
+        </p>
+<!-- Compact Info Grid / Metadata Chips -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm mb-space-md">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">location_on</span>
+<span class="truncate">Curitiba, PR</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">call</span>
+<span class="truncate">(41) 3045-8820</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">mail</span>
+<span class="truncate">contato@wadahousebjj...</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">flag</span>
+<span class="truncate">Fundada: 15/03/2012</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs text-outline font-body-sm text-body-sm bg-surface-container-high/40 px-space-sm py-1 rounded">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span class="text-[11px] leading-tight">Estes dados e o logotipo oficial serão exibidos automaticamente em relatórios, cabeçalhos de impressão e fichas cadastrais do dojo.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary Desktop Form Grid -->
+<form class="space-y-space-xl" id="academy-settings-form">
+<!-- Seção 1: Identificação da Academia -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm">
+<div class="flex items-center gap-space-sm mb-space-lg pb-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Identificação da Academia</h2>
+<p class="font-body-sm text-body-sm text-secondary">Registro legal e dados institucionais oficiais perante a confederação e órgãos públicos.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-space-xl gap-y-space-lg">
+<!-- Linha 1 -->
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1 flex items-center gap-1" for="nome-academia">
+            Nome da academia <span class="text-error font-bold">*</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="nome-academia" name="nome-academia" required="" type="text" value="WadaHouse BJJ Central"/>
+<span class="material-symbols-outlined absolute right-3 text-[16px] text-outline pointer-events-none">domain</span>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="nome-fantasia">
+            Nome fantasia
+          </label>
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="nome-fantasia" name="nome-fantasia" type="text" value="Academia WadaHouse"/>
+</div>
+<!-- Linha 2 -->
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="razao-social">
+            Razão social
+          </label>
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="razao-social" name="razao-social" type="text" value="Carlos E. R. Wada Treinamentos Esportivos ME"/>
+</div>
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="cnpj">
+            CNPJ
+          </label>
+<div class="relative flex items-center">
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-data-mono text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="cnpj" name="cnpj" type="text" value="18.234.567/0001-89"/>
+<span class="material-symbols-outlined absolute right-3 text-[16px] text-outline pointer-events-none">pin</span>
+</div>
+</div>
+<!-- Linha 3 -->
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="data-fundacao">
+            Data de fundação
+          </label>
+<div class="relative flex items-center">
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-data-mono text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="data-fundacao" name="data-fundacao" type="text" value="15/03/2012"/>
+<span class="material-symbols-outlined absolute right-3 text-[16px] text-outline pointer-events-none">calendar_month</span>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="responsavel-tecnico">
+            Nome do responsável técnico / institucional
+          </label>
+<div class="relative flex items-center">
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="responsavel-tecnico" name="responsavel-tecnico" type="text" value="Prof. Carlos Eduardo Ribeiro Wada"/>
+<span class="material-symbols-outlined absolute right-3 text-[16px] text-outline pointer-events-none">military_tech</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Seção 2: Endereço da Academia -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm">
+<div class="flex items-center gap-space-sm mb-space-lg pb-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Endereço da Academia</h2>
+<p class="font-body-sm text-body-sm text-secondary">Localização da sede principal para contratos e georreferenciamento de alunos.</p>
+</div>
+</div>
+<div class="space-y-space-md">
+<!-- Linha 1: CEP + Logradouro -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<div class="md:col-span-4 flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1 flex items-center justify-between" for="cep">
+<span>CEP</span>
+<span class="text-primary font-label-sm text-[11px] cursor-pointer hover:underline flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">search</span> Buscar Correios
+              </span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-data-mono text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="cep" name="cep" type="text" value="80240-000"/>
+<span class="material-symbols-outlined absolute right-3 text-[16px] text-tertiary">check_circle</span>
+</div>
+</div>
+<div class="md:col-span-8 flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="logradouro">
+              Logradouro
+            </label>
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="logradouro" name="logradouro" type="text" value="Avenida Sete de Setembro"/>
+</div>
+</div>
+<!-- Linha 2: Número + Complemento + Bairro -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<div class="md:col-span-3 flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="numero">
+              Número
+            </label>
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-data-mono text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="numero" name="numero" type="text" value="4280"/>
+</div>
+<div class="md:col-span-5 flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="complemento">
+              Complemento
+            </label>
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="complemento" name="complemento" type="text" value="Salas 801 a 804 - Edifício Tokyo Tower"/>
+</div>
+<div class="md:col-span-4 flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="bairro">
+              Bairro
+            </label>
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="bairro" name="bairro" type="text" value="Batel"/>
+</div>
+</div>
+<!-- Linha 3: Cidade + Estado -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<div class="md:col-span-8 flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="cidade">
+              Cidade
+            </label>
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="cidade" name="cidade" type="text" value="Curitiba"/>
+</div>
+<div class="md:col-span-4 flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="estado-uf">
+              Estado (UF)
+            </label>
+<div class="relative flex items-center">
+<select class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md appearance-none shadow-inner focus:outline-none focus:bg-surface-container-low transition-all cursor-pointer" id="estado-uf" name="estado-uf">
+<option selected="" value="PR">PR - Paraná</option>
+<option value="SP">SP - São Paulo</option>
+<option value="RJ">RJ - Rio de Janeiro</option>
+<option value="SC">SC - Santa Catarina</option>
+<option value="RS">RS - Rio Grande do Sul</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 text-[18px] text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Seção 3: Canais de Contato -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm">
+<div class="flex items-center gap-space-sm mb-space-lg pb-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">contact_phone</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Canais de Contato</h2>
+<p class="font-body-sm text-body-sm text-secondary">Comunicação direta com alunos, responsáveis e atendimento comercial.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-space-xl gap-y-space-lg">
+<!-- Linha 1 -->
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1 flex items-center gap-1" for="telefone-principal">
+            Telefone principal <span class="text-error font-bold">*</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-data-mono text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="telefone-principal" name="telefone-principal" required="" type="text" value="(41) 3045-8820"/>
+<span class="material-symbols-outlined absolute right-3 text-[16px] text-outline pointer-events-none">phone</span>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="whatsapp-dojo">
+            WhatsApp do Dojo
+          </label>
+<div class="relative flex items-center">
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-data-mono text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="whatsapp-dojo" name="whatsapp-dojo" type="text" value="(41) 98842-1055"/>
+<span class="material-symbols-outlined absolute right-3 text-[16px] text-tertiary">chat</span>
+</div>
+</div>
+<!-- Linha 2 -->
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1 flex items-center gap-1" for="email-institucional">
+            E-mail institucional <span class="text-error font-bold">*</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="email-institucional" name="email-institucional" required="" type="email" value="contato@wadahousebjj.com.br"/>
+<span class="material-symbols-outlined absolute right-3 text-[16px] text-outline pointer-events-none">mail</span>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="site-oficial">
+            Site oficial
+          </label>
+<div class="relative flex items-center">
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="site-oficial" name="site-oficial" type="url" value="https://www.wadahousebjj.com.br"/>
+<span class="material-symbols-outlined absolute right-3 text-[16px] text-outline pointer-events-none">language</span>
+</div>
+</div>
+<!-- Linha 3 -->
+<div class="flex flex-col md:col-span-2">
+<label class="font-label-md text-label-md text-secondary mb-1" for="instagram-dojo">
+            Instagram institucional
+          </label>
+<div class="flex rounded shadow-inner overflow-hidden max-w-md">
+<span class="h-[38px] px-space-md bg-surface-container flex items-center text-outline font-data-mono text-label-md">@</span>
+<input class="flex-1 h-[38px] px-space-md bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-low transition-all" id="instagram-dojo" name="instagram-dojo" type="text" value="wadahousebjj"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Seção 4: Informações de Funcionamento & Preferências (Duas Colunas) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Bloco A: Informações de Funcionamento -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-sm mb-space-lg pb-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Informações de Funcionamento</h2>
+<p class="font-body-sm text-body-sm text-secondary">Janela horária do dojo e definição da rotina de operação semanal.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md mb-space-lg">
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="horario-abertura">
+                Horário de abertura
+              </label>
+<div class="relative flex items-center">
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-data-mono text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="horario-abertura" name="horario-abertura" type="text" value="06:30"/>
+<span class="material-symbols-outlined absolute right-3 text-[16px] text-outline pointer-events-none">alarm_on</span>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-secondary mb-1" for="horario-encerramento">
+                Horário de encerramento
+              </label>
+<div class="relative flex items-center">
+<input class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-data-mono text-body-md shadow-inner focus:outline-none focus:bg-surface-container-low transition-all" id="horario-encerramento" name="horario-encerramento" type="text" value="22:00"/>
+<span class="material-symbols-outlined absolute right-3 text-[16px] text-outline pointer-events-none">alarm_off</span>
+</div>
+</div>
+</div>
+<!-- Dias habituais de funcionamento -->
+<div class="mb-space-lg">
+<label class="font-label-md text-label-md text-secondary mb-2 block">
+              Dias habituais de funcionamento
+            </label>
+<div class="flex flex-wrap gap-2">
+<!-- Active Badges / Day Toggles -->
+<label class="cursor-pointer select-none">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<span class="px-space-md py-1.5 rounded-md font-label-md text-label-md bg-surface-container text-secondary peer-checked:bg-primary-container peer-checked:text-on-primary-container inline-flex items-center transition-colors shadow-sm">
+                  Seg
+                </span>
+</label>
+<label class="cursor-pointer select-none">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<span class="px-space-md py-1.5 rounded-md font-label-md text-label-md bg-surface-container text-secondary peer-checked:bg-primary-container peer-checked:text-on-primary-container inline-flex items-center transition-colors shadow-sm">
+                  Ter
+                </span>
+</label>
+<label class="cursor-pointer select-none">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<span class="px-space-md py-1.5 rounded-md font-label-md text-label-md bg-surface-container text-secondary peer-checked:bg-primary-container peer-checked:text-on-primary-container inline-flex items-center transition-colors shadow-sm">
+                  Qua
+                </span>
+</label>
+<label class="cursor-pointer select-none">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<span class="px-space-md py-1.5 rounded-md font-label-md text-label-md bg-surface-container text-secondary peer-checked:bg-primary-container peer-checked:text-on-primary-container inline-flex items-center transition-colors shadow-sm">
+                  Qui
+                </span>
+</label>
+<label class="cursor-pointer select-none">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<span class="px-space-md py-1.5 rounded-md font-label-md text-label-md bg-surface-container text-secondary peer-checked:bg-primary-container peer-checked:text-on-primary-container inline-flex items-center transition-colors shadow-sm">
+                  Sex
+                </span>
+</label>
+<label class="cursor-pointer select-none">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<span class="px-space-md py-1.5 rounded-md font-label-md text-label-md bg-surface-container text-secondary peer-checked:bg-primary-container peer-checked:text-on-primary-container inline-flex items-center transition-colors shadow-sm">
+                  Sáb
+                </span>
+</label>
+<!-- Inactive Badge (Dom) -->
+<label class="cursor-pointer select-none">
+<input class="peer sr-only" type="checkbox"/>
+<span class="px-space-md py-1.5 rounded-md font-label-md text-label-md bg-surface-container-high text-outline peer-checked:bg-primary-container peer-checked:text-on-primary-container inline-flex items-center transition-colors">
+                  Dom
+                </span>
+</label>
+</div>
+</div>
+<!-- Fuso Horário -->
+<div class="flex flex-col mb-space-md">
+<label class="font-label-md text-label-md text-secondary mb-1" for="fuso-horario">
+              Fuso horário institucional
+            </label>
+<div class="relative flex items-center">
+<select class="w-full h-[38px] px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md appearance-none shadow-inner focus:outline-none focus:bg-surface-container-low transition-all cursor-pointer" id="fuso-horario" name="fuso-horario">
+<option selected="" value="GMT-3">Brasília (GMT-3) - Horário Padrão Oficial</option>
+<option value="GMT-4">Manaus / Cuiabá (GMT-4)</option>
+<option value="GMT-2">Fernando de Noronha (GMT-2)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 text-[18px] text-outline pointer-events-none">public</span>
+</div>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low text-secondary font-body-sm text-body-sm flex items-start gap-space-xs mt-space-md">
+<span class="material-symbols-outlined text-[16px] text-primary flex-shrink-0 mt-0.5">info</span>
+<span>Os horários de turmas e aulas específicas são configurados no módulo <strong>Turmas &amp; Horários</strong>.</span>
+</div>
+</div>
+<!-- Bloco B: Preferências da Academia -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-sm mb-space-lg pb-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Preferências da Academia</h2>
+<p class="font-body-sm text-body-sm text-secondary">Diretrizes analíticas e metas automáticas de rendimento.</p>
+</div>
+</div>
+<div class="space-y-space-lg">
+<div class="flex flex-col">
+<div class="flex justify-between items-center mb-1">
+<label class="font-label-md text-label-md text-secondary" for="meta-frequencia">
+                  Meta de frequência operacional (%)
+                </label>
+<span class="font-data-mono text-headline-sm text-primary font-bold">88 %</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mb-space-sm">
+                Percentual de referência utilizado para acompanhamento da frequência no dashboard executivo.
+              </p>
+<!-- JavaFX-like Slider Track Representation -->
+<div class="space-y-2">
+<input class="w-full accent-primary h-2 bg-surface-container rounded-lg cursor-pointer" id="meta-frequencia" max="100" min="0" name="meta-frequencia" type="range" value="88"/>
+<!-- Quick reference visual progress -->
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden flex">
+<div class="bg-primary h-full transition-all duration-300" style="width: 88%;"></div>
+</div>
+</div>
+<div class="flex justify-between font-data-mono text-label-sm text-outline mt-1">
+<span>0% (Crítico)</span>
+<span>75% (Alvo)</span>
+<span>100% (Ótimo)</span>
+</div>
+</div>
+<!-- Additional Operational Policy Metric Card -->
+<div class="rounded-xl bg-surface-container-low p-space-md space-y-space-xs">
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-label-md text-label-md">Check-in por Catraca/RFID</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-tertiary-fixed-dim/20 text-tertiary font-bold">HABILITADO</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary leading-snug">
+                Sincronização biométrica local operando via porta USB/Serial COM3 a 9600 baud.
+              </p>
+</div>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md border-t-0 flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Políticas Globais</span>
+<span class="font-data-mono text-label-sm text-primary font-semibold">Configuração Padrão v2.4</span>
+</div>
+</div>
+</div>
+</form>
+<!-- 6. Barra de Ações (Rodapé do formulário persistente com sombra suave) -->
+<div class="mt-space-xl bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<!-- Left: Status Indicator -->
+<div class="flex items-center gap-space-sm text-secondary font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Nenhuma alteração pendente. Os dados institucionais estão sincronizados com a base local.</span>
+</div>
+<!-- Right: Actions Button Group -->
+<div class="flex items-center gap-space-sm w-full sm:w-auto justify-end">
+<button class="h-[38px] px-space-lg rounded-lg bg-surface-container-high text-outline font-label-md text-label-md cursor-not-allowed transition-colors" disabled="" type="button">
+        Cancelar alterações
+      </button>
+<button class="h-[38px] px-space-lg rounded-lg bg-primary text-on-primary font-label-md text-label-md opacity-60 cursor-not-allowed flex items-center gap-space-xs transition-colors shadow-sm" disabled="" form="academy-settings-form" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Salvar configurações</span>
+</button>
+</div>
+</div>
+</div></main></div></body></html>

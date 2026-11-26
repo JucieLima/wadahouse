@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.StudentBiometricController" fx:id="root" id="real-biometric-panel" spacing="14" styleClass="student-form" stylesheets="@../css/theme.css">
+    <Label text="Biometria real • Control iD" styleClass="card-title"/>
+    <Label id="real-biometric-privacy" text="As digitais ficam no leitor. Informe o titular e siga a política da academia antes do cadastro. Desvincular remove apenas a associação local; a digital permanece no equipamento." wrapText="true" styleClass="muted"/>
+    <Label fx:id="selection" id="real-biometric-selected-student" text="" wrapText="true"/>
+    <Label id="real-biometric-capture-guide" text="Para cadastrar: use o MESMO DEDO nas três capturas. Apoie a parte central do dedo no sensor, retire e reapresente entre as leituras, seguindo os sinais do leitor. Mantenha posição semelhante nas três vezes e aguarde a confirmação de conclusão na tela. O SDK não informa o progresso de cada leitura." wrapText="true"/>
+    <Label fx:id="status" id="real-biometric-status" text="Conectando ao leitor automaticamente…" wrapText="true" styleClass="muted"/>
+    <FlowPane hgap="10" vgap="10">
+        <Button fx:id="refresh" id="real-biometric-refresh" text="Conferir leitor e vínculos" onAction="#refreshAction"/>
+        <Button fx:id="cancel" id="real-biometric-cancel" text="Cancelar captura" onAction="#cancelAction"/>
+    </FlowPane>
+    <TableView fx:id="table" id="real-biometric-table" prefHeight="170" minHeight="150">
+        <placeholder>
+            <Label fx:id="associationPlaceholder" text="Nenhuma associação local para o aluno selecionado."/>
+        </placeholder>
+        <columns>
+            <TableColumn fx:id="fingerColumn" text="Dedo" prefWidth="160"/>
+            <TableColumn fx:id="readerColumn" text="Leitor" prefWidth="175"/>
+            <TableColumn fx:id="templateColumn" text="ID no leitor" prefWidth="130"/>
+            <TableColumn fx:id="verificationColumn" text="Conferência" prefWidth="170"/>
+        </columns>
+    </TableView>
+    <VBox spacing="6">
+        <Label text="Dedo a cadastrar ou vincular" labelFor="$finger"/>
+        <ComboBox fx:id="finger" id="real-biometric-finger" promptText="Selecione o dedo" maxWidth="Infinity"/>
+    </VBox>
+    <FlowPane hgap="10" vgap="10">
+        <Button fx:id="enroll" id="real-biometric-enroll" text="Cadastrar nova digital" onAction="#enrollAction"/>
+        <Button fx:id="unlink" id="real-biometric-unlink" text="Desvincular selecionada" onAction="#unlinkAction"/>
+    </FlowPane>
+    <Label text="Digitais cadastradas no aparelho" styleClass="card-title"/>
+    <Label id="real-biometric-device-help" text="Selecione uma digital abaixo. Para vincular uma digital sem vínculo, selecione também um aluno ativo na lista de alunos e escolha o dedo. Excluir apaga a digital do aparelho e remove seu vínculo local." wrapText="true"/>
+    <TableView fx:id="deviceTable" id="real-biometric-device-table" prefHeight="230" minHeight="180">
+        <placeholder>
+            <Label fx:id="devicePlaceholder" text="Aguardando o leitor para listar as digitais presentes no aparelho."/>
+        </placeholder>
+        <columns>
+            <TableColumn fx:id="deviceIdColumn" text="ID no aparelho" prefWidth="150"/>
+            <TableColumn fx:id="deviceStudentColumn" text="Aluno vinculado" prefWidth="250"/>
+            <TableColumn fx:id="deviceFingerColumn" text="Dedo" prefWidth="180"/>
+            <TableColumn fx:id="deviceStatusColumn" text="Situação" prefWidth="190"/>
+        </columns>
+    </TableView>
+    <FlowPane hgap="10" vgap="10">
+        <Button fx:id="link" id="real-biometric-link" text="Vincular ID existente" onAction="#linkAction"/>
+        <Button fx:id="delete" id="real-biometric-delete" text="Excluir digital do aparelho" onAction="#deleteAction"/>
+    </FlowPane>
+    <Label fx:id="message" id="real-biometric-message" text="Selecione um aluno salvo para consultar suas associações." wrapText="true"/>
+    <Label fx:id="result" id="real-biometric-result" text="Para testar identificação sem registrar presença, use Configurações da Academia → Leitor biométrico." wrapText="true"/>
+    <Label fx:id="reconciliation" id="real-biometric-reconciliation" text="" wrapText="true"/>
+    <Label fx:id="deletionReconciliation" id="real-biometric-deletion-pending" text="" wrapText="true"/>
+</VBox>

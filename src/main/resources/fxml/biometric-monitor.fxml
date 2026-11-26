@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.BiometricMonitorController" id="biometric-monitor" fitToWidth="true" stylesheets="@../css/theme.css">
+  <content><VBox fx:id="root" spacing="12" styleClass="biometric-monitor">
+    <padding><Insets top="20" right="24" bottom="24" left="24"/></padding>
+    <Button id="monitor-back" text="Voltar ao calendário" onAction="#back"/>
+    <TitledPane fx:id="configuration" id="monitor-configuration" text="Configurar aula para as próximas leituras" expanded="true">
+    <content><VBox spacing="10" styleClass="monitor-card">
+      <Label text="Aula fixa" labelFor="$fixedLesson"/>
+      <ComboBox fx:id="fixedLesson" id="monitor-lesson" promptText="Selecione uma aula com coleta aberta" maxWidth="Infinity"/>
+      <CheckBox fx:id="automatic" id="monitor-automatic" text="Resolução automática pela matrícula do aluno"/>
+      <Label text="Se houver mais de uma aula válida, nenhuma presença será lançada. Pare e selecione uma aula fixa." wrapText="true" styleClass="muted"/>
+      <Button fx:id="refresh" id="monitor-refresh" text="Atualizar aulas" onAction="#refresh"/>
+    </VBox></content>
+    </TitledPane>
+    <FlowPane hgap="10" vgap="10">
+      <Button fx:id="connect" id="monitor-connect" text="Conectar leitor" onAction="#connect"/>
+      <Button fx:id="start" id="monitor-start" text="Iniciar monitoramento" onAction="#start" styleClass="primary-button"/>
+      <Button fx:id="pause" id="monitor-pause" text="Pausar" onAction="#pause"/>
+      <Button fx:id="resume" id="monitor-resume" text="Retomar" onAction="#resume"/>
+      <Button fx:id="stop" id="monitor-stop" text="Parar" onAction="#stop"/>
+      <Button fx:id="disconnect" id="monitor-disconnect" text="Desconectar leitor" onAction="#disconnect"/>
+    </FlowPane>
+    <Label fx:id="message" id="monitor-message" wrapText="true"/>
+    <VBox id="monitor-identification" spacing="10" styleClass="monitor-card">
+      <Label fx:id="state" id="monitor-state" text="Parado" styleClass="monitor-state" wrapText="true"/>
+      <Label fx:id="result" id="monitor-result" text="Conecte o leitor para começar." styleClass="monitor-result" wrapText="true"/>
+      <Label fx:id="pupil" id="monitor-pupil" text="Aguardando identificação" styleClass="monitor-pupil" wrapText="true"/>
+      <Label fx:id="belt" id="monitor-belt" text="Faixa: —" wrapText="true"/>
+      <Label fx:id="registration" text="Cadastro: —"/>
+      <Label fx:id="lesson" text="Aula: aguardando resolução" wrapText="true"/>
+      <Label fx:id="occurrence" text="Última ocorrência: —" wrapText="true" styleClass="muted"/>
+    </VBox>
+    <TitledPane id="monitor-details" text="Detalhes administrativos do leitor" expanded="false">
+      <content><VBox spacing="10"><padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+        <Label fx:id="device" id="monitor-device" text="Leitor desconectado" wrapText="true"/>
+        <Label text="Confira a série antes de monitorar. Cadastro, vínculo e inventário permanecem em Alunos. Não há autorização de acesso físico." wrapText="true" styleClass="muted"/>
+      </VBox></content>
+    </TitledPane>
+  </VBox></content>
+</ScrollPane>

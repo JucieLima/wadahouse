@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import br.com.wadahouse.view.MaskedTextField?>
+<?import br.com.wadahouse.view.PasswordInput?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import br.com.wadahouse.view.PhoneInput?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox id="account-root" fx:id="root" minWidth="0" spacing="18" styleClass="account-view" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.AccountController">
+    <VBox styleClass="account-header" spacing="0">
+        <StackPane alignment="CENTER_RIGHT" minHeight="62" prefHeight="62" styleClass="account-header-cover">
+            <FontIcon iconLiteral="mdi2k-karate" iconSize="56" styleClass="account-cover-icon" />
+        </StackPane>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="account-header-body">
+            <Button id="account-avatar-button" fx:id="avatarButton" onAction="#changeImageProfile" accessibleText="Trocar foto do perfil" styleClass="account-avatar-button" minWidth="92" maxWidth="92" minHeight="92" maxHeight="92">
+                <graphic>
+                    <StackPane minWidth="80" prefWidth="80" maxWidth="80" minHeight="80" prefHeight="80" maxHeight="80">
+                        <Label fx:id="initials" alignment="CENTER" minHeight="80" minWidth="80" styleClass="account-avatar" text="WH" />
+                        <ImageView id="account-photo" fx:id="photo" fitHeight="80" fitWidth="80" preserveRatio="false" managed="false" visible="false">
+                            <clip><Rectangle width="80" height="80" arcWidth="20" arcHeight="20" /></clip>
+                        </ImageView>
+                    </StackPane>
+                </graphic>
+            </Button>
+            <VBox minWidth="0" spacing="9" HBox.hgrow="ALWAYS">
+                <Label id="account-name" fx:id="name" styleClass="account-heading" text="Carregando perfil…" wrapText="true" />
+                <FlowPane hgap="12" vgap="8">
+                    <Label fx:id="role" styleClass="badge" />
+                    <Label fx:id="graduation" styleClass="account-header-detail" wrapText="true"><graphic><FontIcon iconLiteral="mdi2s-school-outline" iconSize="16" /></graphic></Label>
+                </FlowPane>
+                <FlowPane hgap="18" vgap="8">
+                    <Label fx:id="identity" styleClass="account-header-detail" wrapText="true"><graphic><FontIcon iconLiteral="mdi2c-card-account-details-outline" iconSize="16" /></graphic></Label>
+                    <Label id="account-location" fx:id="profileLocation" styleClass="account-header-detail" wrapText="true" managed="false" visible="false"><graphic><FontIcon iconLiteral="mdi2m-map-marker-outline" iconSize="16" /></graphic></Label>
+                </FlowPane>
+            </VBox>
+            <Button id="account-change-photo" fx:id="changePhoto" onAction="#changeImageProfile" text="Trocar foto" graphicTextGap="8" styleClass="account-photo-action" minWidth="138">
+                <graphic><FontIcon iconLiteral="mdi2c-camera-outline" iconSize="19" /></graphic>
+            </Button>
+        </HBox>
+    </VBox>
+    <HBox fx:id="loading" alignment="CENTER_LEFT" spacing="12">
+        <ProgressIndicator prefHeight="24" prefWidth="24" />
+        <Label fx:id="operation" text="Carregando seus dados…" wrapText="true" />
+    </HBox>
+    <HBox id="account-success" fx:id="successBanner" alignment="CENTER_LEFT" managed="false" spacing="12" styleClass="account-success" visible="false">
+        <Label fx:id="successText" wrapText="true" HBox.hgrow="ALWAYS" />
+        <Button onAction="#dismissSuccess" text="Fechar" />
+    </HBox>
+    <VBox id="account-errors" fx:id="errorSummary" managed="false" spacing="8" styleClass="account-error-summary" visible="false">
+        <Label fx:id="summaryText" wrapText="true" />
+        <Button fx:id="focusError" onAction="#focusFirstError" text="Ir para o primeiro erro" />
+    </VBox>
+    <Button fx:id="retry" managed="false" onAction="#reload" text="Tentar carregar novamente" visible="false" />
+    <TabPane id="account-tabs" fx:id="tabs" minWidth="0" styleClass="account-tabs" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+            <Tab fx:id="personalTab" text="Dados pessoais">
+                <VBox minWidth="0" spacing="18" styleClass="account-tab-content">
+                    <VBox spacing="16" styleClass="account-card">
+                        <Label styleClass="account-section-title" text="Informações básicas" />
+                        <Label styleClass="muted" text="Apenas o nome é obrigatório; os demais dados pessoais são opcionais." wrapText="true" />
+                        <GridPane fx:id="basicGrid" hgap="20" minWidth="0" vgap="16">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="0" percentWidth="50" />
+                                <ColumnConstraints minWidth="0" percentWidth="50" />
+                            </columnConstraints>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label text="Nome completo *" />
+                                <TextField id="profile-fullName" fx:id="fullName" accessibleText="fullName" />
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label text="E-mail" />
+                                <TextField id="profile-email" fx:id="email" accessibleText="email" />
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label text="Telefone / WhatsApp" />
+<PhoneInput fx:id="phone" inputId="profile-phone"/>
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <Label text="Data de nascimento" />
+                                <DatePicker id="profile-birthDate" fx:id="birthDate" accessibleText="Data de nascimento" maxWidth="Infinity" promptText="dd/mm/aaaa" />
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+                    </VBox>
+                    <VBox spacing="16" styleClass="account-card">
+                        <Label styleClass="account-section-title" text="Endereço residencial" />
+                        <Label styleClass="muted" text="Ao informar um endereço, preencha logradouro, cidade e UF. O CEP não realiza buscas automáticas." wrapText="true" />
+                        <Label fx:id="legacyAddress" styleClass="account-legacy" wrapText="true" />
+                        <GridPane fx:id="addressGrid" hgap="20" minWidth="0" vgap="16">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="0" percentWidth="50" />
+                                <ColumnConstraints minWidth="0" percentWidth="50" />
+                            </columnConstraints>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label text="CEP" />
+                                <MaskedTextField id="profile-postalCode" fx:id="postalCode" accessibleText="CEP" mask="#####-###" promptText="00000-000" />
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label text="Logradouro / rua" />
+                                <TextField id="profile-street" fx:id="street" accessibleText="street" />
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label text="Número ou s/n" />
+                                <TextField id="profile-number" fx:id="number" accessibleText="number" />
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <Label text="Complemento" />
+                                <TextField id="profile-complement" fx:id="complement" accessibleText="complement" />
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                <Label text="Bairro" />
+                                <TextField id="profile-neighborhood" fx:id="neighborhood" accessibleText="neighborhood" />
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                <Label text="Cidade" />
+                                <TextField id="profile-city" fx:id="city" accessibleText="city" />
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                <Label text="Estado (UF)" />
+                                <ComboBox id="profile-state" fx:id="state" accessibleText="Estado" maxWidth="Infinity" />
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+                    </VBox>
+                    <VBox spacing="16" styleClass="account-card">
+                        <Label styleClass="account-section-title" text="Contato de emergência e peso" />
+                        <Label styleClass="muted" text="Informações opcionais do seu perfil. Alterá-las não modifica o cadastro acadêmico de um aluno." wrapText="true" />
+                        <Label fx:id="legacyEmergency" styleClass="account-legacy" wrapText="true" />
+                        <GridPane fx:id="emergencyGrid" hgap="20" minWidth="0" vgap="16">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="0" percentWidth="50" />
+                                <ColumnConstraints minWidth="0" percentWidth="50" />
+                            </columnConstraints>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label text="Nome do contato" />
+                                <TextField id="profile-emergencyName" fx:id="emergencyName" accessibleText="emergencyName" />
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label text="Telefone de emergência" />
+<PhoneInput fx:id="emergencyPhone" inputId="profile-emergency-phone"/>
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label text="Peso (kg)" />
+                                <TextField id="profile-weight" fx:id="weight" accessibleText="weight" />
+                                <Label styleClass="account-field-error" wrapText="true" />
+                            </VBox>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+                    </VBox>
+                    <FlowPane alignment="CENTER_RIGHT" hgap="12" styleClass="account-card" vgap="12">
+                        <Label id="profile-status" fx:id="status" text="Nenhuma alteração pendente." wrapText="true" />
+                        <Button id="profile-cancel" fx:id="cancelProfile" onAction="#cancelProfile" text="Cancelar alterações" />
+                        <Button id="profile-save" fx:id="saveProfile" onAction="#saveProfile" styleClass="primary-button" text="Salvar alterações" />
+                    </FlowPane>
+                    <Label fx:id="updatedAt" styleClass="footer-note" wrapText="true" />
+                </VBox>
+            </Tab>
+            <Tab fx:id="securityTab" text="Segurança">
+                <VBox minWidth="0" spacing="18" styleClass="account-tab-content">
+                    <VBox spacing="16" styleClass="account-card">
+                        <Label styleClass="account-section-title" text="Alterar senha" />
+                        <Label fx:id="instruction" styleClass="muted" wrapText="true" />
+                        <Label text="Senha atual *" />
+                        <PasswordInput fx:id="existing" inputId="current-password" promptText="Senha atual" />
+                        <Label text="Nova senha *" />
+                        <PasswordInput fx:id="replacement" inputId="new-password" promptText="Nova senha" />
+                        <Label styleClass="account-legacy" text="Política de senha: pelo menos 6 caracteres, até 72 bytes UTF-8 e diferente da senha atual. Não é obrigatório misturar tipos de caracteres." wrapText="true" />
+                        <Label text="Confirmar nova senha *" />
+                        <PasswordInput fx:id="confirm" inputId="confirm-password" promptText="Confirme a nova senha" />
+                        <Label id="password-validation" fx:id="passwordHint" styleClass="account-field-error" wrapText="true" />
+                        <Label id="password-message" fx:id="message" styleClass="form-message" wrapText="true" />
+                        <Label styleClass="muted" text="O salvamento dos dados pessoais e a alteração de senha são operações independentes." wrapText="true" />
+                        <FlowPane alignment="CENTER_RIGHT" hgap="12" vgap="12">
+                            <Button id="password-clear" fx:id="clearPassword" onAction="#clearPassword" text="Limpar campos" />
+                            <Button id="password-submit" fx:id="save" onAction="#savePassword" styleClass="primary-button" text="Atualizar senha" />
+                        </FlowPane>
+                    </VBox>
+                </VBox>
+            </Tab>
+        </tabs>
+    </TabPane>
+</VBox>

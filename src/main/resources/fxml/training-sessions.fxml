@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import br.com.wadahouse.view.MaskedTextField?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.TrainingSessionController" fx:id="root" id="sessions-root" spacing="14" styleClass="students-view" stylesheets="@../css/theme.css">
+    <Label text="Aulas e Frequência" styleClass="card-title"/>
+    <Label text="Aulas concretas, frequência manual e monitor de presença biométrica em aulas em andamento." wrapText="true" styleClass="muted"/>
+    <Button fx:id="biometricMonitor" id="lesson-biometric-monitor" text="Monitor biométrico" onAction="#openBiometricMonitor"/>
+    <FlowPane hgap="10" vgap="10">
+        <VBox spacing="5">
+            <Label text="Período: de"/>
+            <DatePicker fx:id="from" id="lesson-from" editable="false"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Até"/>
+            <DatePicker fx:id="to" id="lesson-to" editable="false"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Turma"/>
+            <ComboBox fx:id="classFilter" id="lesson-classFilter" promptText="Todas as turmas" prefWidth="210"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Professor"/>
+            <ComboBox fx:id="teacherFilter" id="lesson-teacherFilter" promptText="Todos os professores" prefWidth="210"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Situação da aula"/>
+            <ComboBox fx:id="sessionStatus" id="lesson-sessionStatus" promptText="Todas as situações"/>
+        </VBox>
+        <Button text="Consultar / Atualizar" onAction="#refresh" id="lesson-refresh"/>
+    </FlowPane>
+    <Label fx:id="message" id="lesson-message" wrapText="true"/>
+    <Label fx:id="selection" id="lesson-selection" text="Selecione uma aula" wrapText="true"/>
+    <TabPane fx:id="tabs" id="lesson-tabs">
+        <tabs>
+            <Tab text="Calendário de aulas" closable="false">
+                <content>
+                    <VBox spacing="12">
+                        <Label text="Agenda tabular por período, ordenada por data e horário. Filtre sete dias para uma visão semanal ou o mês desejado. Use Gerenciar na linha da aula para abrir suas ações." wrapText="true" styleClass="muted"/>
+                        <TableView fx:id="calendar" id="lesson-calendar" prefHeight="300" minHeight="300">
+                            <placeholder>
+                                <Label text="Nenhum registro para esta consulta."/>
+                            </placeholder>
+                            <columns>
+                                <TableColumn fx:id="managementColumn" id="lesson-managementColumn" text="Gestão" prefWidth="120" minWidth="110" maxWidth="150" sortable="false" reorderable="false"/>
+                                <TableColumn fx:id="dateColumn" text="Data" prefWidth="110"/>
+                                <TableColumn fx:id="classColumn" text="Turma" prefWidth="220"/>
+                                <TableColumn fx:id="timeColumn" text="Horário" prefWidth="140"/>
+                                <TableColumn fx:id="teacherColumn" text="Professor" prefWidth="180"/>
+                                <TableColumn fx:id="statusColumn" text="Situação" prefWidth="130"/>
+                                <TableColumn fx:id="typeColumn" text="Tipo" prefWidth="130"/>
+                                <TableColumn fx:id="originColumn" text="Origem / revisão da programação" prefWidth="240"/>
+                            </columns>
+                        </TableView>
+                        <FlowPane fx:id="adminActions" hgap="10" vgap="10">
+                            <Button text="Gerar aulas no período" onAction="#generate" id="lesson-generate"/>
+                            <Button text="Nova aula / Limpar seleção" onAction="#fresh" id="lesson-fresh"/>
+                            <Button text="Preparar reposição da selecionada" onAction="#prepareReplacement" id="lesson-prepareReplacement"/>
+                        </FlowPane>
+                    </VBox>
+                </content>
+            </Tab>
+            <Tab text="Frequência" closable="false">
+                <content>
+                    <VBox spacing="12">
+                        <TableView fx:id="roster" id="lesson-roster" prefHeight="260" minHeight="260">
+                            <placeholder>
+                                <Label text="Nenhum registro para esta consulta."/>
+                            </placeholder>
+                            <columns>
+                                <TableColumn fx:id="pupilColumn" text="Aluno" prefWidth="210"/>
+                                <TableColumn fx:id="enrollmentColumn" text="Matrícula na aula" prefWidth="220"/>
+                                <TableColumn fx:id="presenceColumn" text="Frequência" prefWidth="120"/>
+                                <TableColumn fx:id="sourceColumn" text="Origem" prefWidth="100"/>
+                                <TableColumn fx:id="recordedColumn" text="Registro UTC" prefWidth="190"/>
+                                <TableColumn fx:id="reasonColumn" text="Justificativa" prefWidth="280"/>
+                            </columns>
+                        </TableView>
+                        <VBox fx:id="attendanceForm" spacing="10" styleClass="student-form">
+                            <Label text="Escolha aluno e situação; informe a justificativa. A tabela inclui matrículas válidas no início da aula e participantes já registrados." wrapText="true"/>
+                            <FlowPane hgap="10" vgap="10">
+                                <ComboBox fx:id="pupil" id="lesson-pupil" prefWidth="360" promptText="Pesquisar aluno"/>
+                                <ComboBox fx:id="attendanceStatus" id="lesson-attendanceStatus"/>
+                            </FlowPane>
+                            <TextArea fx:id="attendanceReason" id="lesson-attendanceReason" prefRowCount="2" wrapText="true" promptText="Justificativa obrigatória para lançamento e correção"/>
+                            <CheckBox fx:id="exceptional" id="lesson-exceptional" text="Confirmo a participação excepcional de aluno sem matrícula válida nesta aula" wrapText="true"/>
+                            <FlowPane hgap="10" vgap="10">
+                                <Button text="Registrar frequência manual" onAction="#record" id="lesson-record" fx:id="record"/>
+                                <Button text="Corrigir registro selecionado" onAction="#correct" id="lesson-correct" fx:id="correct"/>
+                                <Button text="Incluir registro histórico em aula encerrada" onAction="#historical" id="lesson-historical" fx:id="historical"/>
+                            </FlowPane>
+                        </VBox>
+                    </VBox>
+                </content>
+            </Tab>
+            <Tab text="Histórico e auditoria" closable="false">
+                <content>
+                    <VBox spacing="12">
+                        <Label text="O histórico utiliza o período, a turma, o professor e a situação da aula dos filtros acima." wrapText="true"/>
+                        <FlowPane hgap="10" vgap="10">
+                            <ComboBox fx:id="historyPupil" id="lesson-historyPupil" prefWidth="340" promptText="Todos os alunos"/>
+                            <ComboBox fx:id="historyStatus" id="lesson-historyStatus" promptText="Presenças e ausências"/>
+                            <ComboBox fx:id="historySource" id="lesson-historySource" promptText="Todas as origens"/>
+                            <Button text="Consultar histórico" onAction="#searchHistory" id="lesson-searchHistory"/>
+                        </FlowPane>
+                        <Label fx:id="indicators" id="lesson-indicators" text="O percentual usa somente registros explícitos em aulas concluídas. Sem registro não significa ausência." wrapText="true"/>
+                        <TableView fx:id="history" id="lesson-history" prefHeight="240" minHeight="240">
+                            <placeholder>
+                                <Label text="Nenhum registro para esta consulta."/>
+                            </placeholder>
+                            <columns>
+                                <TableColumn fx:id="historyDateColumn" text="Data" prefWidth="110"/>
+                                <TableColumn fx:id="historyClassColumn" text="Turma" prefWidth="180"/>
+                                <TableColumn fx:id="historyTimeColumn" text="Horário" prefWidth="130"/>
+                                <TableColumn fx:id="historyTeacherColumn" text="Professor" prefWidth="180"/>
+                                <TableColumn fx:id="historyPupilColumn" text="Aluno" prefWidth="210"/>
+                                <TableColumn fx:id="historyPresenceColumn" text="Frequência" prefWidth="120"/>
+                                <TableColumn fx:id="historySourceColumn" text="Origem" prefWidth="100"/>
+                                <TableColumn fx:id="historyReasonColumn" text="Justificativa" prefWidth="250"/>
+                                <TableColumn fx:id="historyOperatorColumn" text="Operador" prefWidth="180"/>
+                            </columns>
+                        </TableView>
+                        <Label text="Auditoria da aula selecionada no calendário — valores anteriores e novos preservados" wrapText="true" styleClass="card-title"/>
+                        <TableView fx:id="events" id="lesson-events" prefHeight="220" minHeight="220">
+                            <placeholder>
+                                <Label text="Nenhum registro para esta consulta."/>
+                            </placeholder>
+                            <columns>
+                                <TableColumn fx:id="eventDateColumn" text="Instante UTC" prefWidth="190"/>
+                                <TableColumn fx:id="eventActionColumn" text="Ação" prefWidth="150"/>
+                                <TableColumn fx:id="eventStudentColumn" text="ID aluno" prefWidth="90"/>
+                                <TableColumn fx:id="eventActorColumn" text="Operador" prefWidth="100"/>
+                                <TableColumn fx:id="eventBeforeColumn" text="Anterior" prefWidth="280"/>
+                                <TableColumn fx:id="eventAfterColumn" text="Novo" prefWidth="280"/>
+                                <TableColumn fx:id="eventReasonColumn" text="Justificativa" prefWidth="240"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </content>
+            </Tab>
+        </tabs>
+    </TabPane>
+    <VBox fx:id="managementPage" spacing="12" styleClass="student-form" id="lesson-managementPage" visible="false" managed="false">
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Gestão da aula" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+            <Button text="Voltar ao calendário" id="lesson-backToCalendar" onAction="#backToCalendar"/>
+        </HBox>
+        <VBox fx:id="managementForm" spacing="12">
+            <FlowPane hgap="12" vgap="10">
+                <VBox spacing="5">
+                    <Label text="Turma da aula"/>
+                    <ComboBox fx:id="classChoice" id="lesson-classChoice" prefWidth="230"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Professor com atuação vigente"/>
+                    <ComboBox fx:id="teacherChoice" id="lesson-teacherChoice" prefWidth="230"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Tipo da nova aula"/>
+                    <ComboBox fx:id="type" id="lesson-type"/>
+                </VBox>
+            </FlowPane>
+            <HBox alignment="BOTTOM_LEFT" spacing="12">
+                <VBox spacing="5">
+                    <Label text="Data"/>
+                    <DatePicker fx:id="date" id="lesson-date" editable="false"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Início"/>
+                    <MaskedTextField fx:id="start" id="lesson-start" mask="##:##" promptText="HH:mm" prefWidth="110" maxWidth="110"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Fim"/>
+                    <MaskedTextField fx:id="end" id="lesson-end" mask="##:##" promptText="HH:mm" prefWidth="110" maxWidth="110"/>
+                </VBox>
+            </HBox>
+            <Label fx:id="replacementLabel" text="Sem aula original vinculada" wrapText="true"/>
+            <CheckBox fx:id="additionalReplacement" id="lesson-additionalReplacement" text="Confirmo administrativamente uma reposição adicional da aula original"/>
+            <FlowPane hgap="10" vgap="10">
+                <Button text="Criar aula" onAction="#create" id="lesson-create" fx:id="create"/>
+                <Button text="Salvar reagendamento da selecionada" onAction="#reschedule" id="lesson-reschedule" fx:id="reschedule"/>
+                <Button text="Cancelar aula selecionada" onAction="#cancel" id="lesson-cancel" fx:id="cancel"/>
+            </FlowPane>
+        </VBox>
+        <Label text="Justificativa da operação / observações"/>
+        <TextArea fx:id="sessionReason" id="lesson-sessionReason" promptText="Informe o motivo do cadastro, reagendamento, cancelamento ou encerramento" prefRowCount="2" wrapText="true"/>
+        <CheckBox fx:id="markAbsent" id="lesson-markAbsent" text="Ao encerrar, marcar como ausentes os matriculados elegíveis sem registro (operação explícita)" wrapText="true"/>
+        <FlowPane hgap="10" vgap="10">
+            <Button text="Iniciar aula" onAction="#startLesson" id="lesson-startLesson" fx:id="startLesson"/>
+            <Button text="Revisar pendências e encerrar" onAction="#closeLesson" id="lesson-closeLesson" fx:id="closeLesson"/>
+        </FlowPane>
+        <Label text="Reagendamento preserva a identidade e a origem. Reposição é uma nova aula e não copia frequências. Aulas encerradas não são reabertas." wrapText="true" styleClass="muted"/>
+    </VBox>
+</VBox>

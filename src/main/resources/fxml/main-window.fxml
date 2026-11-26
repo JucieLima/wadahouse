@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.MainController" styleClass="app-root" stylesheets="@../css/theme.css">
+    <fx:define>
+        <ToggleGroup fx:id="group"/>
+    </fx:define>
+    <left>
+        <VBox prefWidth="258" minWidth="258" styleClass="sidebar" spacing="12">
+            <Label text="WADA HOUSE" styleClass="brand"/>
+            <Label text="JIU-JITSU • GESTÃO" styleClass="brand-caption"/>
+            <Region prefHeight="32"/>
+            <Label text="ESPAÇO DA ACADEMIA" styleClass="nav-caption"/>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" VBox.vgrow="ALWAYS"><content>
+            <VBox fx:id="navigation" spacing="8">
+                <ToggleButton fx:id="dashboard" id="nav-dashboard" text="Dashboard" onAction="#navigateAction" toggleGroup="$group" graphicTextGap="10" maxWidth="Infinity" styleClass="nav-button">
+                    <graphic>
+                        <FontIcon iconLiteral="mdi2v-view-dashboard" iconSize="20"/>
+                    </graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="students" id="nav-students" text="Alunos" onAction="#navigateAction" toggleGroup="$group" graphicTextGap="10" maxWidth="Infinity" styleClass="nav-button">
+                    <graphic>
+                        <FontIcon iconLiteral="mdi2a-account-group" iconSize="20"/>
+                    </graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="plans" id="nav-plans" text="Planos e Mensalidades" onAction="#navigateAction" toggleGroup="$group" graphicTextGap="10" maxWidth="Infinity" styleClass="nav-button">
+                    <graphic>
+                        <FontIcon iconLiteral="mdi2c-credit-card-outline" iconSize="20"/>
+                    </graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="classes" id="nav-classes" text="Turmas e Horários" onAction="#navigateAction" toggleGroup="$group" graphicTextGap="10" maxWidth="Infinity" styleClass="nav-button">
+                    <graphic>
+                        <FontIcon iconLiteral="mdi2c-calendar-clock" iconSize="20"/>
+                    </graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="sessions" id="nav-sessions" text="Aulas e Frequência" onAction="#navigateAction" toggleGroup="$group" graphicTextGap="10" maxWidth="Infinity" styleClass="nav-button"><graphic><FontIcon iconLiteral="mdi2c-calendar-check" iconSize="20"/></graphic></ToggleButton>
+                <Button fx:id="terminalButton" id="nav-terminal" text="Monitor biométrico" onAction="#terminalAction" graphicTextGap="10" maxWidth="Infinity" styleClass="nav-button">
+                    <graphic>
+                        <FontIcon iconLiteral="mdi2f-fingerprint" iconSize="20"/>
+                    </graphic>
+                </Button>
+                <Button fx:id="users" id="nav-users" text="Usuários" onAction="#showUsers" maxWidth="Infinity" styleClass="nav-button">
+                    <graphic>
+                        <FontIcon iconLiteral="mdi2a-account-group" iconSize="20"/>
+                    </graphic>
+                </Button>
+                <Button fx:id="account" id="nav-account" text="Minha conta" onAction="#accountAction" maxWidth="Infinity" styleClass="nav-button">
+                    <graphic>
+                        <FontIcon iconLiteral="mdi2a-account-circle" iconSize="20"/>
+                    </graphic>
+                </Button>
+                <Button fx:id="settings" id="nav-settings" text="Configurações" onAction="#settingsAction" maxWidth="Infinity" styleClass="nav-button" graphicTextGap="10">
+                    <graphic><FontIcon iconLiteral="mdi2c-cog-outline" iconSize="20"/></graphic>
+                </Button>
+                <Button fx:id="logout" id="logout" text="Sair" onAction="#logout" maxWidth="Infinity" styleClass="nav-button">
+                    <graphic>
+                        <FontIcon iconLiteral="mdi2l-logout" iconSize="20"/>
+                    </graphic>
+                </Button>
+            </VBox>
+            </content></ScrollPane>
+            <VBox spacing="6" styleClass="sidebar-footer">
+                <Label fx:id="userName" styleClass="sidebar-note" wrapText="true"/>
+                <Label text="Disciplina dentro e fora do tatame." wrapText="true" styleClass="sidebar-note"/>
+                <Label text="WadaHouse • v0.1.0" styleClass="brand-caption"/>
+            </VBox>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="28" styleClass="workspace">
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="GESTÃO DA ACADEMIA" styleClass="eyebrow"/>
+                    <Label fx:id="pageTitle" id="page-title" styleClass="page-title"/>
+                    <Label fx:id="pageSubtitle" wrapText="true" styleClass="muted"/>
+                </VBox>
+                <Label text="DESKTOP" styleClass="local-badge"/>
+            </HBox>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+                <StackPane fx:id="content" alignment="TOP_LEFT"/>
+            </ScrollPane>
+            <Label text="Aulas e frequência • Coleta biométrica automática e conferência de pendências." wrapText="true" styleClass="footer-note"/>
+        </VBox>
+    </center>
+</BorderPane>

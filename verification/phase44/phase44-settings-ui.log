@@ -1,0 +1,91 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< br.com.wadahouse:wadahouse >---------------------
+[INFO] Building WadaHouse 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ wadahouse ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 23 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ wadahouse ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 108 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ wadahouse ---
+[INFO] skip non existing resourceDirectory C:\Users\jucie\IdeaProjects\WadaHouse\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ wadahouse ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 33 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ wadahouse ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.com.wadahouse.AcademySettingsUiTest
+nov. 21, 2026 4:07:10 PM com.sun.javafx.application.PlatformImpl startup
+WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @43d7741f'
+2026-11-21T16:07:13.148-03:00  INFO 22020 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 22020 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T16:07:13.153-03:00  INFO 22020 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T16:07:14.914-03:00  INFO 22020 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-12736264415976179018\wadahouse.db
+2026-11-21T16:07:16.251-03:00  INFO 22020 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 3.925 seconds (process running for 6.325)
+2026-11-21T16:07:22.203-03:00 ERROR 22020 --- [WadaHouse] [lication Thread] br.com.wadahouse.view.AsyncAction        : Falha na opera��o de conta
+
+org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [UPDATE academy_settings SET name=?,trade_name=?,legal_name=?,cnpj=?,founded_on=?,responsible=?,
+  postal_code=?,street=?,house_number=?,complement=?,neighborhood=?,city=?,state=?,phone=?,whatsapp=?,
+  email=?,website=?,instagram=?,opens_at=?,closes_at=?,attendance_target=?,operating_days=?,logo=?,
+  revision=revision+1,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=1 AND revision=?
+]; SQL state [null]; error code [19]; [SQLITE_CONSTRAINT_TRIGGER] A RAISE function within a trigger fired, causing the SQL statement to abort (test failure)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557) ~[spring-jdbc-6.2.19.jar:6.2.19]
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677) ~[spring-jdbc-6.2.19.jar:6.2.19]
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972) ~[spring-jdbc-6.2.19.jar:6.2.19]
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016) ~[spring-jdbc-6.2.19.jar:6.2.19]
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026) ~[spring-jdbc-6.2.19.jar:6.2.19]
+	at br.com.wadahouse.repository.AcademySettingsRepository.update(AcademySettingsRepository.java:66) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138) ~[spring-tx-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728) ~[spring-aop-6.2.19.jar:6.2.19]
+	at br.com.wadahouse.repository.AcademySettingsRepository$$SpringCGLIB$$0.update(<generated>) ~[classes/:na]
+	at br.com.wadahouse.service.AcademySettingsService.lambda$save$1(AcademySettingsService.java:63) ~[classes/:na]
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140) ~[spring-tx-6.2.19.jar:6.2.19]
+	at br.com.wadahouse.service.AcademySettingsService.save(AcademySettingsService.java:62) ~[classes/:na]
+	at br.com.wadahouse.controller.AcademySettingsController.lambda$save$14(AcademySettingsController.java:160) ~[classes/:na]
+	at br.com.wadahouse.view.AsyncAction$1.call(AsyncAction.java:21) ~[classes/:na]
+	at javafx.concurrent.Task$TaskCallable.call(Task.java:1399) ~[javafx-graphics-21.0.13-win.jar:na]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: org.sqlite.SQLiteException: [SQLITE_CONSTRAINT_TRIGGER] A RAISE function within a trigger fired, causing the SQL statement to abort (test failure)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182) ~[sqlite-jdbc-3.54.1.0.jar:na]
+	at org.sqlite.core.DB.newSQLException(DB.java:1193) ~[sqlite-jdbc-3.54.1.0.jar:na]
+	at org.sqlite.core.DB.execute(DB.java:988) ~[sqlite-jdbc-3.54.1.0.jar:na]
+	at org.sqlite.core.DB.executeUpdate(DB.java:1057) ~[sqlite-jdbc-3.54.1.0.jar:na]
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.lambda$executeLargeUpdate$2(JDBC3PreparedStatement.java:130) ~[sqlite-jdbc-3.54.1.0.jar:na]
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464) ~[sqlite-jdbc-3.54.1.0.jar:na]
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.executeLargeUpdate(JDBC3PreparedStatement.java:125) ~[sqlite-jdbc-3.54.1.0.jar:na]
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.executeUpdate(JDBC3PreparedStatement.java:106) ~[sqlite-jdbc-3.54.1.0.jar:na]
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$update$2(JdbcTemplate.java:977) ~[spring-jdbc-6.2.19.jar:6.2.19]
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658) ~[spring-jdbc-6.2.19.jar:6.2.19]
+	... 21 common frames omitted
+
+2026-11-21T16:07:26.886-03:00  WARN 22020 --- [WadaHouse] [lication Thread] javafx                                   : Loading FXML document with JavaFX API of version 23.0.1 by JavaFX runtime of version 21.0.13
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.72 s -- in br.com.wadahouse.AcademySettingsUiTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  36.344 s
+[INFO] Finished at: 2026-11-21T16:07:30-03:00
+[INFO] ------------------------------------------------------------------------

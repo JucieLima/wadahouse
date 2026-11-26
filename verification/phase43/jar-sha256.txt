@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : 4A7BAA6B4869C540C1F82251C40A0EF4E2B318A4A9B761B75EE1DCC1D109DEA4
+Path      : C:\Users\jucie\IdeaProjects\WadaHouse\target\wadahouse-0.1.0-SNAPSHOT.jar
+

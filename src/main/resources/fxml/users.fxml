@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.UserManagementController" fx:id="root" spacing="12" styleClass="placeholder-card" stylesheets="@../css/theme.css">
+    <Label text="Gerenciamento de usuários"/>
+    <TableView fx:id="table" id="user-table" prefHeight="240">
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Nome" prefWidth="180"/>
+            <TableColumn fx:id="usernameColumn" text="Usuário" prefWidth="180"/>
+            <TableColumn fx:id="roleColumn" text="Papel" prefWidth="180"/>
+            <TableColumn fx:id="statusColumn" text="Situação" prefWidth="180"/>
+        </columns>
+    </TableView>
+    <TextField fx:id="username" id="user-username" promptText="Usuário (login)"/>
+    <TextField fx:id="name" id="user-name" promptText="Nome completo"/>
+    <ComboBox fx:id="role" id="user-role"/>
+    <CheckBox fx:id="active" id="user-active" text="Conta ativa" selected="true"/>
+    <TextField fx:id="student" id="user-student" promptText="ID do cadastro do aluno (opcional, apenas STUDENT)"/>
+    <PasswordField fx:id="password" id="user-password" promptText="Senha inicial (somente novas contas)"/>
+    <HBox spacing="10">
+        <Button id="user-save" text="Salvar conta" styleClass="primary-button" onAction="#save"/>
+        <Button id="user-new" text="Nova conta / Cancelar edição" onAction="#fresh"/>
+        <Button id="user-refresh" text="Atualizar usuários" onAction="#refresh"/>
+    </HBox>
+    <Label fx:id="message" id="user-message" wrapText="true"/>
+</VBox>

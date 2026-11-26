@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="WadaHouse - Diagnostico login" type="JarApplication" singleton="true">
+    <option name="JAR_PATH" value="$PROJECT_DIR$/target/wadahouse-login-diagnostic.jar" />
+    <option name="VM_PARAMETERS" value="-Dfile.encoding=windows-1252 -Dsun.stdout.encoding=windows-1252 -Dsun.stderr.encoding=windows-1252" />
+    <option name="PROGRAM_PARAMETERS" value="--wadahouse.data-dir=&quot;$USER_HOME$/AppData/Local/WadaHouse&quot;" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2" />
+  </configuration>
+</component>

@@ -1,0 +1,11 @@
+/target/
+/.idea/
+*.iml
+*.db
+*.db-shm
+*.db-wal
+/data/
+/*.log
+.env
+.env.*
+/bootstrap.properties

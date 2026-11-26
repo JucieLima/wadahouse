@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="WadaHouse - JAR local" type="JarApplication" singleton="true">
+    <option name="JAR_PATH" value="$PROJECT_DIR$/target/wadahouse-0.1.0-SNAPSHOT.jar" />
+    <option name="VM_PARAMETERS" value="-Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8" />
+    <option name="PROGRAM_PARAMETERS" value="--wadahouse.data-dir=&quot;$USER_HOME$/AppData/Local/WadaHouse&quot;" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2" />
+  </configuration>
+</component>

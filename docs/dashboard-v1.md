@@ -1,0 +1,247 @@
+# Entrega — Dashboard operacional V1
+
+Data: 17/11/2026. O Dashboard substitui o placeholder por uma visão operacional de
+leitura. Preserva a fase 4.2 e a separação da biometria da fase 4.3.
+
+## Referências e escopo
+
+Foram utilizados `design/dashboard/screen.png`, `code.html` e o texto anexado.
+A referência orienta hierarquia, atalhos, quatro KPIs, gráfico, distribuição por
+faixa, agenda lateral e atividades. O aplicativo continua JavaFX/FXML, com tema,
+barra lateral e tipografia locais. Não há HTML, WebView, curva SVG ilustrativa,
+Tailwind, scripts ou fontes remotas em execução.
+
+O título é **Visão geral da academia**. O cabeçalho consulta o nome institucional
+por `AcademySettingsService`, com fallback `WadaHouse`, saúda o titular pelo nome
+real e apresenta a data no fuso de `AcademicTime`. A atualização é manual, sem
+polling. Os filtros de 7/30/90 dias afetam presenças e gráfico; alunos, turmas e
+agenda continuam sendo indicadores atuais.
+
+Atalhos abrem os módulos existentes: Alunos, Turmas e Horários, Aulas e Frequência
+e Configurações, conforme permissões. Na agenda, **Abrir calendário** abre Aulas e
+Frequência: a navegação atual não recebe uma aula individual como destino. A
+página contextual de gestão continua acessível pelo Gerenciar da linha da aula.
+Não foi criado um fluxo paralelo.
+
+Não foram copiados matriz/filial, códigos de unidade, semestre fictício, check-in,
+servidor online, memória JVM, financeiro, matrículas líquidas, evasão, crescimento,
+promoção de faixas ou geração de convocações.
+
+## Indicadores: fonte, fórmula e população
+
+| Elemento | Origem e critério |
+| --- | --- |
+| Alunos ativos | `student.active=1`; conta cadastros, sem juntar usuários ou matrículas |
+| Turmas ativas | `training_class.active=1`; professor limitado às turmas com atuação atual em `class_teacher` |
+| Horários recorrentes | `class_schedule.active=1`, de turmas ativas no mesmo contexto; informação separada de turmas |
+| Aulas de hoje | `training_session.session_date` igual à data acadêmica atual; regulares, extraordinárias, reposições e canceladas persistidas |
+| Situações de hoje | Contagem dos estados persistidos SCHEDULED, IN_PROGRESS, COMPLETED e CANCELLED |
+| Presenças no período | Contagem de registros PRESENT em aulas IN_PROGRESS/COMPLETED já iniciadas, no intervalo inclusivo escolhido |
+| Distribuição por faixa | Alunos ativos por `student.belt`; percentual = quantidade da faixa / total ativo no contexto × 100 |
+| Agenda | Aulas concretas de hoje ordenadas por início, término e ID; turma, professor da própria aula, estado, tipo e presenças registradas |
+| Atividades recentes | Seis eventos mais recentes de `training_session_event` e `attendance_event`, no contexto autorizado |
+
+Alunos são contados uma vez por cadastro, mesmo com várias turmas ou contas
+vinculadas. Todas as faixas do enum `Belt` são respeitadas, incluindo as infantis,
+Coral, Vermelha e **Não informada** quando existirem. O arredondamento visual de
+uma casa decimal pode fazer os percentuais exibidos não somarem exatamente 100%.
+
+A agenda consulta somente aulas concretas. Não projeta aulas de horários nem
+chama geração. Reagendamentos usam a data concreta, preservando a origem. Horário
+transcorrido não transforma uma aula em encerrada. Aulas de turmas hoje inativas
+continuam consultáveis segundo a regra acadêmica existente, embora essas turmas
+não entrem no KPI de turmas ativas.
+
+### Frequência absoluta
+
+Cada presença é um par aluno/aula, cuja unicidade já é garantida pelo banco.
+O mesmo aluno em duas aulas gera duas presenças, não duas pessoas distintas.
+Ausências, aulas canceladas, ainda programadas ou futuras não entram no agregado.
+O estado atual do cadastro não apaga uma presença histórica.
+
+Não há denominador universal completo que torne esse indicador equivalente à
+frequência de todos os elegíveis: existem registros pendentes, exceções e
+encerramentos com decisões explícitas. A proporção entre presenças e ausências
+já lançadas não mede automaticamente esse universo. Por isso, o painel usa
+**Presenças no período**, sem porcentagem geral, comparação com a meta da academia
+ou linha ilustrativa de meta numérica.
+
+### Gráfico, zero e lacunas
+
+O `LineChart` agrupa por data da aula, não pelo instante da digitação. Um
+lançamento tardio fica na data da aula correspondente. O intervalo inclui hoje
+e os seis, 29 ou 89 dias anteriores.
+
+`academic_calendar_epoch.known_since` é usado conservadoramente para evitar zeros
+inventados antes do histórico de programação conhecido. Dias anteriores sem
+registro são lacunas (`count=null`); a linha não as atravessa. Presenças históricas
+explicitamente persistidas antes do marco aparecem como pontos reais. A partir
+do marco, dias sem presença registrada recebem zero. O dia do marco pode ter
+cobertura parcial; o marco não certifica completude de frequência nem cria um
+denominador de elegíveis.
+
+Zero significa **sem presença registrada**, não ausência de aluno, falta de aula
+ou frequência percentual zero. Sem presenças no período, o cartão apresenta
+estado vazio. Falha SQL não vira zero: o painel mostra indisponibilidade e permite
+atualizar novamente.
+
+## Autorização e sessão
+
+O serviço exige VIEW_DASHBOARD, sessão válida e troca obrigatória de senha
+concluída. A matriz existente não foi ampliada. `AuthorizationService.permissions()`
+lê várias permissões com uma consulta do titular, reutilizando a matriz central.
+
+- ADMIN/DEVELOPER: visão da academia e atalho para Configurações.
+- TEACHER: alunos seguem a permissão atual de StudentService (consulta geral);
+  turmas, agenda, presenças e eventos ficam limitados às turmas em que atua hoje,
+  inclusive atuação auxiliar vigente. O contexto aparece no cabeçalho.
+- STUDENT: somente seu cadastro vinculado, quando ativo, e sua faixa. Sem vínculo
+  ou com cadastro inativo, o total pessoal é zero. Seções acadêmicas e de terceiros
+  ficam ocultas com visible/managed=false; suas consultas não são executadas.
+  Não se exibem zeros em lugar de indicadores restritos.
+
+O serviço revalida sessão, papel e vínculo ao terminar. O controller verifica o
+marcador antes dos callbacks. Trocar de tela, sair ou fechar descarta o controller
+anterior; resultados antigos não preenchem outra sessão nem uma tela substituída.
+
+## Pendências e atividades
+
+As auditorias já existentes alimentam a lista de atividades reais, com ação,
+turma, referência da aula e data/horário. Não são consultados nem expostos nomes
+de alunos, justificativas ou valores anteriores da frequência. Não foi criado
+um sistema de auditoria.
+
+Não existem estado formal de homologação, obrigação universal de repor toda aula
+cancelada ou prazo obrigatório de completar lançamentos. Sem frequência não
+equivale a ausência ou falha administrativa. O cartão informa **Sem pendências
+formais para exibir** e orienta o acompanhamento pela agenda. Não há alertas
+fictícios, nova tabela de notificações ou motor de pendências.
+
+## Arquivos e arquitetura
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| `model/DashboardData.java` | Snapshot imutável e projeções de dia/faixa/aula/atividade |
+| `repository/DashboardRepository.java` | SELECTs agregados e projeções em lote, sem migração ou escrita |
+| `service/DashboardService.java` | Autorização, contexto, período, fuso e transação de leitura |
+| `controller/DashboardController.java` | Estados, eventos, gráfico, permissões recebidas e reflow |
+| `controller/DashboardBeltController.java` | Linhas de graduação |
+| `controller/DashboardAgendaController.java` | Linhas de aula e atalho ao calendário |
+| `controller/DashboardActivityController.java` | Eventos reais traduzidos para apresentação |
+| `view/DashboardView.java` | Nova árvore/controller por abertura |
+| `resources/fxml/dashboard.fxml` | Layout, filtros, indicadores, gráfico e placeholders |
+| `resources/fxml/components/dashboard-*-row.fxml` | Três layouts de linhas dinâmicas |
+| `resources/css/theme.css` | Estilos locais `.dashboard-*` |
+| `controller/MainController.java` | Rotas existentes, troca de conteúdo e descarte do painel |
+| `view/NavigationPage.java` | Título/subtítulo funcionais |
+| `service/AuthorizationService.java` | Consulta conjunta de permissões sem alterar papéis |
+| `test/.../DashboardFixture.java` | Dados sintéticos somente em SQLite temporário |
+| `test/.../DashboardServiceTest.java` | Contagens, período, estados, acesso, falhas e ausência de escrita |
+| `test/.../DashboardUiTest.java` | FXML, filtros, atalhos, papéis, estados, teclado e resoluções |
+| `test/.../AuthorizationTest.java` | Regressão da consulta conjunta de permissões |
+| README, design-system e fxml-views | Uso, metodologia, estilo e edição |
+
+Java parte de `src/main/java/br/com/wadahouse`, recursos de `src/main` e testes
+de `src/test/java/br/com/wadahouse`.
+
+O painel não altera o esquema SQLite. Usa até sete leituras de dados em lote
+(instituição, alunos/faixas, turmas/horários, agenda, marco, presenças e eventos),
+além da autorização. Não há consultas por linha, aluno ou ponto do gráfico.
+Todas ocorrem fora da thread JavaFX, em transação de leitura. Bloqueios e escritas
+de AcademicOperations permanecem nas ações acadêmicas existentes.
+
+## Estados, responsividade e Scene Builder
+
+Carregamento oculta indicadores até confirmar a leitura. Falha usa mensagem
+contextual e UserFeedback, sem apresentar dados como atualizados. Banco vazio
+possui contagens reais zero e placeholders. A agenda tem rolagem própria e o
+painel tem rolagem vertical externa. Atalhos/KPIs passam de quatro para duas/uma
+coluna; cabeçalho e área principal também se reorganizam.
+
+Os FXMLs usam JavaFX e Ikonli já disponíveis, sem dependências novas. Para editar,
+importe os JARs Ikonli descritos em fxml-views.md e abra dashboard.fxml e as três
+linhas. Não há novo componente a instalar no JAR de componentes compartilhados.
+O Scene Builder não foi operado; o carregamento real pelo FXMLLoader e os recursos
+empacotados são verificados separadamente, sem declarar uso do editor.
+
+## Validação manual
+
+1. Abra o executável padrão como ADMIN/DEVELOPER; confira nome, saudação, data e
+   contagens contra os módulos existentes.
+2. Use os quatro atalhos e links dos KPIs; retorne ao Dashboard. Na agenda,
+   Abrir calendário abre Aulas e Frequência para usar Gerenciar na linha da aula.
+3. Escolha 7/30/90 dias; confira total, datas, lacunas e lançamentos tardios. Aulas
+   canceladas não contam presença.
+4. Confira faixas e Não informada. Compare alunos ativos, sem multiplicar cadastros
+   com várias matrículas.
+5. Verifique banco novo e dia sem aulas usando ambiente temporário. Não gere
+   demonstrações nem frequência para preencher o painel operacional real.
+6. Entre como professor e aluno; confira seus respectivos contextos de acesso.
+7. Confira Tab/Shift+Tab, Space, rolagem externa e da agenda nas três resoluções.
+8. Edite Minha conta ou Configurações e tente voltar ao Dashboard: a proteção de
+   alterações deve oferecer salvar, descartar e permanecer.
+
+## Limites
+
+Percentual geral e meta dependem de elegibilidade/cobertura completas. Pendências
+formais, financeiro, evasão, promoção de faixas, dispositivos, identificação
+contínua, multiacademia e sincronização não foram acrescentados. O painel não
+modifica regras, programação, dados acadêmicos ou integração biométrica.
+
+## Verificações executadas
+
+| Verificação | Resultado |
+| --- | --- |
+| DashboardServiceTest | Oito testes aprovados; inclui os quatro papéis, dados vazios, datas/fuso, contagens, lacunas, consultas em lote, sessão substituída e erro sem retorno de zeros |
+| DashboardUiTest | Aprovado; filtros, atalhos e agenda, contextos de professor/aluno, falha e recuperação, sessão encerrada e descarte de tela antiga |
+| NavigationUiTest | Aprovado em invocação separada |
+| AccountProfileUiTest | Aprovado em invocação separada, preservando a proteção ao voltar ao Dashboard |
+| AcademySettingsUiTest | Aprovado em invocação separada, preservando salvamento/descarte/navegação |
+| verify | BUILD SUCCESS: 168 descobertos, 159 aprovados, nove gráficos opt-in ignorados; zero falhas/erros |
+| Empacotamento final | BUILD SUCCESS; JAR executável padrão e JAR de componentes gerados |
+
+Quatro dos nove gráficos opt-in foram executados separadamente: 163 testes
+distintos aprovados no conjunto. Os cinco gráficos de módulos não alterados
+(turmas, aulas, biometria, autocomplete e máscaras) não foram reexecutados como
+opt-in. A suíte geral inclui AccountProfileServiceTest, AcademySettingsServiceTest,
+TrainingAttendanceServiceTest e a matriz de autorização.
+
+Comandos principais, sempre com processos separados para os gráficos:
+
+```powershell
+.\mvnw.cmd -B '-Dtest=DashboardServiceTest' test
+.\mvnw.cmd -B '-Dtest=DashboardUiTest' '-Dwadahouse.dashboardUiTest=true' test
+.\mvnw.cmd -B '-Dtest=NavigationUiTest' '-Dwadahouse.uiTest=true' test
+.\mvnw.cmd -B '-Dtest=AccountProfileUiTest' '-Dwadahouse.accountUiTest=true' test
+.\mvnw.cmd -B '-Dtest=AcademySettingsUiTest' '-Dwadahouse.settingsUiTest=true' test
+.\mvnw.cmd -B verify
+.\mvnw.cmd -B -DskipTests package
+```
+
+Os processos desta verificação usaram `MAVEN_OPTS=-Xms64m -Xmx256m
+-XX:ActiveProcessorCount=2` e o argumento de teste
+`-DargLine=-Xmx512m -XX:ActiveProcessorCount=2`, sem mudar a configuração da
+aplicação distribuída. A última invocação gráfica confirma também o estado de
+erro sem manter o título Carregando e as referências de tema dos três FXMLs de
+linhas. Depois dela, o empacotamento recompõe o executável atualizado.
+
+Foram conferidos limites horizontais, Tab/Shift+Tab, Space para atualizar,
+rolagem externa e agenda nas três resoluções. Capturas do topo, gráfico e fim
+do painel foram inspecionadas, além dos estados pessoal e de erro, em
+`target/dashboard/`. Os eventos de teclado são enviados ao JavaFX pelo teste;
+o editor Scene Builder não foi operado. Nenhum teste usa banco operacional,
+leitor real ou imagens/dados pessoais reais.
+
+Logs em `target/dashboard-service-tests.log`, `dashboard-ui-tests.log`,
+`dashboard-ui-final.log`, `dashboard-navigation-tests.log`,
+`dashboard-profile-tests.log`, `dashboard-settings-tests.log`,
+`dashboard-verify.log` e `dashboard-package.log`. As falhas SQL sintéticas
+registradas nos logs verificam a recuperação e são esperadas nos respectivos
+cenários; não representam erro na rodada final. Avisos já existentes do JavaFX
+sobre classpath e namespace de telas anteriores não impediram a validação.
+
+O executável contém o DTO, serviço, repositório, controllers, dashboard.fxml,
+os três FXMLs de linhas e o tema conferidos contra a compilação/fontes atuais.
+O JAR de componentes compartilhados continua contendo as máscaras, telefone,
+senha e seus recursos anteriores; o Dashboard usa controles JavaFX padrão e
+Ikonli, sem nova biblioteca de componentes.

@@ -1,0 +1,351 @@
+package br.com.wadahouse.service.biometric.controlid;
+
+import CIDBio.ConfigParam;
+import CIDBio.ParameterResult;
+import CIDBio.RetCode;
+import br.com.wadahouse.service.biometric.BiometricException;
+import br.com.wadahouse.service.biometric.BiometricReader;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.OptionalLong;
+import java.util.Set;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Supplier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import java.util.stream.Collectors;
+import static br.com.wadahouse.service.biometric.BiometricException.Reason.*;
+
+/** One SDK session per JVM (the vendor API is process-global). Captures are never queued.
+ * CancelCapture is the sole intentional concurrent native call, needed to interrupt a blocking capture.
+ */
+public final class ControlIdBiometricReader implements BiometricReader {
+    private static final Logger log = LoggerFactory.getLogger(ControlIdBiometricReader.class);
+    private static final AtomicReference<ControlIdBiometricReader> OWNER = new AtomicReference<>();
+    private final Object state = new Object();
+    private final ControlIdSdk sdk;
+    private final String serialPort;
+    private final ExecutorService worker = Executors.newSingleThreadExecutor(r -> daemon(r, "idbio-operation"));
+    private final ExecutorService canceller = Executors.newSingleThreadExecutor(r -> daemon(r, "idbio-cancel"));
+    private final CompletableFuture<Void> closed = new CompletableFuture<>();
+    private boolean initialized, busy, capturing, closing, cancelRequested, cancelInProgress;
+    private long operationSequence;
+    private final boolean buzzerEnabled;
+    private String originalBuzzer;
+    private boolean buzzerChanged;
+
+    public ControlIdBiometricReader(String serialPort) { this(serialPort,false); }
+    public ControlIdBiometricReader(String serialPort,boolean buzzerEnabled){this(new NativeControlIdSdk(),serialPort,buzzerEnabled);}
+
+    ControlIdBiometricReader(ControlIdSdk sdk, String serialPort) {this(sdk,serialPort,false);}
+    ControlIdBiometricReader(ControlIdSdk sdk,String serialPort,boolean buzzerEnabled) {
+        this.buzzerEnabled=buzzerEnabled;
+        if (serialPort == null || serialPort.isBlank()) throw new IllegalArgumentException("Porta serial obrigatoria.");
+        this.sdk = java.util.Objects.requireNonNull(sdk);
+        this.serialPort = serialPort.trim();
+    }
+
+    private static Thread daemon(Runnable task, String name) {
+        Thread thread = new Thread(task, name);
+        thread.setDaemon(true);
+        return thread;
+    }
+
+    @Override public CompletableFuture<Void> initialize() {
+        return submit("inicializar", false, () -> {
+            if (initialized) return null;
+            if (!OWNER.compareAndSet(null, this)) throw error(BUSY, "inicializar", "SESSION_IN_USE");
+            try {
+                log.info("Leitor Control iD: abrindo a porta serial {}", serialPort);
+                check(sdk.setSerialPort(serialPort), "configurar porta");
+                // ALREADY_INIT is not our session: do not adopt or terminate someone else's connection.
+                check(sdk.initialize(), "inicializar");
+                initialized = true;
+                configureBuzzer();
+                log.info("Leitor Control iD inicializado na porta {}", serialPort);
+                return null;
+            } finally {
+                if (!initialized) OWNER.compareAndSet(this, null);
+            }
+        });
+    }
+
+    private void configureBuzzer(){
+        originalBuzzer=null;buzzerChanged=false;
+        try {
+            var original=sdk.getBuzzer();
+            if(original==null || original.getRetCode()!=RetCode.SUCCESS)throw new IllegalStateException("GetParameter indisponível");
+            originalBuzzer=original.getValue();
+            if(!"0".equals(originalBuzzer) && !"1".equals(originalBuzzer))throw new IllegalStateException("Valor original inválido");
+            log.info("BUZZER_ON original preservado: {}",originalBuzzer);
+            String desired=buzzerEnabled?"1":"0";
+            if(!desired.equals(originalBuzzer)){
+                buzzerChanged=true; // A failed write may still have reached the device.
+                check(sdk.setBuzzer(desired),"configurar buzzer");
+            }
+            var confirmed=sdk.getBuzzer();
+            if(confirmed==null || confirmed.getRetCode()!=RetCode.SUCCESS || !desired.equals(confirmed.getValue()))
+                throw new IllegalStateException("Leitura de confirmação divergente");
+            var info=sdk.information();
+            if(info==null)throw new IllegalStateException("Consulta após configuração indisponível");
+            check(info.getRetCode(),"confirmar comunicação após buzzer");
+            log.info("BUZZER_ON confirmado: {}",desired);
+        }catch(RuntimeException | LinkageError failure){
+            log.warn("Não foi possível confirmar a configuração do buzzer; leitor preservado: {}",failure.toString());
+            restoreBuzzer();
+        }
+    }
+    private void restoreBuzzer(){
+        if(!buzzerChanged || originalBuzzer==null)return;
+        try {
+            check(sdk.setBuzzer(originalBuzzer),"restaurar buzzer");
+            var restored=sdk.getBuzzer();
+            if(restored==null || restored.getRetCode()!=RetCode.SUCCESS || !originalBuzzer.equals(restored.getValue()))
+                throw new IllegalStateException("Restauração não confirmada");
+            buzzerChanged=false;log.info("BUZZER_ON restaurado: {}",originalBuzzer);
+        }catch(RuntimeException | LinkageError failure){log.warn("Restauração do buzzer pendente: {}",failure.toString());}
+    }
+    @Override public CompletableFuture<Information> information() {
+        return submit("informacoes", true, () -> {
+            var info = sdk.information();
+            check(info.getRetCode(), "informacoes");
+            return new Information(info.getModel(), info.getVersion(), info.getSerialNumber());
+        });
+    }
+
+    @Override public CompletableFuture<Set<Long>> templateIds() {
+        return submit("listar IDs", true, this::readIds);
+    }
+
+    private Set<Long> readIds() {
+        var ids = sdk.templateIds();
+        if (ids.getRetCode() == RetCode.WARNING_NO_IDS_ON_DEVICE) return Set.of();
+        check(ids.getRetCode(), "listar IDs");
+        if (ids.getIDs() == null) throw error(SDK_ERROR, "listar IDs", "MISSING_IDS");
+        return Arrays.stream(ids.getIDs()).boxed().collect(Collectors.toUnmodifiableSet());
+    }
+
+    @Override public CompletableFuture<Void> enroll(long templateId) {
+        if (templateId <= 0) return CompletableFuture.failedFuture(error(INVALID_ID, "cadastrar", "POSITIVE_ID_REQUIRED"));
+        return submit("cadastrar", true, () -> {
+            // Fail closed if listing is unsupported; never blindly overwrite an existing ID.
+            if (readIds().contains(templateId)) throw error(ID_OCCUPIED, "cadastrar", "ID_OCCUPIED");
+            check(capture(() -> sdk.enroll(templateId)), "cadastrar");
+            log.info("Cadastro biométrico concluído no leitor: template={}", templateId);
+            return null;
+        });
+    }
+
+    @Override public CompletableFuture<Void> deleteTemplate(long templateId) {
+        if (templateId <= 0) return CompletableFuture.failedFuture(error(INVALID_ID, "excluir", "POSITIVE_ID_REQUIRED"));
+        return submit("excluir", true, () -> {
+            check(sdk.deleteTemplate(templateId), "excluir");
+            return null;
+        });
+    }
+
+    @Override public CompletableFuture<OptionalLong> identify() {
+        return submit("identificar", true, () -> identifyInside(java.time.Instant::now).templateId());
+    }
+
+    @Override public CompletableFuture<TimedIdentification> identifyTimed(java.util.function.Supplier<java.time.Instant> clock) {
+        return submit("identificar",true,()->identifyInside(clock));
+    }
+    private TimedIdentification identifyInside(java.util.function.Supplier<java.time.Instant> clock) {
+        var result=capture(sdk::identify);
+        var identifiedAt=clock.get();
+        log.debug("Identificação 1:N: retCode={} id={}", result.getRetCode(), result.getId());
+        if(result.getRetCode()==RetCode.ERROR_NOT_IDENTIFIED)return new TimedIdentification(OptionalLong.empty(),identifiedAt);
+        check(result.getRetCode(),"identificar");
+        return new TimedIdentification(OptionalLong.of(result.getId()),identifiedAt);
+    }
+
+    private <T> T capture(Supplier<T> action) {
+        synchronized (state) {
+            if (closing) throw error(CLOSED, "capturar", "CLOSED");
+            if (cancelRequested) throw error(CANCELED, "capturar", "CANCEL_REQUESTED");
+            capturing = true;
+        }
+        try { return action.get(); }
+        finally { synchronized (state) { capturing = false; } }
+    }
+
+    private <T> CompletableFuture<T> submit(String operation, boolean needsSession, Supplier<T> action) {
+        synchronized (state) {
+            if (closing) return CompletableFuture.failedFuture(error(CLOSED, operation, "CLOSED"));
+            if (busy) return CompletableFuture.failedFuture(error(BUSY, operation, "OPERATION_IN_PROGRESS"));
+            if (needsSession && !initialized)
+                return CompletableFuture.failedFuture(error(NOT_INITIALIZED, operation, "NOT_INITIALIZED"));
+            busy = true;
+            cancelRequested = false;
+            operationSequence++;
+            var future = new CompletableFuture<T>();
+            long started = System.nanoTime();
+            worker.execute(() -> {
+                T value = null;
+                Throwable failure = null;
+                try {
+                    synchronized (state) {
+                        if (closing) throw error(CLOSED, operation, "CLOSED");
+                    }
+                    value = action.get();
+                } catch (LinkageError e) {
+                    failure = error(NATIVE_LIBRARY, operation, "NATIVE_LOAD_OR_LINK_FAILED");
+                } catch (Throwable e) {
+                    if(operation.equals("identificar") && e instanceof BiometricException bio
+                            && bio.reason()!=TIMEOUT && bio.reason()!=CAPTURE && bio.reason()!=CANCELED)restoreBuzzer();
+                    failure = e;
+                } finally {
+                    boolean shouldClose;
+                    boolean interrupted = false;
+                    synchronized (state) {
+                        capturing = false;
+                        // Keep the operation reserved until a concurrent native cancellation returns.
+                        while (cancelInProgress) {
+                            try { state.wait(); }
+                            catch (InterruptedException e) { interrupted = true; }
+                        }
+                        busy = false;
+                        shouldClose = closing;
+                    }
+                    if (shouldClose) finishClose();
+                    if (interrupted) Thread.currentThread().interrupt();
+                }
+                T result = value;
+                Throwable problem = failure;
+                long elapsedMillis = (System.nanoTime() - started) / 1_000_000;
+                if (problem == null) log.debug("Operação nativa '{}' concluída em {} ms", operation, elapsedMillis);
+                else log.debug("Operação nativa '{}' falhou em {} ms: {}", operation, elapsedMillis, problem.getMessage());
+                // User callbacks may call close(); never run them on the native worker.
+                ForkJoinPool.commonPool().execute(() -> {
+                    if (problem == null) future.complete(result); else future.completeExceptionally(problem);
+                });
+            });
+            return future;
+        }
+    }
+
+    @Override public Map<String,String> diagnostics() {
+        Map<String,String> values=new LinkedHashMap<>();
+        values.put("SDK", "Control iD Java SDK 1.7.0");
+        values.put("Porta serial", serialPort);
+        parameter(values, "Timeout de captura", ConfigParam.DETECT_TIMEOUT, "ms");
+        parameter(values, "Buzzer físico", ConfigParam.BUZZER_ON, "");
+        return Map.copyOf(values);
+    }
+
+    private void parameter(Map<String,String> values,String label,ConfigParam parameter,String suffix) {
+        try {
+            ParameterResult result=sdk.getParameter(parameter);
+            values.put(label,result!=null && result.getRetCode()==RetCode.SUCCESS && result.getValue()!=null
+                    ? result.getValue()+suffix : "Não informado pelo equipamento");
+        } catch(RuntimeException | LinkageError failure) {
+            values.put(label,"Não informado pelo equipamento");
+        }
+    }
+
+    @Override public CompletableFuture<Void> cancelCapture() {
+        synchronized (state) {
+            if (closing) return CompletableFuture.failedFuture(error(CLOSED, "cancelar", "CLOSED"));
+            return requestCancel();
+        }
+    }
+
+    private CompletableFuture<Void> requestCancel() {
+        long targetOperation = operationSequence;
+        if (busy) cancelRequested = true;
+        return CompletableFuture.runAsync(() -> {
+            synchronized (state) {
+                if (!capturing || operationSequence != targetOperation) return;
+                cancelInProgress = true;
+            }
+            // Never hold the state monitor across a potentially blocking native call.
+            try { check(sdk.cancelCapture(), "cancelar"); }
+            catch (LinkageError e) { throw error(NATIVE_LIBRARY, "cancelar", "NATIVE_LOAD_OR_LINK_FAILED"); }
+            finally {
+                synchronized (state) {
+                    cancelInProgress = false;
+                    state.notifyAll();
+                }
+            }
+        }, canceller);
+    }
+
+    @Override public CompletableFuture<Void> closeAsync() {
+        synchronized (state) {
+            if (closing) return closed;
+            closing = true;
+            if (busy) requestCancel();
+            else worker.execute(this::finishClose);
+            return closed;
+        }
+    }
+
+    @Override public CompletableFuture<Void> disconnect() {
+        return submit("desconectar", false, () -> {
+            if (initialized) { check(sdk.terminate(), "desconectar"); initialized = false; }
+            OWNER.compareAndSet(this, null);
+            return null;
+        });
+    }
+
+    /** Called only after the active operation has returned. Never terminate underneath a native capture. */
+    private void finishClose() {
+        Throwable failure = null;
+        try {
+            if (initialized) {
+                check(sdk.terminate(), "encerrar");
+                initialized = false;
+            }
+            OWNER.compareAndSet(this, null);
+        } catch (LinkageError e) {
+            failure = error(NATIVE_LIBRARY, "encerrar", "NATIVE_LOAD_OR_LINK_FAILED");
+        } catch (Throwable e) {
+            // Keep JVM ownership on uncertain termination; a new reader must not reuse a possibly live session.
+            failure = e;
+        } finally {
+            worker.shutdown();
+            canceller.shutdown();
+        }
+        Throwable problem = failure;
+        ForkJoinPool.commonPool().execute(() -> {
+            if (problem == null) closed.complete(null); else closed.completeExceptionally(problem);
+        });
+    }
+
+    @Override public void close() {
+        try { closeAsync().get(5, TimeUnit.SECONDS); }
+        catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw error(CANCELED, "encerrar", "THREAD_INTERRUPTED");
+        } catch (TimeoutException e) {
+            throw error(TIMEOUT, "encerrar", "CAPTURE_STILL_RUNNING");
+        } catch (ExecutionException e) {
+            if (e.getCause() instanceof RuntimeException cause) throw cause;
+            throw error(SDK_ERROR, "encerrar", "CLOSE_FAILED");
+        }
+    }
+
+    private static void check(RetCode code, String operation) {
+        log.debug("Operação nativa '{}' retornou {}", operation, code);
+        if (code == RetCode.SUCCESS) return;
+        var reason = code == null ? SDK_ERROR : switch (code) {
+            case ERROR_BUSY, WARNING_ALREADY_INIT -> BUSY;
+            case ERROR_CAPTURE_TIMEOUT -> TIMEOUT;
+            case ERROR_COMM_USB, ERROR_NO_DEVICE, ERROR_IO_ON_HOST -> COMMUNICATION;
+            case ERROR_UNAVAILABLE_FEATURE -> UNAVAILABLE;
+            case ERROR_CAPTURE_CANCELED -> CANCELED;
+            case ERROR_TEMPLATE_ALREADY_ENROLLED, WARNING_OVERWRITING_TEMPLATE -> ID_OCCUPIED;
+            case ERROR_INVALID_ARGUMENT, ERROR_NULL_ARGUMENT -> INVALID_ID;
+            case ERROR_CAPTURE, ERROR_NO_FINGER_DETECTED, ERROR_MERGING -> CAPTURE;
+            default -> SDK_ERROR;
+        };
+        throw error(reason, operation, code == null ? "UNKNOWN_RETURN_CODE" : code.name());
+    }
+
+    private static BiometricException error(BiometricException.Reason reason, String operation, String code) {
+        return new BiometricException(reason, operation, code);
+    }
+}

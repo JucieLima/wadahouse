@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import br.com.wadahouse.view.MaskedTextField?>
+<fx:root type="VBox" xmlns:fx="http://javafx.com/fxml/1" spacing="6" styleClass="phone-input">
+    <ComboBox fx:id="format" maxWidth="Infinity" accessibleText="Formato do telefone"/>
+    <StackPane minWidth="0">
+        <MaskedTextField fx:id="mobile" mask="(##) #####-####" promptText="(84) 99999-9999" accessibleText="Telefone celular com DDD"/>
+        <MaskedTextField fx:id="landline" mask="(##) ####-####" promptText="(84) 3333-3333" accessibleText="Telefone fixo com DDD"/>
+        <TextField fx:id="other" promptText="Telefone, incluindo código do país se necessário" accessibleText="Telefone em outro formato"/>
+    </StackPane>
+</fx:root>

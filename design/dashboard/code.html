@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-surface":"#191c1f","on-primary-fixed-variant":"#00504c","surface-tint":"#006a65","surface":"#f7f9fd","tertiary-fixed-dim":"#4edea3","surface-container-lowest":"#ffffff","surface-bright":"#f7f9fd","secondary-fixed-dim":"#b9c7e4","surface-variant":"#e0e3e6","surface-dim":"#d8dade","on-error-container":"#93000a","outline":"#6e7978","on-tertiary-fixed-variant":"#005236","error-container":"#ffdad6","tertiary":"#006947","secondary-container":"#d2e0fe","surface-container-high":"#e6e8ec","primary-container":"#1e827c","inverse-surface":"#2d3134","on-secondary-container":"#55637c","inverse-on-surface":"#eff1f5","on-primary":"#ffffff","primary-fixed-dim":"#7dd6ce","on-background":"#191c1f","on-tertiary-container":"#f5fff6","tertiary-container":"#00855b","secondary-fixed":"#d6e3ff","primary-fixed":"#99f2ea","surface-container":"#eceef2","tertiary-fixed":"#6ffbbe","on-surface-variant":"#3e4948","inverse-primary":"#7dd6ce","error":"#ba1a1a","surface-container-highest":"#e0e3e6","surface-container-low":"#f2f4f8","on-secondary":"#ffffff","outline-variant":"#bdc9c7","on-primary-container":"#f3fffd","on-error":"#ffffff","on-tertiary":"#ffffff","on-secondary-fixed":"#0d1c31","primary":"#006762","background":"#f7f9fd","on-tertiary-fixed":"#002113","secondary":"#515f78","on-primary-fixed":"#00201e","on-secondary-fixed-variant":"#3a475f"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"1.5rem","gutter":"1rem","space-md":"0.75rem","margin-panel":"1.25rem","space-xs":"0.25rem","space-sm":"0.5rem","margin":"1.5rem","gutter-dense":"0.5rem","space-lg":"1rem"},"fontFamily":{"display-sm":["Inter"],"label-sm":["Inter"],"headline-sm":["Inter"],"body-sm":["Inter"],"label-md":["Inter"],"data-mono":["Inter"],"body-md":["Inter"],"display-lg":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"label-lg":["Inter"],"body-lg":["Inter"]},"fontSize":{"display-sm":["24px",{"lineHeight":"32px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-sm":["14px",{"lineHeight":"20px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"data-mono":["13px",{"lineHeight":"18px","fontWeight":"500"}],"body-md":["13px",{"lineHeight":"18px","fontWeight":"400"}],"display-lg":["32px",{"lineHeight":"40px","fontWeight":"700"}],"headline-lg":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"label-lg":["13px",{"lineHeight":"18px","fontWeight":"600"}],"body-lg":["15px",{"lineHeight":"22px","fontWeight":"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased select-none"><aside class="fixed left-0 top-0 bottom-0 w-[250px] bg-[#142238] z-50 flex flex-col justify-between select-none shadow-[2px_0_12px_rgba(20,34,56,0.18)]"><div class="flex flex-col"><div class="h-14 px-margin flex items-center gap-space-sm bg-[#0f1a2b]"><div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-on-primary-container shadow-inner"><span class="material-symbols-outlined text-[20px]">sports_kabaddi</span></div><div class="flex flex-col"><span class="font-headline-md text-headline-md font-bold tracking-tight text-white leading-tight">WadaHouse</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-[#94a3b8]">BJJ Academy OS</span></div></div><div class="px-space-md py-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-[#64748b] px-space-sm mb-space-xs block font-semibold">Menu Operacional</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-[#1d2e49] text-white font-semibold relative before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-primary-container rounded-r-lg"><a aria-current="page" class="flex items-center h-10 px-space-md transition-all bg-[#1d2e49] text-white font-semibold relative before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-primary-container rounded-r-lg" data-path="painel-geral" href="#"><span class="font-body-md text-body-md">Painel Geral</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="alunos-e-matriculas" href="#"><span class="font-body-md text-body-md">Alunos &amp; Matrículas</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="graduacoes-e-faixas" href="#"><span class="font-body-md text-body-md">Graduações &amp; Faixas</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="turmas-e-horarios" href="#"><span class="font-body-md text-body-md">Turmas &amp; Horários</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="financeiro" href="#"><span class="font-body-md text-body-md">Financeiro</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="relatorios" href="#"><span class="font-body-md text-body-md">Relatórios</span></a></nav></div></div><div class="flex flex-col pb-space-md"><div class="h-[1px] bg-[#1e293b] mx-space-md my-space-xs"></div><div class="px-space-md py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-[#64748b] px-space-sm mb-space-xs block font-semibold">Sistema</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-[#1d2e49] text-white font-semibold relative before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-primary-container rounded-r-lg"><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="minha-conta" href="#"><span class="font-body-md text-body-md">Minha Conta</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="configuracoes" href="#"><span class="font-body-md text-body-md">Configurações</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#2d1b22] hover:text-[#f87171] transition-all" data-path="login" href="#"><span class="font-body-md text-body-md">Sair</span></a></nav></div></div></aside><div class="pl-[250px] flex flex-col min-h-screen"><header class="fixed top-0 left-[250px] right-0 h-14 bg-surface-container-lowest shadow-[0_1px_4px_rgba(20,34,56,0.06)] z-40 flex items-center justify-between px-margin select-none"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">Operacional</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="font-semibold text-primary">Painel Geral</span></div><div class="h-4 w-[1px] bg-surface-variant mx-space-xs"></div><div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-0.5 rounded-full"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface font-medium">Dojo Principal Ativo</span></div></div><div class="flex items-center gap-space-lg"><div class="hidden xl:flex items-center gap-space-sm text-on-surface-variant font-label-md text-label-md"><span class="material-symbols-outlined text-[16px]">schedule</span><span>Semestre Letivo 2024.2 • Quarta-Feira</span></div><div class="h-4 w-[1px] bg-surface-variant hidden xl:block"></div><div class="flex items-center gap-space-md pl-space-xs"><div class="flex flex-col text-right leading-none"><span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Prof. Carlos Eduardo</span><span class="font-label-sm text-label-sm font-semibold text-primary tracking-wider uppercase mt-0.5">Admin</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ring-2 ring-primary-fixed shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 pb-8 px-8 bg-surface flex-1 min-h-[calc(100vh-56px-28px)]"><div class="flex flex-col w-full gap-space-lg">
+<!-- 1. CABEÇALHO DA VISÃO GERAL -->
+<section class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-lowest p-space-lg rounded-lg shadow-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Visão geral da academia</span>
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant">
+          Dojo 01 • Matriz
+        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Olá, <span class="font-semibold text-on-surface">Prof. Carlos Eduardo</span> • Bom dia! Resumo operacional do dojo em tempo real.
+      </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Seletor de Período Desktop -->
+<div class="relative inline-flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-secondary text-[18px] pointer-events-none">calendar_month</span>
+<select class="h-[38px] pl-9 pr-8 bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded-lg shadow-sm focus:outline-none appearance-none cursor-pointer hover:bg-surface-container-low transition-colors">
+<option selected="">Mês Vigente (Outubro 2024)</option>
+<option>Últimos 30 dias</option>
+<option>Semestre Atual (2024.2)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 text-secondary text-[16px] pointer-events-none">expand_more</span>
+</div>
+<!-- Ações Primárias / Rápidas -->
+<button class="h-[38px] px-space-lg bg-surface-container text-on-surface font-label-lg text-label-lg rounded-lg hover:bg-surface-container-high transition-all flex items-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">fact_check</span>
+<span>Registrar Presença</span>
+</button>
+<button class="h-[38px] px-space-lg bg-primary text-on-primary font-label-lg text-label-lg rounded-lg hover:bg-primary-container transition-all flex items-center gap-space-xs shadow-sm active:translate-y-[1px]" type="button">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>+ Matricular Aluno</span>
+</button>
+</div>
+</section>
+<!-- 2. ATALHOS RÁPIDOS OPERACIONAIS (Compact Desktop Bar) -->
+<section class="grid grid-cols-2 sm:grid-cols-4 gap-space-md">
+<button class="flex items-center gap-space-md p-space-md bg-surface-container-lowest hover:bg-surface-container-low rounded-lg shadow-sm text-left transition-all group" type="button">
+<div class="w-9 h-9 rounded bg-primary-fixed flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Cadastrar Aluno</span>
+<span class="font-label-sm text-label-sm text-secondary truncate">Novo contrato FXML</span>
+</div>
+</button>
+<button class="flex items-center gap-space-md p-space-md bg-surface-container-lowest hover:bg-surface-container-low rounded-lg shadow-sm text-left transition-all group" type="button">
+<div class="w-9 h-9 rounded bg-secondary-container flex items-center justify-center text-on-secondary-container group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">sports_martial_arts</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Aula Extraordinária</span>
+<span class="font-label-sm text-label-sm text-secondary truncate">Seminário / Treino Livre</span>
+</div>
+</button>
+<button class="flex items-center gap-space-md p-space-md bg-surface-container-lowest hover:bg-surface-container-low rounded-lg shadow-sm text-left transition-all group" type="button">
+<div class="w-9 h-9 rounded bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Check-in Rápido</span>
+<span class="font-label-sm text-label-sm text-secondary truncate">Painel de catraca / leitor</span>
+</div>
+</button>
+<button class="flex items-center gap-space-md p-space-md bg-surface-container-lowest hover:bg-surface-container-low rounded-lg shadow-sm text-left transition-all group" type="button">
+<div class="w-9 h-9 rounded bg-surface-container-high flex items-center justify-center text-on-surface group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Gerenciar Turmas</span>
+<span class="font-label-sm text-label-sm text-secondary truncate">Lotação e horários</span>
+</div>
+</button>
+</section>
+<!-- 3. INDICADORES PRINCIPAIS (4 KPI Cards) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1: Alunos Ativos -->
+<div class="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Alunos Ativos</span>
+<div class="flex items-baseline gap-space-sm mt-1">
+<span class="font-display-lg text-display-lg font-bold text-on-surface tracking-tight">184</span>
+<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[12px]">trending_up</span>+4.5%
+            </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">+8 matrículas líquidas este mês</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">group</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-label-sm font-label-sm text-primary group">
+<span>Ver relação completa</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Card 2: Turmas Ativas -->
+<div class="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Turmas Regulares</span>
+<div class="flex items-baseline gap-space-sm mt-1">
+<span class="font-display-lg text-display-lg font-bold text-on-surface tracking-tight">14</span>
+<span class="text-label-sm font-label-sm text-secondary">grades semanais</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Manhã (4), Tarde (3) e Noite (7)</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">calendar_view_week</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-label-sm font-label-sm text-primary group">
+<span>Grade de horários</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Card 3: Aulas de Hoje -->
+<div class="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Aulas de Hoje</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-secondary-container text-on-secondary-container">Quarta-Feira</span>
+</div>
+<div class="flex items-baseline gap-space-sm mt-1">
+<span class="font-display-lg text-display-lg font-bold text-on-surface tracking-tight">6</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">Aulas</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">2 concluídas • 1 ao vivo • 3 pendentes</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">sports_kabaddi</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-label-sm font-label-sm text-primary group">
+<span>Fluxo do dia (Tatame)</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Card 4: Frequência Média -->
+<div class="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Frequência Geral</span>
+<div class="flex items-baseline gap-space-sm mt-1">
+<span class="font-display-lg text-display-lg font-bold text-tertiary tracking-tight">92.4%</span>
+<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[12px]">trending_up</span>+1.8%
+            </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Meta operacional atingida (&gt;88%)</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-label-sm font-label-sm text-primary group">
+<span>Histórico de assiduidade</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</section>
+<!-- 4. GRID CENTRAL COM GRÁFICOS E PROGRAMAÇÃO -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- COLUNA ESQUERDA: Métricas, Gráfico e Faixas (8 de 12 colunas) -->
+<div class="xl:col-span-8 flex flex-col gap-space-lg">
+<!-- Bloco A: Evolução da Frequência no Tatame -->
+<div class="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-md">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">Evolução da Frequência no Tatame</span>
+<span class="font-body-sm text-body-sm text-secondary">Total diário consolidado de presenças registradas no dojô</span>
+</div>
+<!-- Filtro de Dias -->
+<div class="inline-flex p-0.5 bg-surface-container rounded-lg font-label-sm text-label-sm select-none">
+<button class="px-3 py-1 rounded text-secondary hover:text-on-surface" type="button">7 dias</button>
+<button class="px-3 py-1 rounded bg-surface-container-lowest text-primary font-bold shadow-xs" type="button">30 dias</button>
+<button class="px-3 py-1 rounded text-secondary hover:text-on-surface" type="button">90 dias</button>
+</div>
+</div>
+<!-- Indicador de Picos e Legenda -->
+<div class="flex items-center gap-space-lg py-space-xs text-label-sm font-label-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-on-surface">Presenças Diárias</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-0.5 bg-secondary-fixed-dim"></span>
+<span class="text-secondary">Média Alvo (90 alunos)</span>
+</div>
+<div class="ml-auto font-data-mono text-data-mono text-secondary">
+            Pico no período: <span class="font-bold text-on-surface">118 presenças</span> (16/10)
+          </div>
+</div>
+<!-- Visualização Gráfica em SVG -->
+<div class="w-full h-56 pt-space-sm relative">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 680 180">
+<defs>
+<lineargradient id="tatameGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#006762" stop-opacity="0.32"></stop>
+<stop offset="85%" stop-color="#006762" stop-opacity="0.02"></stop>
+<stop offset="100%" stop-color="#006762" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Linhas de Grade de Fundo -->
+<line stroke="#eceef2" stroke-width="1" x1="40" x2="670" y1="20" y2="20"></line>
+<text class="font-data-mono" fill="#6e7978" font-size="10" text-anchor="end" x="32" y="24">120</text>
+<line stroke="#eceef2" stroke-width="1" x1="40" x2="670" y1="65" y2="65"></line>
+<text class="font-data-mono" fill="#6e7978" font-size="10" text-anchor="end" x="32" y="69">90</text>
+<line stroke="#eceef2" stroke-width="1" x1="40" x2="670" y1="110" y2="110"></line>
+<text class="font-data-mono" fill="#6e7978" font-size="10" text-anchor="end" x="32" y="114">60</text>
+<line stroke="#eceef2" stroke-width="1" x1="40" x2="670" y1="155" y2="155"></line>
+<text class="font-data-mono" fill="#6e7978" font-size="10" text-anchor="end" x="32" y="159">30</text>
+<!-- Linha Média Pontilhada -->
+<line stroke="#b9c7e4" stroke-dasharray="4,4" stroke-width="1.5" x1="40" x2="670" y1="65" y2="65"></line>
+<!-- Área sob a curva -->
+<path d="M 40,140 
+                     C 80,135 110,80 145,75 
+                     C 180,70 210,120 240,110 
+                     C 270,100 300,45 335,42 
+                     C 370,39 400,90 435,80 
+                     C 470,70 500,30 535,26 
+                     C 570,22 600,75 635,50 
+                     L 670,45 L 670,165 L 40,165 Z" fill="url(#tatameGrad)"></path>
+<!-- Linha contínua Verde-Petróleo -->
+<path d="M 40,140 
+                     C 80,135 110,80 145,75 
+                     C 180,70 210,120 240,110 
+                     C 270,100 300,45 335,42 
+                     C 370,39 400,90 435,80 
+                     C 470,70 500,30 535,26 
+                     C 570,22 600,75 635,50 
+                     L 670,45" fill="none" stroke="#006762" stroke-linecap="round" stroke-width="3"></path>
+<!-- Pontos de Dados Notáveis -->
+<!-- 01 Out -->
+<circle cx="40" cy="140" fill="#ffffff" r="3.5" stroke="#006762" stroke-width="2.5"></circle>
+<!-- 07 Out (Segunda) -->
+<circle cx="145" cy="75" fill="#ffffff" r="3.5" stroke="#006762" stroke-width="2.5"></circle>
+<!-- 11 Out (Sexta) -->
+<circle cx="240" cy="110" fill="#ffffff" r="3.5" stroke="#006762" stroke-width="2.5"></circle>
+<!-- 14 Out (Segunda) -->
+<circle cx="335" cy="42" fill="#ffffff" r="4" stroke="#006762" stroke-width="3"></circle>
+<!-- 16 Out (Quarta Pico) -->
+<circle cx="535" cy="26" fill="#006762" r="5" stroke="#ffffff" stroke-width="2"></circle>
+<!-- 23 Out (Hoje) -->
+<circle cx="670" cy="45" fill="#00855b" r="4.5" stroke="#ffffff" stroke-width="2"></circle>
+<!-- Rótulos do Eixo X -->
+<text class="font-data-mono" fill="#6e7978" font-size="10" text-anchor="middle" x="40" y="176">01 Out</text>
+<text class="font-data-mono" fill="#6e7978" font-size="10" text-anchor="middle" x="145" y="176">05 Out</text>
+<text class="font-data-mono" fill="#6e7978" font-size="10" text-anchor="middle" x="270" y="176">10 Out</text>
+<text class="font-data-mono" fill="#6e7978" font-size="10" text-anchor="middle" x="400" y="176">15 Out</text>
+<text class="font-data-mono" fill="#6e7978" font-size="10" text-anchor="middle" x="535" y="176">20 Out</text>
+<text class="font-data-mono" fill="#006762" font-size="10" font-weight="bold" text-anchor="end" x="670" y="176">Hoje (23)</text>
+</svg>
+</div>
+<!-- Sub-seção no Rodapé: Balanço de Movimentação Cadastral -->
+<div class="mt-space-md pt-space-md grid grid-cols-1 sm:grid-cols-3 gap-space-md bg-surface-container-low p-space-md rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary uppercase">Novas Matrículas</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="material-symbols-outlined text-tertiary text-[18px]">add_circle</span>
+<span class="font-headline-md text-headline-md font-bold text-tertiary">+18</span>
+<span class="font-body-sm text-body-sm text-secondary">neste mês</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-1.5 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary uppercase">Trancamentos / Cancelados</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="material-symbols-outlined text-error text-[18px]">remove_circle</span>
+<span class="font-headline-md text-headline-md font-bold text-error">-4</span>
+<span class="font-body-sm text-body-sm text-secondary">baixa evasão</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-1.5 overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 18%;"></div>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary uppercase">Saldo Líquido</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="material-symbols-outlined text-primary text-[18px]">account_balance_wallet</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">+14 Alunos</span>
+<span class="font-body-sm text-body-sm text-secondary">crescimento</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-1.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 78%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bloco B: Distribuição de Alunos por Graduação (Faixas de BJJ) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md gap-space-xs">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">Distribuição de Alunos por Graduação</span>
+<p class="font-body-sm text-body-sm text-secondary">Censo do quadro técnico de atletas ativos no sistema de graduação IBJJF</p>
+</div>
+<div class="flex items-center gap-space-xs text-label-sm font-label-sm text-primary cursor-pointer hover:underline">
+<span class="material-symbols-outlined text-[16px]">military_tech</span>
+<span>Regras de Carência</span>
+</div>
+</div>
+<!-- Grade de Barras de Faixas Fiéis ao Jiu-Jitsu -->
+<div class="space-y-space-md">
+<!-- Faixa Branca -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<div class="flex items-center gap-space-sm">
+<!-- Miniatura da Faixa com Tarja Preta -->
+<div class="w-12 h-4 rounded-xs bg-[#e2e8f0] flex items-center justify-end shadow-xs overflow-hidden">
+<div class="w-3.5 h-full bg-[#18181b] flex items-center justify-center">
+<div class="w-0.5 h-2 bg-white"></div>
+</div>
+</div>
+<span class="font-semibold text-on-surface">Faixa Branca (Iniciantes &amp; Fundamentos)</span>
+</div>
+<div class="flex items-center gap-space-md font-data-mono">
+<span class="text-on-surface font-bold">78 alunos</span>
+<span class="text-secondary w-10 text-right">42.4%</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2.5 rounded-full overflow-hidden">
+<div class="bg-surface-variant h-full rounded-full" style="width: 42.4%;"></div>
+</div>
+</div>
+<!-- Faixa Azul -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-4 rounded-xs bg-[#2563eb] flex items-center justify-end shadow-xs overflow-hidden">
+<div class="w-3.5 h-full bg-[#18181b] flex items-center justify-center">
+<div class="w-0.5 h-2 bg-white"></div>
+</div>
+</div>
+<span class="font-semibold text-on-surface">Faixa Azul (Intermediários)</span>
+</div>
+<div class="flex items-center gap-space-md font-data-mono">
+<span class="text-on-surface font-bold">46 alunos</span>
+<span class="text-secondary w-10 text-right">25.0%</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2.5 rounded-full overflow-hidden">
+<div class="bg-[#2563eb] h-full rounded-full" style="width: 25.0%;"></div>
+</div>
+</div>
+<!-- Faixa Roxa -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-4 rounded-xs bg-[#7c3aed] flex items-center justify-end shadow-xs overflow-hidden">
+<div class="w-3.5 h-full bg-[#18181b] flex items-center justify-center">
+<div class="w-0.5 h-2 bg-white"></div>
+</div>
+</div>
+<span class="font-semibold text-on-surface">Faixa Roxa (Avançados)</span>
+</div>
+<div class="flex items-center gap-space-md font-data-mono">
+<span class="text-on-surface font-bold">32 alunos</span>
+<span class="text-secondary w-10 text-right">17.4%</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2.5 rounded-full overflow-hidden">
+<div class="bg-[#7c3aed] h-full rounded-full" style="width: 17.4%;"></div>
+</div>
+</div>
+<!-- Faixa Marrom -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-4 rounded-xs bg-[#78350f] flex items-center justify-end shadow-xs overflow-hidden">
+<div class="w-3.5 h-full bg-[#18181b] flex items-center justify-center">
+<div class="w-0.5 h-2 bg-white"></div>
+</div>
+</div>
+<span class="font-semibold text-on-surface">Faixa Marrom (Instrutores &amp; Competidores)</span>
+</div>
+<div class="flex items-center gap-space-md font-data-mono">
+<span class="text-on-surface font-bold">18 alunos</span>
+<span class="text-secondary w-10 text-right">9.8%</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2.5 rounded-full overflow-hidden">
+<div class="bg-[#78350f] h-full rounded-full" style="width: 9.8%;"></div>
+</div>
+</div>
+<!-- Faixa Preta -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<div class="flex items-center gap-space-sm">
+<!-- Faixa Preta com Tarja Vermelha tradicional -->
+<div class="w-12 h-4 rounded-xs bg-[#18181b] flex items-center justify-end shadow-xs overflow-hidden">
+<div class="w-4 h-full bg-[#dc2626] flex items-center justify-center">
+<div class="w-0.5 h-2 bg-white"></div>
+</div>
+</div>
+<span class="font-semibold text-on-surface">Faixa Preta (Professores Titulares)</span>
+</div>
+<div class="flex items-center gap-space-md font-data-mono">
+<span class="text-on-surface font-bold">10 alunos</span>
+<span class="text-secondary w-10 text-right">5.4%</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2.5 rounded-full overflow-hidden">
+<div class="bg-[#18181b] h-full rounded-full" style="width: 5.4%;"></div>
+</div>
+</div>
+</div>
+<!-- Indicador de Aptidão para Graduação -->
+<div class="mt-space-lg p-space-md bg-surface-container rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">19 alunos aptos para próximo grau ou exame</span>
+<span class="font-body-sm text-body-sm text-secondary">Critérios de tempo em tatame e aulas mínimas concluídas</span>
+</div>
+</div>
+<button class="h-8 px-space-md bg-surface-container-lowest text-primary font-label-md text-label-md rounded hover:bg-surface-container-high transition-colors shadow-sm" type="button">
+            Gerar Convocação
+          </button>
+</div>
+</div>
+</div>
+<!-- COLUNA DIREITA: Agenda de Hoje, Pendências e Histórico (4 de 12 colunas) -->
+<div class="xl:col-span-4 flex flex-col gap-space-lg">
+<!-- Bloco C: Agenda de Hoje (23/10/2024) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">Agenda de Hoje</span>
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary font-data-mono">23 de Outubro de 2024</span>
+</div>
+<button class="text-secondary hover:text-primary text-label-sm font-label-sm flex items-center gap-0.5" type="button">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+<span>Atualizar</span>
+</button>
+</div>
+<!-- Lista Cronológica das Aulas -->
+<div class="divide-y divide-surface-container-low flex flex-col">
+<!-- Aula 1: 07:00 - 08:15 (Concluída) -->
+<div class="py-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-data-mono text-data-mono font-bold text-on-surface">07:00 – 08:15</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-secondary">
+<span class="material-symbols-outlined text-[13px] text-tertiary">check_circle</span> Concluída
+              </span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">BJJ Matinal (Geral)</span>
+<span class="font-label-sm text-label-sm text-secondary font-data-mono">18 presentes</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-body-sm text-secondary">
+<span>Prof. Carlos Eduardo</span>
+<button class="text-primary hover:underline font-label-sm text-label-sm font-medium" type="button">Ver Presenças</button>
+</div>
+</div>
+<!-- Aula 2: 12:00 - 13:00 (Concluída) -->
+<div class="py-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-data-mono text-data-mono font-bold text-on-surface">12:00 – 13:00</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-secondary">
+<span class="material-symbols-outlined text-[13px] text-tertiary">check_circle</span> Concluída
+              </span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">BJJ No-Gi / Submission</span>
+<span class="font-label-sm text-label-sm text-secondary font-data-mono">14 presentes</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-body-sm text-secondary">
+<span>Instrutor Rafael</span>
+<button class="text-primary hover:underline font-label-sm text-label-sm font-medium" type="button">Ver Presenças</button>
+</div>
+</div>
+<!-- Aula 3: 17:30 - 18:30 (EM ANDAMENTO) -->
+<div class="py-space-md px-space-md my-1 bg-surface-container-low rounded-lg flex flex-col gap-space-xs shadow-xs">
+<div class="flex items-center justify-between">
+<span class="font-data-mono text-data-mono font-bold text-primary">17:30 – 18:30</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-primary text-on-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary animate-ping"></span> No Tatame
+              </span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">BJJ Kids &amp; Juvenil</span>
+<span class="font-label-sm text-label-sm text-primary font-bold font-data-mono">22 alunos</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-body-sm text-secondary">
+<span>Instrutora Mariana</span>
+<button class="h-6 px-2 bg-primary-fixed text-on-primary-fixed-variant rounded text-label-sm font-label-sm font-semibold hover:bg-primary hover:text-on-primary transition-colors" type="button">
+                Frequência Aberta
+              </button>
+</div>
+</div>
+<!-- Aula 4: 19:00 - 20:30 (A Iniciar) -->
+<div class="py-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-data-mono text-data-mono font-bold text-on-surface">19:00 – 20:30</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-secondary-container text-on-secondary-container">
+                A Iniciar
+              </span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Adulto / Faixas Graduadas</span>
+<span class="font-label-sm text-label-sm text-secondary font-data-mono">26 confirmados</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-body-sm text-secondary">
+<span>Prof. Carlos Eduardo</span>
+<button class="h-6 px-2 bg-surface-container text-on-surface rounded text-label-sm font-label-sm font-medium hover:bg-surface-container-high transition-colors" type="button">
+                Iniciar Aula
+              </button>
+</div>
+</div>
+<!-- Aula 5: 20:45 - 21:45 (A Iniciar) -->
+<div class="py-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-data-mono text-data-mono font-bold text-on-surface">20:45 – 21:45</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-secondary-container text-on-secondary-container">
+                A Iniciar
+              </span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Iniciantes / Fundamentos</span>
+<span class="font-label-sm text-label-sm text-secondary font-data-mono">16 confirmados</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-body-sm text-secondary">
+<span>Instrutor Rafael</span>
+<button class="text-secondary hover:text-on-surface text-label-sm font-label-sm font-medium" type="button">
+                Confirmar
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bloco D: Pendências Operacionais -->
+<div class="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">assignment_late</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">Pendências do Dojo</span>
+</div>
+<span class="px-2 py-0.5 bg-error-container text-on-error-container font-label-sm text-label-sm rounded-full font-bold">3 pendentes</span>
+</div>
+<div class="space-y-space-sm mt-space-xs">
+<!-- Pendência 1 -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex items-start justify-between gap-space-sm">
+<div class="flex gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">verified</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong class="font-semibold">2 turmas de ontem</strong> aguardam homologação da frequência.
+              </p>
+</div>
+<button class="shrink-0 text-primary font-label-sm text-label-sm font-bold hover:underline" type="button">
+              Homologar
+            </button>
+</div>
+<!-- Pendência 2 -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex items-start justify-between gap-space-sm">
+<div class="flex gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">medical_information</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong class="font-semibold">5 alunos</strong> com atestado médico vencendo nesta semana.
+              </p>
+</div>
+<button class="shrink-0 text-primary font-label-sm text-label-sm font-bold hover:underline" type="button">
+              Ver Alunos
+            </button>
+</div>
+<!-- Pendência 3 -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex items-start justify-between gap-space-sm">
+<div class="flex gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">pause_circle</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong class="font-semibold">1 solicitação</strong> de trancamento de plano em análise.
+              </p>
+</div>
+<button class="shrink-0 text-primary font-label-sm text-label-sm font-bold hover:underline" type="button">
+              Revisar
+            </button>
+</div>
+</div>
+</div>
+<!-- Bloco E: Atividades Recentes do Dojo (Timeline Compacta) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-lg shadow-sm flex flex-col">
+<div class="flex items-center justify-between pb-space-sm">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">Atividades Recentes</span>
+<span class="font-data-mono text-data-mono text-secondary text-[11px]">Audit Log</span>
+</div>
+<ol class="relative space-y-space-md pl-4">
+<!-- Item 1 -->
+<li class="relative flex flex-col gap-0.5">
+<span class="absolute -left-4 top-1.5 w-2 h-2 rounded-full bg-primary"></span>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Matrícula Concluída</span>
+<span class="font-data-mono text-data-mono text-[11px] text-secondary">15:42</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Lucas Henrique Silveira homologado no plano Semestral (Faixa Branca).
+            </p>
+</li>
+<!-- Item 2 -->
+<li class="relative flex flex-col gap-0.5">
+<span class="absolute -left-4 top-1.5 w-2 h-2 rounded-full bg-secondary-fixed-dim"></span>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Chamada Finalizada</span>
+<span class="font-data-mono text-data-mono text-[11px] text-secondary">14:10</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Turma das 12h registrada pelo Prof. Rafael com 14 presenças confirmadas.
+            </p>
+</li>
+<!-- Item 3 -->
+<li class="relative flex flex-col gap-0.5">
+<span class="absolute -left-4 top-1.5 w-2 h-2 rounded-full bg-secondary-fixed-dim"></span>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Revisão de Carência</span>
+<span class="font-data-mono text-data-mono text-[11px] text-secondary">11:25</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Solicitada conferência de graus para 4 alunos aptos da Faixa Azul.
+            </p>
+</li>
+<!-- Item 4 -->
+<li class="relative flex flex-col gap-0.5">
+<span class="absolute -left-4 top-1.5 w-2 h-2 rounded-full bg-surface-variant"></span>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Ajuste de Cadastro</span>
+<span class="font-data-mono text-data-mono text-[11px] text-secondary">09:05</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Telefone e endereço atualizados para Prof. Carlos Eduardo via portal.
+            </p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div></main><footer class="fixed bottom-0 left-[250px] right-0 h-7 bg-surface-container-high px-margin flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm z-40 select-none shadow-[0_-1px_3px_rgba(20,34,56,0.04)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary-container"></span><span class="text-on-surface font-medium">Conectado à Base de Dados Local (SQLite)</span></div><span class="text-outline-variant">•</span><span>Servidor Online (127.0.0.1:8080)</span></div><div class="flex items-center gap-space-md"><span class="font-data-mono text-data-mono text-on-surface-variant">Memória JVM: 428MB / 1024MB</span><span class="text-outline-variant">•</span><span class="font-semibold text-on-surface">Versão 2.4.1-STABLE</span></div></footer></div></body></html>

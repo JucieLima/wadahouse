@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import br.com.wadahouse.view.MaskedTextField?>
+<?import br.com.wadahouse.view.PhoneInput?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox fx:id="root" id="academy-root" minWidth="0" spacing="18" styleClass="academy-view,account-view" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.AcademySettingsController">
+    <FlowPane hgap="18" vgap="8">
+        <Label fx:id="status" id="academy-status" text="Carregando configurações…" styleClass="badge" wrapText="true"/>
+        <Label fx:id="updatedAt" id="academy-updated-at" styleClass="footer-note" wrapText="true"/>
+    </FlowPane>
+    <HBox fx:id="loading" id="academy-loading" alignment="CENTER_LEFT" spacing="12">
+        <ProgressIndicator prefWidth="24" prefHeight="24"/><Label fx:id="operation" wrapText="true"/>
+    </HBox>
+    <Label fx:id="result" id="academy-result" styleClass="academy-result" visible="false" managed="false" wrapText="true" maxWidth="Infinity"/>
+    <Button fx:id="retry" id="academy-retry" text="Tentar carregar novamente" onAction="#reload" visible="false" managed="false"/>
+    <VBox fx:id="errorSummary" id="academy-errors" spacing="10" styleClass="account-error-summary" visible="false" managed="false">
+        <Label text="Revise as configurações da academia" styleClass="account-section-title"/>
+        <Label fx:id="summaryText" id="academy-error-count" wrapText="true"/>
+        <Button id="academy-focus-error" text="Ir para o primeiro erro" onAction="#focusFirstError"/>
+    </VBox>
+    <VBox fx:id="form" id="academy-form" minWidth="0" spacing="18">
+        <GridPane fx:id="identityCard" hgap="24" vgap="18" styleClass="account-card" minWidth="0">
+            <columnConstraints><ColumnConstraints minWidth="0" percentWidth="50"/><ColumnConstraints minWidth="0" percentWidth="50"/></columnConstraints>
+            <HBox alignment="CENTER_LEFT" spacing="16" GridPane.columnIndex="0" minWidth="0">
+                <StackPane minWidth="100" prefWidth="100" maxWidth="100" minHeight="100" prefHeight="100" maxHeight="100" styleClass="academy-logo-frame">
+                    <StackPane fx:id="defaultLogo" id="academy-default-logo"><VBox alignment="CENTER" spacing="6"><FontIcon iconLiteral="mdi2k-karate" iconSize="36"/><Label text="WADA HOUSE" styleClass="academy-logo-name"/></VBox></StackPane>
+                    <ImageView fx:id="logo" id="academy-logo" fitWidth="90" fitHeight="90" preserveRatio="true" visible="false" managed="false"/>
+                </StackPane>
+                <VBox spacing="9" minWidth="0" HBox.hgrow="ALWAYS">
+                    <Label text="Identidade visual" styleClass="academy-subheading"/>
+                    <Label text="PNG ou JPG · até 5 MB" styleClass="footer-note" wrapText="true"/>
+                    <Button id="academy-change-logo" text="Alterar logotipo" onAction="#chooseLogo" graphicTextGap="7"><graphic><FontIcon iconLiteral="mdi2u-upload" iconSize="17"/></graphic></Button>
+                    <Button fx:id="removeLogo" id="academy-remove-logo" text="Remover logotipo" onAction="#removeLogo" graphicTextGap="7" visible="false" managed="false"><graphic><FontIcon iconLiteral="mdi2t-trash-can-outline" iconSize="17"/></graphic></Button>
+                </VBox>
+            </HBox>
+            <VBox fx:id="previewDetails" spacing="9" minWidth="0" styleClass="academy-preview" GridPane.columnIndex="1">
+                <Label text="PRÉVIA INSTITUCIONAL" styleClass="eyebrow"/>
+                <Label fx:id="previewName" id="academy-preview-name" text="Sua academia" styleClass="account-section-title" wrapText="true"/>
+                <Label fx:id="previewLegal" wrapText="true" styleClass="footer-note"/>
+                <FlowPane hgap="16" vgap="8">
+                    <Label fx:id="previewLocation" wrapText="true" styleClass="account-header-detail"><graphic><FontIcon iconLiteral="mdi2m-map-marker-outline" iconSize="16"/></graphic></Label>
+                    <Label fx:id="previewPhone" wrapText="true" styleClass="account-header-detail"><graphic><FontIcon iconLiteral="mdi2p-phone-outline" iconSize="16"/></graphic></Label>
+                    <Label fx:id="previewEmail" wrapText="true" styleClass="account-header-detail"><graphic><FontIcon iconLiteral="mdi2e-email-outline" iconSize="16"/></graphic></Label>
+                    <Label fx:id="previewCnpj" wrapText="true" styleClass="footer-note"/>
+                </FlowPane>
+                <Label text="A prévia acompanha sua edição. Confirme as mudanças em Salvar configurações." styleClass="footer-note" wrapText="true"/>
+            </VBox>
+        </GridPane>
+<VBox spacing="14" minWidth="0" styleClass="account-card,academy-section">
+        <Label text="Identificação da Academia" styleClass="account-section-title" graphicTextGap="10"><graphic><FontIcon iconLiteral="mdi2o-office-building" iconSize="22"/></graphic></Label>
+        <Label text="Dados institucionais. Apenas o nome da academia é obrigatório." styleClass="muted" wrapText="true"/>
+        <Label fx:id="identificationErrors" styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+        <GridPane fx:id="identificationGrid" minWidth="0" hgap="20" vgap="16">
+        <columnConstraints><ColumnConstraints minWidth="0" percentWidth="50"/><ColumnConstraints minWidth="0" percentWidth="50"/></columnConstraints>
+        <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="6" minWidth="0">
+        <Label text="Nome da academia *"/>
+        <TextField fx:id="academyName" id="academy-name" maxWidth="Infinity" />
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="6" minWidth="0">
+        <Label text="Nome fantasia"/>
+        <TextField fx:id="tradeName" id="academy-tradeName" maxWidth="Infinity" />
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="0" GridPane.rowIndex="1" spacing="6" minWidth="0">
+        <Label text="Razão social"/>
+        <TextField fx:id="legalName" id="academy-legalName" maxWidth="Infinity" />
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="6" minWidth="0">
+        <Label text="CNPJ"/>
+        <MaskedTextField fx:id="cnpj" id="academy-cnpj" maxWidth="Infinity" mask="AA.AAA.AAA/AAAA-##" promptText="00.000.000/0000-00"/>
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="0" GridPane.rowIndex="2" spacing="6" minWidth="0">
+        <Label text="Data de fundação"/>
+        <DatePicker fx:id="foundedOn" id="academy-foundedOn" maxWidth="Infinity" promptText="dd/mm/aaaa"/>
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="1" GridPane.rowIndex="2" spacing="6" minWidth="0">
+        <Label text="Responsável institucional ou técnico"/>
+        <TextField fx:id="responsible" id="academy-responsible" maxWidth="Infinity" />
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+    </GridPane>
+    </VBox><VBox spacing="14" minWidth="0" styleClass="account-card,academy-section">
+        <Label text="Endereço da Academia" styleClass="account-section-title" graphicTextGap="10"><graphic><FontIcon iconLiteral="mdi2m-map-marker-outline" iconSize="22"/></graphic></Label>
+        <Label text="Preencha o endereço manualmente. O CEP não realiza buscas automáticas." styleClass="muted" wrapText="true"/>
+        <Label fx:id="addressErrors" styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+        <GridPane fx:id="addressGrid" minWidth="0" hgap="20" vgap="16">
+        <columnConstraints><ColumnConstraints minWidth="0" percentWidth="50"/><ColumnConstraints minWidth="0" percentWidth="50"/></columnConstraints>
+        <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="6" minWidth="0">
+        <Label text="CEP"/>
+        <MaskedTextField fx:id="postalCode" id="academy-postalCode" maxWidth="Infinity" mask="#####-###" promptText="00000-000"/>
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="6" minWidth="0">
+        <Label text="Logradouro"/>
+        <TextField fx:id="street" id="academy-street" maxWidth="Infinity" />
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="0" GridPane.rowIndex="1" spacing="6" minWidth="0">
+        <Label text="Número ou s/n"/>
+        <TextField fx:id="houseNumber" id="academy-number" maxWidth="Infinity" />
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="6" minWidth="0">
+        <Label text="Complemento"/>
+        <TextField fx:id="complement" id="academy-complement" maxWidth="Infinity" />
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="0" GridPane.rowIndex="2" spacing="6" minWidth="0">
+        <Label text="Bairro"/>
+        <TextField fx:id="neighborhood" id="academy-neighborhood" maxWidth="Infinity" />
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="1" GridPane.rowIndex="2" spacing="6" minWidth="0">
+        <Label text="Cidade"/>
+        <TextField fx:id="city" id="academy-city" maxWidth="Infinity" />
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="0" GridPane.rowIndex="3" spacing="6" minWidth="0">
+        <Label text="Estado (UF)"/>
+        <ComboBox fx:id="state" id="academy-state" maxWidth="Infinity" />
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+    </GridPane>
+    </VBox><VBox spacing="14" minWidth="0" styleClass="account-card,academy-section">
+        <Label text="Canais de Contato" styleClass="account-section-title" graphicTextGap="10"><graphic><FontIcon iconLiteral="mdi2c-card-account-phone-outline" iconSize="22"/></graphic></Label>
+        <Label text="Informações para atendimento e comunicação da academia. Todos os campos são opcionais." styleClass="muted" wrapText="true"/>
+        <Label fx:id="contactErrors" styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+        <GridPane fx:id="contactGrid" minWidth="0" hgap="20" vgap="16">
+        <columnConstraints><ColumnConstraints minWidth="0" percentWidth="50"/><ColumnConstraints minWidth="0" percentWidth="50"/></columnConstraints>
+        <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="6" minWidth="0">
+        <Label text="Telefone principal"/>
+        <PhoneInput fx:id="phone" inputId="academy-phone"/>
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="6" minWidth="0">
+        <Label text="WhatsApp institucional"/>
+        <PhoneInput fx:id="whatsapp" inputId="academy-whatsapp"/>
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="0" GridPane.rowIndex="1" spacing="6" minWidth="0">
+        <Label text="E-mail institucional"/>
+        <TextField fx:id="email" id="academy-email" maxWidth="Infinity" />
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="6" minWidth="0">
+        <Label text="Site oficial"/>
+        <TextField fx:id="website" id="academy-website" maxWidth="Infinity" promptText="https://academia.com.br"/>
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="0" GridPane.rowIndex="2" spacing="6" minWidth="0">
+        <Label text="Instagram institucional"/>
+        <TextField fx:id="instagram" id="academy-instagram" maxWidth="Infinity" promptText="\@perfil"/>
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+    </GridPane>
+    </VBox><GridPane fx:id="bottomGrid" minWidth="0" hgap="20" vgap="16">
+        <columnConstraints><ColumnConstraints minWidth="0" percentWidth="50"/><ColumnConstraints minWidth="0" percentWidth="50"/></columnConstraints>
+        <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="14" minWidth="0" styleClass="account-card,academy-section">
+        <Label text="Informações de Funcionamento" styleClass="account-section-title" graphicTextGap="10"><graphic><FontIcon iconLiteral="mdi2c-clock-outline" iconSize="22"/></graphic></Label>
+        <Label text="Rotina habitual da academia, independente da programação de turmas." styleClass="muted" wrapText="true"/>
+        <Label fx:id="operationsErrors" styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+        <GridPane fx:id="operationGrid" minWidth="0" hgap="20" vgap="16">
+        <columnConstraints><ColumnConstraints minWidth="0" percentWidth="50"/><ColumnConstraints minWidth="0" percentWidth="50"/></columnConstraints>
+        <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="6" minWidth="0">
+        <Label text="Horário habitual de abertura"/>
+        <MaskedTextField fx:id="opensAt" id="academy-opensAt" maxWidth="Infinity" mask="##:##" promptText="HH:mm"/>
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="6" minWidth="0">
+        <Label text="Horário habitual de encerramento"/>
+        <MaskedTextField fx:id="closesAt" id="academy-closesAt" maxWidth="Infinity" mask="##:##" promptText="HH:mm"/>
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+    </GridPane><Label text="Dias habituais de funcionamento"/><FlowPane hgap="6" vgap="8" styleClass="academy-days"><ToggleButton fx:id="monday" id="academy-monday" text="Seg" accessibleText="Segunda-feira"/><ToggleButton fx:id="tuesday" id="academy-tuesday" text="Ter" accessibleText="Terça-feira"/><ToggleButton fx:id="wednesday" id="academy-wednesday" text="Qua" accessibleText="Quarta-feira"/><ToggleButton fx:id="thursday" id="academy-thursday" text="Qui" accessibleText="Quinta-feira"/><ToggleButton fx:id="friday" id="academy-friday" text="Sex" accessibleText="Sexta-feira"/><ToggleButton fx:id="saturday" id="academy-saturday" text="Sáb" accessibleText="Sábado"/><ToggleButton fx:id="sunday" id="academy-sunday" text="Dom" accessibleText="Domingo"/></FlowPane>
+<Label fx:id="zone" styleClass="academy-note" wrapText="true"/>
+<Label text="O encerramento pode ocorrer no dia seguinte. Horários iguais representam funcionamento por 24 horas." styleClass="footer-note" wrapText="true"/>
+<Label text="Os horários específicos de turmas e aulas continuam no módulo Turmas e Horários." styleClass="academy-note" wrapText="true"/>
+    </VBox>
+<VBox GridPane.columnIndex="1" GridPane.rowIndex="0" minWidth="0" spacing="14" styleClass="account-card,academy-section">
+<Label text="Preferências da Academia" styleClass="account-section-title" graphicTextGap="10"><graphic><FontIcon iconLiteral="mdi2t-tune" iconSize="22"/></graphic></Label>
+<Label text="Meta operacional de frequência" styleClass="muted" wrapText="true"/>
+<Label fx:id="preferenceErrors" styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+<VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="6" minWidth="0">
+        <Label text="Meta de frequência (%)"/>
+        <TextField fx:id="attendanceTarget" id="academy-attendanceTarget" maxWidth="Infinity" promptText="De 0 a 100"/>
+        <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+    </VBox>
+<VBox spacing="6" minWidth="0">
+    <Label text="Tolerância da coleta biométrica (% da duração da aula)" wrapText="true" labelFor="$collectionTolerance"/>
+    <TextField fx:id="collectionTolerance" id="academy-collectionTolerance" promptText="De 1 a 100; padrão 50"/>
+    <Label styleClass="account-field-error" wrapText="true" visible="false" managed="false"/>
+</VBox>
+<Label text="A coleta abre 15 minutos antes. A tolerância define seu limite final e fica preservada quando a coleta abre. Alterações se aplicam às próximas janelas." styleClass="footer-note" wrapText="true"/>
+<Label text="Percentual de referência para acompanhamento futuro. Esta configuração ainda não modifica indicadores do dashboard." styleClass="footer-note" wrapText="true"/>
+</VBox>
+    </GridPane>
+        <VBox spacing="14" minWidth="0" styleClass="account-card,academy-section">
+            <Label text="Sinalização sonora" styleClass="account-section-title"/>
+            <CheckBox fx:id="soundEnabled" id="academy-soundEnabled" text="Habilitar efeitos sonoros" selected="true"/>
+            <Label text="Volume dos efeitos sonoros" labelFor="$soundVolume"/>
+            <Slider fx:id="soundVolume" id="academy-soundVolume" min="0" max="100" value="50" blockIncrement="5" majorTickUnit="25" showTickMarks="true" showTickLabels="true" accessibleText="Volume dos efeitos sonoros, de 0 a 100 por cento"/>
+            <Label fx:id="soundVolumeText" text="50%"/>
+            <Button id="academy-testSound" text="Testar som" onAction="#testSound"/>
+            <Label text="O teste usa esta prévia. Salve as configurações para aplicar as preferências ao monitoramento, mesmo com o terminal fechado." wrapText="true" styleClass="footer-note"/>
+        </VBox>
+        <VBox fx:id="deviceSection" id="academy-reader-section" spacing="10" minWidth="0" styleClass="account-card,academy-section">
+            <Label text="Leitor biométrico" styleClass="account-section-title"/>
+            <Label fx:id="deviceState" id="academy-reader-state" text="Não consultado" wrapText="true"/>
+            <GridPane hgap="12" vgap="6" minWidth="0">
+                <columnConstraints><ColumnConstraints percentWidth="50"/></columnConstraints>
+                <columnConstraints><ColumnConstraints percentWidth="50"/></columnConstraints>
+                <Label text="Fabricante/modelo" styleClass="muted"/><Label fx:id="deviceModel" id="academy-reader-model" text="Não consultado" wrapText="true" GridPane.columnIndex="1"/>
+                <Label text="Número de série" styleClass="muted"/><Label fx:id="deviceSerial" id="academy-reader-serial" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Porta serial" styleClass="muted"/><Label fx:id="devicePort" id="academy-reader-port" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label text="Firmware" styleClass="muted"/><Label fx:id="deviceFirmware" id="academy-reader-firmware" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                <Label text="Versão do SDK" styleClass="muted"/><Label fx:id="deviceSdk" id="academy-reader-sdk" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                <Label text="Timeout de captura" styleClass="muted"/><Label fx:id="deviceTimeout" id="academy-reader-timeout" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                <Label text="Buzzer físico" styleClass="muted"/><Label fx:id="deviceBuzzer" id="academy-reader-buzzer" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                <Label text="Modo de operação" styleClass="muted"/><Label fx:id="deviceMode" id="academy-reader-mode" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+                <Label text="Digitais no equipamento" styleClass="muted"/><Label fx:id="deviceTemplates" id="academy-reader-templates" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+            </GridPane>
+            <FlowPane hgap="10" vgap="10">
+                <Button fx:id="deviceTest" id="academy-reader-test" text="Testar comunicação"/>
+                <Button fx:id="deviceIdentify" id="academy-reader-identify" text="Testar identificação"/>
+                <Button fx:id="deviceInfo" id="academy-reader-info" text="Informações do dispositivo"/>
+                <Button fx:id="deviceReconnect" id="academy-reader-reconnect" text="Reconectar"/>
+            </FlowPane>
+            <Label fx:id="deviceMessage" id="academy-reader-message" text="As informações são lidas do equipamento. O teste de identificação não registra presença, altera vínculos nem exclui digitais." wrapText="true"/>
+        </VBox>
+        <FlowPane alignment="CENTER_RIGHT" hgap="12" vgap="12" styleClass="account-card">
+            <Button fx:id="cancel" id="academy-cancel" text="Cancelar alterações" onAction="#cancel"/>
+            <Button fx:id="save" id="academy-save" text="Salvar configurações" onAction="#save" styleClass="primary-button" graphicTextGap="8"><graphic><FontIcon iconLiteral="mdi2c-content-save" iconSize="18"/></graphic></Button>
+        </FlowPane>
+    </VBox>
+</VBox>

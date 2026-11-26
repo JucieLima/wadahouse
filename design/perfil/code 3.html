@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-surface":"#191c1f","on-primary-fixed-variant":"#00504c","surface-tint":"#006a65","surface":"#f7f9fd","tertiary-fixed-dim":"#4edea3","surface-container-lowest":"#ffffff","surface-bright":"#f7f9fd","secondary-fixed-dim":"#b9c7e4","surface-variant":"#e0e3e6","surface-dim":"#d8dade","on-error-container":"#93000a","outline":"#6e7978","on-tertiary-fixed-variant":"#005236","error-container":"#ffdad6","tertiary":"#006947","secondary-container":"#d2e0fe","surface-container-high":"#e6e8ec","primary-container":"#1e827c","inverse-surface":"#2d3134","on-secondary-container":"#55637c","inverse-on-surface":"#eff1f5","on-primary":"#ffffff","primary-fixed-dim":"#7dd6ce","on-background":"#191c1f","on-tertiary-container":"#f5fff6","tertiary-container":"#00855b","secondary-fixed":"#d6e3ff","primary-fixed":"#99f2ea","surface-container":"#eceef2","tertiary-fixed":"#6ffbbe","on-surface-variant":"#3e4948","inverse-primary":"#7dd6ce","error":"#ba1a1a","surface-container-highest":"#e0e3e6","surface-container-low":"#f2f4f8","on-secondary":"#ffffff","outline-variant":"#bdc9c7","on-primary-container":"#f3fffd","on-error":"#ffffff","on-tertiary":"#ffffff","on-secondary-fixed":"#0d1c31","primary":"#006762","background":"#f7f9fd","on-tertiary-fixed":"#002113","secondary":"#515f78","on-primary-fixed":"#00201e","on-secondary-fixed-variant":"#3a475f"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"1.5rem","gutter":"1rem","space-md":"0.75rem","margin-panel":"1.25rem","space-xs":"0.25rem","space-sm":"0.5rem","margin":"1.5rem","gutter-dense":"0.5rem","space-lg":"1rem"},"fontFamily":{"display-sm":["Inter"],"label-sm":["Inter"],"headline-sm":["Inter"],"body-sm":["Inter"],"label-md":["Inter"],"data-mono":["Inter"],"body-md":["Inter"],"display-lg":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"label-lg":["Inter"],"body-lg":["Inter"]},"fontSize":{"display-sm":["24px",{"lineHeight":"32px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-sm":["14px",{"lineHeight":"20px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"data-mono":["13px",{"lineHeight":"18px","fontWeight":"500"}],"body-md":["13px",{"lineHeight":"18px","fontWeight":"400"}],"display-lg":["32px",{"lineHeight":"40px","fontWeight":"700"}],"headline-lg":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"label-lg":["13px",{"lineHeight":"18px","fontWeight":"600"}],"body-lg":["15px",{"lineHeight":"22px","fontWeight":"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased select-none"><aside class="fixed left-0 top-0 bottom-0 w-[250px] bg-[#142238] z-50 flex flex-col justify-between select-none shadow-[2px_0_12px_rgba(20,34,56,0.18)]"><div class="flex flex-col"><div class="h-14 px-margin flex items-center gap-space-sm bg-[#0f1a2b]"><div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-on-primary-container shadow-inner"><span class="material-symbols-outlined text-[20px]">sports_kabaddi</span></div><div class="flex flex-col"><span class="font-headline-md text-headline-md font-bold tracking-tight text-white leading-tight">WadaHouse</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-[#94a3b8]">BJJ Academy OS</span></div></div><div class="px-space-md py-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-[#64748b] px-space-sm mb-space-xs block font-semibold">Menu Operacional</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-[#1d2e49] text-white font-semibold relative before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-primary-container rounded-r-lg"><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="painel-geral" href="#"><span class="material-symbols-outlined mr-space-md text-[18px]">dashboard</span><span class="font-body-md text-body-md">Painel Geral</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="alunos-e-matriculas" href="#"><span class="material-symbols-outlined mr-space-md text-[18px]">group</span><span class="font-body-md text-body-md">Alunos & Matrículas</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="graduacoes-e-faixas" href="#"><span class="material-symbols-outlined mr-space-md text-[18px]">military_tech</span><span class="font-body-md text-body-md">Graduações & Faixas</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="turmas-e-horarios" href="#"><span class="material-symbols-outlined mr-space-md text-[18px]">calendar_month</span><span class="font-body-md text-body-md">Turmas & Horários</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="financeiro" href="#"><span class="material-symbols-outlined mr-space-md text-[18px]">account_balance_wallet</span><span class="font-body-md text-body-md">Financeiro</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="relatorios" href="#"><span class="material-symbols-outlined mr-space-md text-[18px]">analytics</span><span class="font-body-md text-body-md">Relatórios</span></a></nav></div></div><div class="flex flex-col pb-space-md"><div class="h-[1px] bg-[#1e293b] mx-space-md my-space-xs"></div><div class="px-space-md py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-[#64748b] px-space-sm mb-space-xs block font-semibold">Sistema</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-[#1d2e49] text-white font-semibold relative before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-primary-container rounded-r-lg"><a aria-current="page" class="flex items-center h-10 px-space-md transition-all bg-[#1d2e49] text-white font-semibold relative before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-primary-container rounded-r-lg" data-path="minha-conta" href="#"><span class="material-symbols-outlined mr-space-md text-[18px]">badge</span><span class="font-body-md text-body-md">Minha Conta</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#94a3b8] hover:bg-[#1d2e49] hover:text-white transition-all" data-path="configuracoes" href="#"><span class="material-symbols-outlined mr-space-md text-[18px]">settings</span><span class="font-body-md text-body-md">Configurações</span></a><a class="flex items-center h-10 px-space-md rounded-lg text-[#ef4444] hover:bg-[#2d1b22] hover:text-[#f87171] transition-all" data-path="login" href="#"><span class="material-symbols-outlined mr-space-md text-[18px]">logout</span><span class="font-body-md text-body-md">Sair</span></a></nav></div></div></aside><div class="pl-[250px] flex flex-col min-h-screen"><header class="fixed top-0 left-[250px] right-0 h-14 bg-surface-container-lowest shadow-[0_1px_4px_rgba(20,34,56,0.06)] z-40 flex items-center justify-between px-margin select-none"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">Sistema</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="font-semibold text-primary">Minha Conta</span></div><div class="h-4 w-[1px] bg-surface-variant mx-space-xs"></div><div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-0.5 rounded-full"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface font-medium">Dojo Principal Ativo</span></div></div><div class="flex items-center gap-space-lg"><div class="hidden xl:flex items-center gap-space-sm text-on-surface-variant font-label-md text-label-md"><span class="material-symbols-outlined text-[16px]">schedule</span><span>Semestre Letivo 2024.2 • Quarta-Feira</span></div><div class="h-4 w-[1px] bg-surface-variant hidden xl:block"></div><div class="flex items-center gap-space-md pl-space-xs"><div class="flex flex-col text-right leading-none"><span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Prof. Carlos Eduardo</span><span class="font-label-sm text-label-sm font-semibold text-primary tracking-wider uppercase mt-0.5">Admin</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ring-2 ring-primary-fixed shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 pb-8 px-8 bg-surface flex-1 min-h-[calc(100vh-56px-28px)]"><div class="flex flex-col w-full gap-space-lg">
+<!-- Header Titling Area -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-display-sm text-display-sm text-on-surface">Minha Conta</span>
+<span class="bg-error-container text-on-error-container font-label-sm text-label-sm px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+          Pendência de Validação
+        </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Gerencie seus dados pessoais e a segurança da sua conta corporativa no Dojo.</p>
+</div>
+<!-- Quick ID Badge -->
+<div class="hidden sm:flex items-center gap-space-sm bg-surface-container-low px-space-md py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-outline text-[18px]">fingerprint</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Identificador CBJJ / IBJJF</span>
+<span class="font-data-mono text-data-mono text-on-surface font-semibold">BR-PR-2014-8841</span>
+</div>
+</div>
+</div>
+<!-- Profile Identity Banner Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="h-20 bg-gradient-to-r from-[#142238] via-[#1d2e49] to-[#006762] relative p-margin flex justify-between items-start">
+<div class="absolute right-4 top-3 opacity-10 text-white select-none pointer-events-none">
+<span class="material-symbols-outlined text-[90px]">sports_martial_arts</span>
+</div>
+</div>
+<div class="px-margin pb-space-lg flex flex-col md:flex-row md:items-end justify-between gap-space-md -mt-10 relative">
+<div class="flex flex-col sm:flex-row items-start sm:items-end gap-space-md">
+<!-- Avatar with Brazilian Jiu-Jitsu Faixa Preta Indicator -->
+<div class="relative">
+<div class="w-20 h-20 rounded-xl bg-surface-container-lowest p-1 shadow-md">
+<div class="w-full h-full rounded-lg bg-surface-container flex items-center justify-center overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Portrait photo of a confident Brazilian Jiu-Jitsu black belt male head instructor in late thirties wearing traditional white kimono with clean dojo gym lighting, authentic corporate martial arts academy atmosphere, sharp focus, neutral background with navy teal tone" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB22LQtZQybfk15qaO76bW2V6gIs6pH7rWwvP-cTOL_RKfY6TN50HwTseY_SdVSTLoYWhOSgK6bjsMyp8W_R60MBS7EJHJAY_tyx8xAH14dgUl4QmDnrS1mfojfQOYj_hn9Y0vfgphDoyZ5U0ccbaR1qtt2zdahC-O2stkJ4PZLwcXxbqzjTiWJ9nw0rBIhn-iBHDERySxAdxHGDCIw6Wsc25duuwMS321cxhyXe28"/>
+</div>
+</div>
+<!-- Belt miniature bar indicator -->
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-14 h-3.5 bg-black rounded flex overflow-hidden shadow-sm">
+<div class="h-full flex-1 bg-black"></div>
+<div class="h-full w-5 bg-[#dc2626] flex items-center justify-evenly px-0.5">
+<span class="w-0.5 h-2 bg-white rounded-xs"></span>
+<span class="w-0.5 h-2 bg-white rounded-xs"></span>
+<span class="w-0.5 h-2 bg-white rounded-xs"></span>
+</div>
+</div>
+</div>
+<div class="flex flex-col pt-2">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Prof. Carlos Eduardo Ribeiro Wada</h2>
+<span class="bg-primary/10 text-primary font-label-sm text-label-sm px-2 py-0.5 rounded font-semibold uppercase">Faixa Preta 3º Grau</span>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-semibold">Head Coach • Sócio</span>
+</div>
+<div class="flex items-center gap-space-md mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">location_on</span> Curitiba • Batel HQ</span>
+<span>•</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">badge</span> ID Sistema: #ADM-004</span>
+<span>•</span>
+<span class="flex items-center gap-1 text-tertiary font-medium"><span class="material-symbols-outlined text-[15px]">verified</span> Licença IBJJF Ativa 2024</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-2 md:pt-0">
+<button class="h-9 px-space-md bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-label-md text-label-md flex items-center gap-space-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+          Trocar Foto
+        </button>
+<button class="h-9 px-space-md bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-label-md text-label-md flex items-center gap-space-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">qr_code_2</span>
+          Carteirinha Digital
+        </button>
+</div>
+</div>
+<!-- Navigation Tabs Navigation Bar -->
+<div class="bg-surface-container-low px-margin flex items-center gap-space-xs">
+<button class="h-11 px-space-lg font-headline-sm text-headline-sm text-primary flex items-center gap-space-sm relative before:content-[''] before:absolute before:bottom-0 before:left-0 before:right-0 before:h-[3px] before:bg-primary transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">person</span>
+        Dados Pessoais
+        <span class="w-5 h-5 rounded-full bg-error text-on-error font-label-sm text-label-sm flex items-center justify-center ml-1">2</span>
+</button>
+<button class="h-11 px-space-lg font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface flex items-center gap-space-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+        Segurança & Autenticação
+      </button>
+</div>
+</div>
+<!-- Validation Feedback Alert (Banner de Erro Desktop) -->
+<div class="bg-error-container text-on-error-container p-space-md rounded-xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md animate-pulse" role="alert">
+<div class="flex items-start md:items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-error text-on-error flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">error</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-error-container">Não foi possível salvar as alterações realizadas.</span>
+<p class="font-body-sm text-body-sm text-on-error-container/90 mt-0.5">Existem 2 campos que precisam de correção no formulário antes de sincronizar com a base de dados.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0 self-end md:self-center">
+<button class="h-8 px-space-md bg-on-error-container text-surface-container-lowest rounded-lg font-label-sm text-label-sm flex items-center gap-1 hover:opacity-90 transition-opacity" onclick="document.getElementById('input-email').focus();" type="button">
+<span class="material-symbols-outlined text-[15px]">arrow_downward</span>
+        Ir para o 1º erro
+      </button>
+</div>
+</div>
+<!-- Form Grid Work Area -->
+<form class="flex flex-col gap-space-lg" id="profile-form" onsubmit="event.preventDefault();">
+<!-- Section 1: Informações Básicas com Erros em Destaque -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-margin flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface">Informações Básicas</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dados cadastrais oficiais para homologação e emissão de diplomas</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-error font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+          2 campos requerem atenção
+        </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md pt-space-xs">
+<!-- Campo 1: Nome Completo (Válido) -->
+<div class="flex flex-col col-span-1 md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1 flex items-center justify-between" for="input-nome">
+<span>Nome completo <span class="text-error">*</span></span>
+<span class="text-tertiary text-[11px] font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> Válido
+            </span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-10 px-3 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg outline-none transition-all placeholder:text-outline focus:bg-surface-container-low" id="input-nome" name="nome" placeholder="Digite seu nome completo" type="text" value="Carlos Eduardo Ribeiro Wada"/>
+<span class="material-symbols-outlined text-tertiary absolute right-3 pointer-events-none text-[18px]">verified</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline mt-1">Conforme documento oficial com foto.</span>
+</div>
+<!-- Campo 2: E-mail (INVÁLIDO / ERRO DE VALIDAÇÃO) -->
+<div class="flex flex-col col-span-1 md:col-span-2">
+<label class="font-label-md text-label-md text-error font-semibold mb-1 flex items-center justify-between" for="input-email">
+<span class="flex items-center gap-1">
+              E-mail institucional / pessoal <span class="text-error">*</span>
+</span>
+<span class="text-error text-[11px] font-bold uppercase tracking-wider flex items-center gap-0.5">
+              Formato Incorreto
+            </span>
+</label>
+<div class="relative flex items-center">
+<input autofocus="" class="w-full h-10 pl-3 pr-10 bg-error-container/40 text-on-error-container font-body-md text-body-md rounded-lg outline-none transition-all placeholder:text-outline" id="input-email" name="email" placeholder="ex: nome@dominio.com.br" type="text" value="carlos.wada@invalido"/>
+<div class="absolute right-3 flex items-center pointer-events-none text-error">
+<span class="material-symbols-outlined text-[20px] animate-bounce">error</span>
+</div>
+</div>
+<!-- Mensagem contextual de erro -->
+<div class="flex items-center gap-1 mt-1 text-error font-body-sm text-body-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">priority_high</span>
+<span>Informe um endereço de e-mail válido (ex: nome@dominio.com.br).</span>
+</div>
+</div>
+<!-- Campo 3: Telefone / WhatsApp (INVÁLIDO / INCOMPLETO) -->
+<div class="flex flex-col col-span-1 md:col-span-2">
+<label class="font-label-md text-label-md text-error font-semibold mb-1 flex items-center justify-between" for="input-telefone">
+<span>Telefone / WhatsApp corporativo <span class="text-error">*</span></span>
+<span class="text-error text-[11px] font-bold uppercase tracking-wider">Incompleto</span>
+</label>
+<div class="relative flex items-center">
+<div class="absolute left-3 pointer-events-none flex items-center text-outline">
+<span class="font-data-mono text-data-mono text-on-surface-variant font-medium">+55</span>
+</div>
+<input class="w-full h-10 pl-12 pr-10 bg-error-container/40 text-on-error-container font-data-mono text-data-mono rounded-lg outline-none transition-all" id="input-telefone" name="telefone" placeholder="(00) 00000-0000" type="text" value="(41) 9884"/>
+<div class="absolute right-3 flex items-center pointer-events-none text-error">
+<span class="material-symbols-outlined text-[20px]">sms_failed</span>
+</div>
+</div>
+<!-- Mensagem contextual de erro -->
+<div class="flex items-center gap-1 mt-1 text-error font-body-sm text-body-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">priority_high</span>
+<span>Número de telefone incompleto. Informe DDD + 9 dígitos.</span>
+</div>
+</div>
+<!-- Campo 4: Data de Nascimento (Válido) -->
+<div class="flex flex-col col-span-1 md:col-span-1">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1 flex items-center justify-between" for="input-nasc">
+<span>Data de nascimento <span class="text-error">*</span></span>
+<span class="text-tertiary text-[11px] font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-10 px-3 bg-surface-container-lowest text-on-surface font-data-mono text-data-mono rounded-lg outline-none transition-all focus:bg-surface-container-low" id="input-nasc" name="nasc" placeholder="DD/MM/AAAA" type="text" value="14/08/1986"/>
+<span class="material-symbols-outlined text-outline absolute right-3 pointer-events-none text-[18px]">calendar_today</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline mt-1">Idade: 38 anos completos.</span>
+</div>
+<!-- Campo 5: CPF (Válido / Read-only corporativo com cadeado) -->
+<div class="flex flex-col col-span-1 md:col-span-1">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1 flex items-center justify-between" for="input-cpf">
+<span>CPF <span class="text-outline text-[11px]">(Bloqueado)</span></span>
+<span class="material-symbols-outlined text-outline text-[14px]">lock</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-10 px-3 bg-surface-container-low text-outline font-data-mono text-data-mono rounded-lg outline-none cursor-not-allowed" disabled="" id="input-cpf" name="cpf" type="text" value="044.***.***-18"/>
+<span class="material-symbols-outlined text-outline absolute right-3 pointer-events-none text-[16px]">lock</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline mt-1">Alteração apenas com admin geral.</span>
+</div>
+</div>
+</div>
+<!-- Section 2: Informações da Academia & Graduação (Dados Válidos) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-margin flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">sports_kabaddi</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface">Informações da Academia & Graduação</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Vínculos técnicos e pedagógicos no dojo</span>
+</div>
+</div>
+<span class="bg-surface-container px-2.5 py-1 rounded text-outline font-data-mono text-label-sm">REG-CBJJ: 19842-PR</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-xs">
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1">Unidade Primária (Lotação)</label>
+<div class="h-10 px-3 bg-surface-container-low rounded-lg flex items-center justify-between text-on-surface font-body-md text-body-md">
+<span>Dojo Central Batel - Tatame A</span>
+<span class="material-symbols-outlined text-outline text-[16px]">store</span>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1">Data da Última Promoção</label>
+<div class="h-10 px-3 bg-surface-container-low rounded-lg flex items-center justify-between text-on-surface font-data-mono text-data-mono">
+<span>12/12/2021 (3º Grau Faixa Preta)</span>
+<span class="material-symbols-outlined text-outline text-[16px]">military_tech</span>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1">Mestre / Linhagem Oficial</label>
+<div class="h-10 px-3 bg-surface-container-low rounded-lg flex items-center justify-between text-on-surface font-body-md text-body-md">
+<span>Mestre Carlson Gracie Jr. • 7º Grau</span>
+<span class="material-symbols-outlined text-outline text-[16px]">verified</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Endereço Residencial (Dados Válidos) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-margin flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">home_pin</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface">Endereço Residencial</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Correspondência e registro federativo</span>
+</div>
+</div>
+<span class="text-tertiary font-label-sm text-label-sm flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+          Endereço validado via CEP
+        </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md pt-space-xs">
+<div class="flex flex-col col-span-1">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1" for="input-cep">CEP</label>
+<input class="h-10 px-3 bg-surface-container-lowest text-on-surface font-data-mono text-data-mono rounded-lg outline-none focus:bg-surface-container-low" id="input-cep" type="text" value="80420-000"/>
+</div>
+<div class="flex flex-col col-span-1 md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1" for="input-logradouro">Logradouro / Rua</label>
+<input class="h-10 px-3 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg outline-none focus:bg-surface-container-low" id="input-logradouro" type="text" value="Rua Bento Viana"/>
+</div>
+<div class="flex flex-col col-span-1">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1" for="input-numero">Número / Compl.</label>
+<input class="h-10 px-3 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg outline-none focus:bg-surface-container-low" id="input-numero" type="text" value="1140, Apto 802"/>
+</div>
+<div class="flex flex-col col-span-1 md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1" for="input-bairro">Bairro</label>
+<input class="h-10 px-3 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg outline-none focus:bg-surface-container-low" id="input-bairro" type="text" value="Batel"/>
+</div>
+<div class="flex flex-col col-span-1">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1" for="input-cidade">Cidade</label>
+<input class="h-10 px-3 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg outline-none focus:bg-surface-container-low" id="input-cidade" type="text" value="Curitiba"/>
+</div>
+<div class="flex flex-col col-span-1">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1" for="input-uf">Estado</label>
+<input class="h-10 px-3 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg outline-none focus:bg-surface-container-low" id="input-uf" type="text" value="PR"/>
+</div>
+</div>
+</div>
+<!-- Section 4: Contato de Emergência & Saúde Tatame (Dados Válidos) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-margin flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-error-container/30 text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">medical_services</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface">Contato de Emergência & Protocolo Médico</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Acionamento imediato em caso de lesão no tatame ou evento clínico</span>
+</div>
+</div>
+<span class="bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-label-sm text-label-sm">Tipo Sanguíneo: O+</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-xs">
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1">Nome do Contato</label>
+<input class="h-10 px-3 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg outline-none focus:bg-surface-container-low" type="text" value="Mariana Silveira Wada"/>
+</div>
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1">Parentesco</label>
+<input class="h-10 px-3 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg outline-none focus:bg-surface-container-low" type="text" value="Cônjuge / Esposa"/>
+</div>
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1">Telefone de Emergência 24h</label>
+<div class="relative flex items-center">
+<input class="w-full h-10 px-3 bg-surface-container-lowest text-on-surface font-data-mono text-data-mono rounded-lg outline-none focus:bg-surface-container-low" type="text" value="(41) 99122-4411"/>
+<span class="material-symbols-outlined text-tertiary absolute right-3 pointer-events-none text-[18px]">phone_in_talk</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Bar at Bottom (Sticky Desktop Footer Control) -->
+<div class="sticky bottom-9 bg-surface-container-lowest/95 backdrop-blur-md rounded-xl p-space-md shadow-lg flex flex-col sm:flex-row items-center justify-between gap-space-md mt-space-sm z-30">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-error-container text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-error font-bold leading-tight">Revise os campos sinalizados em vermelho para prosseguir.</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">O botão de sincronização permanecerá bloqueado até a resolução.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full sm:w-auto justify-end">
+<!-- Botão Cancelar -->
+<button class="h-10 px-space-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-headline-sm text-headline-sm rounded-lg transition-colors flex items-center gap-space-xs" onclick="window.location.reload();" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+          Cancelar alterações
+        </button>
+<!-- Botão Primário em Estado de Correção (Bloqueado/Pronto para retentativa) -->
+<button class="h-10 px-space-lg bg-error hover:bg-error/90 text-on-error font-headline-sm text-headline-sm rounded-lg shadow-sm transition-all flex items-center gap-space-xs cursor-pointer" id="btn-submit" onclick="validateFields()" type="button">
+<span class="material-symbols-outlined text-[18px]">published_with_changes</span>
+<span>Corrigir e Salvar</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+<script>
+  function validateFields() {
+    const emailInput = document.getElementById('input-email');
+    const telInput = document.getElementById('input-telefone');
+    
+    // Simula correção se o usuário digitou dados
+    let hasError = false;
+    
+    if (!emailInput.value.includes('@') || !emailInput.value.includes('.')) {
+      emailInput.focus();
+      emailInput.classList.add('animate-shake');
+      hasError = true;
+    } else if (telInput.value.length < 14) {
+      telInput.focus();
+      telInput.classList.add('animate-shake');
+      hasError = true;
+    }
+    
+    if (hasError) {
+      // Pequeno feedback tátil na interface
+      const alertEl = document.querySelector('[role="alert"]');
+      if (alertEl) {
+        alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+</script></main><footer class="fixed bottom-0 left-[250px] right-0 h-7 bg-surface-container-high px-margin flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm z-40 select-none shadow-[0_-1px_3px_rgba(20,34,56,0.04)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary-container"></span><span class="text-on-surface font-medium">Conectado à Base de Dados Local</span></div><span class="text-outline-variant">•</span><span>Servidor Online (127.0.0.1:8080)</span></div><div class="flex items-center gap-space-md"><span class="font-data-mono text-data-mono text-on-surface-variant">Memória JVM: 428MB / 1024MB</span><span class="text-outline-variant">•</span><span class="font-semibold text-on-surface">Versão 2.4.1-STABLE</span></div></footer></div></body></html>

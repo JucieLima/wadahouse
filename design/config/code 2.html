@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-primary-container": "#f3fffd",
+          "inverse-primary": "#7dd6ce",
+          "surface-bright": "#f7f9fd",
+          "surface-container-high": "#e6e8ec",
+          "surface-container-highest": "#e0e3e6",
+          "on-tertiary-fixed-variant": "#005236",
+          "secondary": "#515f78",
+          "on-primary-fixed-variant": "#00504c",
+          "on-secondary": "#ffffff",
+          "primary": "#006762",
+          "primary-fixed": "#99f2ea",
+          "on-tertiary": "#ffffff",
+          "primary-fixed-dim": "#7dd6ce",
+          "surface-dim": "#d8dade",
+          "on-secondary-fixed-variant": "#3a475f",
+          "on-surface-variant": "#3e4948",
+          "outline": "#6e7978",
+          "on-tertiary-container": "#f5fff6",
+          "primary-container": "#1e827c",
+          "inverse-surface": "#2d3134",
+          "on-primary-fixed": "#00201e",
+          "on-error-container": "#93000a",
+          "surface-container": "#eceef2",
+          "tertiary": "#006947",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f2f4f8",
+          "on-error": "#ffffff",
+          "surface-tint": "#006a65",
+          "on-secondary-fixed": "#0d1c31",
+          "tertiary-container": "#00855b",
+          "secondary-fixed": "#d6e3ff",
+          "tertiary-fixed-dim": "#4edea3",
+          "on-surface": "#191c1f",
+          "background": "#f7f9fd",
+          "error": "#ba1a1a",
+          "on-tertiary-fixed": "#002113",
+          "on-primary": "#ffffff",
+          "on-secondary-container": "#55637c",
+          "secondary-fixed-dim": "#b9c7e4",
+          "outline-variant": "#bdc9c7",
+          "on-background": "#191c1f",
+          "secondary-container": "#d2e0fe",
+          "surface-variant": "#e0e3e6",
+          "surface": "#f7f9fd",
+          "inverse-on-surface": "#eff1f5",
+          "tertiary-fixed": "#6ffbbe",
+          "error-container": "#ffdad6"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "margin": "1.5rem",
+          "space-md": "0.75rem",
+          "space-xl": "1.5rem",
+          "space-sm": "0.5rem",
+          "margin-panel": "1.25rem",
+          "space-lg": "1rem",
+          "space-xs": "0.25rem",
+          "gutter": "1rem",
+          "gutter-dense": "0.5rem"
+        },
+        "fontFamily": {
+          "display-sm": [
+            "Inter"
+          ],
+          "display-lg": [
+            "Inter"
+          ],
+          "label-lg": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "data-mono": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "headline-sm": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "display-sm": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "fontWeight": "700"
+            }
+          ],
+          "label-lg": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "data-mono": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-md": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-lg": [
+            "15px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-md": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-inverse-surface z-50 flex flex-col justify-between select-none shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-14 px-space-xl flex items-center gap-space-md bg-inverse-surface"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary font-headline-md text-headline-md"><span class="material-symbols-outlined text-[20px]">sports_martial_arts</span></div><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-surface-bright tracking-tight leading-none truncate">WadaHouse</span><span class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-wider leading-none mt-space-xs">BJJ ACADEMY OS</span></div></div><div class="px-space-md py-space-sm"><div class="px-space-md pt-space-md pb-space-xs font-label-sm text-label-sm text-outline-variant uppercase tracking-wider">MENU OPERACIONAL</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm rounded-lg"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="painel-geral" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span>Painel Geral</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="alunos-matriculas" href="#"><span class="material-symbols-outlined text-[18px]">group</span><span>Alunos &amp; Matrículas</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="graduacoes-faixas" href="#"><span class="material-symbols-outlined text-[18px]">military_tech</span><span>Graduações &amp; Faixas</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="turmas-horarios" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span>Turmas &amp; Horários</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="financeiro" href="#"><span class="material-symbols-outlined text-[18px]">payments</span><span>Financeiro</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="relatorios" href="#"><span class="material-symbols-outlined text-[18px]">bar_chart</span><span>Relatórios</span></a></nav></div><div class="px-space-md py-space-xs"><div class="px-space-md pt-space-md pb-space-xs font-label-sm text-label-sm text-outline-variant uppercase tracking-wider">SISTEMA</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm rounded-lg"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="minha-conta" href="#"><span class="material-symbols-outlined text-[18px]">badge</span><span>Minha Conta</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="configuracoes" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-[18px]">settings</span><span>Configurações</span></div><span class="font-label-sm text-label-sm text-primary-fixed">Dados</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-surface-container-high hover:bg-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="login" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span>Sair</span></a></nav></div></div><div class="p-space-md bg-inverse-surface"><div class="rounded-lg bg-surface-variant p-space-sm flex flex-col gap-space-xs"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim inline-block animate-pulse"></span><span class="font-label-sm text-label-sm text-surface-container-lowest font-medium truncate">Base SQLite Conectada</span></div><div class="flex flex-col font-body-sm text-body-sm text-outline-variant"><span class="truncate">Servidor Local Ativo</span><span class="truncate">JVM: 428MB / 1024MB</span><span class="font-label-sm text-label-sm text-outline mt-space-xs">v2.4.1-STABLE</span></div></div></div></aside><div class="pl-64 flex flex-col min-h-screen"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-margin"><div class="flex items-center gap-space-md min-w-0"><div class="flex items-center gap-space-sm text-on-surface-variant font-label-md text-label-md"><span class="text-secondary hover:text-on-surface cursor-pointer">Sistema</span><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="text-secondary hover:text-on-surface cursor-pointer">Configurações</span><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="font-headline-sm text-headline-sm text-primary font-semibold truncate">Dados da Academia</span></div><span class="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Dojo Principal Ativo</span></div><div class="flex items-center gap-space-xl"><div class="hidden lg:flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px] text-outline">event</span><span>Semestre Letivo 2024.2 • Quarta-Feira</span></div><div class="flex items-center gap-space-md"><div class="flex flex-col text-right"><span class="font-label-lg text-label-lg text-on-surface leading-tight">Prof. Carlos Eduardo</span><span class="font-label-sm text-label-sm text-primary font-semibold leading-tight">ADMIN</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 pb-margin px-margin bg-background flex-1"><div class="flex flex-col w-full">
+<!-- Top Command & Status Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
+<div>
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Parâmetros Operacionais</span>
+<span class="text-outline-variant font-label-sm text-label-sm">•</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Registro Institucional</span>
+</div>
+<h1 class="font-display-sm text-display-sm text-on-surface">Configurações da Academia</h1>
+</div>
+<!-- Right-aligned Validation Summary Badge -->
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-error-container text-on-error-container border border-error/20 shadow-sm animate-pulse">
+<span class="material-symbols-outlined text-[16px] text-error">error</span>
+<span class="font-label-md text-label-md font-semibold">Pendência de Validação (2 erros encontrados)</span>
+</div>
+</div>
+</div>
+<!-- Validation Alert Banner -->
+<div class="w-full mb-space-xl p-space-md rounded-xl bg-error-container text-on-error-container shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-md transition-all" id="error-summary-banner">
+<div class="flex items-start sm:items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-on-error text-error flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">report_problem</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-error-container">
+          Não foi possível salvar as configurações da academia
+        </h2>
+<p class="font-body-md text-body-md text-on-error-container/90 mt-0.5">
+          Existem 2 campos que requerem sua atenção antes de atualizar o cadastro institucional no banco SQLite local.
+        </p>
+</div>
+</div>
+<button class="shrink-0 inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-error text-on-error font-label-lg text-label-lg hover:opacity-95 transition-opacity shadow-sm cursor-pointer" onclick="document.getElementById('input-nome-academia').focus(); document.getElementById('input-nome-academia').scrollIntoView({behavior: 'smooth', block: 'center'});" type="button">
+<span>Ir para o 1º erro</span>
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+</button>
+</div>
+<!-- Main Content Form Panels (Grid Layout) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-xl pb-24">
+<!-- Left Column: Core Settings (8 Cols) -->
+<div class="xl:col-span-8 flex flex-col gap-space-xl">
+<!-- Card: Identificação da Academia (Contains Error 1) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden" id="section-identificacao">
+<div class="px-space-xl py-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">domain</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Identificação da Academia</h3>
+</div>
+<span class="font-label-sm text-label-sm text-error bg-error-container/70 px-space-sm py-0.5 rounded font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">priority_high</span> 1 Erro no Bloco
+          </span>
+</div>
+<div class="p-space-xl flex flex-col gap-space-lg">
+<!-- Field 1: Nome da Academia (ERROR STATE: Blank) -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-error font-medium flex items-center gap-1" for="input-nome-academia">
+                Nome da academia <span class="text-error font-bold">*</span>
+</label>
+<span class="font-label-sm text-label-sm text-error font-medium">Campo obrigatório</span>
+</div>
+<div class="relative flex items-center">
+<input aria-describedby="nome-academia-error" aria-invalid="true" class="w-full h-10 px-space-md pr-10 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm outline-none ring-2 ring-error/30 transition-all placeholder:text-outline-variant" id="input-nome-academia" placeholder="Ex: WadaHouse Brazilian Jiu-Jitsu Matriz" style="box-shadow: 0 0 0 1px #ba1a1a;" type="text" value=""/>
+<div class="absolute right-3 pointer-events-none flex items-center text-error">
+<span class="material-symbols-outlined text-[20px]">error</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-error flex items-center gap-1 mt-0.5" id="nome-academia-error">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+<span>O nome da academia é obrigatório e não pode ficar em branco.</span>
+</p>
+</div>
+<!-- Dual Grid: Razão Social e Nome Fantasia -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium" for="input-razao-social">
+                Razão Social
+              </label>
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm outline-none focus:ring-2 focus:ring-primary/20 transition-all" id="input-razao-social" style="box-shadow: 0 0 0 1px #bdc9c7;" type="text" value="Wada &amp; Silva Centro de Artes Marciais LTDA"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium" for="input-sigla">
+                Sigla Institucional / Código Dojo
+              </label>
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-container-low text-secondary font-data-mono text-data-mono shadow-sm cursor-not-allowed select-none" id="input-sigla" readonly="" style="box-shadow: 0 0 0 1px #e0e3e6;" type="text" value="WH-HQ-01"/>
+</div>
+</div>
+<!-- Documentos Fiscais / CNPJ e Inscrição Municipal -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium flex items-center justify-between" for="input-cnpj">
+<span>CNPJ</span>
+<span class="font-label-sm text-label-sm text-secondary">Receita Federal</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-10 px-space-md pr-10 rounded-lg bg-surface-container-lowest text-on-surface font-data-mono text-data-mono shadow-sm outline-none focus:ring-2 focus:ring-primary/20" id="input-cnpj" style="box-shadow: 0 0 0 1px #bdc9c7;" type="text" value="34.892.104/0001-92"/>
+<span class="material-symbols-outlined text-[18px] text-tertiary absolute right-3 pointer-events-none">check_circle</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium" for="input-im">
+                Inscrição Municipal (ISSQN)
+              </label>
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-data-mono text-data-mono shadow-sm outline-none focus:ring-2 focus:ring-primary/20" id="input-im" style="box-shadow: 0 0 0 1px #bdc9c7;" type="text" value="849.201-9"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Card: Canais de Contato & Comunicação (Contains Error 2) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden" id="section-contato">
+<div class="px-space-xl py-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">contact_phone</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Canais de Contato &amp; Matrículas</h3>
+</div>
+<span class="font-label-sm text-label-sm text-error bg-error-container/70 px-space-sm py-0.5 rounded font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">priority_high</span> 1 Erro no Bloco
+          </span>
+</div>
+<div class="p-space-xl flex flex-col gap-space-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Field 2: E-mail Institucional (ERROR STATE: Invalid Format) -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-error font-medium flex items-center gap-1" for="input-email">
+                  E-mail institucional <span class="text-error font-bold">*</span>
+</label>
+<span class="font-label-sm text-label-sm text-error font-medium">Sintaxe inválida</span>
+</div>
+<div class="relative flex items-center">
+<input aria-describedby="email-error-text" aria-invalid="true" class="w-full h-10 px-space-md pr-10 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm outline-none ring-2 ring-error/30 transition-all" id="input-email" placeholder="contato@wadahousebjj.com.br" style="box-shadow: 0 0 0 1px #ba1a1a;" type="email" value="contato.wadahouse@invalido"/>
+<div class="absolute right-3 pointer-events-none flex items-center text-error">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-error flex items-center gap-1 mt-0.5" id="email-error-text">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+<span>Formato de e-mail inválido. Utilize o padrão exemplo@dominio.com.br.</span>
+</p>
+</div>
+<!-- Field 3: Telefone / WhatsApp -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium" for="input-telefone">
+                Telefone Principal / WhatsApp do Dojo
+              </label>
+<div class="relative flex items-center">
+<input class="w-full h-10 px-space-md pr-10 rounded-lg bg-surface-container-lowest text-on-surface font-data-mono text-data-mono shadow-sm outline-none focus:ring-2 focus:ring-primary/20" id="input-telefone" style="box-shadow: 0 0 0 1px #bdc9c7;" type="tel" value="(11) 98765-4321"/>
+<span class="material-symbols-outlined text-[18px] text-tertiary absolute right-3 pointer-events-none">phone_iphone</span>
+</div>
+</div>
+</div>
+<!-- Website and Public Domain -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium" for="input-site">
+                Portal Público / Linktree
+              </label>
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm outline-none focus:ring-2 focus:ring-primary/20" id="input-site" style="box-shadow: 0 0 0 1px #bdc9c7;" type="url" value="https://wadahouse.com.br"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium" for="input-instagram">
+                Instagram Oficial
+              </label>
+<div class="relative flex items-center">
+<span class="absolute left-3 text-outline font-label-md text-label-md pointer-events-none">@</span>
+<input class="w-full h-10 pl-8 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm outline-none focus:ring-2 focus:ring-primary/20" id="input-instagram" style="box-shadow: 0 0 0 1px #bdc9c7;" type="text" value="wadahousebjj"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Card: Localização & Endereço do Tatame Principal -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden" id="section-endereco">
+<div class="px-space-xl py-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">location_on</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Endereço do Tatame Principal</h3>
+</div>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span> Válido
+          </span>
+</div>
+<div class="p-space-xl flex flex-col gap-space-lg">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium" for="input-cep">CEP</label>
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-data-mono text-data-mono shadow-sm outline-none focus:ring-2 focus:ring-primary/20" id="input-cep" style="box-shadow: 0 0 0 1px #bdc9c7;" type="text" value="04561-000"/>
+</div>
+<div class="md:col-span-2 flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium" for="input-logradouro">Logradouro</label>
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm outline-none focus:ring-2 focus:ring-primary/20" id="input-logradouro" style="box-shadow: 0 0 0 1px #bdc9c7;" type="text" value="Avenida Engenheiro Luís Carlos Berrini"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-lg">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium" for="input-numero">Número</label>
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-data-mono text-data-mono shadow-sm outline-none focus:ring-2 focus:ring-primary/20" id="input-numero" style="box-shadow: 0 0 0 1px #bdc9c7;" type="text" value="1420"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium" for="input-complemento">Complemento</label>
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm outline-none focus:ring-2 focus:ring-primary/20" id="input-complemento" style="box-shadow: 0 0 0 1px #bdc9c7;" type="text" value="Bloco B - Galpão 3"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium" for="input-bairro">Bairro</label>
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm outline-none focus:ring-2 focus:ring-primary/20" id="input-bairro" style="box-shadow: 0 0 0 1px #bdc9c7;" type="text" value="Brooklin"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium" for="input-cidade-uf">Cidade / UF</label>
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm outline-none focus:ring-2 focus:ring-primary/20" id="input-cidade-uf" style="box-shadow: 0 0 0 1px #bdc9c7;" type="text" value="São Paulo / SP"/>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Lineage, Visual Identity & Inspection (4 Cols) -->
+<div class="xl:col-span-4 flex flex-col gap-space-xl">
+<!-- Visual Identity Card -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-xl py-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">image</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Identidade Visual</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Logo &amp; Patches</span>
+</div>
+<div class="p-space-xl flex flex-col items-center gap-space-md">
+<div class="w-28 h-28 rounded-2xl bg-surface-container flex items-center justify-center p-2 relative group overflow-hidden shadow-inner">
+<img class="w-full h-full object-contain rounded-xl" data-alt="Vector heraldic martial arts crest badge showing Brazilian Jiu Jitsu academy emblem with deep teal and charcoal tones, geometric kimonos lines and minimal typography on clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlVqY3EtNmwzXXTRJpeHwLeNrwc_A10pFy9uEVXs974jQNcNg5Jm2C3CZuBGpd7krSTlSQyc1UWxe25s-B6cftyo675zgk_LOMl2UJ-Z0YlgOKJZY9gnBXi-cGIRbQpkid7Y4cwU4DWNgxuq7lfb46btZLav_uUYvF-wHoVFbZEis46Z6roiomf6HhLfMUcbMrRjRYzLbN7opbkQHiyCTgePPBlr4Jg1wlwUKPTr4"/>
+<div class="absolute inset-0 bg-inverse-surface/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-on-primary text-[24px]">photo_camera</span>
+</div>
+</div>
+<div class="text-center">
+<span class="font-label-md text-label-md font-semibold text-on-surface block">Escudo Oficial WadaHouse</span>
+<span class="font-body-sm text-body-sm text-secondary">PNG transparente, 1024x1024px</span>
+</div>
+<button class="w-full h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center gap-space-xs cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">upload</span>
+            Substituir Arquivo de Imagem
+          </button>
+</div>
+</section>
+<!-- Belt & Lineage Federation Affiliation -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-xl py-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">military_tech</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Linhagem &amp; Filiação</h3>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> IBJJF/CBJJ
+          </span>
+</div>
+<div class="p-space-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded bg-inverse-surface text-on-primary flex items-center justify-center font-headline-sm text-headline-sm">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Mestre Responsável</span>
+<span class="font-body-sm text-body-sm text-secondary">Faixa Coral 7º Grau</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Carlos Wada</span>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-medium">Registro Federativo (CBJJ)</label>
+<input class="w-full h-10 px-space-md rounded-lg bg-surface-container-low text-secondary font-data-mono text-data-mono cursor-not-allowed select-none" readonly="" style="box-shadow: 0 0 0 1px #e0e3e6;" type="text" value="CBJJ-BR-8921-A"/>
+</div>
+<div class="p-space-sm rounded-lg bg-secondary-container/40 flex items-start gap-space-sm text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">info</span>
+<span class="font-body-sm text-body-sm leading-relaxed">
+              Alterações de chancela de graduação e número de registro federativo devem ser solicitadas via chamado de suporte com a matriz.
+            </span>
+</div>
+</div>
+</section>
+<!-- SQLite Persistence & Diagnostics Pane -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Diagnóstico do Registro</span>
+<span class="font-label-sm text-label-sm text-error font-medium">Transação Bloqueada</span>
+</div>
+<div class="flex items-center gap-space-md p-space-sm rounded-lg bg-surface-container-low">
+<div class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">rule</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Schema SQLite: `tb_academy_meta`</span>
+<span class="font-data-mono text-[11px] text-secondary truncate">Integrity check: 2 violation constraints</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Os dados permanecem inalterados na base física local até que todos os campos com asterisco sejam corrigidos conforme a validação estrutural.
+        </p>
+</section>
+</div>
+</div>
+<!-- Persistent Desktop Bottom Action Bar (Docked at base) -->
+<footer class="fixed bottom-0 left-64 right-0 h-16 bg-surface-container-lowest shadow-[0_-4px_16px_rgba(0,0,0,0.06)] z-30 flex items-center justify-between px-margin">
+<!-- Left Summary Warning -->
+<div class="flex items-center gap-space-sm text-error">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="font-label-lg text-label-lg font-semibold text-on-surface hidden sm:inline">
+        Corrija os campos sinalizados em vermelho para salvar as configurações.
+      </span>
+<span class="font-label-sm text-label-sm font-semibold text-error sm:hidden">
+        2 erros pendentes
+      </span>
+</div>
+<!-- Right Controls -->
+<div class="flex items-center gap-space-md">
+<!-- Cancel / Revert Button -->
+<button class="h-10 px-space-lg rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-lg text-label-lg transition-colors flex items-center gap-space-xs cursor-pointer shadow-sm" onclick="revertDefaults()" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">history</span>
+<span class="hidden md:inline">Restaurar valores anteriores</span>
+<span class="md:hidden">Restaurar</span>
+</button>
+<!-- Submit / Save Button (Blocked State) -->
+<button class="h-10 px-space-xl rounded-lg bg-error hover:bg-error/90 text-on-error font-headline-sm text-headline-sm transition-all flex items-center gap-space-xs shadow cursor-pointer" id="btn-submit" onclick="handleFailedSave()" title="Não é possível salvar até que os erros sejam resolvidos" type="button">
+<span class="material-symbols-outlined text-[18px]">report</span>
+<span>Corrigir e Salvar</span>
+</button>
+</div>
+</footer>
+</div>
+<script>
+  function handleFailedSave() {
+    const errorBanner = document.getElementById('error-summary-banner');
+    if (errorBanner) {
+      errorBanner.classList.add('scale-[1.01]');
+      setTimeout(() => errorBanner.classList.remove('scale-[1.01]'), 200);
+    }
+    const firstInvalid = document.getElementById('input-nome-academia');
+    if (firstInvalid) {
+      firstInvalid.focus();
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function revertDefaults() {
+    const nome = document.getElementById('input-nome-academia');
+    const email = document.getElementById('input-email');
+    if (nome) nome.value = "WadaHouse BJJ & Martial Arts Matriz";
+    if (email) email.value = "contato@wadahousebjj.com.br";
+  }
+</script></main></div></body></html>

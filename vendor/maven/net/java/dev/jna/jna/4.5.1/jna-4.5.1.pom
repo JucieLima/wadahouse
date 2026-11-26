@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>net.java.dev.jna</groupId><artifactId>jna</artifactId><version>4.5.1</version>
+    <description>Unmodified JNA binary supplied with Control iD SDK 1.7.0.</description>
+</project>

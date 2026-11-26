@@ -1,0 +1,497 @@
+package br.com.wadahouse.service;
+
+import br.com.wadahouse.model.*;
+import br.com.wadahouse.repository.*;
+import br.com.wadahouse.service.biometric.*;
+import java.security.SecureRandom;
+import java.time.Instant;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Supplier;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
+
+/** Application coordination. Blocking methods must be invoked by a background Task, never the FX thread.
+ * Database transactions are short and never encompass USB capture.
+ */
+@Service
+public class StudentBiometricService {
+    public record DeviceTemplate(String serial, long templateId, StudentBiometric association, Student student) { }
+    public record Inventory(BiometricReader.Information device, Set<Long> deviceIds, Set<Long> unassociatedIds,
+                            List<DeviceTemplate> templates, List<StudentBiometricRepository.DeletionPending> pendingDeletions) { }
+    public enum Presence { PRESENT, MISSING, NOT_CHECKED }
+    public record Listed(StudentBiometric association, Presence presence) { }
+    public enum IdentificationStatus { IDENTIFIED, INACTIVE_STUDENT, UNASSOCIATED, NOT_RECOGNIZED }
+    public record Identification(IdentificationStatus status, Student student, String deviceSerial, Long templateId) { }
+    private record Operator(long id, long session) { }
+
+    public static final class DeletionFailure extends IllegalStateException {
+        public DeletionFailure(String operationId, long templateId, Throwable cause) {
+            super("Não foi possível confirmar toda a exclusão do ID " + templateId
+                    + ". Confira o leitor e os vínculos antes de continuar. Referência: " + operationId + ".", cause);
+        }
+    }
+
+    /** Preserves the recovery reference even when the database itself is unavailable. No samples in this exception. */
+    public static final class EnrollmentFailure extends IllegalStateException {
+        private final String operationId;
+        private final long templateId;
+        private final String deviceSerial;
+        private final String detailCode;
+        public EnrollmentFailure(String operationId, String serial, long templateId, String code) {
+            super("Cadastro não associado (" + code + "). O leitor pode conter a digital. Não repita o cadastro: atualize o leitor e "
+                    + "use Vincular ID existente após conferir. Referência: " + operationId + "; leitor: " + serial + "; ID: " + templateId + ".");
+            this.operationId = operationId; this.deviceSerial = serial; this.templateId = templateId;
+            this.detailCode = code;
+        }
+        public String operationId() { return operationId; }
+        public long templateId() { return templateId; }
+        public String deviceSerial() { return deviceSerial; }
+        public String detailCode() { return detailCode; }
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired private OperationFeedback feedback;
+    private void sound(br.com.wadahouse.model.SoundEvent event){if(feedback!=null)feedback.emit(event);}
+    private final StudentRepository students;
+    private final StudentBiometricRepository associations;
+    private final AuthorizationService authorization;
+    private final SessionService session;
+    private final ObjectProvider<BiometricReader> readers;
+    private final TransactionTemplate transactions;
+    private final SecureRandom random = new SecureRandom();
+    private final AtomicBoolean busy = new AtomicBoolean();
+    private volatile String connectedSerial;
+    private volatile Operator captureOwner;
+    private volatile boolean cancelRequested;
+
+    public StudentBiometricService(StudentRepository students, StudentBiometricRepository associations,
+            AuthorizationService authorization, SessionService session, ObjectProvider<BiometricReader> readers,
+            PlatformTransactionManager manager) {
+        this.students = students; this.associations = associations; this.authorization = authorization;
+        this.session = session; this.readers = readers; this.transactions = new TransactionTemplate(manager);
+    }
+
+    public boolean enabled() { return readers.getIfAvailable() != null; }
+
+    /** The single native gate. The central manager waits for it before handing work to this service. */
+    public boolean gateFree() { return !busy.get(); }
+
+    /** Connection is automatic: an operation initializes the adapter only when there is no live session. */
+    public void ensureConnected() {
+        exclusive(() -> {
+            if (connectedSerial == null) {
+                await(reader().initialize());
+                connectedSerial = serial(await(reader().information()));
+            }
+            return null;
+        });
+    }
+
+    /** Current equipment parameters, without templates, samples or academic data. */
+    public Map<String,String> deviceDiagnostics() {
+        return exclusive(() -> { device(); return Map.copyOf(reader().diagnostics()); });
+    }
+
+    /** Reserves the same gate used by enrollment, inventory, manual identification and deletion.
+     * The coordinator retains this lease until capture AND native cancellation have completed. */
+    MonitorLease reserveMonitor() {
+        Operator actor = operator();
+        if (!busy.compareAndSet(false, true)) throw new IllegalStateException("O leitor está ocupado por outra operação.");
+        try { revalidate(actor); return new MonitorLease(actor); }
+        catch (RuntimeException failure) { busy.set(false); throw failure; }
+    }
+
+    /** Package-scoped capability exclusively for the application-owned automatic monitor. */
+    MonitorLease reserveAutomaticMonitor(){
+        if(!enabled())throw new IllegalStateException("Biometria real desabilitada na configuração.");
+        if(!busy.compareAndSet(false,true))throw new IllegalStateException("O leitor está ocupado por outra operação.");
+        return new MonitorLease(null);
+    }
+    BiometricReader.Information connectAutomatic(){
+        return exclusiveReader(()->{if(connectedSerial==null)await(reader().disconnect());await(reader().initialize());var info=await(reader().information());connectedSerial=serial(info);return info;});
+    }
+    final class MonitorLease {
+        private final Operator actor;
+        private boolean released;
+        private MonitorLease(Operator actor) { this.actor = actor; }
+        void validate() {
+            if (released) throw new SecurityException("Monitor encerrado.");
+            if(actor==null){if(!enabled())throw new SecurityException("Biometria desabilitada.");return;}
+            try { revalidate(actor); authorization.require(Permission.RECORD_ATTENDANCE); }
+            catch (IllegalStateException failure) { throw new SecurityException("Sessão encerrada ou substituída.",failure); }
+        }
+        BiometricReader.Information information() { validate(); return device(); }
+        CompletableFuture<BiometricReader.TimedIdentification> identify(java.util.function.Supplier<java.time.Instant> clock) { validate(); return reader().identifyTimed(clock); }
+        CompletableFuture<Void> cancel() { return reader().cancelCapture(); }
+        BiometricIdentification evidence(long id, java.time.Instant identifiedAt,Runnable contextValidation) {
+            validate();
+            return new BiometricIdentification(connectedSerial, id, identifiedAt,() -> { validate(); contextValidation.run(); });
+        }
+        void release() { released = true; busy.set(false); }
+        void disconnected() { connectedSerial = null; }
+    }
+
+    public void disconnect() {
+        exclusive(() -> { await(reader().disconnect()); connectedSerial = null; return null; });
+    }
+
+    public Inventory connect() {
+        return exclusive(() -> {
+            Operator actor = operator();
+            await(reader().initialize());
+            var info = await(reader().information());
+            connectedSerial = serial(info);
+            var inventory = inventory(info);
+            revalidate(actor);
+            return inventory;
+        });
+    }
+
+    public Inventory inspect() {
+        return exclusive(() -> {
+            Operator actor = operator();
+            var inventory = inventory(device());
+            revalidate(actor);
+            return inventory;
+        });
+    }
+
+    private Inventory inventory(BiometricReader.Information info) {
+        Set<Long> ids = Set.copyOf(await(reader().templateIds()));
+        Set<Long> orphans = new TreeSet<>(ids);
+        orphans.removeAll(associations.associatedIds(info.serialNumber()));
+        var linked = new HashMap<Long, StudentBiometric>();
+        associations.forDevice(info.serialNumber()).forEach(a -> linked.put(a.templateId(), a));
+        var templates = ids.stream().sorted().map(id -> {
+            var a = linked.get(id);
+            return new DeviceTemplate(info.serialNumber(), id, a, a == null ? null : student(a.studentId(), false));
+        }).toList();
+        return new Inventory(info, ids, Set.copyOf(orphans), templates, associations.pendingDeletions(info.serialNumber()));
+    }
+
+    public List<Listed> list(long studentId) {
+        Operator actor = operator();
+        student(studentId, false);
+        var rows = associations.forStudent(studentId).stream().map(a -> new Listed(a, Presence.NOT_CHECKED)).toList();
+        revalidate(actor);
+        return rows;
+    }
+
+    public List<Listed> listChecked(long studentId) {
+        return exclusive(() -> {
+            Operator actor = operator();
+            student(studentId, false);
+            var info = device();
+            var ids = await(reader().templateIds());
+            var rows = associations.forStudent(studentId).stream().map(a -> new Listed(a,
+                    !a.deviceSerial().equals(info.serialNumber()) ? Presence.NOT_CHECKED
+                            : ids.contains(a.templateId()) ? Presence.PRESENT : Presence.MISSING)).toList();
+            revalidate(actor);
+            return rows;
+        });
+    }
+
+    public List<StudentBiometricRepository.Pending> pending() {
+        Operator actor = operator();
+        var pending = associations.pending();
+        revalidate(actor);
+        return pending;
+    }
+
+    public StudentBiometric enroll(long studentId, String fingerLabel) {
+        return exclusive(() -> {
+            Operator actor = operator();
+            captureOwner = actor;
+            student(studentId, true);
+            String label = label(fingerLabel);
+            var info = device();
+            String serial = info.serialNumber();
+            var used = new HashSet<>(await(reader().templateIds()));
+            used.addAll(associations.usedIds(serial));
+            long id = allocate(used);
+            String operation = UUID.randomUUID().toString();
+            transactions.executeWithoutResult(tx -> {
+                revalidate(actor); student(studentId, true);
+                associations.operation(operation, studentId, actor.id(), serial, id, "ENROLL", "RESERVED");
+            });
+            boolean captureAttempted = false;
+            try {
+                revalidate(actor);
+                beginCapture(actor);
+                associations.state(operation, "CAPTURE_REQUESTED", "");
+                checkCanceled();
+                captureAttempted = true;
+                await(reader().enroll(id));
+                var association = new StudentBiometric(UUID.randomUUID().toString(), studentId, serial, id, label, Instant.now());
+                transactions.executeWithoutResult(tx -> {
+                    revalidate(actor); student(studentId, true);
+                    associations.insert(association);
+                    associations.state(operation, "LINKED", "SUCCESS");
+                });
+                sound(br.com.wadahouse.model.SoundEvent.ENROLLMENT_SUCCESS);
+                return association;
+            } catch (RuntimeException failure) {
+                // The Control iD SDK exposes no intermediate capture callback, so per-sample feedback
+                // cannot be safely emitted. Only the final native outcome is available: a rejected
+                // sample (recoverable) uses the capture sound; a definitive failure uses enrollment-error.
+                if(!cancelRequested && !(failure instanceof BiometricException bio && bio.reason()==BiometricException.Reason.CANCELED))
+                    sound(recoverableCapture(failure) ? br.com.wadahouse.model.SoundEvent.ENROLLMENT_CAPTURE_ERROR
+                            : br.com.wadahouse.model.SoundEvent.ENROLLMENT_ERROR);
+                if (failure instanceof BiometricException bio && bio.reason() == BiometricException.Reason.COMMUNICATION)
+                    connectedSerial = null;
+                markForReview(operation, captureAttempted ? "REVIEW_REQUIRED" : "ABORTED", code(failure));
+                if (captureAttempted) throw new EnrollmentFailure(operation, serial, id, code(failure));
+                throw failure;
+            } finally { captureOwner = null; }
+        });
+    }
+
+    /** This explicit recovery path never captures, overwrites or deletes the existing template. */
+    public StudentBiometric linkExisting(long studentId, long templateId, String fingerLabel, boolean confirmed) {
+        return linkExisting(studentId, null, templateId, fingerLabel, confirmed);
+    }
+
+    public StudentBiometric linkExisting(long studentId, String expectedSerial, long templateId, String fingerLabel, boolean confirmed) {
+        return exclusive(() -> {
+            Operator actor = operator();
+            confirmation(confirmed);
+            student(studentId, true);
+            String label = label(fingerLabel);
+            if (templateId <= 0) throw new IllegalArgumentException("Informe um ID positivo.");
+            var info = device();
+            if (expectedSerial != null && !expectedSerial.equals(info.serialNumber()))
+                throw new IllegalStateException("O leitor mudou. Atualize a tabela antes de vincular.");
+            if (!await(reader().templateIds()).contains(templateId))
+                throw new IllegalArgumentException("O ID não existe no leitor conectado.");
+            String serial = info.serialNumber();
+            if (associations.find(serial, templateId).isPresent())
+                throw new IllegalArgumentException("Esta digital já possui uma associação local. Desvincule-a explicitamente antes de alterar.");
+            var association = new StudentBiometric(UUID.randomUUID().toString(), studentId, serial, templateId, label, Instant.now());
+            transactions.executeWithoutResult(tx -> {
+                revalidate(actor); student(studentId, true);
+                associations.insert(association);
+                associations.operation(UUID.randomUUID().toString(), studentId, actor.id(), serial, templateId, "LINK", "COMPLETED");
+                associations.resolve(serial, templateId);
+            });
+            return association;
+        });
+    }
+
+    public void unlink(String associationId, boolean confirmed) {
+        // Local-only operation: no native I/O. It must remain available while the monitor is
+        // capturing or the reader is disconnected, so it does not take the native gate.
+        Operator actor = operator();
+        confirmation(confirmed);
+        transactions.executeWithoutResult(tx -> {
+            revalidate(actor);
+            var a = associations.find(associationId).orElseThrow(() -> new IllegalArgumentException("Associação não encontrada."));
+            associations.operation(UUID.randomUUID().toString(), a.studentId(), actor.id(), a.deviceSerial(), a.templateId(), "UNLINK", "COMPLETED");
+            associations.delete(a.id());
+        });
+    }
+
+    /** Only the explicitly selected device ID is deleted. Native I/O never holds a database transaction.
+     * A retry first verifies the deletion journal: if the template is already absent, the remaining
+     * local link and earlier journal entries are reconciled without sending another native command. */
+    public void deleteFromDevice(String expectedSerial, long templateId, String expectedAssociationId, boolean confirmed) {
+        exclusive(() -> {
+            Operator actor = operator();
+            confirmation(confirmed);
+            if (templateId <= 0) throw new IllegalArgumentException("Selecione uma digital válida.");
+            var info = device();
+            if (!info.serialNumber().equals(expectedSerial))
+                throw new IllegalStateException("O leitor mudou. Atualize a tabela antes de excluir.");
+            var association = associations.find(expectedSerial, templateId).orElse(null);
+            String currentId = association == null ? null : association.id();
+            if (!Objects.equals(currentId, expectedAssociationId))
+                throw new IllegalStateException("O vínculo dessa digital mudou. Atualize a tabela e confira o titular antes de excluir.");
+            var pending = associations.pendingDeletions(expectedSerial).stream()
+                    .filter(row -> row.templateId() == templateId).toList();
+            if (!await(reader().templateIds()).contains(templateId)) {
+                if (!pending.isEmpty()) {
+                    reconcileAbsent(expectedSerial, templateId, currentId, pending.getFirst().operationId());
+                    return null;
+                }
+                throw new IllegalArgumentException("Essa digital não está no leitor. Atualize a tabela.");
+            }
+            String operation = UUID.randomUUID().toString();
+            revalidate(actor);
+            associations.requestDeletion(operation, expectedSerial, templateId, currentId, actor.id());
+            try {
+                revalidate(actor);
+                await(reader().deleteTemplate(templateId));
+                associations.deletionState(operation, "DEVICE_DELETED", "SUCCESS");
+                if (await(reader().templateIds()).contains(templateId))
+                    throw new IllegalStateException("O leitor ainda informa essa digital. Confira o equipamento.");
+                transactions.executeWithoutResult(tx -> {
+                    revalidate(actor);
+                    String latestId = associations.find(expectedSerial, templateId).map(StudentBiometric::id).orElse(null);
+                    if (!Objects.equals(latestId, currentId))
+                        throw new IllegalStateException("O vínculo local mudou durante a exclusão. Confira as associações.");
+                    if (currentId != null) associations.delete(currentId);
+                    associations.resolve(expectedSerial, templateId);
+                    associations.deletionState(operation, "COMPLETED", "SUCCESS");
+                    associations.completePendingDeletions(expectedSerial, templateId, "RECONCILED_RETRY");
+                });
+                return null;
+            } catch (RuntimeException failure) {
+                if (failure instanceof BiometricException bio && bio.reason() == BiometricException.Reason.COMMUNICATION)
+                    connectedSerial = null;
+                try { associations.deletionState(operation, "REVIEW_REQUIRED", code(failure)); }
+                catch (RuntimeException ignored) { /* Keep the durable REQUESTED/DEVICE_DELETED recovery entry. */ }
+                throw new DeletionFailure(operation, templateId, failure);
+            }
+        });
+    }
+
+    private void reconcileAbsent(String serial, long templateId, String expectedAssociationId, String reference) {
+        try {
+            transactions.executeWithoutResult(tx -> {
+                String latestId = associations.find(serial, templateId).map(StudentBiometric::id).orElse(null);
+                if (!Objects.equals(latestId, expectedAssociationId))
+                    throw new IllegalStateException("O vínculo local mudou durante a conferência. Atualize a tabela.");
+                if (expectedAssociationId != null) associations.delete(expectedAssociationId);
+                associations.resolve(serial, templateId);
+                associations.completePendingDeletions(serial, templateId, "RECONCILED_ABSENT");
+            });
+        } catch (RuntimeException failure) {
+            throw new DeletionFailure(reference, templateId, failure);
+        }
+    }
+
+    public Identification identify() {
+        return exclusive(() -> {
+            Operator actor = operator();
+            captureOwner = actor;
+            String serial = device().serialNumber();
+            beginCapture(actor);
+            try {
+                checkCanceled();
+                var result = await(reader().identify());
+                revalidate(actor);
+                if (result.isEmpty()) return new Identification(IdentificationStatus.NOT_RECOGNIZED, null, serial, null);
+                long id = result.getAsLong();
+                var association = associations.find(serial, id);
+                if (association.isEmpty()) return new Identification(IdentificationStatus.UNASSOCIATED, null, serial, id);
+                var student = student(association.get().studentId(), false);
+                return new Identification(student.active() ? IdentificationStatus.IDENTIFIED : IdentificationStatus.INACTIVE_STUDENT,
+                        student, serial, id);
+            } finally { captureOwner = null; }
+        });
+    }
+
+    /** Runs on a different background Task so it remains available while enroll/identify block. */
+    public void cancelCapture() {
+        Operator actor = operator();
+        Operator owner = captureOwner;
+        if (owner == null) return;
+        if (!owner.equals(actor)) throw new SecurityException("A captura pertence a outra sessão.");
+        cancelRequested = true;
+        await(reader().cancelCapture());
+    }
+
+    private void beginCapture(Operator actor) {
+        revalidate(actor);
+        captureOwner = actor;
+        checkCanceled();
+    }
+
+    private void checkCanceled() {
+        if (cancelRequested) throw new BiometricException(BiometricException.Reason.CANCELED, "capturar", "CANCEL_REQUESTED");
+    }
+
+    private <T> T exclusive(Supplier<T> action) {
+        operator();return exclusiveReader(action);
+    }
+    private <T> T exclusiveReader(Supplier<T> action){
+        if (!busy.compareAndSet(false, true)) throw new IllegalStateException("O leitor está ocupado por outra operação.");
+        cancelRequested = false;
+        try { return action.get(); }
+        catch (BiometricException e) {
+            if (e.reason() == BiometricException.Reason.COMMUNICATION) connectedSerial = null;
+            throw e;
+        } finally { captureOwner = null; busy.set(false); }
+    }
+
+    private BiometricReader.Information device() {
+        if (connectedSerial == null) throw new IllegalStateException("Leitor não conectado. A conexão é automática; aguarde a inicialização e tente novamente.");
+        var info = await(reader().information());
+        if (!connectedSerial.equals(serial(info))) {
+            connectedSerial = null;
+            throw new IllegalStateException("O dispositivo mudou. Confira o leitor e tente novamente.");
+        }
+        return info;
+    }
+
+    private static String serial(BiometricReader.Information info) {
+        if (info.serialNumber() == null || info.serialNumber().isBlank())
+            throw new IllegalStateException("O leitor não informou um número de série estável.");
+        return info.serialNumber();
+    }
+
+    private BiometricReader reader() {
+        var reader = readers.getIfAvailable();
+        if (reader == null) throw new IllegalStateException("Biometria real desabilitada na configuração.");
+        return reader;
+    }
+
+    private Operator operator() {
+        authorization.require(Permission.MANAGE_BIOMETRICS);
+        return new Operator(authorization.currentUser().id(), session.generation());
+    }
+
+    private void revalidate(Operator actor) {
+        if (!actor.equals(operator())) throw new SecurityException("A sessão mudou durante a operação biométrica.");
+    }
+
+    private Student student(long id, boolean mustBeActive) {
+        var student = students.find(id).orElseThrow(() -> new IllegalArgumentException("Aluno não encontrado."));
+        if (mustBeActive && !student.active()) throw new IllegalArgumentException("Aluno inativo: cadastro biométrico não permitido.");
+        return student;
+    }
+
+    private long allocate(Set<Long> used) {
+        for (int i = 0; i < 100; i++) {
+            long id = 1_000_000L + random.nextLong(1_000_000_000L);
+            if (!used.contains(id)) return id;
+        }
+        throw new IllegalStateException("Não foi possível reservar um ID biométrico livre.");
+    }
+
+    private static String label(String label) {
+        String value = label == null ? "" : label.strip();
+        if (value.length() > 60) throw new IllegalArgumentException("Identificação do dedo deve ter até 60 caracteres.");
+        return value;
+    }
+
+    private static void confirmation(boolean confirmed) {
+        if (!confirmed) throw new IllegalArgumentException("Confirmação explícita necessária; nenhuma alteração realizada.");
+    }
+
+    private void markForReview(String id, String state, String code) {
+        try { associations.state(id, state, code); }
+        catch (RuntimeException ignored) { /* Durable RESERVED/CAPTURE_REQUESTED entry still signals recovery after restart. */ }
+    }
+
+    private static String code(RuntimeException e) {
+        return e instanceof BiometricException bio ? bio.sdkCode() : "APPLICATION_OR_DATABASE_FAILURE";
+    }
+
+    /** Sample rejection (merging, capture or no finger) and capture timeout can be retried by the
+     * operator without any system or connection change. */
+    private static boolean recoverableCapture(RuntimeException failure) {
+        return failure instanceof BiometricException bio
+                && (bio.reason() == BiometricException.Reason.CAPTURE || bio.reason() == BiometricException.Reason.TIMEOUT);
+    }
+
+    private static <T> T await(CompletableFuture<T> future) {
+        try { return future.join(); }
+        catch (CompletionException e) {
+            if (e.getCause() instanceof RuntimeException cause) throw cause;
+            throw new IllegalStateException("Falha na comunicação com o leitor.");
+        }
+    }
+}

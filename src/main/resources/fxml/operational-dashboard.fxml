@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.OperationalDashboardController" fx:id="root" spacing="12">
+    <Label text="Pendências e leitor biométrico" styleClass="dashboard-section-title" wrapText="true"/>
+    <Label fx:id="state" wrapText="true"/>
+    <FlowPane hgap="8" vgap="8">
+        <Button text="Atualizar pendências" onAction="#refresh"/>
+        <Button fx:id="terminal" text="Abrir terminal do aluno" onAction="#openTerminal"/>
+        <Button fx:id="monitor" text="Gerenciar leitor" onAction="#openMonitor"/>
+    </FlowPane>
+    <ListView fx:id="notices" prefHeight="150" accessibleText="Notificações operacionais">
+        <placeholder><Label text="Nenhuma aula aguardando conferência." wrapText="true"/></placeholder>
+    </ListView>
+    <Button fx:id="openLesson" text="Conferir aula da notificação" onAction="#openLesson"/>
+    <VBox fx:id="assignment" spacing="8">
+        <Label text="Identificações aguardando atribuição" wrapText="true"/>
+        <ComboBox fx:id="pending" maxWidth="Infinity" promptText="Escolha a identificação"/>
+        <ComboBox fx:id="candidates" maxWidth="Infinity" promptText="Escolha a aula candidata"/>
+        <TextArea fx:id="reason" prefRowCount="2" wrapText="true" promptText="Justificativa da atribuição" accessibleText="Justificativa da atribuição"/>
+        <Button fx:id="resolve" text="Salvar atribuição de presença" onAction="#resolve"/>
+    </VBox>
+    <Label fx:id="message" wrapText="true" styleClass="footer-note"/>
+</VBox>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.LoginController" alignment="CENTER" styleClass="app-root,workspace" stylesheets="@../css/theme.css">
+    <VBox spacing="16" maxWidth="460" styleClass="placeholder-card">
+        <Label text="WADA HOUSE" styleClass="page-title">
+            <graphic>
+                <FontIcon iconLiteral="mdi2k-karate" iconSize="20"/>
+            </graphic>
+        </Label>
+        <Label text="Entre no seu espaço de gestão" styleClass="card-title"/>
+        <Label text="Usuário"/>
+        <TextField fx:id="username" id="login-username" promptText="Nome de usuário"/>
+        <Label text="Senha"/>
+        <PasswordField fx:id="password" id="login-password" promptText="Senha"/>
+        <Button fx:id="submit" id="login-submit" text="Entrar" defaultButton="true" maxWidth="Infinity" styleClass="primary-button" onAction="#login">
+            <graphic>
+                <FontIcon iconLiteral="mdi2l-login" iconSize="20"/>
+            </graphic>
+        </Button>
+        <Label fx:id="message" id="login-message" wrapText="true" styleClass="form-message"/>
+    </VBox>
+</VBox>
