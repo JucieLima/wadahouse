@@ -47,6 +47,7 @@ public final class TrainingClassController {
 
     @FXML private VBox root,dataForm,teacherActions,scheduleActions,enrollmentActions;
     @FXML private FlowPane scheduleBatch;
+    @FXML private TabPane tabs;
     @FXML private Button freshButton,saveScheduleButton;
     @FXML private TableView<Summary> table;
     @FXML private TableView<TeacherDetails> teacherTable;
@@ -117,6 +118,7 @@ public final class TrainingClassController {
         table.getSelectionModel().selectedItemProperty().addListener((o,a,b) -> {if(!rendering && b!=null)load(b.trainingClass().id(),"Turma selecionada.");});
         scheduleTable.getSelectionModel().selectedItemProperty().addListener((o,a,b) -> {if(b!=null)editSchedule(b);else {scheduleId=null;updateScheduleActions();}});
         root.sceneProperty().addListener((o,a,b) -> {if(a!=null && b==null)retired=true;});
+        tabs.getSelectionModel().selectedItemProperty().addListener((o,a,b)->{if(b!=null)root.fireEvent(new PageContextEvent(switch(b.getText()){case "Horários"->"Gerenciar Horários";default->b.getText();},()->tabs.getSelectionModel().selectFirst()));});
         clearDetails();load(null,"");
     }
     @FXML private void refresh(){load(selectedId,"Listagem atualizada.");}

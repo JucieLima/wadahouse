@@ -109,6 +109,7 @@ public final class TrainingSessionController {
             if(b!=null){pupil.setValue(b.student());if(b.attendance()!=null)attendanceStatus.setValue(b.attendance().status());attendanceReason.clear();}updateButtons();
         });
         root.sceneProperty().addListener((o,a,b) -> {if(a!=null && b==null)retired=true;});
+        tabs.getSelectionModel().selectedItemProperty().addListener((o,a,b)->{if(b!=null)root.fireEvent(new PageContextEvent(b.getText(),this::backToCalendar));});
         updateButtons();if(initialSession==null)refresh();else openSession(initialSession);
     }
     private void openManagement(TrainingSessionService.Listed lesson) {
@@ -122,8 +123,8 @@ public final class TrainingSessionController {
         type.setValue(TrainingSession.Type.EXTRAORDINARY);additionalReplacement.setSelected(false);markAbsent.setSelected(false);
         showManagementPage();message.setText(notice);
     }
-    private void showManagementPage(){visible(tabs,false);visible(managementPage,true);}
-    @FXML private void backToCalendar(){visible(managementPage,false);visible(tabs,true);tabs.getSelectionModel().selectFirst();message.setText("Calendário de aulas. Use Gerenciar na linha desejada para abrir suas ações.");}
+    private void showManagementPage(){visible(tabs,false);visible(managementPage,true);root.fireEvent(new PageContextEvent("Gestão de Aula",this::backToCalendar));}
+    @FXML private void backToCalendar(){root.fireEvent(new PageContextEvent("Calendário de aulas",null));visible(managementPage,false);visible(tabs,true);tabs.getSelectionModel().selectFirst();message.setText("Calendário de aulas. Use Gerenciar na linha desejada para abrir suas ações.");}
     @FXML private void refresh() {load("Consulta atualizada.",selected==null?null:selected.session().id());}
     private void load(String notice,Long selectedId) {
         this.notice=notice;

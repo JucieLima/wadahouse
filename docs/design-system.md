@@ -61,23 +61,40 @@ alterar outras telas. Não copiar marcadores de matriz, sincronização, certifi
 ou estados de hardware dos HTMLs de referência.
 
 
-## Dashboard operacional V1
+## Interface principal e Dashboard
 
-A referência `design/dashboard/screen.png` orienta cartões, atalhos, gráfico,
-agenda lateral e distribuição por faixa. O tema usa seletores `.dashboard-*`,
-cartões de 20 px de preenchimento, bordas discretas, números de KPI de 36 px e
-cores de faixa acompanhadas de nome, quantidade e percentual textual.
+A referência prioritária é a adaptação manual `design/dashboard/dashboard.fxml`,
+com a identidade de `css/wada_house.css`. O HTML e a imagem anteriores são
+complementares. O tema importa essa folha; os estilos recorrentes do painel e do
+shell ficam centralizados nela, sem seletores de protótipo inativos.
 
-Atalhos e KPIs usam quatro colunas a partir de 980 px úteis, duas entre 620 e
-979 px e uma abaixo disso. Gráfico/faixas e coluna lateral ficam lado a lado a
-partir de 900 px úteis; abaixo, empilham. O cabeçalho também se reorganiza em
-uma coluna. O aluno possui uma composição pessoal, com seções não autorizadas
-fora do layout, sem indicadores zerados como substitutos de restrição de acesso.
+Menu de 225 px, azul `#142238`; seleção `#1d2e49` com borda esquerda `#1e827c`.
+Minha conta, Configurações e Sair ficam na base. Cabeçalho branco compacto com
+usuário/perfil e breadcrumb funcional, sem usar histórico. Categorias sem página
+própria são texto; destinos anteriores usam botões acessíveis. Contextos de aluno,
+abas de turmas e gestão de aula publicam eventos para o cabeçalho compartilhado.
+O retorno respeita as proteções de edição existentes e o rascunho de alunos.
 
-A agenda tem rolagem própria e usa estados reais com texto; o painel tem rolagem
-vertical externa. O gráfico traça dados reais e lacunas, sem curva ilustrativa
-nem linha de meta incompatível com contagens absolutas. Nenhum dado é anunciado
-como disponível após erro: os indicadores ficam ocultos até uma leitura válida.
+Cartões brancos com raio 10, borda `#ededed`, preenchimento 10; títulos de 16/14 px
+e números de 29 px. Quatro colunas a partir de 820 px úteis, duas entre 540–819 px,
+uma abaixo disso. Gráfico e agenda ficam lado a lado a partir de 820 px úteis;
+abaixo, empilham. Cabeçalho em duas colunas a partir de 700 px úteis.
+
+AreaChart com filtros 7/30/90 dias, lacunas históricas preservadas, sem metas ou
+estimativas. Distribuição por faixa usa barras, faixa visual, nome e contagem.
+Avisos e pendências aparecem somente após consulta real, ou com mensagem de
+indisponibilidade; a ausência de avisos não recebe um cartão vazio. Conteúdo
+restrito permanece fora do layout. A agenda preserva rolagem própria.
+
+O rodapé consulta SQLite em segundo plano e apresenta o snapshot passivo do
+monitor, sem abrir ou reservar o equipamento. Versão vem do `build-info` Maven.
+Hardware sem captura ativa não é anunciado como conectado. Telemetria biométrica
+exige as permissões operacionais, com texto de acesso restrito nos outros perfis.
+
+Diferenças necessárias em relação ao FXML manual: controles JavaFX acionáveis,
+AreaChart e barras por faixa substituem os gráficos experimentais; placeholders,
+valores fixos e aviso fictício foram substituídos pelos serviços existentes.
+Os FXMLs de produção usam JavaFX 21 e recursos relativos, editáveis no Scene Builder.
 
 ## Monitor de frequência biométrica
 

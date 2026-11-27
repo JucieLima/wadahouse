@@ -10,7 +10,7 @@ import java.util.concurrent.*;
 import java.util.function.BooleanSupplier;
 import javafx.application.Platform;
 import javafx.scene.*;
-import javafx.scene.chart.LineChart;
+import javafx.scene.chart.AreaChart;
 import javafx.scene.control.*;
 import javafx.scene.input.*;
 import javafx.stage.*;
@@ -42,10 +42,30 @@ class DashboardUiTest {
                 assertThat(((ListView<?>)find("dashboard-agenda")).getItems()).hasSize(7);assertThat(find("dashboard-belts").lookupAll(".progress-bar")).hasSize(12);
                 return null;
             });
+            fx(()->{
+                assertThat(find("breadcrumb").getAccessibleText()).isEqualTo("Operacional → Painel Geral");
+                assertThat(find("dashboard-warnings").isManaged()).isFalse();
+                click("dashboard-enroll");return null;
+            });
+            await(()->find("student-name")!=null&&!find("students-root").isDisabled());
+            fx(()->{
+                assertThat(find("breadcrumb").getAccessibleText()).isEqualTo("Operacional → Alunos → Matricular Aluno");
+                fill("student-name","Rascunho preservado");click("nav-dashboard");
+                assertThat(((ToggleButton)find("nav-students")).isSelected()).isTrue();
+                assertThat(find("breadcrumb").getAccessibleText()).contains("Matricular Aluno");
+                var pane=(DialogPane)Window.getWindows().stream().filter(w->w!=stage&&w.isShowing()&&w.getScene().getRoot() instanceof DialogPane).findFirst().orElseThrow().getScene().getRoot();
+                var stay=pane.getButtonTypes().stream().filter(t->t.getButtonData()==ButtonBar.ButtonData.CANCEL_CLOSE).findFirst().orElseThrow();
+                ((Button)pane.lookupButton(stay)).fire();
+                assertThat(((TextField)find("student-name")).getText()).isEqualTo("Rascunho preservado");
+                click("nav-dashboard");
+                pane=(DialogPane)Window.getWindows().stream().filter(w->w!=stage&&w.isShowing()&&w.getScene().getRoot() instanceof DialogPane).findFirst().orElseThrow().getScene().getRoot();
+                var discard=pane.getButtonTypes().stream().filter(t->t.getButtonData()==ButtonBar.ButtonData.NO).findFirst().orElseThrow();
+                ((Button)pane.lookupButton(discard)).fire();return null;
+            });awaitLoaded();
             for(int days:List.of(7,30,90)){
                 var expected=service.load(service.sessionStamp(),days);
                 fx(()->{period().setValue(days);return null;});awaitLoaded();
-                fx(()->{assertThat(label("dashboard-attendance-value").getText()).isEqualTo(expected.presences().toString());assertThat(label("dashboard-chart-summary").getText()).contains("presença(s)");assertThat(((LineChart<?,?>)find("dashboard-chart")).getData()).isNotEmpty();return null;});
+                fx(()->{assertThat(label("dashboard-attendance-value").getText()).isEqualTo(expected.presences().toString());assertThat(label("dashboard-chart-summary").getText()).contains("presença(s)");assertThat(((AreaChart<?,?>)find("dashboard-chart")).getData()).isNotEmpty();return null;});
             }
             fx(()->{period().setValue(30);return null;});awaitLoaded();
             for(int[] size:new int[][]{{1366,768},{1680,900},{1920,1080}}){

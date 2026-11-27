@@ -76,6 +76,8 @@ public class StudentController {
 
     @FXML private TableColumn<Student, String> studentNameColumn,phoneColumn,emailColumn,birthColumn,beltColumn,enrollmentDateColumn,studentStatusColumn;
     private Long editingId;
+    private java.util.List<Object> savedForm;
+    private boolean promptOpen,enrollAfterLoad,savingStudent,retired;
     @FXML private StudentBiometricController biometricSectionController;
     @FXML private VBox biometricSlot;
 
@@ -92,6 +94,7 @@ public class StudentController {
     private void initialize() {
 
         authorization.require(Permission.READ_STUDENTS);
+        studentsRoot.sceneProperty().addListener((o,a,b)->{if(a!=null&&b==null)retired=true;});
 
         studentForm.setVisible(authorization.can(Permission.WRITE_STUDENTS));
 
@@ -182,7 +185,9 @@ public class StudentController {
             if (selectedId != null) rows.stream().filter(student -> selectedId.equals(student.id())).findFirst()
                     .ifPresent(student -> studentTable.getSelectionModel().select(student));
 
+            if(selectedId==null)studentsRoot.fireEvent(new br.com.wadahouse.view.PageContextEvent("Alunos Matriculados",null));
             message.setText(notice + " " + rows.size() + " aluno(s) na listagem.");
+            if(enrollAfterLoad){enrollAfterLoad=false;newStudent();}
 
         });
 
@@ -190,7 +195,9 @@ public class StudentController {
 
     @FXML
 
-    private void save() {
+    private void save() {save(null);}
+
+    private void save(Runnable after) {
 
         try {
 
@@ -215,7 +222,8 @@ public class StudentController {
 
                 status.getSelectionModel().getSelectedIndex() == 0);
 
-        run(() -> service.save(input), saved -> load("Aluno salvo com sucesso.", saved.id()));
+        savingStudent=true;
+        run(() -> service.save(input), saved -> {savingStudent=false;savedForm=formValue();if(after!=null)after.run();else load("Aluno salvo com sucesso.", saved.id());});
 
     }
 
@@ -266,7 +274,9 @@ public class StudentController {
 
         deactivate.setDisable(true);
 
+        savedForm=formValue();
         formTitle.setText("Novo aluno");
+
 
     }
 
@@ -283,8 +293,26 @@ public class StudentController {
 
         deactivate.setDisable(!student.active());
 
+        savedForm=formValue();
         formTitle.setText("Editar aluno • " + student.fullName());
+        studentsRoot.fireEvent(new br.com.wadahouse.view.PageContextEvent(authorization.can(Permission.WRITE_STUDENTS)?"Editar Aluno":"Alunos Matriculados",this::showList));
 
+    }
+
+    public void startEnrollment(){authorization.require(Permission.WRITE_STUDENTS);if(studentsRoot.isDisabled())enrollAfterLoad=true;else newStudent();}
+    @FXML private void newStudent(){requestLeave("Matricular Aluno",()->{clearForm();studentsRoot.fireEvent(new br.com.wadahouse.view.PageContextEvent("Matricular Aluno",this::showList));fullName.requestFocus();});}
+    private void showList(){requestLeave("Alunos Matriculados",()->{clearForm();studentsRoot.fireEvent(new br.com.wadahouse.view.PageContextEvent("Alunos Matriculados",null));studentTable.requestFocus();});}
+    private java.util.List<Object> formValue(){return java.util.Arrays.asList(fullName.getText(),phone.getText(),email.getText(),birthDate.getEditor().getText(),enrollmentDate.getEditor().getText(),belt.getValue(),status.getValue());}
+    public void requestLeave(String destination,Runnable after){
+        if(savingStudent){message.setText("Aguarde o salvamento do aluno antes de sair.");return;}
+        if(!authorization.can(Permission.WRITE_STUDENTS)||java.util.Objects.equals(savedForm,formValue())){after.run();return;}
+        if(promptOpen)return;promptOpen=true;
+        var save=new ButtonType("Salvar e continuar",ButtonBar.ButtonData.YES);
+        var discard=new ButtonType("Descartar",ButtonBar.ButtonData.NO);
+        var stay=new ButtonType("Continuar editando",ButtonBar.ButtonData.CANCEL_CLOSE);
+        var dialog=new Alert(Alert.AlertType.CONFIRMATION,"Há alterações no cadastro do aluno ainda não salvas. Destino: "+destination+".",save,discard,stay);
+        dialog.setTitle("Cadastro não salvo");dialog.setHeaderText("Alterações do aluno");dialog.initOwner(studentsRoot.getScene().getWindow());
+        dialog.setOnHidden(event->{promptOpen=false;if(dialog.getResult()==discard)after.run();else if(dialog.getResult()==save)save(after);});dialog.show();
     }
 
     private void configureDate(DatePicker picker) {
@@ -320,6 +348,7 @@ public class StudentController {
         };
 
         task.setOnSucceeded(event -> {
+            if(retired)return;
 
             studentsRoot.setDisable(false);
 
@@ -328,6 +357,8 @@ public class StudentController {
         });
 
         task.setOnFailed(event -> {
+            savingStudent=false;
+            if(retired)return;
 
             studentsRoot.setDisable(false);
 

@@ -37,7 +37,7 @@ public class DashboardService {
         var result=reads.execute(tx->{
             var permissions=EnumSet.noneOf(Permission.class);
             var allowed=authorization.permissions();
-            for(var p:List.of(READ_STUDENTS,VIEW_CLASSES,VIEW_SESSIONS,VIEW_ATTENDANCE_HISTORY,MANAGE_ACADEMY_SETTINGS))if(allowed.contains(p))permissions.add(p);
+            for(var p:List.of(READ_STUDENTS,WRITE_STUDENTS,VIEW_CLASSES,VIEW_SESSIONS,VIEW_ATTENDANCE_HISTORY,MANAGE_ACADEMY_SETTINGS))if(allowed.contains(p))permissions.add(p);
             Instant now=time.now();LocalDate today=time.date(now),from=today.minusDays(days-1L);
             boolean personal=actor.role()==Role.STUDENT;Long teacher=actor.role()==Role.TEACHER?actor.id():null;
             String institution=academy.institutionalIdentity().data().name();if(institution.isBlank())institution="WadaHouse";

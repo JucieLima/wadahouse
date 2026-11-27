@@ -117,6 +117,11 @@ Uma turma possui horários recorrentes, a partir dos quais são geradas aulas co
 
 **Frequência manual — regra prevista:** operadores autorizados devem poder registrar presença durante aulas em andamento, inclusive após a janela biométrica e em caso de falha do leitor. Participação excepcional de aluno de outra turma exige autorização e justificativa. A falha relatada nesse fluxo e a efetiva autorização do professor para exceções serão verificadas na fase 4.4.6. Não tratar esse comportamento como homologado.
 
+A janela principal segue o layout manual do Scene Builder, com breadcrumb funcional,
+menu de sistema na base e status passivo do banco/leitor/monitor. O botão
+**Matricular aluno** abre o cadastro existente; indicadores e filtros de 7/30/90 dias
+usam dados persistidos e respeitam as permissões.
+
 O fuso acadêmico padrão é `America/Fortaleza`. O dashboard apresenta agenda, indicadores, pendências e estado operacional; ausência de dados não equivale a falta.
 
 ## Biometria

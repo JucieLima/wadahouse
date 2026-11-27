@@ -16,7 +16,7 @@
 
 <?import br.com.wadahouse.view.MaskedTextField?>
 
-<VBox id="classes-root" fx:id="root" spacing="14" styleClass="students-view" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.TrainingClassController">
+<VBox id="classes-root" fx:id="root" spacing="14" styleClass="students-view" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.TrainingClassController">
     <FlowPane hgap="10" vgap="10">
         <TextField id="class-search" fx:id="search" onAction="#refresh" promptText="Nome da turma" />
         <TextField id="class-modality-filter" fx:id="modalityFilter" promptText="Filtrar modalidade" />
@@ -42,7 +42,7 @@
         </columns>
     </TableView>
     <Label id="class-selection" fx:id="selection" text="Selecione uma turma ou crie uma nova." wrapText="true" />
-    <TabPane id="class-tabs">
+    <TabPane id="class-tabs" fx:id="tabs">
         <tabs>
             <Tab closable="false" text="Dados da turma">
                 <content>

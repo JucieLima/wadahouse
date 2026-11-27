@@ -1,30 +1,11 @@
+@import "wada_house.css";
+
 .app-root {
     -fx-font-family: "Segoe UI", "Noto Sans", sans-serif;
     -fx-font-size: 14px;
     -fx-background-color: #f3f5f9;
     -fx-text-fill: #17243a;
 }
-.sidebar { -fx-background-color: #142238; -fx-padding: 32 18 24 18; }
-.brand { -fx-text-fill: #ffffff; -fx-font-size: 25px; -fx-font-weight: bold; -fx-padding: 0 10; }
-.brand-caption { -fx-text-fill: #9aabc2; -fx-font-size: 11px; -fx-padding: 0 10; }
-.nav-caption { -fx-text-fill: #92a4be; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 0 12 8 12; }
-.nav-button {
-    -fx-background-color: transparent;
-    -fx-text-fill: #c1cddd;
-    -fx-alignment: CENTER_LEFT;
-    -fx-padding: 15 14;
-    -fx-background-radius: 8;
-    -fx-border-radius: 8;
-    -fx-border-color: transparent;
-    -fx-cursor: hand;
-    -fx-font-size: 13px;
-}
-.nav-button:hover { -fx-background-color: #21334d; -fx-text-fill: white; }
-.nav-button:selected { -fx-background-color: #237d77; -fx-text-fill: white; -fx-font-weight: bold; }
-.nav-button:focused { -fx-border-color: #91ddd0; }
-.sidebar-footer { -fx-padding: 20 0 0 0; -fx-border-color: #2b3c53 transparent transparent transparent; }
-.sidebar-note { -fx-text-fill: #c1cddd; -fx-font-size: 12px; -fx-padding: 0 10 12 10; }
-.workspace { -fx-padding: 36; }
 .eyebrow { -fx-text-fill: #237d77; -fx-font-size: 11px; -fx-font-weight: bold; }
 .page-title { -fx-text-fill: #17243a; -fx-font-size: 29px; -fx-font-weight: bold; }
 .muted { -fx-text-fill: #5b6a80; -fx-font-size: 14px; -fx-line-spacing: 5; }
@@ -35,9 +16,6 @@
 .badge { -fx-text-fill: #237d77; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-color: #eaf5f1; -fx-background-radius: 5; -fx-padding: 7 10; }
 .card-title { -fx-text-fill: #17243a; -fx-font-size: 23px; -fx-font-weight: bold; }
 .footer-note { -fx-text-fill: #67778e; -fx-font-size: 12px; }
-.nav-button .ikonli-font-icon { -fx-icon-color: #c1cddd; }
-.nav-button:selected .ikonli-font-icon, .nav-button:hover .ikonli-font-icon { -fx-icon-color: white; }
-.nav-button:disabled { -fx-opacity: 0.4; }
 .page-title .ikonli-font-icon, .card-title .ikonli-font-icon { -fx-icon-color: #237d77; -fx-icon-size: 30; }
 .text-field { -fx-background-color: #f4f7fb; -fx-border-color: #cbd5e1; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 12; }
 .text-field:focused { -fx-border-color: #237d77; }
@@ -102,9 +80,6 @@
 .account-success { -fx-background-color: #ecfdf5; -fx-border-color: #a5dfc6; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 18; }
 .account-success .label { -fx-text-fill: #006748; }
 .account-view .phone-input:invalid .text-field { -fx-border-color: #ba1a1a; -fx-background-color: #fff1f2; }
-.nav-button:current-page { -fx-background-color: #237d77; -fx-text-fill: white; -fx-font-weight: bold; }
-.nav-button:current-page .ikonli-font-icon { -fx-icon-color: white; }
-
 /* Cabeçalho do titular: faixa decorativa e informações confirmadas. */
 .account-header { -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e5ed; -fx-border-radius: 12; }
 .account-header-cover { -fx-background-color: linear-gradient(to right, #142238 0%, #173d4b 48%, #006a65 100%); -fx-background-radius: 12 12 0 0; -fx-padding: 0 24; }
@@ -135,55 +110,6 @@
 .academy-view .date-picker:invalid .text-field { -fx-border-color: transparent; }
 .academy-view .phone-input:invalid .text-field { -fx-border-color: #ba1a1a; -fx-background-color: #fff1f2; }
 
-/* Dashboard operacional V1: os dados, não o protótipo, determinam o conteúdo. */
-.dashboard-view { -fx-padding: 0 4 12 0; }
-.dashboard-card { -fx-padding: 20; -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e5ed; -fx-border-radius: 12; }
-.dashboard-institution { -fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #17243a; }
-.dashboard-section-title { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #17243a; }
-.dashboard-section-title .ikonli-font-icon, .dashboard-kpi-caption .ikonli-font-icon { -fx-icon-color: #006a65; }
-.dashboard-scope { -fx-font-size: 12px; -fx-text-fill: #006a65; }
-.dashboard-kpi-caption { -fx-font-size: 11px; -fx-text-fill: #475569; -fx-font-weight: bold; }
-.dashboard-kpi-value { -fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #17243a; }
-.dashboard-row-title { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #17243a; }
-.dashboard-row-meta { -fx-font-size: 12px; -fx-text-fill: #475569; }
-.dashboard-empty { -fx-background-color: #f3f5f9; -fx-background-radius: 8; -fx-padding: 14; -fx-text-fill: #475569; -fx-font-size: 13px; }
-.dashboard-view .button { -fx-background-radius: 7; -fx-border-radius: 7; -fx-cursor: hand; }
-.dashboard-button { -fx-background-color: #edf2f5; -fx-text-fill: #17243a; -fx-padding: 10 14; }
-.dashboard-button .ikonli-font-icon, .dashboard-link .ikonli-font-icon { -fx-icon-color: #006a65; }
-.dashboard-shortcut { -fx-background-color: white; -fx-border-color: #e0e5ed; -fx-padding: 14; -fx-text-fill: #17243a; -fx-alignment: CENTER_LEFT; -fx-font-size: 13px; }
-.dashboard-shortcut .ikonli-font-icon { -fx-icon-color: #006a65; }
-.dashboard-shortcut:hover, .dashboard-button:hover { -fx-background-color: #e8f3f0; }
-.dashboard-view .button:focused, .dashboard-view .combo-box:focused { -fx-border-color: #006a65; -fx-border-radius: 7; }
-.dashboard-link { -fx-background-color: transparent; -fx-text-fill: #006a65; -fx-padding: 6 0; -fx-alignment: CENTER_LEFT; -fx-font-size: 12px; }
-.dashboard-link:hover { -fx-underline: true; }
-.dashboard-agenda { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
-.dashboard-agenda .list-cell { -fx-background-color: white; -fx-padding: 8 0; }
-.dashboard-agenda .list-cell:selected { -fx-background-color: #f3f5f9; }
-.dashboard-agenda-row { -fx-padding: 6 8 12 8; -fx-border-color: transparent transparent #e0e5ed transparent; }
-.dashboard-status { -fx-font-size: 12px; -fx-text-fill: #006a65; -fx-background-color: #eaf5f1; -fx-background-radius: 5; -fx-padding: 5 7; }
-.dashboard-status-scheduled { -fx-background-color: #edf2fa; -fx-text-fill: #354c71; }
-.dashboard-status-completed { -fx-background-color: #edf2f5; -fx-text-fill: #475569; }
-.dashboard-status-cancelled { -fx-background-color: #fff1f2; -fx-text-fill: #a51620; }
-.dashboard-activity-row { -fx-padding: 0 0 12 12; -fx-border-color: transparent transparent transparent #b7d8d2; -fx-border-width: 0 0 0 3; }
-.dashboard-chart { -fx-padding: 0; }
-.dashboard-chart .chart-plot-background { -fx-background-color: white; }
-.dashboard-chart .chart-series-line { -fx-stroke: #006a65; -fx-stroke-width: 2; }
-.dashboard-chart .chart-line-symbol { -fx-background-color: #006a65, white; -fx-padding: 3; }
-.dashboard-chart .chart-horizontal-grid-lines, .dashboard-chart .chart-vertical-grid-lines { -fx-stroke: #e9edf3; }
-.dashboard-chart .axis { -fx-tick-label-fill: #5b6a80; -fx-tick-label-font-size: 10px; }
-.dashboard-belt-row .progress-bar > .track { -fx-background-color: #e9edf3; -fx-background-radius: 5; }
-.dashboard-belt-row .progress-bar > .bar { -fx-background-color: #64748b; -fx-background-radius: 5; -fx-background-insets: 0; -fx-padding: 4; }
-.dashboard-belt-white .progress-bar > .bar { -fx-background-color: #f8fafc; -fx-border-color: #94a3b8; -fx-border-radius: 5; }
-.dashboard-belt-gray .progress-bar > .bar { -fx-background-color: #94a3b8; }
-.dashboard-belt-yellow .progress-bar > .bar { -fx-background-color: #d3a51a; }
-.dashboard-belt-orange .progress-bar > .bar { -fx-background-color: #db7c19; }
-.dashboard-belt-green .progress-bar > .bar { -fx-background-color: #278451; }
-.dashboard-belt-blue .progress-bar > .bar { -fx-background-color: #2563eb; }
-.dashboard-belt-purple .progress-bar > .bar { -fx-background-color: #7e22ce; }
-.dashboard-belt-brown .progress-bar > .bar { -fx-background-color: #91451d; }
-.dashboard-belt-black .progress-bar > .bar { -fx-background-color: #17202e; }
-.dashboard-belt-coral .progress-bar > .bar { -fx-background-color: linear-gradient(to right, #b91c1c 0%, #b91c1c 50%, #17202e 50%, #17202e 100%); }
-.dashboard-belt-red .progress-bar > .bar { -fx-background-color: #b91c1c; }
 .biometric-monitor { -fx-background-color: #f3f5f9; }
 .monitor-card { -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e0e5ed; -fx-border-radius: 12; -fx-padding: 24; }
 .monitor-state { -fx-font-size: 18px; -fx-text-fill: #475569; }

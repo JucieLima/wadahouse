@@ -18,6 +18,10 @@ public final class OperationalDashboardController {
     private final long generation;
     private boolean retired,busy,saving,promptOpen;
     private Timeline updates;
+    private Runnable unavailable=()->{};
+    public void setUnavailableListener(Runnable listener){unavailable=listener;}
+    private java.util.function.Consumer<OperationalDashboardService.Data> summaryListener=d->{};
+    public void setSummaryListener(java.util.function.Consumer<OperationalDashboardService.Data> listener){summaryListener=listener;}
     @FXML private VBox root,assignment;
     @FXML private Label state,message;
     @FXML private Button terminal,monitor,openLesson,resolve;
@@ -39,9 +43,10 @@ public final class OperationalDashboardController {
             var selected=pending.getValue();var chosen=candidates.getValue();pending.getItems().setAll(d.pending());
             if(selected!=null)d.pending().stream().filter(p->p.id()==selected.id()).findFirst().ifPresent(pending::setValue);
             if(chosen!=null)candidates.getItems().stream().filter(c->c.session().id()==chosen.session().id()).findFirst().ifPresent(candidates::setValue);
-            visible(assignment,d.canMonitor());visible(terminal,d.canMonitor());visible(monitor,d.canMonitor());
+            summaryListener.accept(d);
+            visible(assignment,d.canMonitor()&&!d.pending().isEmpty());visible(terminal,d.canMonitor());visible(monitor,d.canMonitor());
             message.setText(d.pending().size()+" identificação(ões) aguardando atribuição.");
-        },failure->{busy=false;if(!retired&&service.isCurrent(generation)){state.setText("Estado do leitor indisponível. Atualize para conferir.");message.setText(UserFeedback.description(failure));}});
+        },failure->{busy=false;if(!retired&&service.isCurrent(generation)){unavailable.run();state.setText("Estado do leitor indisponível. Atualize para conferir.");message.setText(UserFeedback.description(failure));}});
     }
     @FXML private void openLesson(){var n=notices.getSelectionModel().getSelectedItem();if(n==null||n.sessionId()==null){message.setText("Selecione uma notificação de aula para conferir. Para identificações pendentes, use a atribuição abaixo.");return;}open.accept(n.sessionId());}
     @FXML private void openTerminal(){showTerminal.run();}

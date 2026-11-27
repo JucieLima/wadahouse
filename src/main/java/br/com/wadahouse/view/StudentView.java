@@ -12,11 +12,13 @@ public class StudentView {
 
     public StudentView(ApplicationContext context) { this.context = context; }
 
-    public Region create() {
+    public record Page(Region root,br.com.wadahouse.controller.StudentController controller) { }
+    public Region create() {return createPage().root();}
+    public Page createPage() {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/students.fxml"));
         loader.setControllerFactory(context::getBean);
         try {
-            return loader.load();
+            Region root=loader.load();return new Page(root,loader.getController());
         } catch (IOException exception) {
             throw new IllegalStateException("Não foi possível carregar a tela de alunos.", exception);
         }

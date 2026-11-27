@@ -3,6 +3,6 @@
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 <VBox fx:id="root" minWidth="0" spacing="7" styleClass="dashboard-belt-row" stylesheets="@../../css/theme.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.DashboardBeltController">
-    <HBox alignment="CENTER_LEFT" spacing="12"><Label fx:id="name" minWidth="0" wrapText="true" styleClass="dashboard-row-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="total" minWidth="100" styleClass="dashboard-row-meta"/></HBox>
+    <HBox alignment="CENTER_LEFT" spacing="12"><HBox styleClass="dashboard-belt-swatch" minWidth="38" maxWidth="38" minHeight="12" maxHeight="12"><Region HBox.hgrow="ALWAYS"/><Region minWidth="10" styleClass="dashboard-belt-tip"/></HBox><Label fx:id="name" minWidth="0" wrapText="true" styleClass="dashboard-row-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="total" minWidth="100" styleClass="dashboard-row-meta"/></HBox>
     <ProgressBar fx:id="proportion" maxWidth="Infinity" prefHeight="9" focusTraversable="true"/>
 </VBox>

@@ -20,6 +20,10 @@ public final class DashboardController {
     private final DashboardService service;
     private final Consumer<NavigationPage> navigate;
     private final Runnable settings;
+    private Runnable enrollAction;
+    @FXML private Button enroll;
+    @FXML private VBox warningBox;
+    @FXML private Label warningText;
     private final long stamp;
     private boolean busy,disposed,filling;
     private DashboardData snapshot;
@@ -31,7 +35,7 @@ public final class DashboardController {
     @FXML private ComboBox<Integer> period;
     @FXML private Label studentsCaption,institution,greeting,date,scope,updated,errorText,studentsValue,studentsDetail,classesValue,classesDetail,sessionsValue,sessionsDetail,attendanceValue,attendanceDetail;
     @FXML private Label chartTitle,chartSummary,coverage,chartEmpty,beltTitle,beltSummary,beltEmpty,agendaDate,agendaEmpty,activityEmpty;
-    @FXML private LineChart<Number,Number> chart;
+    @FXML private AreaChart<Number,Number> chart;
     @FXML private NumberAxis dateAxis,countAxis;
     @FXML private ListView<AgendaItem> agenda;
     private final DateTimeFormatter shortDate=DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -62,7 +66,7 @@ public final class DashboardController {
                 row.prefWidthProperty().bind(list.widthProperty().subtract(38));row.maxWidthProperty().bind(row.prefWidthProperty());setGraphic(row);
             }
         });
-        refresh();
+        visible(pendingCard,false);refresh();
     }
     private void visible(Node node,boolean value){node.setVisible(value);node.setManaged(value);}
     private boolean valid(){
@@ -90,7 +94,7 @@ public final class DashboardController {
         date.setText(d.today().format(DateTimeFormatter.ofPattern("EEEE, dd 'de' MMMM 'de' uuuu",Locale.forLanguageTag("pt-BR"))));
         scope.setText(d.personal()?"Seu cadastro vinculado • acesso pessoal":d.can(MANAGE_ACADEMY_SETTINGS)?"Visão da academia":"Alunos da academia • aulas e turmas em que você atua");
         updated.setText("Atualizado às "+DateTimeFormatter.ofPattern("HH:mm").withZone(d.zone()).format(d.loadedAt())+" • "+d.zone().getId());
-        visible(studentsShortcut,d.can(READ_STUDENTS));visible(classesShortcut,d.can(VIEW_CLASSES));visible(sessionsShortcut,d.can(VIEW_SESSIONS));visible(settingsShortcut,d.can(MANAGE_ACADEMY_SETTINGS));
+        visible(enroll,d.can(WRITE_STUDENTS));visible(studentsShortcut,d.can(READ_STUDENTS));visible(classesShortcut,d.can(VIEW_CLASSES));visible(sessionsShortcut,d.can(VIEW_SESSIONS));visible(settingsShortcut,d.can(MANAGE_ACADEMY_SETTINGS));
         visible(studentCard,d.activeStudents()!=null);visible(classCard,d.activeClasses()!=null);visible(sessionCard,d.can(VIEW_SESSIONS));visible(attendanceCard,d.presences()!=null);
         studentsCaption.setText(d.personal()?"SEU CADASTRO ATIVO":"ALUNOS ATIVOS");studentsValue.setText(number(d.activeStudents()));studentsDetail.setText(d.personal()?"Somente seu cadastro de aluno vinculado.":"Cadastros de alunos com situação ativa.");
         classesValue.setText(number(d.activeClasses()));classesDetail.setText(number(d.activeSchedules())+" horário(s) recorrente(s) ativo(s)"+(d.can(MANAGE_ACADEMY_SETTINGS)?".":" nas suas turmas."));
@@ -100,8 +104,8 @@ public final class DashboardController {
             if(count>0)statusCounts.add(count+" "+status(state).toLowerCase(Locale.forLanguageTag("pt-BR"))+(count>1&&state!=TrainingSession.Status.IN_PROGRESS?"s":""));
         }
         sessionsDetail.setText(statusCounts.isEmpty()?"Nenhuma aula concreta cadastrada para hoje.":String.join(" • ",statusCounts));
-        attendanceValue.setText(number(d.presences()));attendanceDetail.setText("Presenças aluno/aula nos últimos "+d.days()+" dias. Sem estimativa percentual.");
-        visible(chartCard,d.can(VIEW_ATTENDANCE_HISTORY));visible(agendaCard,d.can(VIEW_SESSIONS));visible(pendingCard,d.can(VIEW_SESSIONS));visible(activityCard,d.can(VIEW_ATTENDANCE_HISTORY));
+        attendanceValue.setText(number(d.presences()));attendanceDetail.setText("Presenças aluno/aula nos últimos "+d.days()+" dias.");
+        visible(chartCard,d.can(VIEW_ATTENDANCE_HISTORY));visible(agendaCard,d.can(VIEW_SESSIONS));visible(activityCard,d.can(VIEW_ATTENDANCE_HISTORY));
         visible(beltCard,d.can(READ_STUDENTS));visible(rightColumn,d.can(VIEW_SESSIONS)||d.can(VIEW_ATTENDANCE_HISTORY));
         if(d.can(VIEW_ATTENDANCE_HISTORY))renderChart(d);
         beltTitle.setText(d.personal()?"Graduação do seu cadastro":"Distribuição dos alunos por faixa");
@@ -128,12 +132,12 @@ public final class DashboardController {
     }
     private String number(Long number){return number==null?"—":Long.toString(number);}
     private void reflow(){
-        double width=root.getWidth();int columns=width>=980?4:width>=620?2:1;
-        boolean wideHeader=width>=900;
+        double width=root.getWidth();int columns=width>=820?4:width>=540?2:1;
+        boolean wideHeader=width>=700;
         header.getColumnConstraints().get(0).setPercentWidth(wideHeader?65:100);header.getColumnConstraints().get(1).setPercentWidth(wideHeader?35:0);
         GridPane.setColumnIndex(headerActions,wideHeader?1:0);GridPane.setRowIndex(headerActions,wideHeader?0:1);
         grid(shortcuts,columns);grid(kpis,columns);
-        boolean two=width>=900&&rightColumn.isManaged();
+        boolean two=width>=820&&rightColumn.isManaged();
         body.getColumnConstraints().get(0).setPercentWidth(two?65:100);body.getColumnConstraints().get(1).setPercentWidth(two?35:0);
         GridPane.setColumnIndex(rightColumn,two?1:0);GridPane.setRowIndex(rightColumn,two?0:1);
     }
@@ -152,6 +156,16 @@ public final class DashboardController {
         if(!snapshot.can(permission))return;
         try{navigate.accept(page);}catch(RuntimeException ex){UserFeedback.error(root,UserFeedback.description(ex));}
     }
+    public void setEnrollAction(Runnable action){enrollAction=action;}
+    @FXML private void enrollStudent(){if(valid()&&snapshot!=null&&snapshot.can(WRITE_STUDENTS)&&enrollAction!=null)enrollAction.run();}
+    public void updateOperations(br.com.wadahouse.service.OperationalDashboardService.Data operations){
+        if(disposed)return;
+        boolean hasNotices=!operations.notices().isEmpty(),hasPending=!operations.pending().isEmpty();
+        visible(warningBox,hasNotices||hasPending);
+        warningText.setText(operations.notices().size()+" aviso(s) operacional(is) • "+operations.pending().size()+" identificação(ões) aguardando atribuição. Confira as pendências abaixo.");
+        visible(pendingCard,hasNotices||hasPending);
+    }
+    public void operationsUnavailable(){if(disposed)return;visible(pendingCard,true);visible(warningBox,true);warningText.setText("Não foi possível consultar os avisos operacionais. Atualize as pendências para tentar novamente.");}
     public void installOperations(Node node){pendingCard.getChildren().setAll(node);}
     public void dispose(){disposed=true;chart.getData().clear();}
     static String status(TrainingSession.Status value){return switch(value){case SCHEDULED->"Programada";case IN_PROGRESS->"Em andamento";case COMPLETED->"Encerrada";case CANCELLED->"Cancelada";};}

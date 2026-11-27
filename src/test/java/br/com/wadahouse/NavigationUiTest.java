@@ -50,6 +50,8 @@ class NavigationUiTest {
                 click("password-submit"); return null;
             });
             await(() -> !stage.getScene().lookup("#nav-dashboard").isDisabled());
+            await(()->((Label)stage.getScene().lookup("#status-database")).getText().contains("SQLite disponível"));
+            fx(()->{assertThat(((Label)stage.getScene().lookup("#status-version")).getText()).contains("0.1.0-SNAPSHOT");return null;});
             verifySessionLayouts();
             verifyTerminalMenuAccess();
             fx(() -> {
@@ -61,7 +63,12 @@ class NavigationUiTest {
                     assertThat(button.getGraphic()).isNotNull();
                     assertThat(((Label) stage.getScene().lookup("#page-title")).getText()).isEqualTo(page.title());
                 }
+                assertThat(stage.getScene().lookup("#breadcrumb").getAccessibleText()).isEqualTo("Operacional → Aulas e Frequência → Calendário de aulas");
+                ((ToggleButton)stage.getScene().lookup("#nav-classes")).fire();
+                ((TabPane)stage.getScene().lookup("#class-tabs")).getSelectionModel().select(2);
+                assertThat(stage.getScene().lookup("#breadcrumb").getAccessibleText()).isEqualTo("Operacional → Turmas e Horários → Gerenciar Horários");
                 click("nav-users");
+                assertThat(stage.getScene().lookup("#breadcrumb").getAccessibleText()).isEqualTo("Sistema → Usuários");
                 assertThat(stage.getScene().lookup("#user-table")).isNotNull();
                 assertThat(((ComboBox<?>) stage.getScene().lookup("#user-role")).getItems().contains(br.com.wadahouse.model.Role.DEVELOPER)).isFalse();
                 ((ToggleButton) stage.getScene().lookup("#nav-students")).fire();

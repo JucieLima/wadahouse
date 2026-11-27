@@ -8,14 +8,15 @@
         <ToggleGroup fx:id="group"/>
     </fx:define>
     <left>
-        <VBox prefWidth="258" minWidth="258" styleClass="sidebar" spacing="12">
-            <Label text="WADA HOUSE" styleClass="brand"/>
-            <Label text="JIU-JITSU • GESTÃO" styleClass="brand-caption"/>
-            <Region prefHeight="32"/>
-            <Label text="ESPAÇO DA ACADEMIA" styleClass="nav-caption"/>
+        <VBox prefWidth="225" minWidth="225" maxWidth="225" styleClass="sidebar" spacing="4">
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="shell-brand">
+                <StackPane styleClass="shell-brand-icon"><FontIcon iconLiteral="mdi2k-kabaddi" iconSize="28"/></StackPane>
+                <VBox spacing="2"><Label text="WadaHouse" styleClass="brand"/><Label text="JIU-JITSU • GESTÃO" styleClass="brand-caption"/></VBox>
+            </HBox>
+            <Label text="MENU OPERACIONAL" styleClass="nav-caption"/>
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" VBox.vgrow="ALWAYS"><content>
             <VBox fx:id="navigation" spacing="8">
-                <ToggleButton fx:id="dashboard" id="nav-dashboard" text="Dashboard" onAction="#navigateAction" toggleGroup="$group" graphicTextGap="10" maxWidth="Infinity" styleClass="nav-button">
+                <ToggleButton fx:id="dashboard" id="nav-dashboard" text="Painel Geral" onAction="#navigateAction" toggleGroup="$group" graphicTextGap="10" maxWidth="Infinity" styleClass="nav-button">
                     <graphic>
                         <FontIcon iconLiteral="mdi2v-view-dashboard" iconSize="20"/>
                     </graphic>
@@ -46,6 +47,10 @@
                         <FontIcon iconLiteral="mdi2a-account-group" iconSize="20"/>
                     </graphic>
                 </Button>
+            </VBox>
+            </content></ScrollPane>
+            <VBox spacing="4" styleClass="sidebar-footer">
+                <Label text="SISTEMA" styleClass="nav-caption"/>
                 <Button fx:id="account" id="nav-account" text="Minha conta" onAction="#accountAction" maxWidth="Infinity" styleClass="nav-button">
                     <graphic>
                         <FontIcon iconLiteral="mdi2a-account-circle" iconSize="20"/>
@@ -60,28 +65,36 @@
                     </graphic>
                 </Button>
             </VBox>
-            </content></ScrollPane>
-            <VBox spacing="6" styleClass="sidebar-footer">
-                <Label fx:id="userName" styleClass="sidebar-note" wrapText="true"/>
-                <Label text="Disciplina dentro e fora do tatame." wrapText="true" styleClass="sidebar-note"/>
-                <Label text="WadaHouse • v0.1.0" styleClass="brand-caption"/>
-            </VBox>
         </VBox>
     </left>
     <center>
-        <VBox spacing="28" styleClass="workspace">
-            <HBox alignment="CENTER_LEFT" spacing="16">
-                <VBox spacing="8" HBox.hgrow="ALWAYS">
-                    <Label text="GESTÃO DA ACADEMIA" styleClass="eyebrow"/>
-                    <Label fx:id="pageTitle" id="page-title" styleClass="page-title"/>
-                    <Label fx:id="pageSubtitle" wrapText="true" styleClass="muted"/>
+        <BorderPane minWidth="0">
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="16" styleClass="shell-topbar">
+                    <fx:include fx:id="breadcrumbs" source="components/breadcrumb.fxml" HBox.hgrow="ALWAYS"/>
+                    <VBox alignment="CENTER_RIGHT" minWidth="140" spacing="2">
+                        <Label fx:id="userName" styleClass="shell-user"/>
+                        <Label fx:id="userRole" styleClass="shell-role"/>
+                    </VBox>
+                    <FontIcon iconLiteral="mdi2a-account-circle" iconSize="32" styleClass="shell-user-icon"/>
+                </HBox>
+            </top>
+            <center>
+                <VBox spacing="12" styleClass="workspace" minWidth="0">
+                    <VBox visible="false" managed="false"><Label fx:id="pageTitle" id="page-title"/><Label fx:id="pageSubtitle"/></VBox>
+                    <ScrollPane fx:id="pageScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+                        <StackPane fx:id="content" alignment="TOP_LEFT" minWidth="0"/>
+                    </ScrollPane>
                 </VBox>
-                <Label text="DESKTOP" styleClass="local-badge"/>
-            </HBox>
-            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" VBox.vgrow="ALWAYS">
-                <StackPane fx:id="content" alignment="TOP_LEFT"/>
-            </ScrollPane>
-            <Label text="Aulas e frequência • Coleta biométrica automática e conferência de pendências." wrapText="true" styleClass="footer-note"/>
-        </VBox>
+            </center>
+            <bottom>
+                <FlowPane hgap="20" vgap="4" styleClass="shell-status" id="application-status">
+                    <Label fx:id="databaseStatus" id="status-database" text="Banco: consultando…"/>
+                    <Label fx:id="readerStatus" id="status-reader" text="Leitor: consultando…"/>
+                    <Label fx:id="monitorStatus" id="status-monitor" text="Monitor: consultando…"/>
+                    <Label fx:id="versionStatus" id="status-version"/>
+                </FlowPane>
+            </bottom>
+        </BorderPane>
     </center>
 </BorderPane>

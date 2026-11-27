@@ -3,7 +3,8 @@
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 <?import javafx.scene.chart.*?>
-<VBox fx:id="root" id="dashboard-root" minWidth="0" spacing="18" styleClass="dashboard-view" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.DashboardController">
+<VBox fx:id="root" id="dashboard-root" minWidth="0" spacing="12" styleClass="dashboard-view" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.DashboardController">
+    <VBox fx:id="warningBox" id="dashboard-warnings" visible="false" managed="false" spacing="5" styleClass="dashboard-warning"><Label text="Atenção às operações" styleClass="dashboard-section-title"/><Label fx:id="warningText" wrapText="true"/></VBox>
     <GridPane fx:id="header" hgap="20" vgap="12" minWidth="0" styleClass="dashboard-card">
         <columnConstraints><ColumnConstraints minWidth="0" percentWidth="65"/><ColumnConstraints minWidth="0" percentWidth="35"/></columnConstraints>
         <VBox spacing="10" minWidth="0" GridPane.columnIndex="0">
@@ -11,42 +12,43 @@
         <Label fx:id="greeting" id="dashboard-greeting" styleClass="muted" wrapText="true"/>
         <Label fx:id="scope" id="dashboard-scope" styleClass="dashboard-scope" wrapText="true"/>
         </VBox>
-        <VBox fx:id="headerActions" alignment="TOP_RIGHT" spacing="8" minWidth="0" GridPane.columnIndex="1">
+        <VBox fx:id="headerActions" alignment="TOP_RIGHT" spacing="4" minWidth="0" GridPane.columnIndex="1">
             <Label fx:id="date" id="dashboard-date" styleClass="dashboard-row-meta" wrapText="true"/>
+            <Button fx:id="enroll" id="dashboard-enroll" text="Matricular aluno" onAction="#enrollStudent" styleClass="primary-button" graphicTextGap="8"><graphic><FontIcon iconLiteral="mdi2a-account-plus" iconSize="18"/></graphic></Button>
             <Button fx:id="refresh" id="dashboard-refresh" text="Atualizar indicadores" onAction="#refresh" graphicTextGap="8" styleClass="dashboard-button"><graphic><FontIcon iconLiteral="mdi2r-refresh" iconSize="18"/></graphic></Button>
         <Label fx:id="updated" id="dashboard-updated" styleClass="footer-note" wrapText="true"/>
         </VBox>
     </GridPane>
     <HBox fx:id="loading" id="dashboard-loading" alignment="CENTER_LEFT" spacing="12"><ProgressIndicator prefWidth="24" prefHeight="24"/><Label text="Carregando os indicadores registrados…" wrapText="true"/></HBox>
     <VBox fx:id="errorBox" id="dashboard-error" visible="false" managed="false" spacing="10" styleClass="account-error-summary"><Label text="Indicadores indisponíveis" styleClass="dashboard-section-title"/><Label fx:id="errorText" id="dashboard-error-text" wrapText="true"/><Label text="Use Atualizar indicadores para tentar novamente." wrapText="true"/></VBox>
-    <VBox fx:id="data" id="dashboard-data" minWidth="0" spacing="18" visible="false" managed="false">
-        <GridPane fx:id="shortcuts" hgap="12" vgap="12" minWidth="0"><columnConstraints><ColumnConstraints minWidth="0" percentWidth="25"/><ColumnConstraints minWidth="0" percentWidth="25"/><ColumnConstraints minWidth="0" percentWidth="25"/><ColumnConstraints minWidth="0" percentWidth="25"/></columnConstraints><Button fx:id="studentsShortcut" id="dashboard-open-students" text="Alunos" onAction="#openStudents" graphicTextGap="12" wrapText="true" maxWidth="Infinity" minWidth="0" minHeight="64" styleClass="dashboard-shortcut" GridPane.columnIndex="0"><graphic><FontIcon iconLiteral="mdi2a-account-group" iconSize="24"/></graphic></Button>
-<Button fx:id="classesShortcut" id="dashboard-open-classes" text="Turmas e horários" onAction="#openClasses" graphicTextGap="12" wrapText="true" maxWidth="Infinity" minWidth="0" minHeight="64" styleClass="dashboard-shortcut" GridPane.columnIndex="1"><graphic><FontIcon iconLiteral="mdi2c-calendar-clock" iconSize="24"/></graphic></Button>
-<Button fx:id="sessionsShortcut" id="dashboard-open-sessions" text="Aulas e frequência" onAction="#openSessions" graphicTextGap="12" wrapText="true" maxWidth="Infinity" minWidth="0" minHeight="64" styleClass="dashboard-shortcut" GridPane.columnIndex="2"><graphic><FontIcon iconLiteral="mdi2c-calendar-check" iconSize="24"/></graphic></Button>
-<Button fx:id="settingsShortcut" id="dashboard-open-settings" text="Configurações" onAction="#openSettings" graphicTextGap="12" wrapText="true" maxWidth="Infinity" minWidth="0" minHeight="64" styleClass="dashboard-shortcut" GridPane.columnIndex="3"><graphic><FontIcon iconLiteral="mdi2c-cog-outline" iconSize="24"/></graphic></Button>
+    <VBox fx:id="data" id="dashboard-data" minWidth="0" spacing="12" visible="false" managed="false">
+        <GridPane fx:id="shortcuts" hgap="12" vgap="12" minWidth="0"><columnConstraints><ColumnConstraints minWidth="0" percentWidth="25"/><ColumnConstraints minWidth="0" percentWidth="25"/><ColumnConstraints minWidth="0" percentWidth="25"/><ColumnConstraints minWidth="0" percentWidth="25"/></columnConstraints><Button fx:id="studentsShortcut" id="dashboard-open-students" text="Alunos" onAction="#openStudents" graphicTextGap="12" wrapText="true" maxWidth="Infinity" minWidth="0" minHeight="58" styleClass="dashboard-shortcut" GridPane.columnIndex="0"><graphic><FontIcon iconLiteral="mdi2a-account-group" iconSize="24"/></graphic></Button>
+<Button fx:id="classesShortcut" id="dashboard-open-classes" text="Turmas e horários" onAction="#openClasses" graphicTextGap="12" wrapText="true" maxWidth="Infinity" minWidth="0" minHeight="58" styleClass="dashboard-shortcut" GridPane.columnIndex="1"><graphic><FontIcon iconLiteral="mdi2c-calendar-clock" iconSize="24"/></graphic></Button>
+<Button fx:id="sessionsShortcut" id="dashboard-open-sessions" text="Aulas e frequência" onAction="#openSessions" graphicTextGap="12" wrapText="true" maxWidth="Infinity" minWidth="0" minHeight="58" styleClass="dashboard-shortcut" GridPane.columnIndex="2"><graphic><FontIcon iconLiteral="mdi2c-calendar-check" iconSize="24"/></graphic></Button>
+<Button fx:id="settingsShortcut" id="dashboard-open-settings" text="Configurações" onAction="#openSettings" graphicTextGap="12" wrapText="true" maxWidth="Infinity" minWidth="0" minHeight="58" styleClass="dashboard-shortcut" GridPane.columnIndex="3"><graphic><FontIcon iconLiteral="mdi2c-cog-outline" iconSize="24"/></graphic></Button>
 </GridPane>
-        <GridPane fx:id="kpis" hgap="12" vgap="12" minWidth="0"><columnConstraints><ColumnConstraints minWidth="0" percentWidth="25"/><ColumnConstraints minWidth="0" percentWidth="25"/><ColumnConstraints minWidth="0" percentWidth="25"/><ColumnConstraints minWidth="0" percentWidth="25"/></columnConstraints><VBox fx:id="studentCard" id="dashboard-student-card" minWidth="0" minHeight="184" spacing="10" styleClass="dashboard-card" GridPane.columnIndex="0">
+        <GridPane fx:id="kpis" hgap="12" vgap="12" minWidth="0"><columnConstraints><ColumnConstraints minWidth="0" percentWidth="25"/><ColumnConstraints minWidth="0" percentWidth="25"/><ColumnConstraints minWidth="0" percentWidth="25"/><ColumnConstraints minWidth="0" percentWidth="25"/></columnConstraints><VBox fx:id="studentCard" id="dashboard-student-card" minWidth="0" minHeight="138" spacing="10" styleClass="dashboard-card" GridPane.columnIndex="0">
  <Label fx:id="studentsCaption" text="ALUNOS ATIVOS" styleClass="dashboard-kpi-caption" graphicTextGap="8" wrapText="true"><graphic><FontIcon iconLiteral="mdi2a-account-group" iconSize="20"/></graphic></Label>
  <Label fx:id="studentsValue" id="dashboard-student-value" text="—" styleClass="dashboard-kpi-value"/>
  <Label fx:id="studentsDetail" styleClass="dashboard-row-meta" wrapText="true" minWidth="0" maxWidth="Infinity"/>
  <Region VBox.vgrow="ALWAYS"/>
  <Button text="Consultar alunos" onAction="#openStudents" styleClass="dashboard-link" wrapText="true" maxWidth="Infinity" minWidth="0"/>
  </VBox>
-<VBox fx:id="classCard" id="dashboard-class-card" minWidth="0" minHeight="184" spacing="10" styleClass="dashboard-card" GridPane.columnIndex="1">
+<VBox fx:id="classCard" id="dashboard-class-card" minWidth="0" minHeight="138" spacing="10" styleClass="dashboard-card" GridPane.columnIndex="1">
  <Label  text="TURMAS ATIVAS" styleClass="dashboard-kpi-caption" graphicTextGap="8" wrapText="true"><graphic><FontIcon iconLiteral="mdi2c-calendar-clock" iconSize="20"/></graphic></Label>
  <Label fx:id="classesValue" id="dashboard-class-value" text="—" styleClass="dashboard-kpi-value"/>
  <Label fx:id="classesDetail" styleClass="dashboard-row-meta" wrapText="true" minWidth="0" maxWidth="Infinity"/>
  <Region VBox.vgrow="ALWAYS"/>
  <Button text="Ver turmas e horários" onAction="#openClasses" styleClass="dashboard-link" wrapText="true" maxWidth="Infinity" minWidth="0"/>
  </VBox>
-<VBox fx:id="sessionCard" id="dashboard-session-card" minWidth="0" minHeight="184" spacing="10" styleClass="dashboard-card" GridPane.columnIndex="2">
+<VBox fx:id="sessionCard" id="dashboard-session-card" minWidth="0" minHeight="138" spacing="10" styleClass="dashboard-card" GridPane.columnIndex="2">
  <Label  text="AULAS DE HOJE" styleClass="dashboard-kpi-caption" graphicTextGap="8" wrapText="true"><graphic><FontIcon iconLiteral="mdi2k-karate" iconSize="20"/></graphic></Label>
  <Label fx:id="sessionsValue" id="dashboard-session-value" text="—" styleClass="dashboard-kpi-value"/>
  <Label fx:id="sessionsDetail" styleClass="dashboard-row-meta" wrapText="true" minWidth="0" maxWidth="Infinity"/>
  <Region VBox.vgrow="ALWAYS"/>
  <Button text="Abrir aulas" onAction="#openSessions" styleClass="dashboard-link" wrapText="true" maxWidth="Infinity" minWidth="0"/>
  </VBox>
-<VBox fx:id="attendanceCard" id="dashboard-attendance-card" minWidth="0" minHeight="184" spacing="10" styleClass="dashboard-card" GridPane.columnIndex="3">
+<VBox fx:id="attendanceCard" id="dashboard-attendance-card" minWidth="0" minHeight="138" spacing="10" styleClass="dashboard-card" GridPane.columnIndex="3">
  <Label  text="PRESENÇAS NO PERÍODO" styleClass="dashboard-kpi-caption" graphicTextGap="8" wrapText="true"><graphic><FontIcon iconLiteral="mdi2c-chart-line" iconSize="20"/></graphic></Label>
  <Label fx:id="attendanceValue" id="dashboard-attendance-value" text="—" styleClass="dashboard-kpi-value"/>
  <Label fx:id="attendanceDetail" styleClass="dashboard-row-meta" wrapText="true" minWidth="0" maxWidth="Infinity"/>
@@ -56,15 +58,15 @@
 </GridPane>
         <GridPane fx:id="body" hgap="18" vgap="18" minWidth="0">
             <columnConstraints><ColumnConstraints minWidth="0" percentWidth="65"/><ColumnConstraints minWidth="0" percentWidth="35"/></columnConstraints>
-            <VBox fx:id="leftColumn" minWidth="0" spacing="18" GridPane.columnIndex="0" GridPane.valignment="TOP">
+            <VBox fx:id="leftColumn" minWidth="0" spacing="12" GridPane.columnIndex="0" GridPane.valignment="TOP">
                 <VBox fx:id="chartCard" id="dashboard-chart-card" minWidth="0" spacing="14" styleClass="dashboard-card">
                     <Label fx:id="chartTitle" text="Evolução das presenças" styleClass="dashboard-section-title" wrapText="true"/>
                     <ComboBox fx:id="period" id="dashboard-period" accessibleText="Período das presenças" maxWidth="220"/>
                     <Label fx:id="chartSummary" id="dashboard-chart-summary" styleClass="dashboard-row-meta" wrapText="true"/>
-                    <LineChart fx:id="chart" id="dashboard-chart" styleClass="dashboard-chart" minWidth="0" minHeight="260" prefHeight="280" animated="false" legendVisible="false" createSymbols="true">
+                    <AreaChart fx:id="chart" id="dashboard-chart" styleClass="dashboard-chart" minWidth="0" minHeight="220" prefHeight="240" animated="false" legendVisible="false" createSymbols="false">
                         <xAxis><NumberAxis fx:id="dateAxis" label="Data da aula" autoRanging="false" forceZeroInRange="false" minorTickVisible="false" tickLabelRotation="-25"/></xAxis>
                         <yAxis><NumberAxis fx:id="countAxis" label="Presenças" autoRanging="false" minorTickVisible="false"/></yAxis>
-                    </LineChart>
+                    </AreaChart>
                     <Label fx:id="chartEmpty" id="dashboard-chart-empty" text="Nenhuma presença registrada neste período." styleClass="dashboard-empty" wrapText="true"/>
                     <Label fx:id="coverage" id="dashboard-coverage" styleClass="footer-note" wrapText="true"/>
                 </VBox>
@@ -75,7 +77,7 @@
                     <Label fx:id="beltEmpty" id="dashboard-belts-empty" text="Nenhum aluno ativo neste contexto." styleClass="dashboard-empty" wrapText="true"/>
                 </VBox>
             </VBox>
-            <VBox fx:id="rightColumn" minWidth="0" spacing="18" GridPane.columnIndex="1" GridPane.valignment="TOP">
+            <VBox fx:id="rightColumn" minWidth="0" spacing="12" GridPane.columnIndex="1" GridPane.valignment="TOP">
                 <VBox fx:id="agendaCard" id="dashboard-agenda-card" minWidth="0" spacing="12" styleClass="dashboard-card">
                     <Label text="Agenda de hoje" styleClass="dashboard-section-title" graphicTextGap="8"><graphic><FontIcon iconLiteral="mdi2c-calendar-check" iconSize="20"/></graphic></Label>
                     <Label fx:id="agendaDate" styleClass="dashboard-row-meta"/>
@@ -85,9 +87,6 @@
                     <Label fx:id="agendaEmpty" id="dashboard-agenda-empty" text="Nenhuma aula concreta cadastrada para hoje. Os horários recorrentes podem ser consultados no módulo Turmas e Horários." styleClass="dashboard-empty" wrapText="true"/>
                 </VBox>
                 <VBox fx:id="pendingCard" minWidth="0" spacing="12" styleClass="dashboard-card">
-                    <Label text="Pendências operacionais" styleClass="dashboard-section-title" wrapText="true"/>
-                    <Label text="Sem pendências formais para exibir." styleClass="dashboard-empty" wrapText="true"/>
-                    <Label text="Acompanhe a situação das aulas na agenda." styleClass="dashboard-row-meta" wrapText="true"/>
                 </VBox>
                 <VBox fx:id="activityCard" id="dashboard-activity-card" minWidth="0" spacing="14" styleClass="dashboard-card">
                     <Label text="Atividades recentes" styleClass="dashboard-section-title" graphicTextGap="8" wrapText="true"><graphic><FontIcon iconLiteral="mdi2h-history" iconSize="20"/></graphic></Label>

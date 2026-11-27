@@ -1,11 +1,12 @@
 # Entrega — Dashboard operacional V1
 
-Data: 17/11/2026. O Dashboard substitui o placeholder por uma visão operacional de
+Atualização da interface: 27/11/2026. Entrega inicial: 17/11/2026. O Dashboard substitui o placeholder por uma visão operacional de
 leitura. Preserva a fase 4.2 e a separação da biometria da fase 4.3.
 
 ## Referências e escopo
 
-Foram utilizados `design/dashboard/screen.png`, `code.html` e o texto anexado.
+A interface segue prioritariamente `design/dashboard/dashboard.fxml` e a identidade
+de `src/main/resources/css/wada_house.css`; `screen.png` e `code.html` são complementares.
 A referência orienta hierarquia, atalhos, quatro KPIs, gráfico, distribuição por
 faixa, agenda lateral e atividades. O aplicativo continua JavaFX/FXML, com tema,
 barra lateral e tipografia locais. Não há HTML, WebView, curva SVG ilustrativa,
@@ -26,6 +27,63 @@ Não foi criado um fluxo paralelo.
 Não foram copiados matriz/filial, códigos de unidade, semestre fictício, check-in,
 servidor online, memória JVM, financeiro, matrículas líquidas, evasão, crescimento,
 promoção de faixas ou geração de convocações.
+
+
+## Interface principal integrada em 27/11/2026
+
+Menu lateral de 225 px, seleção azul-escuro/borda verde, ações de sistema na base,
+barra superior com usuário e papel traduzido e breadcrumb funcional reutilizável.
+Os contextos vêm dos controllers, sem histórico nem páginas intermediárias.
+O botão Matricular aluno reutiliza o cadastro e respeita WRITE_STUDENTS; rascunhos
+de alunos oferecem permanecer, descartar ou salvar antes de navegar/sair.
+
+Status inferior: SELECT 1 no SQLite em segundo plano, snapshot passivo do monitor
+(a cada 5 s), acesso biométrico restrito pelas permissões e versão do build-info.
+Não faz diagnóstico ativo nem interfere na reserva ou captura nativa.
+
+Os indicadores preservam as fontes e os critérios desta documentação. O layout
+usa AreaChart, faixas visuais e barras horizontais, agenda lateral e cartões
+compactos. O tema importa wada_house.css; componentes, eventos e layouts continuam
+em FXML/JavaFX 21 com recursos relativos para edição no Scene Builder.
+
+Checkpoint anterior: commit `113dec2`, tag
+`checkpoint/pre-dashboard-refactor-20261127`. Nenhum banco ou log foi versionado.
+
+### Verificação da refatoração
+
+107 testes direcionados aprovados, com SQLite temporário e leitores/SDK mockados:
+
+- `ApplicationStatusServiceTest`: 3 testes; `AttendanceAutomationTest`: 31 testes.
+- `DashboardServiceTest`: 8; `TrainingAttendanceServiceTest`: 25;
+  `ControlIdBiometricReaderTest`: 34.
+- JavaFX em processos separados: `DashboardUiTest`, `NavigationUiTest`,
+  `OperationalDashboardUiTest`, `TrainingClassUiTest`, `TrainingSessionUiTest`
+  e `StudentBiometricUiTest`, com as respectivas propriedades opt-in.
+- Empacotamento aprovado: `.\mvnw.cmd -B -DskipTests package`.
+
+Os processos usam `MAVEN_OPTS=-Xms64m -Xmx256m -XX:ActiveProcessorCount=2` e
+`-DargLine=-Xmx512m -XX:ActiveProcessorCount=2`. O teste do Dashboard cobre
+períodos, estados vazio/erro/pessoal, permissões, atalhos, matrícula e descarte/
+permanência no rascunho. Navegação verifica também status, breadcrumbs de horários,
+conta/usuários, troca obrigatória de senha, logout e janela do terminal existente.
+
+Foram conferidos limites horizontais, rolagem externa e da agenda, Tab/Shift+Tab
+nas resoluções 1366×768, 1680×900 e 1920×1080. Capturas estão em
+`target/dashboard/` e `target/phase44/`; incluem o painel de pendências e a gestão
+contextual de aula. Os eventos de teclado são enviados ao JavaFX pelos testes;
+o editor Scene Builder não foi operado. Os recursos usam FXML/CSS JavaFX 21.
+
+**Limitação:** `BiometricAttendanceMonitorTest` não concluiu: a JVM encerrou com
+código `-1073740791` (`0xC0000409`), sem resultado consolidado da classe. A falha
+repetiu com limites de memória/processadores e com `-XX:TieredStopAtLevel=1`.
+A causa não foi determinada; a suíte não é declarada aprovada. A integração real
+não foi alterada, mas a homologação física permanece pendente e assistida.
+Nenhum banco operacional ou template real foi usado. A suíte geral não foi rodada.
+
+Logs da rodada: `target/dashboard-services.log`, `dashboard-data-regressions.log`,
+`dashboard-monitor-regression.log`, `dashboard-ui.log`, `dashboard-navigation-ui.log`,
+`dashboard-operations-ui.log`, `dashboard-classes-ui.log`, `dashboard-sessions-ui.log`,
+`dashboard-student-biometric-ui.log` e `dashboard-package.log`.
 
 ## Indicadores: fonte, fórmula e população
 
@@ -68,7 +126,7 @@ ou linha ilustrativa de meta numérica.
 
 ### Gráfico, zero e lacunas
 
-O `LineChart` agrupa por data da aula, não pelo instante da digitação. Um
+O `AreaChart` agrupa por data da aula, não pelo instante da digitação. Um
 lançamento tardio fica na data da aula correspondente. O intervalo inclui hoje
 e os seis, 29 ou 89 dias anteriores.
 
@@ -113,9 +171,11 @@ um sistema de auditoria.
 
 Não existem estado formal de homologação, obrigação universal de repor toda aula
 cancelada ou prazo obrigatório de completar lançamentos. Sem frequência não
-equivale a ausência ou falha administrativa. O cartão informa **Sem pendências
-formais para exibir** e orienta o acompanhamento pela agenda. Não há alertas
-fictícios, nova tabela de notificações ou motor de pendências.
+equivale a ausência ou falha administrativa. Avisos e identificações pendentes
+vêm de `OperationalDashboardService`, com a autorização acadêmica existente.
+O cartão e o aviso superior ficam ocultos quando não há pendências; falhas de
+consulta exibem indisponibilidade e permitem tentar novamente. A atribuição
+preserva a justificativa em edição e a proteção de saída do fluxo existente.
 
 ## Arquivos e arquitetura
 
@@ -164,7 +224,7 @@ linhas. Não há novo componente a instalar no JAR de componentes compartilhados
 O Scene Builder não foi operado; o carregamento real pelo FXMLLoader e os recursos
 empacotados são verificados separadamente, sem declarar uso do editor.
 
-## Validação manual
+## Validação da entrega inicial (histórico)
 
 1. Abra o executável padrão como ADMIN/DEVELOPER; confira nome, saudação, data e
    contagens contra os módulos existentes.

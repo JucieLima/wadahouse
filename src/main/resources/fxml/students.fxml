@@ -71,7 +71,7 @@
                     <FontIcon iconLiteral="mdi2c-content-save" iconSize="18"/>
                 </graphic>
             </Button>
-            <Button text="Novo aluno / Cancelar edição" id="student-new" onAction="#clearForm"/>
+            <Button text="Novo aluno / Cancelar edição" id="student-new" onAction="#newStudent"/>
             <Button fx:id="deactivate" text="Inativar selecionado" id="student-deactivate" onAction="#deactivateSelected"/>
         </FlowPane>
     </VBox>

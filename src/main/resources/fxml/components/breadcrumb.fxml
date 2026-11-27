@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.FlowPane?>
+<FlowPane fx:id="root" id="breadcrumb" hgap="8" vgap="4" alignment="CENTER_LEFT" styleClass="breadcrumb" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.view.BreadcrumbController"/>

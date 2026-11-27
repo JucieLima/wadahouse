@@ -35,6 +35,7 @@ class OperationalDashboardUiTest {
         try{
             fx(()->{var loader=new FXMLLoader(getClass().getResource("/fxml/main-window.fxml"));loader.setControllerFactory(f.context::getBean);var root=(Parent)loader.load();stage=new Stage();var scene=new Scene(root,1366,768);scene.getStylesheets().add(getClass().getResource("/css/theme.css").toExternalForm());stage.setScene(scene);stage.show();return null;});
             await(()->find("notices")!=null&&!find("notices").isDisabled()&&((ComboBox<?>)find("pending")).getItems().size()==1);
+            fx(()->{assertThat(find("dashboard-warnings").isManaged()).isTrue();return null;});
             for(int[] size:new int[][]{{1366,768},{1680,900},{1920,1080}}){
                 fx(()->{stage.setWidth(size[0]);stage.setHeight(size[1]);return null;});Thread.sleep(150);
                 fx(()->{
