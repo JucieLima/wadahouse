@@ -6,16 +6,19 @@ leitura. Preserva a fase 4.2 e a separação da biometria da fase 4.3.
 ## Referências e escopo
 
 A interface segue prioritariamente `design/dashboard/dashboard.fxml` e a identidade
-de `src/main/resources/css/wada_house.css`; `screen.png` e `code.html` são complementares.
+de `design/dashboard/wada_house.css`, preservados junto aos prints da pasta
+`design`. O CSS de produção é `src/main/resources/css/wada_house.css`; as mudanças
+explícitas do refinamento prevalecem sobre os elementos experimentais do protótipo.
 A referência orienta hierarquia, atalhos, quatro KPIs, gráfico, distribuição por
 faixa, agenda lateral e atividades. O aplicativo continua JavaFX/FXML, com tema,
 barra lateral e tipografia locais. Não há HTML, WebView, curva SVG ilustrativa,
 Tailwind, scripts ou fontes remotas em execução.
 
-O título é **Visão geral da academia**. O cabeçalho consulta o nome institucional
-por `AcademySettingsService`, com fallback `WadaHouse`, saúda o titular pelo nome
-real e apresenta a data no fuso de `AcademicTime`. A atualização é manual, sem
-polling. Os filtros de 7/30/90 dias afetam presenças e gráfico; alunos, turmas e
+O título é **Visão Geral da Academia - nome cadastrado**. O cabeçalho consulta
+a identidade por `AcademySettingsService`, com fallback `WadaHouse`, e saúda o
+titular pelo nome real. Na mesma linha ficam atualização por ícone e matrícula;
+a última atualização acadêmica aparece no Tooltip do primeiro botão. A atualização
+dos indicadores é manual, sem polling. Os filtros de 7/30/90 dias afetam presenças e gráfico; alunos, turmas e
 agenda continuam sendo indicadores atuais.
 
 Atalhos abrem os módulos existentes: Alunos, Turmas e Horários, Aulas e Frequência
@@ -49,7 +52,39 @@ em FXML/JavaFX 21 com recursos relativos para edição no Scene Builder.
 Checkpoint anterior: commit `113dec2`, tag
 `checkpoint/pre-dashboard-refactor-20261127`. Nenhum banco ou log foi versionado.
 
-### Verificação da refatoração
+### Refinamento visual — 27/11/2026
+
+A estrutura FXML foi ajustada ao print manual: cabeçalho de 70 px, botões de
+atualização (somente ícone) e matrícula lado a lado, atalhos de 66 px com caixas
+coloridas de 40 px, indicadores de 132 px com ícones no topo direito e setas na
+base. Os detalhes dos indicadores continuam disponíveis em Tooltips. Cartões
+usam padding 12, borda #ededed e raio 5. As regras novas se limitam ao Dashboard;
+menu, cabeçalho compartilhado, navegação, status, serviços e biometria não mudaram.
+
+O Tooltip da atualização inclui o horário da última leitura válida. Durante a
+consulta o botão exibe progresso e bloqueia solicitações simultâneas. Os períodos
+7/30/90 são ToggleButtons segmentados, com seleção inicial de 30 e sempre uma
+opção ativa. O X do aviso altera somente visible; managed está vinculado a visible.
+A próxima ocorrência nova ou alterada pode reapresentar o aviso sem resolver dados.
+
+Validação aprovada: `DashboardUiTest` com `-Dwadahouse.dashboardUiTest=true` e,
+em processo separado, `OperationalDashboardUiTest` com
+`-Dwadahouse.operationsUiTest=true`. Usados SQLite temporário e leitor mockado.
+As capturas da aplicação executada foram comparadas com o print do Scene Builder
+em 1366×768, 1680×900 e 1920×1080. Conferidos compactação, cores/ícones, posições,
+rolagem, Tab/Shift+Tab/Space, filtros, permissões, navegação, fechamento/reexibição
+sem alterar as pendências e progresso da atualização. A primeira inspeção visual
+revelou altura excessiva dos atalhos; o dimensionamento foi corrigido e a rodada
+final passou. O editor Scene Builder e o hardware real não foram operados.
+
+Build aprovada: `.\mvnw.cmd -B -DskipTests package`. Logs:
+`target/dashboard-refinement-ui.log`, `target/dashboard-refinement-operations-ui.log`
+e `target/dashboard-refinement-package.log`. Prints em `target/dashboard/` e
+`target/phase44/dashboard-refinement-warning.png` (dados exclusivos de teste).
+Todos os arquivos de `design` foram preservados e comparados por SHA-256 antes/depois.
+Checkpoint Git: `checkpoint/pre-dashboard-refinement-20261127`.
+
+### Verificação da refatoração anterior
 
 107 testes direcionados aprovados, com SQLite temporário e leitores/SDK mockados:
 

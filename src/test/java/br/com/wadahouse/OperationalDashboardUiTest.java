@@ -35,7 +35,8 @@ class OperationalDashboardUiTest {
         try{
             fx(()->{var loader=new FXMLLoader(getClass().getResource("/fxml/main-window.fxml"));loader.setControllerFactory(f.context::getBean);var root=(Parent)loader.load();stage=new Stage();var scene=new Scene(root,1366,768);scene.getStylesheets().add(getClass().getResource("/css/theme.css").toExternalForm());stage.setScene(scene);stage.show();return null;});
             await(()->find("notices")!=null&&!find("notices").isDisabled()&&((ComboBox<?>)find("pending")).getItems().size()==1);
-            fx(()->{assertThat(find("dashboard-warnings").isManaged()).isTrue();return null;});
+            await(()->find("dashboard-data").isVisible());
+            fx(()->{assertThat(find("dashboard-warnings").isManaged()).isTrue();stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();screenshot("dashboard-refinement-warning");return null;});
             for(int[] size:new int[][]{{1366,768},{1680,900},{1920,1080}}){
                 fx(()->{stage.setWidth(size[0]);stage.setHeight(size[1]);return null;});Thread.sleep(150);
                 fx(()->{
@@ -51,6 +52,15 @@ class OperationalDashboardUiTest {
                     return null;
                 });
             }
+            var noticesBefore=repository.notices();var pendingBefore=repository.pending();
+            fx(()->{((Button)find("dashboard-dismiss-warning")).fire();assertThat(find("dashboard-warnings").isManaged()).isFalse();return null;});
+            assertThat(repository.notices()).isEqualTo(noticesBefore);assertThat(repository.pending()).isEqualTo(pendingBefore);
+            fx(()->{stage.getScene().getRoot().lookupAll(".button").stream().filter(n->n instanceof Button b&&b.getText().equals("Atualizar pendências")).map(n->(Button)n).findFirst().orElseThrow().fire();return null;});
+            await(()->!find("notices").isDisabled());
+            fx(()->{assertThat(find("dashboard-warnings").isVisible()).isFalse();return null;});
+            repository.notice("review:new",lesson.id(),"Nova ocorrência para conferência",f.time.now());
+            fx(()->{stage.getScene().getRoot().lookupAll(".button").stream().filter(n->n instanceof Button b&&b.getText().equals("Atualizar pendências")).map(n->(Button)n).findFirst().orElseThrow().fire();return null;});
+            await(()->find("dashboard-warnings").isVisible()&&!find("notices").isDisabled());
             await(()->!find("notices").isDisabled());
             fx(()->{
                 find("terminal").requestFocus();find("terminal").fireEvent(new javafx.scene.input.KeyEvent(javafx.scene.input.KeyEvent.KEY_PRESSED,"","",javafx.scene.input.KeyCode.TAB,false,false,false,false));

@@ -22,18 +22,22 @@ public final class DashboardController {
     private final Runnable settings;
     private Runnable enrollAction;
     @FXML private Button enroll;
-    @FXML private VBox warningBox;
+    @FXML private HBox warningBox;
+    private Set<String> currentWarnings=Set.of();
+    private final Set<String> dismissedWarnings=new HashSet<>();
+    @FXML private Tooltip refreshTooltip,studentsDetail,classesDetail,sessionsDetail,attendanceDetail;
+    @FXML private Node refreshIcon,refreshProgress;
+    @FXML private ToggleGroup periodGroup;
     @FXML private Label warningText;
     private final long stamp;
     private boolean busy,disposed,filling;
     private DashboardData snapshot;
-    @FXML private VBox root,data,errorBox,leftColumn,rightColumn,chartCard,beltCard,agendaCard,pendingCard,activityCard,beltRows,activityRows,headerActions;
+    @FXML private VBox root,data,errorBox,leftColumn,rightColumn,chartCard,beltCard,agendaCard,pendingCard,activityCard,beltRows,activityRows;
     @FXML private VBox studentCard,classCard,sessionCard,attendanceCard;
-    @FXML private GridPane shortcuts,kpis,body,header;
-    @FXML private HBox loading;
+    @FXML private GridPane shortcuts,kpis,body;
+    @FXML private HBox loading,period,header,headerActions;
     @FXML private Button refresh,studentsShortcut,classesShortcut,sessionsShortcut,settingsShortcut;
-    @FXML private ComboBox<Integer> period;
-    @FXML private Label studentsCaption,institution,greeting,date,scope,updated,errorText,studentsValue,studentsDetail,classesValue,classesDetail,sessionsValue,sessionsDetail,attendanceValue,attendanceDetail;
+    @FXML private Label studentsCaption,institution,greeting,updated,errorText,studentsValue,classesValue,sessionsValue,attendanceValue;
     @FXML private Label chartTitle,chartSummary,coverage,chartEmpty,beltTitle,beltSummary,beltEmpty,agendaDate,agendaEmpty,activityEmpty;
     @FXML private AreaChart<Number,Number> chart;
     @FXML private NumberAxis dateAxis,countAxis;
@@ -43,12 +47,16 @@ public final class DashboardController {
         this.service=service;this.navigate=navigate;this.settings=settings;stamp=service.sessionStamp();
     }
     @FXML private void initialize(){
-        period.getItems().setAll(7,30,90);period.setConverter(new StringConverter<>(){
-            public String toString(Integer value){return value==null?"":"Últimos "+value+" dias";}
-            public Integer fromString(String text){throw new UnsupportedOperationException();}
+        warningBox.managedProperty().bind(warningBox.visibleProperty());
+        periodGroup.selectedToggleProperty().addListener((o,old,selected)->{
+            if(filling)return;
+            if(selected==null||busy){filling=true;periodGroup.selectToggle(old);filling=false;return;}
+            refresh();
         });
-        filling=true;period.setValue(30);filling=false;
-        period.valueProperty().addListener((o,a,b)->{if(!filling&&!busy)refresh();});
+        for(var card:List.of(studentCard,classCard,sessionCard,attendanceCard)){
+            var link=(Button)card.lookup(".dashboard-kpi-link");
+            ((Region)link.getGraphic()).prefWidthProperty().bind(link.widthProperty().subtract(2));
+        }
         root.widthProperty().addListener((o,a,b)->reflow());
         dateAxis.setTickLabelFormatter(new StringConverter<>(){
             public String toString(Number value){return LocalDate.ofEpochDay(value.longValue()).format(DateTimeFormatter.ofPattern("dd/MM"));}
@@ -68,35 +76,34 @@ public final class DashboardController {
         });
         visible(pendingCard,false);refresh();
     }
-    private void visible(Node node,boolean value){node.setVisible(value);node.setManaged(value);}
+    private void visible(Node node,boolean value){node.setVisible(value);if(!node.managedProperty().isBound())node.setManaged(value);}
     private boolean valid(){
         if(disposed)return false;
         if(service.isCurrent(stamp))return true;
         visible(data,false);visible(loading,false);visible(errorBox,true);refresh.setDisable(true);period.setDisable(true);
-        institution.setText("Dashboard indisponível");greeting.setText("");date.setText("");scope.setText("");updated.setText("");
+        institution.setText("Dashboard indisponível");greeting.setText("");updated.setText("");visible(warningBox,false);refreshVisual(false);refresh.setDisable(true);
         errorText.setText("Sua sessão foi encerrada ou substituída. Entre novamente para consultar o painel.");return false;
     }
     @FXML private void refresh(){
         if(busy||!valid())return;
-        int days=period.getValue();busy=true;refresh.setDisable(true);period.setDisable(true);visible(data,false);visible(errorBox,false);visible(loading,true);
+        int days=Integer.parseInt(periodGroup.getSelectedToggle().getUserData().toString());busy=true;refreshVisual(true);refresh.setDisable(true);period.setDisable(true);visible(data,false);visible(errorBox,false);visible(loading,true);
         if(snapshot==null)institution.setText("Carregando painel…");
         AsyncAction.run(refresh,updated,()->service.load(stamp,days),loaded->{
-            if(!valid())return;busy=false;period.setDisable(false);visible(loading,false);snapshot=loaded;render(loaded);visible(data,true);
+            if(!valid())return;busy=false;refreshVisual(false);period.setDisable(false);visible(loading,false);snapshot=loaded;render(loaded);visible(data,true);
         },failure->{
-            if(!valid())return;busy=false;period.setDisable(false);visible(loading,false);visible(data,false);visible(errorBox,true);
+            if(!valid())return;busy=false;refreshVisual(false);period.setDisable(false);visible(loading,false);visible(data,false);visible(errorBox,true);
             if(snapshot==null)institution.setText("Dashboard indisponível");
             String text=failure instanceof org.springframework.dao.DataAccessException?"Não foi possível carregar os indicadores. Seus dados foram preservados. Tente atualizar novamente.":UserFeedback.description(failure);
             errorText.setText(text);updated.setText("Indicadores indisponíveis.");UserFeedback.error(root,text);
         });
     }
     private void render(DashboardData d){
-        institution.setText(d.institution());greeting.setText("Olá, "+d.userName()+". Confira os dados registrados da academia.");
-        date.setText(d.today().format(DateTimeFormatter.ofPattern("EEEE, dd 'de' MMMM 'de' uuuu",Locale.forLanguageTag("pt-BR"))));
-        scope.setText(d.personal()?"Seu cadastro vinculado • acesso pessoal":d.can(MANAGE_ACADEMY_SETTINGS)?"Visão da academia":"Alunos da academia • aulas e turmas em que você atua");
+        institution.setText("Visão Geral da Academia - "+d.institution());greeting.setText("Olá, "+d.userName()+". Confira os dados registrados da academia."+(d.personal()?" Seu cadastro vinculado • acesso pessoal":d.can(MANAGE_ACADEMY_SETTINGS)?"":" Aulas e turmas em que você atua."));
         updated.setText("Atualizado às "+DateTimeFormatter.ofPattern("HH:mm").withZone(d.zone()).format(d.loadedAt())+" • "+d.zone().getId());
+        refreshTooltip.setText("Atualizar indicadores\n"+updated.getText());
         visible(enroll,d.can(WRITE_STUDENTS));visible(studentsShortcut,d.can(READ_STUDENTS));visible(classesShortcut,d.can(VIEW_CLASSES));visible(sessionsShortcut,d.can(VIEW_SESSIONS));visible(settingsShortcut,d.can(MANAGE_ACADEMY_SETTINGS));
         visible(studentCard,d.activeStudents()!=null);visible(classCard,d.activeClasses()!=null);visible(sessionCard,d.can(VIEW_SESSIONS));visible(attendanceCard,d.presences()!=null);
-        studentsCaption.setText(d.personal()?"SEU CADASTRO ATIVO":"ALUNOS ATIVOS");studentsValue.setText(number(d.activeStudents()));studentsDetail.setText(d.personal()?"Somente seu cadastro de aluno vinculado.":"Cadastros de alunos com situação ativa.");
+        studentsCaption.setText(d.personal()?"SEU CADASTRO ATIVO":"ALUNOS ATIVOS");studentsValue.setText(number(d.activeStudents()));studentsDetail.setText(d.personal()?"Somente seu cadastro de aluno vinculado.":"Cadastros de alunos com situação ativa.");studentsValue.setAccessibleHelp(studentsDetail.getText());
         classesValue.setText(number(d.activeClasses()));classesDetail.setText(number(d.activeSchedules())+" horário(s) recorrente(s) ativo(s)"+(d.can(MANAGE_ACADEMY_SETTINGS)?".":" nas suas turmas."));
         sessionsValue.setText(Integer.toString(d.agenda().size()));
         var statusCounts=new ArrayList<String>();for(var state:TrainingSession.Status.values()){
@@ -133,9 +140,6 @@ public final class DashboardController {
     private String number(Long number){return number==null?"—":Long.toString(number);}
     private void reflow(){
         double width=root.getWidth();int columns=width>=820?4:width>=540?2:1;
-        boolean wideHeader=width>=700;
-        header.getColumnConstraints().get(0).setPercentWidth(wideHeader?65:100);header.getColumnConstraints().get(1).setPercentWidth(wideHeader?35:0);
-        GridPane.setColumnIndex(headerActions,wideHeader?1:0);GridPane.setRowIndex(headerActions,wideHeader?0:1);
         grid(shortcuts,columns);grid(kpis,columns);
         boolean two=width>=820&&rightColumn.isManaged();
         body.getColumnConstraints().get(0).setPercentWidth(two?65:100);body.getColumnConstraints().get(1).setPercentWidth(two?35:0);
@@ -161,11 +165,20 @@ public final class DashboardController {
     public void updateOperations(br.com.wadahouse.service.OperationalDashboardService.Data operations){
         if(disposed)return;
         boolean hasNotices=!operations.notices().isEmpty(),hasPending=!operations.pending().isEmpty();
-        visible(warningBox,hasNotices||hasPending);
+        var occurrences=new HashSet<String>();
+        operations.notices().forEach(n->occurrences.add("notice:"+n.key()+":"+n.sessionId()+":"+n.message()));
+        operations.pending().forEach(p->occurrences.add("pending:"+p.id()));
+        presentWarnings(occurrences);
         warningText.setText(operations.notices().size()+" aviso(s) operacional(is) • "+operations.pending().size()+" identificação(ões) aguardando atribuição. Confira as pendências abaixo.");
         visible(pendingCard,hasNotices||hasPending);
     }
-    public void operationsUnavailable(){if(disposed)return;visible(pendingCard,true);visible(warningBox,true);warningText.setText("Não foi possível consultar os avisos operacionais. Atualize as pendências para tentar novamente.");}
+    public void operationsUnavailable(){if(disposed)return;visible(pendingCard,true);presentWarnings(Set.of("operations-unavailable"));warningText.setText("Não foi possível consultar os avisos operacionais. Atualize as pendências para tentar novamente.");}
+    private void presentWarnings(Set<String> occurrences){
+        currentWarnings=Set.copyOf(occurrences);dismissedWarnings.retainAll(currentWarnings);
+        visible(warningBox,currentWarnings.stream().anyMatch(key->!dismissedWarnings.contains(key)));
+    }
+    @FXML private void dismissWarning(){dismissedWarnings.addAll(currentWarnings);visible(warningBox,false);}
+    private void refreshVisual(boolean loading){visible(refreshIcon,!loading);visible(refreshProgress,loading);refresh.setAccessibleText(loading?"Atualizando indicadores":"Atualizar indicadores");}
     public void installOperations(Node node){pendingCard.getChildren().setAll(node);}
     public void dispose(){disposed=true;chart.getData().clear();}
     static String status(TrainingSession.Status value){return switch(value){case SCHEDULED->"Programada";case IN_PROGRESS->"Em andamento";case COMPLETED->"Encerrada";case CANCELLED->"Cancelada";};}

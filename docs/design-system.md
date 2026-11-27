@@ -75,16 +75,26 @@ própria são texto; destinos anteriores usam botões acessíveis. Contextos de 
 abas de turmas e gestão de aula publicam eventos para o cabeçalho compartilhado.
 O retorno respeita as proteções de edição existentes e o rascunho de alunos.
 
-Cartões brancos com raio 10, borda `#ededed`, preenchimento 10; títulos de 16/14 px
+Cartões brancos com raio 5, borda `#ededed`, preenchimento 12; títulos de 16/14 px
 e números de 29 px. Quatro colunas a partir de 820 px úteis, duas entre 540–819 px,
 uma abaixo disso. Gráfico e agenda ficam lado a lado a partir de 820 px úteis;
-abaixo, empilham. Cabeçalho em duas colunas a partir de 700 px úteis.
+abaixo, empilham. O cabeçalho mantém título/saudação e ações na mesma linha;
+atualização somente por ícone, com Tooltip e horário da última leitura,
+imediatamente antes da matrícula. Ambos os botões têm 36 px de altura.
 
-AreaChart com filtros 7/30/90 dias, lacunas históricas preservadas, sem metas ou
+Atalhos de 66 px com caixa de ícone de 40 px, título e descrição; os quatro
+fundos usam as cores do pedido de refinamento. Indicadores de 132 px com ícone
+no canto superior direito e seta na base; detalhes adicionais ficam em Tooltips.
+
+AreaChart com ToggleButtons segmentados de 7/30/90 dias (30 inicialmente e
+sempre um selecionado), lacunas históricas preservadas, sem metas ou
 estimativas. Distribuição por faixa usa barras, faixa visual, nome e contagem.
 Avisos e pendências aparecem somente após consulta real, ou com mensagem de
 indisponibilidade; a ausência de avisos não recebe um cartão vazio. Conteúdo
-restrito permanece fora do layout. A agenda preserva rolagem própria.
+restrito permanece fora do layout. O X do aviso só o oculta nesta abertura;
+uma nova ocorrência (identificação, aviso ou conteúdo alterado) o reapresenta.
+Fechar não resolve pendências. `managed` acompanha `visible` por binding.
+A agenda preserva rolagem própria.
 
 O rodapé consulta SQLite em segundo plano e apresenta o snapshot passivo do
 monitor, sem abrir ou reservar o equipamento. Versão vem do `build-info` Maven.

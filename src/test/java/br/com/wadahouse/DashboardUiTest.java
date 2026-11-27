@@ -32,12 +32,12 @@ class DashboardUiTest {
             var empty=fx(()->{
                 stage=new Stage();var page=DashboardView.create(service,p->{},()->{});show(page);return page;
             });awaitLoaded();
-            fx(()->{assertThat(label("dashboard-student-value").getText()).isEqualTo("0");assertThat(find("dashboard-chart-empty").isVisible()).isTrue();assertThat(find("dashboard-agenda-empty").isVisible()).isTrue();assertThat(find("dashboard-activities-empty").isVisible()).isTrue();empty.controller().dispose();return null;});
+            fx(()->{assertThat(label("dashboard-student-value").getText()).isEqualTo("0");assertThat(find("dashboard-chart-empty").isVisible()).isTrue();assertThat(find("dashboard-agenda-empty").isVisible()).isTrue();assertThat(find("dashboard-activities-empty").isVisible()).isTrue();verifyWarningDismissal(empty.controller());empty.controller().dispose();return null;});
             var fixture=new DashboardFixture(context);
             fx(()->{context.getBean(MainWindow.class).show(stage);fill("login-username","jucie");fill("login-password",TestSupport.PASSWORD);click("login-submit");return null;});awaitLoaded();
             fx(()->{
                 assertThat(label("page-title").getText()).isEqualTo("Visão geral da academia");
-                assertThat(label("dashboard-institution").getText()).isEqualTo("Academia dos testes do painel");assertThat(label("dashboard-greeting").getText()).contains("Juciê Lima");
+                assertThat(label("dashboard-institution").getText()).isEqualTo("Visão Geral da Academia - Academia dos testes do painel");assertThat(label("dashboard-greeting").getText()).contains("Juciê Lima");
                 assertThat(label("dashboard-student-value").getText()).isEqualTo("12");assertThat(label("dashboard-class-value").getText()).isEqualTo("2");assertThat(label("dashboard-session-value").getText()).isEqualTo("7");
                 assertThat(((ListView<?>)find("dashboard-agenda")).getItems()).hasSize(7);assertThat(find("dashboard-belts").lookupAll(".progress-bar")).hasSize(12);
                 return null;
@@ -64,10 +64,10 @@ class DashboardUiTest {
             });awaitLoaded();
             for(int days:List.of(7,30,90)){
                 var expected=service.load(service.sessionStamp(),days);
-                fx(()->{period().setValue(days);return null;});awaitLoaded();
+                fx(()->{selectPeriod(days);return null;});awaitLoaded();
                 fx(()->{assertThat(label("dashboard-attendance-value").getText()).isEqualTo(expected.presences().toString());assertThat(label("dashboard-chart-summary").getText()).contains("presença(s)");assertThat(((AreaChart<?,?>)find("dashboard-chart")).getData()).isNotEmpty();return null;});
             }
-            fx(()->{period().setValue(30);return null;});awaitLoaded();
+            fx(()->{selectPeriod(30);return null;});awaitLoaded();
             for(int[] size:new int[][]{{1366,768},{1680,900},{1920,1080}}){
                 fx(()->{stage.setWidth(size[0]);stage.setHeight(size[1]);return null;});
                 await(()->stage.getScene().getWidth()>size[0]-40&&stage.getScene().getWidth()<=size[0]&&stage.getScene().getHeight()>size[1]-70);
@@ -78,6 +78,17 @@ class DashboardUiTest {
                 });awaitLoaded();
                 fx(()->{
                     var root=find("dashboard-root");stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();
+                    var refresh=(Button)find("dashboard-refresh");var enroll=(Button)find("dashboard-enroll");
+                    assertThat(refresh.getText()).isEmpty();assertThat(refresh.getTooltip().getText()).contains("Atualizar indicadores","Atualizado às");
+                    var r=refresh.localToScene(refresh.getBoundsInLocal());var e=enroll.localToScene(enroll.getBoundsInLocal());
+                    assertThat(r.getMaxX()).isLessThan(e.getMinX());assertThat(r.getHeight()).isCloseTo(e.getHeight(),within(1.0));assertThat(r.getMinY()).isCloseTo(e.getMinY(),within(1.0));
+                    assertThat(find("dashboard-header").getBoundsInLocal().getHeight()).isLessThan(100);
+                    assertThat(find("dashboard-period")).isNotInstanceOf(ComboBox.class);
+                    var selected=((ToggleButton)find("dashboard-period-30"));assertThat(selected.isSelected()).isTrue();selected.fire();assertThat(selected.isSelected()).isTrue();
+                    for(String id:List.of("dashboard-open-students","dashboard-open-classes","dashboard-open-sessions","dashboard-open-settings")){
+                        assertThat(find(id).lookup(".dashboard-shortcut-icon")).isNotNull();assertThat(find(id).getBoundsInLocal().getHeight()).isLessThanOrEqualTo(80);
+                    }
+
                     for(String selector:List.of(".dashboard-card",".dashboard-shortcut"))for(Node n:root.lookupAll(selector))if(n.isVisible()){
                         var bounds=root.sceneToLocal(n.localToScene(n.getBoundsInLocal()));assertThat(bounds.getMinX()).isGreaterThanOrEqualTo(-0.5);assertThat(bounds.getMaxX()).isLessThanOrEqualTo(root.getBoundsInLocal().getWidth()+0.5);
                     }
@@ -104,7 +115,7 @@ class DashboardUiTest {
             fx(()->{
                 assertThat(label("dashboard-student-value").getText()).isEqualTo("1");assertThat(find("dashboard-class-card").isVisible()).isFalse();assertThat(find("dashboard-class-card").isManaged()).isFalse();
                 assertThat(find("dashboard-chart-card").isVisible()).isFalse();assertThat(find("dashboard-agenda-card").isManaged()).isFalse();
-                assertThat(find("dashboard-activity-card").isManaged()).isFalse();assertThat(label("dashboard-scope").getText()).contains("acesso pessoal");screenshot("dashboard-student");return null;
+                assertThat(find("dashboard-activity-card").isManaged()).isFalse();assertThat(label("dashboard-greeting").getText()).contains("acesso pessoal");screenshot("dashboard-student");return null;
             });
 
             TestSupport.loginDeveloper(context);var repository=spy(new DashboardRepository(fixture.jdbc));var controlled=fixture.service(repository);
@@ -119,7 +130,9 @@ class DashboardUiTest {
             var entered=new CountDownLatch(1);var release=new CountDownLatch(1);
             doAnswer(invocation->{entered.countDown();if(!release.await(20,TimeUnit.SECONDS))throw new AssertionError("Sem liberação");return invocation.callRealMethod();}).when(repository).students(anyBoolean(),any());
             var stale=fx(()->{var page=DashboardView.create(controlled,p->{},()->{});show(page);return page;});
-            assertThat(entered.await(10,TimeUnit.SECONDS)).isTrue();context.getBean(AuthenticationService.class).logout();release.countDown();
+            assertThat(entered.await(10,TimeUnit.SECONDS)).isTrue();
+            fx(()->{assertThat(find("dashboard-refresh").isDisabled()).isTrue();assertThat(find("refreshProgress").isVisible()).isTrue();click("dashboard-refresh");return null;});
+            context.getBean(AuthenticationService.class).logout();release.countDown();
             await(()->find("dashboard-error").isVisible());
             fx(()->{assertThat(label("dashboard-error-text").getText()).contains("sessão");assertThat(find("dashboard-data").isVisible()).isFalse();assertThat(find("dashboard-refresh").isDisabled()).isTrue();stale.controller().dispose();return null;});
             TestSupport.loginDeveloper(context);doCallRealMethod().when(repository).students(anyBoolean(),any());
@@ -139,7 +152,17 @@ class DashboardUiTest {
     private void fill(String id,String value){((TextInputControl)find(id)).setText(value);}
     private void click(String id){((ButtonBase)find(id)).fire();}
     private void press(Node node,KeyCode code,boolean shift){node.fireEvent(new KeyEvent(KeyEvent.KEY_PRESSED,"","",code,shift,false,false,false));node.fireEvent(new KeyEvent(KeyEvent.KEY_RELEASED,"","",code,shift,false,false,false));}
-    @SuppressWarnings("unchecked") private ComboBox<Integer> period(){return (ComboBox<Integer>)find("dashboard-period");}
+    private void selectPeriod(int days){((ToggleButton)find("dashboard-period-"+days)).fire();}
+    private void verifyWarningDismissal(br.com.wadahouse.controller.DashboardController controller){
+        var first=new br.com.wadahouse.repository.AttendanceAutomationRepository.Notice("review:1",1L,"Aula aguardando conferência");
+        var data=new OperationalDashboardService.Data("Parado",List.of(first),List.of(),true);
+        controller.updateOperations(data);assertThat(find("dashboard-warnings").isManaged()).isTrue();
+        click("dashboard-dismiss-warning");assertThat(find("dashboard-warnings").isVisible()).isFalse();assertThat(find("dashboard-warnings").isManaged()).isFalse();
+        controller.updateOperations(data);assertThat(find("dashboard-warnings").isVisible()).isFalse();
+        var next=new br.com.wadahouse.repository.AttendanceAutomationRepository.Notice("review:2",2L,"Outra aula aguardando conferência");
+        controller.updateOperations(new OperationalDashboardService.Data("Parado",List.of(first,next),List.of(),true));assertThat(find("dashboard-warnings").isVisible()).isTrue();
+        controller.updateOperations(new OperationalDashboardService.Data("Parado",List.of(),List.of(),true));assertThat(find("dashboard-warnings").isManaged()).isFalse();
+    }
     private ScrollPane outerScroll(){for(Node n=find("dashboard-root").getParent();n!=null;n=n.getParent())if(n instanceof ScrollPane scroll)return scroll;throw new AssertionError("Sem rolagem");}
     private void awaitLoaded()throws Exception{await(()->find("dashboard-data")!=null&&find("dashboard-data").isVisible()&&!find("dashboard-refresh").isDisabled());}
     private void closeFeedback()throws Exception{fx(()->{for(Window w:List.copyOf(Window.getWindows()))if(w!=stage&&w.isShowing()&&w.getScene().getRoot() instanceof DialogPane pane&&"user-feedback".equals(pane.getId()))((Button)pane.lookupButton(ButtonType.OK)).fire();return null;});}
