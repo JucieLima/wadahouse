@@ -55,13 +55,14 @@ public final class TrainingSessionController {
     @FXML private CheckBox markAbsent,exceptional,additionalReplacement;
     @FXML private Button create,reschedule,cancel,startLesson,closeLesson,record,correct,historical;
     @FXML private TableView<TrainingSessionService.Listed> calendar;
-    @FXML private TableColumn<TrainingSessionService.Listed,String> dateColumn,classColumn,timeColumn,teacherColumn,statusColumn,typeColumn,originColumn;
+    @FXML private TableColumn<TrainingSessionService.Listed,String> dateColumn,classColumn,timeColumn,teacherColumn,statusColumn,typeColumn;
     @FXML private TableView<ClassAttendanceService.RosterRow> roster;
     @FXML private TableColumn<ClassAttendanceService.RosterRow,String> pupilColumn,enrollmentColumn,presenceColumn,sourceColumn,recordedColumn,reasonColumn;
     @FXML private TableView<ClassAttendanceService.HistoryRow> history;
     @FXML private TableColumn<ClassAttendanceService.HistoryRow,String> historyDateColumn,historyClassColumn,historyTimeColumn,historyTeacherColumn,historyPupilColumn,historyPresenceColumn,historySourceColumn,historyReasonColumn,historyOperatorColumn;
     @FXML private TableView<AcademicEvent> events;
     @FXML private TableColumn<AcademicEvent,String> eventDateColumn,eventActionColumn,eventStudentColumn,eventActorColumn,eventBeforeColumn,eventAfterColumn,eventReasonColumn;
+
     public TrainingSessionController(TrainingSessionService sessions,ClassAttendanceService attendance,AuthorizationService auth,SessionService identity) {
         this.sessions=sessions;this.attendance=attendance;this.auth=auth;this.identity=identity;generation=identity.generation();
     }
@@ -87,7 +88,6 @@ public final class TrainingSessionController {
         column(dateColumn,r -> formatDate(r.session().date()));column(classColumn,TrainingSessionService.Listed::className);
         column(timeColumn,r -> interval(r.session()));column(teacherColumn,TrainingSessionService.Listed::teacherName);
         column(statusColumn,r -> sessionLabel(r.session().status()));column(typeColumn,r -> typeLabel(r.session().type()));
-        column(originColumn,r -> r.programChanged()?"Programação mudou: conferir aula":r.session().scheduleId()==null?"Cadastro individual":"Horário #"+r.session().scheduleId());
         column(pupilColumn,r -> r.student().fullName()+(r.student().active()?"":" (inativo)"));
         column(enrollmentColumn,r -> r.enrolled()?"Matriculado no início da aula":"Participação excepcional");
         column(presenceColumn,r -> r.attendance()==null?"Sem registro":presenceLabel(r.attendance().status()));

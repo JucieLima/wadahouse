@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.Button?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 <Button xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
         fx:controller="br.com.wadahouse.view.TrainingSessionManagementCell"
-        fx:id="manage" text="Gerenciar" onAction="#openManagement" maxWidth="Infinity" />
+        fx:id="manage" onAction="#openManagement" maxWidth="Infinity" >
+    <graphic>
+        <FontIcon iconLiteral="mdi2c-cogs" />
+    </graphic>
+</Button>

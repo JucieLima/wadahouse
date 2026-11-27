@@ -185,13 +185,13 @@ não impediram os resultados finais acima.
 
 Evidências finais na raiz do projeto:
 
-- [Suíte e executável](../phase43-delivery-verify.log).
-- [Monitor gráfico](../phase43-current-monitor-ui.log),
-  [aulas e frequência](../phase43-current-sessions-ui.log),
-  [biometria em Alunos](../phase43-current-biometric-ui.log) e
-  [navegação](../phase43-current-navigation-ui.log).
-- [Teste específico do cancelamento nativo](../phase43-cancel-test.log).
-- [Falhas de conexão/desconexão com orientação em português](../phase43-reader-feedback-test.log).
+- [Suíte e executável](../logs/phase43-delivery-verify.log).
+- [Monitor gráfico](../logs/phase43-current-monitor-ui.log),
+  [aulas e frequência](../logs/phase43-current-sessions-ui.log),
+  [biometria em Alunos](../logs/phase43-current-biometric-ui.log) e
+  [navegação](../logs/phase43-current-navigation-ui.log).
+- [Teste específico do cancelamento nativo](../logs/phase43-cancel-test.log).
+- [Falhas de conexão/desconexão com orientação em português](../logs/phase43-reader-feedback-test.log).
 - [Conferência do pacote](../verification/phase43/package-check.txt).
 - Capturas em `verification/phase43/`: `monitor-<resolução>-top/bottom/recorded.png`
   e `calendar-<resolução>-top/bottom.png`. Exemplo:

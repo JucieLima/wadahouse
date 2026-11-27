@@ -1,0 +1,87 @@
+/*ESTILIZAÇÃO DO MENU LATERAL ESQUEDO*/
+.menu-item:hover {
+    -fx-background-color: #1d2e49;
+    -fx-cursor: hand;
+}
+
+.dashboard_app_bar {
+    -fx-effect: dropShadow(gaussian, rgba(0, 0, 0, 0.05), 5, 0, 0, 5);
+}
+.dashboard_warning {
+    -fx-background-color: #82d9d5;
+    -fx-background-radius: 10px;
+    -fx-border-image-width: 1px;
+    -fx-border-color: #ededed;
+}
+
+.dashboard_warning .success Text{
+    -fx-fill: #0f6560;
+}
+
+.operational_shortcuts{
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-border-image-width: 1px;
+    -fx-border-color: #ededed;
+}
+
+.main-menu .active {
+    -fx-background-color: #1d2e49;
+    -fx-border-width: 0 0 0 3px;
+    -fx-border-color: #1e827c;
+    -fx-background-radius: 0 10px 10px 0;
+}
+
+.main-menu .active:hover {
+    -fx-background-color: #25395b;
+}
+
+/*ESTILIZAÇÃO PARA SCROLL PANE*/
+.scroll-pane{
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.scroll-pane:focused {
+    -fx-background-insets: 0;
+}
+/*Estilo da viewport */
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+/* Estilo para a barra de rolagem vertical */
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+/* Estilo para a barra de rolagem horizontal */
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+/* Botões de incremento/decremento */
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: #56667c;
+    -fx-background-radius: 3;
+    -fx-padding: 6px;
+}
+
+/* Área do "thumb" (parte que se arrasta) */
+.scroll-bar .thumb {
+    -fx-background-color: #142238;
+    -fx-background-radius: 5;
+}
+
+/* Área de track (fundo da barra) */
+.scroll-bar .track {
+    -fx-background-color: #56667c;
+    -fx-background-radius: 5;
+}
+
+/* Canto entre barras horizontal e vertical */
+.corner {
+    -fx-background-color: transparent;
+}
