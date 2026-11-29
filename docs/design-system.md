@@ -127,3 +127,25 @@ sempre possuem texto, sem depender de cor. Consulte o guia da fase 4.3 para vali
 O Dashboard recebe um cartão operacional com estado textual do leitor, notificações, acesso direto à gestão da aula e atribuição de identificações pendentes. A justificativa em edição impede descarte silencioso na navegação. Atualizações de leitura não bloqueiam a troca de página.
 
 O terminal usa FXML próprio, fundo cinza, texto azul/verde-petróleo e tipografia local. Não há modalidade nem controles acadêmicos no visor do aluno. Resultados confirmados são apresentados em ordem, com retorno à espera; indisponibilidade sempre possui texto. A Stage acompanha as áreas visuais dos monitores, sem modo exclusivo de tela cheia.
+
+
+## Refinamento de aulas e notificações — 29/11/2026
+
+A gestão individual de aula usa a página contextual, sem aba de frequência.
+O cabeçalho da listagem e os filtros ficam recolhidos durante a gestão, liberando
+espaço para a chamada e preservando os filtros ao voltar. Presença usa dois
+RadioButtons por linha; ambos desmarcados indicam que não houve uma decisão.
+A justificativa usa DialogPane e conteúdo declarados em FXML, com validação local.
+Reposição e criação extraordinária possuem formulários e campos independentes.
+
+A seção biométrica de Alunos prioriza a tabela de notificações. As operações
+existentes do leitor ficam no painel expansível **Gerenciar digitais e conferir
+leitor**, dentro do formulário do aluno, imediatamente abaixo dos botões Salvar,
+Novo aluno e Inativar. As listas textuais de reconciliação foram removidas: as
+ocorrências ficam somente na tabela de notificações e em seus detalhes. Os
+controles operacionais e as orientações de captura foram preservados. A referência
+`design/alunos/alunos.fxml` foi mantida intacta. A tabela nova corresponde ao
+refinamento solicitado, sem recriar o shell do protótipo dentro da página.
+As colunas novas usam redimensionamento restrito para evitar rolagem horizontal.
+O CSS global cobre texto, labels, ícones, botões e controles das linhas selecionadas,
+inclusive quando o foco está em outro componente.

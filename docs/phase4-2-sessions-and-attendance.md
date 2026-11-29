@@ -1,5 +1,116 @@
 # Fase 4.2 — Gestão de aulas e frequência
 
+> Refinamento de 29/11/2026: a interface atual tem somente **Calendário de aulas**
+> e **Histórico e auditoria**. A frequência fica na página contextual da aula,
+> aberta pela coluna **Gestão**. As descrições antigas de abas e controles abaixo
+> são históricas e foram substituídas pelo fluxo a seguir.
+
+## Gestão contextual atual
+
+1. Localize a aula e clique no ícone de lista da coluna **Gestão**.
+2. Confira turma, data, intervalo, ministrante e situação. Aulas em andamento
+   após seu término previsto são identificadas como pendentes de encerramento.
+3. Marque **Presente** ou **Ausente** para cada aluno. As duas opções desmarcadas
+   representam ausência de decisão; abrir a página não grava faltas.
+4. Use **Justificar** na linha do aluno para incluir ou editar o texto. Justificar
+   um aluno sem registro cria uma ausência justificada ao salvar. Justificar um
+   registro existente mantém seu estado e sua origem; corrigir presença/ausência
+   existente exige a permissão administrativa já prevista.
+5. Ajuste ministrante, observações e alterações. A responsabilidade pela turma
+   não restringe a escolha de um professor ativo nem muda com a substituição.
+6. **Salvar alterações** grava o conjunto numa transação; **Encerrar aula** salva
+   e consolida faltas dos matriculados elegíveis ainda sem registro, após confirmação.
+   Identificações biométricas pendentes continuam impedindo o encerramento.
+7. **Voltar ao calendário**, navegação, logout e fechamento controlado oferecem
+   permanecer, descartar ou salvar antes de sair quando houver um rascunho.
+
+O ministrante designado pode consultar e operar a própria aula mesmo sem vínculo
+organizacional com a turma. Isso não concede acesso às demais aulas dessa turma,
+à gestão cadastral da turma, à biometria ou à correção administrativa de frequência.
+As permissões existentes continuam sendo verificadas nos serviços.
+
+A lista utiliza as matrículas válidas no início concreto da aula e participantes
+já registrados. Usa o ID existente do aluno, sem inventar número de matrícula.
+Um identificador de matrícula permanente e exclusivo pode ser implementado depois.
+A origem biométrica permanece na edição de justificativa; correções administrativas
+mantêm os valores anteriores na auditoria. A revisão da aula e as revisões dos
+registros impedem sobrescrita concorrente. Um conflito mantém o rascunho e exige
+conferência explícita dos dados atualizados. Aulas concluídas não são reabertas.
+
+A reposição possui formulário próprio com resumo da aula cancelada de origem,
+data, horário, ministrante e motivo. O ícone `mdi2r-reload` atua sobre sua própria
+linha. A criação extraordinária tem formulário independente e não exige origem.
+A geração explícita de aulas regulares permanece inalterada.
+
+Migração: adição de `training_session.changes TEXT NOT NULL DEFAULT ''`, sem
+reescrever aulas existentes. `notes` guarda as observações; a auditoria registra
+`DETAILS_UPDATED` e `JUSTIFIED`, além dos eventos acadêmicos já existentes.
+A tabela `biometric_notification` contém apenas a caixa de notificações, com
+exclusão lógica para não reapresentar a mesma pendência após a limpeza. Os eventos
+operacionais originais permanecem intactos; uma nova notificação posterior à
+confirmação não é apagada pela limpeza anterior.
+
+As consultas disparadas pela seleção nas tabelas de turmas e aulas não desativam
+mais a página. Isso preserva o foco e o comportamento nativo das setas; resultados
+atrasados de seleções anteriores são descartados. O CSS compartilhado mantém o
+texto branco das linhas selecionadas também quando a tabela perde foco.
+
+
+### Validação desta entrega — 29/11/2026
+
+147 testes direcionados aprovados, sem falhas ou testes ignorados nas classes
+executadas: 143 testes de serviços e quatro testes gráficos em invocações separadas.
+
+| Classe | Testes aprovados |
+| --- | ---: |
+| TrainingAttendanceServiceTest | 30 |
+| AttendanceAutomationTest | 31 |
+| BiometricAttendanceMonitorTest | 34 |
+| ControlIdBiometricReaderTest | 34 |
+| StudentServiceTest | 5 |
+| AuthorizationTest | 6 |
+| UserManagementTest | 2 |
+| BiometricNotificationServiceTest | 1 |
+| TrainingSessionUiTest | 1 |
+| TrainingClassUiTest | 1 |
+| StudentBiometricUiTest | 1 |
+| NavigationUiTest | 1 |
+
+Comandos utilizados nas baterias direcionadas e nas repetições necessárias:
+
+```powershell
+.\mvnw.cmd -B '-Dtest=TrainingAttendanceServiceTest,BiometricNotificationServiceTest,StudentServiceTest,UserManagementTest,ControlIdBiometricReaderTest' test
+.\mvnw.cmd -B '-Dtest=TrainingAttendanceServiceTest,BiometricAttendanceMonitorTest' '-DreuseForks=false' test
+.\mvnw.cmd -B '-Dtest=TrainingSessionUiTest' '-Dwadahouse.sessionsUiTest=true' test
+.\mvnw.cmd -B '-Dtest=TrainingClassUiTest' '-Dwadahouse.classesUiTest=true' test
+.\mvnw.cmd -B '-Dtest=StudentBiometricUiTest' '-Dwadahouse.biometricUiTest=true' test
+.\mvnw.cmd -B '-Dtest=NavigationUiTest' '-Dwadahouse.uiTest=true' test
+.\mvnw.cmd -B -DskipTests package
+```
+
+`AttendanceAutomationTest` e `AuthorizationTest` também foram aprovados nas
+baterias iniciais. Uma interrupção nativa da JVM no teste concorrente do monitor
+foi eliminada ao substituir o feedback de áudio do segundo contexto por mock,
+assim como já ocorria no primeiro. A classe completa passou depois dessa correção.
+Não houve alteração no adaptador de áudio de produção ou na comunicação do leitor.
+
+A gestão e as notificações foram verificadas nas áreas úteis correspondentes a
+1366×768, 1680×900 e 1920×1080, descontando o espaço do shell nos testes isolados.
+O teste de navegação verificou a janela principal nas três resoluções. Foram
+verificados dimensionamento das tabelas, ausência de rolagem horizontal nas novas
+tabelas, acesso aos botões finais pela rolagem, setas e preservação de foco em
+Turmas e Aulas, e texto branco de seleção após perda de foco. Capturas da gestão
+foram revisadas visualmente. A verificação não cobre todos os fatores de escala
+DPI, temas de alto contraste nem todas as combinações de conteúdo longo.
+
+Todos os testes usaram SQLite temporário e leitor/SDK simulados por mocks.
+Bancos operacionais, digitais e materiais de referência não foram alterados.
+A validação física do equipamento permanece separada e não foi executada nesta
+entrega. O executável é `target/wadahouse-0.1.0-SNAPSHOT.jar`; o empacotamento
+usa `-DskipTests`. Os logs finais ficam em `target/refinement-*.log` e os resultados
+individuais em `target/surefire-reports`. A suíte geral `verify` não foi executada.
+
+
 > Evolução na [fase 4.4](phase4-4-automation-and-terminal.md): coleta antecipada,
 > automação de sessões, pendências persistentes e terminal independente substituem
 > as restrições operacionais anteriores. Aulas concluídas não aceitam novas

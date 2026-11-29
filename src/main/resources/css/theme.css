@@ -136,3 +136,14 @@
 .terminal-title { -fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #006a65; -fx-text-alignment: center; }
 .terminal-message { -fx-font-size: 24px; -fx-text-fill: #17243a; -fx-text-alignment: center; }
 .terminal-fingerprint { -fx-icon-color: #006a65; }
+
+/* Selection remains readable when focus moves to another control. */
+.table-view .table-row-cell:selected { -fx-background-color: #237d77; -fx-text-background-color: white; }
+.table-view .table-row-cell:selected .table-cell,
+.table-view .table-row-cell:selected .label,
+.table-view .table-row-cell:selected .text { -fx-text-fill: white; -fx-fill: white; }
+.table-view .table-row-cell:selected .ikonli-font-icon { -fx-icon-color: white; }
+.table-view .table-row-cell:selected .button,
+.table-view .table-row-cell:selected .toggle-button { -fx-background-color: #185e59; -fx-text-fill: white; }
+.table-view .table-row-cell:selected .toggle-button:selected { -fx-background-color: #123f3c; }
+.table-action { -fx-min-width: 32; -fx-pref-width: 32; -fx-max-width: 32; -fx-min-height: 30; -fx-pref-height: 30; -fx-padding: 4; }

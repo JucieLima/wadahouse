@@ -27,8 +27,15 @@ public final class StudentBiometricController {
     private final AuthorizationService authorization;
     private final SessionService session;
 
+    @org.springframework.beans.factory.annotation.Autowired private BiometricNotificationService notificationService;
+    @FXML private TableView<br.com.wadahouse.repository.BiometricNotificationRepository.Notification> notifications;
+    @FXML private TableColumn<br.com.wadahouse.repository.BiometricNotificationRepository.Notification,String> notificationDate,notificationType,notificationDescription;
+    @FXML private TableColumn<br.com.wadahouse.repository.BiometricNotificationRepository.Notification,br.com.wadahouse.repository.BiometricNotificationRepository.Notification> notificationActions;
+    @FXML private Label notificationMessage;
     @FXML private VBox root;
-    @FXML private Label status,selection,message,result,reconciliation,deletionReconciliation,associationPlaceholder,devicePlaceholder;
+    @FXML private TitledPane maintenance;
+    public TitledPane maintenance(){return maintenance;}
+    @FXML private Label status,selection,message,result,associationPlaceholder,devicePlaceholder;
     @FXML private TableView<StudentBiometricService.Listed> table;
     @FXML private TableView<StudentBiometricService.DeviceTemplate> deviceTable;
     @FXML private ComboBox<String> finger;
@@ -49,6 +56,20 @@ public final class StudentBiometricController {
     }
     public void setLockStudentControls(Consumer<Boolean> callback){lockStudentControls=callback;}
     @FXML private void initialize(){
+        column(notificationDate,n->java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(java.time.ZoneId.systemDefault()).format(n.at()));
+        column(notificationType,br.com.wadahouse.repository.BiometricNotificationRepository.Notification::type);
+        column(notificationDescription,br.com.wadahouse.repository.BiometricNotificationRepository.Notification::description);
+        notificationActions.setCellValueFactory(c->new javafx.beans.property.ReadOnlyObjectWrapper<>(c.getValue()));
+        notificationActions.setCellFactory(c->new TableCell<>(){
+            @Override protected void updateItem(br.com.wadahouse.repository.BiometricNotificationRepository.Notification row,boolean empty){super.updateItem(row,empty);setText(null);setGraphic(null);if(empty||row==null)return;
+                Button details=new Button("Ver detalhes",new org.kordamp.ikonli.javafx.FontIcon("mdi2i-information-outline"));
+                Button remove=new Button("Excluir",new org.kordamp.ikonli.javafx.FontIcon("mdi2d-delete-outline"));
+                details.setOnAction(e->{var alert=new Alert(Alert.AlertType.INFORMATION);alert.setTitle("Detalhes da notificação");alert.setHeaderText(row.type()+" • "+row.at());alert.initOwner(root.getScene().getWindow());TextArea text=FxmlViews.load("/fxml/components/diagnostic-details.fxml",null);text.setText(row.details());text.setEditable(false);alert.getDialogPane().setContent(text);alert.showAndWait();});
+                remove.setOnAction(e->notificationWork(()->{notificationService.dismiss(row.id());return notificationService.list();},"Notificação excluída."));
+                setGraphic(new HBox(8,details,remove));
+            }
+        });
+        if(authorization.can(Permission.MANAGE_BIOMETRICS))refreshNotifications();
         finger.getItems().setAll(FINGERS);
         column(fingerColumn,row -> row.association().fingerLabel());
         column(readerColumn,row -> row.association().deviceSerial());
@@ -84,18 +105,23 @@ public final class StudentBiometricController {
         if (service.enabled() && authorization.can(Permission.MANAGE_BIOMETRICS)) loadDevice();
     }
 
+    @FXML private void refreshNotifications(){notificationWork(notificationService::list,"Notificações atualizadas.");}
+    @FXML private void clearNotifications(){
+        if(notifications.getItems().isEmpty()){notificationMessage.setText("Não há notificações para limpar.");return;}
+        long through=notifications.getItems().stream().mapToLong(br.com.wadahouse.repository.BiometricNotificationRepository.Notification::id).max().orElse(0);
+        if(confirm("Limpar notificações","Excluir todas as notificações exibidas? Digitais, alunos, frequências e auditoria serão preservados."))notificationWork(()->{notificationService.clear(through);return notificationService.list();},"Notificações limpas.");
+    }
+    private void notificationWork(Callable<List<br.com.wadahouse.repository.BiometricNotificationRepository.Notification>> work,String result){
+        AsyncAction.run(notifications,notificationMessage,work,rows->{if(!retired&&currentSession()){notifications.getItems().setAll(rows);notificationMessage.setText(result);}},failure->{if(!retired&&currentSession()){notificationMessage.setText(UserFeedback.description(failure));UserFeedback.error(root,UserFeedback.description(failure));}});
+    }
+    private void notifyOperation(String type,String text){notificationWork(()->{notificationService.add(type,text);return notificationService.list();},"Notificação registrada.");}
     @FXML private void refreshAction() { loadDevice(); }
 
     private void loadDevice() {
         Long id = selected == null ? null : selected.id();
         runManaged(false, BiometricDeviceManager.MAINTENANCE, "Conferindo digitais…", () -> new Snapshot(manager.inspect(),
-                id == null ? List.of() : service.listChecked(id), service.pending()), snapshot -> {
+                id == null ? List.of() : service.listChecked(id)), snapshot -> {
             showInventory(snapshot.inventory()); table.getItems().setAll(snapshot.rows());
-            reconciliation.setText(snapshot.pending().isEmpty() ? "Sem operações pendentes de reconciliação."
-                    : "Cadastros que precisam de conferência:\n" + snapshot.pending().stream()
-                    .map(p -> "ID " + p.templateId() + " • leitor " + p.serial() + ": " + failureDescription(p.detailCode())
-                            + " Confira se esse ID existe no leitor antes de vincular ou repetir o cadastro.")
-                    .collect(java.util.stream.Collectors.joining("\n")));
             message.setText("Conferência concluída. Ausência no leitor não apaga o vínculo local.");
         });
     }
@@ -173,8 +199,7 @@ public final class StudentBiometricController {
         cancel.setDisable(true);
         message.setText("Cancelamento solicitado. A captura em andamento, se houver, não foi interrompida.");
     }
-    private record Snapshot(StudentBiometricService.Inventory inventory, List<StudentBiometricService.Listed> rows,
-                            List<br.com.wadahouse.repository.StudentBiometricRepository.Pending> pending) { }
+    private record Snapshot(StudentBiometricService.Inventory inventory, List<StudentBiometricService.Listed> rows) { }
 
     public void selectStudent(Student student) {
         if (selected == null || student == null || !selected.id().equals(student.id()))
@@ -218,13 +243,8 @@ public final class StudentBiometricController {
         var device = inventory.device();
         status.setText(device.model() + " • firmware " + device.firmware() + " • leitor "
                 + device.serialNumber() + " • " + stateText(manager.snapshot().state()));
-        reconciliation.setText("IDs sem associação local neste leitor: " + new java.util.TreeSet<>(inventory.unassociatedIds()));
         deviceTable.getItems().setAll(inventory.templates());
         devicePlaceholder.setText("Nenhuma digital cadastrada no aparelho.");
-        deletionReconciliation.setText(inventory.pendingDeletions().isEmpty() ? "" : "Exclusões que precisam de conferência:\n"
-                + inventory.pendingDeletions().stream().map(p -> "ID " + p.templateId()
-                + ": confira se ainda existe no aparelho e revise o vínculo local. Referência: " + p.operationId())
-                .collect(java.util.stream.Collectors.joining("\n")));
         updateButtons();
     }
 
@@ -293,7 +313,7 @@ public final class StudentBiometricController {
         Task<T> task = new Task<>() { @Override protected T call() throws Exception { return work.call(); } };
         task.setOnSucceeded(e -> {
             finish();
-            if (!retired && currentSession()) success.accept(task.getValue());
+            if (!retired && currentSession()){success.accept(task.getValue());notifyOperation("Operação concluída",message.getText());}
         });
         task.setOnFailed(e -> {
             finish();
@@ -306,7 +326,7 @@ public final class StudentBiometricController {
                 if (failure instanceof StudentBiometricService.DeletionFailure) deviceTable.getItems().clear();
                 updateButtons();
                 showDeviceState();
-                showError(failure);
+                showError(failure);notifyOperation("Falha na operação",errorMessage(failure));
             }
         });
         start(task, "student-biometric-operation");

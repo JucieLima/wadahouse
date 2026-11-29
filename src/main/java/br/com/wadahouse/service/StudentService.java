@@ -55,24 +55,6 @@ public class StudentService {
         }
     }
 
-    /** Identificadores técnicos estáveis mantêm a geração idempotente, mesmo após edição. */
-    @Transactional
-    public int generateDemoData() {
-        authorization.require(Permission.GENERATE_DEMO);
-        List<Student> demo = List.of(
-                demo("Marina Costa", "marina.costa@example.com", "(85) 99999-0201", "1995-03-12", Belt.BLUE, true),
-                demo("Rafael Almeida", "rafael.almeida@example.com", "(85) 99999-0202", "1988-07-25", Belt.PURPLE, true),
-                demo("Beatriz Souza", "beatriz.souza@example.com", "(85) 99999-0203", "2001-11-04", Belt.WHITE, true),
-                demo("André Martins", "andre.martins@example.com", "(85) 99999-0204", "1990-01-20", Belt.BROWN, false),
-                demo("Luísa Oliveira", "luisa.oliveira@example.com", "(85) 99999-0205", "2012-09-18", Belt.YELLOW, true));
-        int inserted = 0;
-        for (int index = 0; index < demo.size(); index++) {
-            Student student = validate(demo.get(index));
-            inserted += students.insertDemo("students-demo-v1-" + index, student, searchText(student));
-        }
-        return inserted;
-    }
-
     private Student validate(Student input) {
         if (input == null) throw new IllegalArgumentException("Informe os dados do aluno.");
         String name = clean(input.fullName());
@@ -102,9 +84,6 @@ public class StudentService {
                 input.enrollmentDate(), input.active());
     }
 
-    private static Student demo(String name, String email, String phone, String birth, Belt belt, boolean active) {
-        return new Student(null, name, phone, email, LocalDate.parse(birth), belt, LocalDate.of(2024, 1, 15), active);
-    }
 
     private static String clean(String value) { return value == null ? "" : value.strip(); }
     private static String normalize(String value) {

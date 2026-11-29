@@ -63,13 +63,6 @@ public class StudentRepository {
         return jdbc.update("UPDATE student SET active = 0 WHERE id = ?", id);
     }
 
-    public int insertDemo(String key, Student student, String searchText) {
-        return jdbc.update("""
-                INSERT INTO student (demo_key, full_name, phone, email, birth_date, belt, enrollment_date, active, search_text)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(demo_key) DO NOTHING
-                """, key, student.fullName(), student.phone(), student.email(), date(student.birthDate()),
-                belt(student.belt()), date(student.enrollmentDate()), student.active(), searchText);
-    }
 
     private Student map(ResultSet rs, int row) throws SQLException {
         String belt = rs.getString("belt");

@@ -45,10 +45,9 @@ class AuthorizationTest {
                 assertThatThrownBy(() -> students.save(new Student(null, "Negado", "", "", null, null, null, true)))
                         .isInstanceOf(SecurityException.class);
                 assertThatThrownBy(() -> students.deactivate(1L)).isInstanceOf(SecurityException.class);
-                assertThatThrownBy(students::generateDemoData).isInstanceOf(SecurityException.class);
                 assertThat(students.search("", null)).isEmpty();
             } else {
-                assertThat(students.generateDemoData()).isEqualTo(5);
+                assertThat(TestSupport.seedStudents(students)).isEqualTo(5);
             }
             assertThat(authorization.can(null)).isFalse();
             auth.logout();

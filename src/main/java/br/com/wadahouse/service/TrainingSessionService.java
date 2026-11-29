@@ -36,11 +36,11 @@ public class TrainingSessionService {
     public ZoneId zone(){return time.zone();}
     public LocalDate today(){return time.today();}
     public LocalDate generationFloor(){return time.date(program.knownSince());}
-    public List<TrainingClass> classOptions(){return ops.read(VIEW_SESSIONS,() -> classes.classes().stream().filter(c -> ops.allowedClass(c.id())).toList());}
-    public List<User> teacherOptions(){return ops.read(VIEW_SESSIONS,() -> users.list().stream().filter(u -> u.active() && u.role()==Role.TEACHER && (ops.admin() || u.id()==ops.operator())).toList());}
+    public List<TrainingClass> classOptions(){return ops.read(VIEW_SESSIONS,() -> classes.classes().stream().filter(c -> ops.allowedSessionClass(c.id())).toList());}
+    public List<User> teacherOptions(){return ops.read(VIEW_SESSIONS,() -> users.list().stream().filter(u -> u.active() && u.role()==Role.TEACHER).toList());}
     public List<Listed> list(Filter filter) {return ops.read(VIEW_SESSIONS,() -> {
-        validatePeriod(filter.from(),filter.to());if(filter.classId()!=null)ops.requireClass(filter.classId());
-        return lessons.sessions(filter.from(),filter.to()).stream().filter(s -> ops.allowedClass(s.classId()))
+        validatePeriod(filter.from(),filter.to());if(filter.classId()!=null)ops.requireSessionClass(filter.classId());
+        return lessons.sessions(filter.from(),filter.to()).stream().filter(ops::allowedSession)
             .filter(s -> filter.classId()==null || s.classId()==filter.classId()).filter(s -> filter.teacherId()==null || s.teacherId()==filter.teacherId())
             .filter(s -> filter.status()==null || s.status()==filter.status())
             .map(s -> new Listed(s,classes.find(s.classId()).orElseThrow().name(),users.findById(s.teacherId()).map(User::name).orElse("Professor indisponível"),programChanged(s))).toList();
@@ -83,6 +83,7 @@ public class TrainingSessionService {
     public TrainingSession create(Draft draft,Set<Long> approvedConflicts) {return ops.write(MANAGE_SESSIONS,() -> {
         validateDraft(draft);if(draft.type()==null || draft.type()==TrainingSession.Type.REGULAR)throw new IllegalArgumentException("Escolha Extraordinária ou Reposição. Aulas regulares são geradas por período.");
         String reason=AcademicOperations.reason(draft.notes());
+        if(draft.type()==TrainingSession.Type.REPLACEMENT && draft.replacesId()==null)throw new IllegalArgumentException("Inicie a reposição pela aula de origem no calendário.");
         if(draft.type()==TrainingSession.Type.REPLACEMENT && draft.replacesId()!=null) {
             var original=required(draft.replacesId());
             if(original.classId()!=draft.classId() || original.status()!=TrainingSession.Status.CANCELLED)throw new IllegalArgumentException("A reposição deve referenciar uma aula cancelada da mesma turma.");
@@ -109,18 +110,45 @@ public class TrainingSessionService {
     });}
     public TrainingSession start(long id,long expectedRevision) {return ops.write(RUN_SESSIONS,() -> {
         var old=required(id);ClassAttendanceService.revision(old,expectedRevision);scheduled(old);
-        if(!ops.requireClass(old.classId()).active())throw new IllegalArgumentException("A turma está inativa. Reative-a antes de iniciar a aula.");
+        if(!ops.requireSession(old).active())throw new IllegalArgumentException("A turma está inativa. Reative-a antes de iniciar a aula.");
         if(time.at(old.date(),old.start()).isAfter(time.now()))throw new IllegalArgumentException("A aula ainda é futura. Aguarde a data e o horário inicial para iniciar.");
         if(!ops.admin() && !old.date().equals(time.today()))throw new SecurityException("Professor só pode iniciar aulas de hoje. Procure a administração para regularizar aula histórica.");
         lessons.status(id,TrainingSession.Status.IN_PROGRESS);lessons.event(id,null,ops.operator(),"STARTED","SCHEDULED","IN_PROGRESS","Início confirmado pelo operador");return required(id);
     });}
+    public record Management(TrainingSession session,String changes,User minister) { }
+    public record AttendanceEdit(long studentId,Long attendanceId,long revision,ClassAttendance.Status status,String justification) { }
+    public Management management(long id){return ops.read(VIEW_SESSIONS,()->new Management(required(id),lessons.changes(id),users.findById(required(id).teacherId()).orElseThrow()));}
+    public Long defaultTeacher(long classId){return ops.read(VIEW_SESSIONS,()->{ops.requireClass(classId);return classes.teachers(classId).stream().filter(t->t.endedAt()==null).sorted(Comparator.comparing(ClassTeacher::responsible).reversed()).map(ClassTeacher::userId).filter(id->users.findById(id).map(u->u.active()&&u.role()==Role.TEACHER).orElse(false)).findFirst().orElse(null);});}
+    /** One transaction protects the draft against reader writes and rolls back the entire save on conflict. */
+    public TrainingSession saveManagement(long id,long revision,long teacher,String notes,String changes,List<AttendanceEdit> edits,boolean close) {
+        return saveManagement(id,revision,teacher,notes,changes,edits,close,null);
+    }
+    public TrainingSession saveManagement(long id,long revision,long teacher,String notes,String changes,List<AttendanceEdit> edits,boolean close,Draft schedule) {
+        return ops.write(RUN_SESSIONS,()->{
+            var old=required(id);ClassAttendanceService.revision(old,revision);
+            if(schedule!=null){reschedule(id,revision,schedule,Set.of());old=required(id);}
+            if(old.status()!=TrainingSession.Status.IN_PROGRESS && old.status()!=TrainingSession.Status.SCHEDULED)throw new IllegalArgumentException("Aula encerrada ou cancelada: os registros estão disponíveis somente para consulta.");
+            var instructor=users.findById(teacher).orElseThrow(()->new IllegalArgumentException("Selecione o professor ministrante."));
+            if(teacher!=old.teacherId() && (!instructor.active() || instructor.role()!=Role.TEACHER))throw new IllegalArgumentException("Selecione um professor ativo.");
+            String observations=notes==null?"":notes.strip(), alterations=changes==null?"":changes.strip();
+            if(observations.length()>2000 || alterations.length()>2000)throw new IllegalArgumentException("Observações e alterações devem ter até 2000 caracteres cada.");
+            for(var edit:edits)attendance.applyManagementEdit(old,edit);
+            if(close)attendance.closeSession(id,lessons.find(id).orElseThrow().revision(),true,"Encerramento manual com conferência de frequência");
+            if(teacher!=old.teacherId() || !observations.equals(old.notes()) || !alterations.equals(lessons.changes(id))){
+                String previous=snapshot(old)+"; alterações="+lessons.changes(id);
+                lessons.details(id,teacher,observations,alterations);
+                lessons.event(id,null,ops.operator(),"DETAILS_UPDATED",previous,snapshot(lessons.find(id).orElseThrow())+"; alterações="+alterations,"Dados da aula conferidos pelo operador");
+            }
+            return lessons.find(id).orElseThrow();
+        });
+    }
     public TrainingSession close(long id,long expectedRevision,boolean markAbsent,String reason) {return attendance.closeSession(id,expectedRevision,markAbsent,reason);}
     private void validateDraft(Draft draft) {
         if(draft==null)throw new IllegalArgumentException("Informe os dados da aula.");
         if(!ops.requireClass(draft.classId()).active())throw new IllegalArgumentException("Selecione uma turma ativa.");
         validateTime(draft.date(),draft.start(),draft.end());
         var user=users.findById(draft.teacherId()).orElseThrow(() -> new IllegalArgumentException("Selecione um professor."));
-        if(!user.active() || user.role()!=Role.TEACHER || !classes.teaches(draft.classId(),user.id()))throw new IllegalArgumentException("O professor deve ser uma conta TEACHER ativa com atuação vigente na turma.");
+        if(!user.active() || user.role()!=Role.TEACHER)throw new IllegalArgumentException("O professor deve ser uma conta de professor ativa.");
     }
     private List<TrainingSession> overlaps(long classId,LocalDate date,LocalTime start,LocalTime end,Long except) {
         return lessons.sessions(date,date).stream().filter(s -> (except==null || s.id()!=except) && s.status()!=TrainingSession.Status.CANCELLED && start.isBefore(s.end()) && s.start().isBefore(end)).toList();
@@ -130,7 +158,7 @@ public class TrainingSessionService {
         if(overlaps.stream().anyMatch(s -> s.classId()==classId))throw new IllegalArgumentException("O horário sobrepõe outra aula da mesma turma.");
         if(overlaps.stream().anyMatch(s -> approved==null || !approved.contains(s.id())))throw new Conflict(overlaps,overlaps.stream().map(s -> "Aula #"+s.id()+" — "+classes.find(s.classId()).orElseThrow().name()+" — "+s.date()+" "+s.start()+"–"+s.end()+" — professor "+users.findById(s.teacherId()).map(User::name).orElse("indisponível")).toList());
     }
-    TrainingSession required(long id) {var value=lessons.find(id).orElseThrow(() -> new IllegalArgumentException("Selecione uma aula existente."));ops.requireClass(value.classId());return value;}
+    TrainingSession required(long id) {var value=lessons.find(id).orElseThrow(() -> new IllegalArgumentException("Selecione uma aula existente."));ops.requireSession(value);return value;}
     private static String snapshot(TrainingSession lesson) {
         return "Aula #"+lesson.id()+"; turma #"+lesson.classId()+"; data="+lesson.date()+"; horário="+lesson.start()+"–"+lesson.end()+"; professor #"+lesson.teacherId()+"; situação="+lesson.status()+"; observações="+lesson.notes();
     }

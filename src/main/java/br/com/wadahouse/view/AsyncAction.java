@@ -15,18 +15,27 @@ public final class AsyncAction {
         return run(button,message,work,success,failure -> UserFeedback.error(button,UserFeedback.description(failure)));
     }
     public static <T> Task<T> run(javafx.scene.Node button, Label message, Callable<T> work, Consumer<T> success,Consumer<Throwable> failed) {
-        button.setDisable(true);
+        return execute(button,message,work,success,failed,true);
+    }
+    /** Read-only selection queries must never disable their table and steal keyboard focus. */
+    public static <T> Task<T> query(javafx.scene.Node owner,Label message,Callable<T> work,Consumer<T> success,Consumer<Throwable> failed){
+        return execute(owner,message,work,success,failed,false);
+    }
+    public static boolean querying(javafx.scene.Node owner){return ((Number)owner.getProperties().getOrDefault(AsyncAction.class,0)).intValue()>0;}
+    private static void queryCount(javafx.scene.Node owner,int change){owner.getProperties().put(AsyncAction.class,((Number)owner.getProperties().getOrDefault(AsyncAction.class,0)).intValue()+change);}
+    private static <T> Task<T> execute(javafx.scene.Node button,Label message,Callable<T> work,Consumer<T> success,Consumer<Throwable> failed,boolean blocking){
+        if(blocking)button.setDisable(true);else queryCount(button,1);
         message.setText("Aguarde…");
         Task<T> task = new Task<>() {
             @Override protected T call() throws Exception { return work.call(); }
         };
         task.setOnSucceeded(event -> {
-            button.setDisable(false);
+            if(blocking)button.setDisable(false);else queryCount(button,-1);
             message.setText("");
             success.accept(task.getValue());
         });
         task.setOnFailed(event -> {
-            button.setDisable(false);
+            if(blocking)button.setDisable(false);else queryCount(button,-1);
             if (task.getException() instanceof IllegalArgumentException || task.getException() instanceof SecurityException
                     || task.getException() instanceof IllegalStateException) {
                 message.setText(task.getException().getMessage());

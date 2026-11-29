@@ -216,6 +216,8 @@ class BiometricAttendanceMonitorTest {
             when(otherReader.cancelCapture()).thenAnswer(i -> {if(activeCapture.get()!=null)activeCapture.get().complete(OptionalLong.empty());return CompletableFuture.completedFuture(null);});
             second.getBeanFactory().registerSingleton("secondMockReader",otherReader);
             var other=second.getBean(BiometricAttendanceMonitor.class);
+            // This concurrency regression exercises persistence, not the native JavaFX audio adapter.
+            org.springframework.test.util.ReflectionTestUtils.setField(other,"feedback",mock(OperationFeedback.class));
             for(Object service:List.of(second.getBean(ClassAttendanceService.class),other,second.getBean(OperationalAvailability.class)))org.springframework.test.util.ReflectionTestUtils.setField(service,"time",time);
             other.connect();start(l.id());other.start(l.id());
             waitFor(() -> mockingDetails(otherReader).getInvocations().stream().anyMatch(i -> i.getMethod().getName().equals("identify")));

@@ -303,3 +303,31 @@ três ciclos ociosos consecutivos silenciosos. IDs anteriores preservados.
 O novo vínculo existe apenas no banco isolado; seu template permanece no leitor.
 O banco habitual não foi alterado pelo ensaio. A causa da regressão anterior não
 foi comprovada e a restauração de templates a partir do backup não foi ensaiada.
+
+
+### Refinamento de gestão e usabilidade — 29/11/2026
+
+Em **Aulas e Frequência**, use o ícone de lista na coluna **Gestão** da aula.
+A página reúne chamada, justificativas por aluno, ministrante, observações e
+alterações. **Salvar alterações** mantém a aula aberta; **Encerrar aula** salva e
+consolida como ausentes os matriculados elegíveis sem registro. Aulas abertas
+após o horário previsto aparecem como pendentes de encerramento. Aulas concluídas
+continuam disponíveis somente para consulta.
+
+A reposição parte do ícone de recarregar da aula cancelada, mantendo sua origem.
+**Nova aula extraordinária** abre um formulário independente, sem aula de origem.
+Qualquer professor ativo pode ser escolhido como ministrante; isso não altera o
+responsável pela turma. Os rascunhos são protegidos na navegação e no fechamento.
+
+**Alunos** apresenta uma tabela de notificações biométricas com detalhes, exclusão
+individual e limpeza mediante confirmação. A gestão das digitais permanece em
+**Gerenciar digitais e conferir leitor**, dentro do formulário do aluno, logo
+abaixo de Salvar, Novo aluno e Inativar. As listas textuais de pendências foram
+substituídas pela tabela de notificações. Excluir notificações não resolve nem
+apaga pendências operacionais, vínculos, templates, frequência ou auditoria.
+A geração de alunos de demonstração foi removida; cadastros legados são preservados.
+
+O campo `training_session.changes` e a caixa de notificações são acrescentados por
+migrações idempotentes. A identificação do aluno na chamada usa o ID existente;
+um número de matrícula permanente e exclusivo permanece como evolução futura.
+Consulte o [guia de aulas e frequência](docs/phase4-2-sessions-and-attendance.md).

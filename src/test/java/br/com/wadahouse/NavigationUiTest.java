@@ -120,17 +120,17 @@ class NavigationUiTest {
             await(() -> !stage.getScene().lookup("#students-root").isDisabled());
             fx(() -> {
                 assertThat(table().getItems()).isEmpty();
-                fill("student-search", ""); click("student-demo");
+                fill("student-search", ""); click("student-search-submit");
                 return null;
             });
             await(() -> !stage.getScene().lookup("#students-root").isDisabled());
             fx(() -> {
-                assertThat(table().getItems()).hasSize(6);
-                click("student-demo"); return null;
+                assertThat(table().getItems()).hasSize(1);
+                assertThat(stage.getScene().lookup("#student-demo")).isNull(); return null;
             });
             await(() -> !stage.getScene().lookup("#students-root").isDisabled());
             fx(() -> {
-                assertThat(table().getItems()).hasSize(6);
+                assertThat(table().getItems()).hasSize(1);
                 click("nav-account");
                 return null;
             });
@@ -186,15 +186,16 @@ class NavigationUiTest {
             await(() -> !stage.getScene().lookup("#students-root").isDisabled());
             fx(() -> {
                 assertThat(stage.getScene().lookup("#studentForm").isVisible()).isFalse();
-                assertThat(stage.getScene().lookup("#student-demo").isVisible()).isFalse();
-                assertThat(table().getItems()).hasSize(6);
+                assertThat(stage.getScene().lookup("#student-demo")).isNull();
+                assertThat(table().getItems()).hasSize(1);
                 assertThat(stage.getScene().lookup("#biometricSlot").isVisible()).isFalse();
                 assertThat(stage.getScene().lookup("#nav-terminal").isVisible()).isFalse();
-                var biometricMessage = (Label) stage.getScene().lookup("#real-biometric-message");
-                String previousMessage = biometricMessage.getText();
+                assertThat(stage.getScene().lookup("#biometricManagementSlot").isVisible()).isFalse();
+                assertThat(((javafx.scene.layout.VBox)stage.getScene().lookup("#biometricManagementSlot")).getChildren()).isEmpty();
                 table().getSelectionModel().selectFirst();
                 // A seção incluída não deve consultar biometria para perfis sem permissão.
-                assertThat(biometricMessage.getText()).isEqualTo(previousMessage);
+                assertThat(stage.getScene().lookup("#biometric-maintenance")).isNull();
+                assertThat(((TableView<?>)stage.getScene().lookup("#biometric-notifications")).getItems()).isEmpty();
                 click("logout");
                 return null;
             });

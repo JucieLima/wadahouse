@@ -11,12 +11,13 @@ import org.springframework.transaction.support.TransactionTemplate;
 public class AcademicOperations {
     private record Actor(long id,long generation) { }
     private final TrainingClassRepository classes;
+    private final br.com.wadahouse.repository.TrainingSessionRepository lessons;
     private final AuthorizationService auth;
     private final SessionService session;
     private final TransactionTemplate transactions;
     private final ThreadLocal<Long> automationActor=new ThreadLocal<>();
-    public AcademicOperations(TrainingClassRepository classes,AuthorizationService auth,SessionService session,PlatformTransactionManager manager) {
-        this.classes=classes;this.auth=auth;this.session=session;transactions=new TransactionTemplate(manager);
+    public AcademicOperations(TrainingClassRepository classes,br.com.wadahouse.repository.TrainingSessionRepository lessons,AuthorizationService auth,SessionService session,PlatformTransactionManager manager) {
+        this.classes=classes;this.lessons=lessons;this.auth=auth;this.session=session;transactions=new TransactionTemplate(manager);
     }
     private Actor actor(Permission permission) { if(automationActor.get()!=null)return new Actor(automationActor.get(),-1);auth.require(permission);return new Actor(auth.currentUser().id(),session.generation()); }
     /** Internal lifecycle capability, never exposed to a controller. Existing FK attribution is
@@ -44,6 +45,13 @@ public class AcademicOperations {
         if(!allowedClass(id))throw new SecurityException("Você só pode consultar e operar aulas das turmas em que atua atualmente.");
         return value;
     }
+    public boolean allowedSession(TrainingSession lesson){return allowedClass(lesson.classId()) || auth.currentUser().role()==Role.TEACHER && lesson.teacherId()==operator();}
+    public TrainingClass requireSession(TrainingSession lesson){
+        if(!allowedSession(lesson))throw new SecurityException("Você só pode gerenciar aulas de suas turmas ou nas quais foi designado ministrante.");
+        return classes.find(lesson.classId()).orElseThrow(()->new IllegalArgumentException("Turma não encontrada."));
+    }
+    public boolean allowedSessionClass(long id){return allowedClass(id) || lessons.taughtBy(operator()).stream().anyMatch(l->l.classId()==id);}
+    public void requireSessionClass(long id){if(!allowedSessionClass(id))throw new SecurityException("Você não tem acesso às aulas desta turma.");}
     public boolean allowedClass(long id) { return automationActor.get()!=null || auth.currentUser().role()!=Role.TEACHER || classes.teaches(id,auth.currentUser().id()); }
     boolean system(){return automationActor.get()!=null;}
     public long operator() { return automationActor.get()!=null?automationActor.get():auth.currentUser().id(); }

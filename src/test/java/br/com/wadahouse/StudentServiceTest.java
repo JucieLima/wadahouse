@@ -78,16 +78,12 @@ class StudentServiceTest {
         assertThat(service.search("", null)).isEmpty();
     }
 
-    @Test void demoIsIdempotentAndPreservesEditedAndInactiveRecords() {
-        service.save(student(null, "Aluno manual", "manual@example.com", true));
-        assertThat(service.generateDemoData()).isEqualTo(5);
-        Student original = service.search("marina", null).getFirst();
-        service.save(student(original.id(), "Marina editada", "editada@example.com", false));
-        assertThat(service.generateDemoData()).isZero();
-        assertThat(service.search("", null)).hasSize(6);
-        assertThat(service.search("editada", false)).singleElement()
-                .extracting(Student::fullName).isEqualTo("Marina editada");
-        assertThat(service.search("manual", null)).hasSize(1);
+    @Test void preservesLegacyDemoRecordsAsOrdinaryStudents() {
+        var saved=service.save(student(null,"Legado","legado@example.com",true));
+        context.getBean(JdbcTemplate.class).update("UPDATE student SET demo_key='students-demo-v1-0' WHERE id=?",saved.id());
+        service.save(student(saved.id(),"Legado editado","legado@example.com",false));
+        context.close();open();
+        assertThat(service.search("Legado editado",false)).hasSize(1);
     }
 
     @Test void persistsStudentsAcrossApplicationRestartAndKeepsExistingUser() {

@@ -115,7 +115,7 @@ public final class TrainingClassController {
         visible(teacherActions,authorization.can(MANAGE_CLASSES));visible(scheduleActions,authorization.can(MANAGE_CLASS_SCHEDULES));
         visible(scheduleBatch,authorization.can(MANAGE_CLASS_SCHEDULES));visible(enrollmentActions,authorization.can(MANAGE_CLASS_ENROLLMENTS));
         scheduleNotice.textProperty().bind(message.textProperty());
-        table.getSelectionModel().selectedItemProperty().addListener((o,a,b) -> {if(!rendering && b!=null)load(b.trainingClass().id(),"Turma selecionada.");});
+        table.getSelectionModel().selectedItemProperty().addListener((o,a,b) -> {if(!rendering && b!=null)load(b.trainingClass().id(),"Turma selecionada.",false);});
         scheduleTable.getSelectionModel().selectedItemProperty().addListener((o,a,b) -> {if(b!=null)editSchedule(b);else {scheduleId=null;updateScheduleActions();}});
         root.sceneProperty().addListener((o,a,b) -> {if(a!=null && b==null)retired=true;});
         tabs.getSelectionModel().selectedItemProperty().addListener((o,a,b)->{if(b!=null)root.fireEvent(new PageContextEvent(switch(b.getText()){case "Horários"->"Gerenciar Horários";default->b.getText();},()->tabs.getSelectionModel().selectFirst()));});
@@ -126,10 +126,13 @@ public final class TrainingClassController {
     @FXML private void addSchedule(){saveSchedule(false);}
     @FXML private void saveScheduleChanges(){saveSchedule(true);}
     @FXML private void cleanSchedule(){clearScheduleEditor();message.setText("Formulário limpo. Preencha os dados para adicionar um novo horário.");}
-    private void load(Long id,String notice) {
+    private long loadSequence;
+    private void load(Long id,String notice){load(id,notice,true);}
+    private void load(Long id,String notice,boolean blocking) {
+        long request=++loadSequence;
         String query=search.getText(),modality=modalityFilter.getText(); User teacher=teacherFilter.getValue();
         Boolean enabled=switch(activeFilter.getSelectionModel().getSelectedIndex()){case 1 -> true; case 2 -> false; default -> null;};
-        run(() -> {
+        selectionQuery(blocking,() -> {
             var rows=service.list(new Filter(query,modality,teacher==null?null:teacher.id(),enabled));
             var selected=id==null?null:rows.stream().filter(s -> s.trainingClass().id().equals(id)).findFirst().orElse(null);
             long classId=selected==null?0:selected.trainingClass().id();
@@ -138,6 +141,7 @@ public final class TrainingClassController {
                     selected==null?List.of():service.teachers(classId,true),selected==null?List.of():service.currentSchedules(classId),
                     selected==null?List.of():service.enrollments(classId,true));
         },snapshot -> {
+            if(request!=loadSequence)return;
             rendering=true;
             table.getItems().setAll(snapshot.classes()); weekTable.getItems().setAll(snapshot.week());
             User filterUser=teacherFilter.getValue(); teacherFilter.getItems().clear(); teacherFilter.getItems().add(null); teacherFilter.getItems().addAll(snapshot.teachers()); teacherFilter.setValue(filterUser);
@@ -156,6 +160,13 @@ public final class TrainingClassController {
             rendering=false; message.setText(notice+" "+snapshot.classes().size()+" turma(s).");
         });
     }
+    private <T>void selectionQuery(boolean blocking,Callable<T> work,java.util.function.Consumer<T> success){
+        if(blocking){run(work,success);return;}
+        long request=loadSequence;
+        dataForm.setDisable(true);tabs.getTabs().stream().skip(1).forEach(tab->tab.setDisable(true));
+        AsyncAction.query(root,message,work,value->{if(current()&&request==loadSequence){releaseSelection();success.accept(value);}},failure->{if(current()&&request==loadSequence){releaseSelection();error(UserFeedback.description(failure));}});
+    }
+    private void releaseSelection(){dataForm.setDisable(!authorization.can(MANAGE_CLASSES));tabs.getTabs().stream().skip(1).forEach(tab->tab.setDisable(false));}
     private List<Summary> serviceFreeTargets(List<Summary> rows,Long id) {
         return rows.stream().filter(s -> s.trainingClass().active() && !s.trainingClass().id().equals(id)).toList();
     }

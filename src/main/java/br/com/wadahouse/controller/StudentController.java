@@ -56,7 +56,6 @@ public class StudentController {
 
     @FXML private VBox studentForm;
 
-    @FXML private Button demoButton;
 
     @FXML private VBox studentsRoot;
 
@@ -79,7 +78,7 @@ public class StudentController {
     private java.util.List<Object> savedForm;
     private boolean promptOpen,enrollAfterLoad,savingStudent,retired;
     @FXML private StudentBiometricController biometricSectionController;
-    @FXML private VBox biometricSlot;
+    @FXML private VBox biometricSlot,biometricManagementSlot;
 
     public StudentController(StudentService service, AuthorizationService authorization) {
 
@@ -100,9 +99,7 @@ public class StudentController {
 
         studentForm.setManaged(studentForm.isVisible());
 
-        demoButton.setVisible(authorization.can(Permission.GENERATE_DEMO));
 
-        demoButton.setManaged(demoButton.isVisible());
 
         belt.getItems().addAll(Belt.values());
 
@@ -143,10 +140,16 @@ public class StudentController {
         clearForm();
 
         if (authorization.can(Permission.MANAGE_BIOMETRICS)) {
-            biometricSectionController.setLockStudentControls(locked -> studentsRoot.getChildren().stream()
-                    .filter(node -> node != biometricSlot).forEach(node -> node.setDisable(locked)));
+            biometricManagementSlot.getChildren().setAll(biometricSectionController.maintenance());
+            biometricSectionController.setLockStudentControls(locked -> {
+                studentsRoot.getChildren().stream().filter(node -> node != biometricSlot && node != studentForm)
+                        .forEach(node -> node.setDisable(locked));
+                studentForm.getChildren().stream().filter(node -> node != biometricManagementSlot)
+                        .forEach(node -> node.setDisable(locked));
+            });
         } else {
             biometricSlot.setVisible(false); biometricSlot.setManaged(false);
+            biometricManagementSlot.setVisible(false);biometricManagementSlot.setManaged(false);
         }
 
         refresh();
@@ -236,18 +239,6 @@ public class StudentController {
         long id = editingId;
 
         run(() -> { service.deactivate(id); return true; }, ignored -> load("Aluno inativado com sucesso."));
-
-    }
-
-    @FXML
-
-    private void generateDemo() {
-
-        run(service::generateDemoData, count -> load(count == 0
-
-                ? "Os alunos de demonstração já foram gerados; nenhum registro duplicado."
-
-                : count + " alunos fictícios adicionados para demonstração."));
 
     }
 

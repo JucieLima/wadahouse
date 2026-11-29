@@ -46,14 +46,38 @@ class StudentBiometricUiTest {
                 ids.remove(i.getArgument(0)); return CompletableFuture.completedFuture(null);
             });
             context.getBeanFactory().registerSingleton("testUiBiometricReader", reader);
+            context.getBean(BiometricNotificationService.class).add("Teste da caixa","Ocorrência de teste com detalhes completos");
+            long seedId=context.getBean(BiometricNotificationService.class).list().getFirst().id();
             fx(() -> {
                 stage = new Stage();
                 var scroll = new ScrollPane(context.getBean(StudentView.class).create()); scroll.setFitToWidth(true);
                 var scene = new Scene(scroll, 1050, 800);
                 scene.getStylesheets().add(getClass().getResource("/css/theme.css").toExternalForm());
-                stage.setScene(scene); stage.show(); return null;
+                stage.setScene(scene); stage.show(); ((TitledPane)scene.lookup("#biometric-maintenance")).setExpanded(true); return null;
             });
             idle();
+            fx(()->{
+                var form=(VBox)stage.getScene().lookup("#studentForm");var slot=stage.getScene().lookup("#biometricManagementSlot");
+                assertThat(slot.getParent()).isSameAs(form);assertThat(form.getChildren().getLast()).isSameAs(slot);
+                assertThat(stage.getScene().lookup("#biometric-maintenance").getParent()).isSameAs(slot);
+                assertThat(stage.getScene().lookup("#real-biometric-reconciliation")).isNull();assertThat(stage.getScene().lookup("#real-biometric-deletion-pending")).isNull();
+                return null;
+            });
+            await(()->!table("biometric-notifications").isDisabled()&&!table("biometric-notifications").getItems().isEmpty());
+            for(int[] size:List.of(new int[]{1366,768},new int[]{1680,900},new int[]{1920,1080})){
+                fx(()->{stage.setWidth(size[0]-225);stage.setHeight(size[1]-140);return null;});Thread.sleep(200);
+                fx(()->{var table=table("biometric-notifications");stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();assertThat(table.getColumns()).hasSize(4);assertThat(table.getWidth()).isLessThanOrEqualTo(stage.getScene().getWidth());assertThat(table.lookupAll(".scroll-bar").stream().filter(n->n instanceof ScrollBar b&&b.getOrientation()==javafx.geometry.Orientation.HORIZONTAL).map(n->(ScrollBar)n)).allMatch(b->!b.isVisible());return null;});
+            }
+            fx(()->{var table=table("biometric-notifications");table.applyCss();table.layout();Platform.runLater(notificationAction(seedId,"Ver detalhes")::fire);return null;});
+            await(()->Window.getWindows().stream().anyMatch(w->w!=stage&&w.isShowing()&&w.getScene().getRoot() instanceof DialogPane p&&p.getContent() instanceof TextArea));
+            fx(()->{var pane=(DialogPane)Window.getWindows().stream().filter(w->w!=stage&&w.isShowing()&&w.getScene().getRoot() instanceof DialogPane p&&p.getContent() instanceof TextArea).findFirst().orElseThrow().getScene().getRoot();assertThat(((TextArea)pane.getContent()).getText()).contains("detalhes completos");((Button)pane.lookupButton(ButtonType.OK)).fire();notificationAction(seedId,"Excluir").fire();return null;});
+            await(()->!table("biometric-notifications").isDisabled()&&table("biometric-notifications").getItems().stream().noneMatch(n->((br.com.wadahouse.repository.BiometricNotificationRepository.Notification)n).id()==seedId));
+            context.getBean(BiometricNotificationService.class).add("Teste","Notificação para limpeza");
+            fx(()->{stage.getScene().getRoot().lookupAll(".button").stream().filter(n->n instanceof Button b&&b.getText().equals("Atualizar notificações")).map(n->(Button)n).findFirst().orElseThrow().fire();return null;});
+            await(()->!table("biometric-notifications").isDisabled()&&table("biometric-notifications").getItems().stream().anyMatch(n->((br.com.wadahouse.repository.BiometricNotificationRepository.Notification)n).description().equals("Notificação para limpeza")));
+            fx(()->{confirmAndClick("biometric-clear-notifications");return null;});
+            await(()->!table("biometric-notifications").isDisabled()&&table("biometric-notifications").getItems().isEmpty());
+            assertThat(ids).containsExactly(900001L);verify(reader,never()).deleteTemplate(anyLong());
             fx(() -> {
                 assertThat(label("real-biometric-selected-student")).contains("Nenhum aluno selecionado");
                 ((TextField) stage.getScene().lookup("#student-name")).setText(student.fullName());
@@ -126,7 +150,8 @@ class StudentBiometricUiTest {
             fx(() -> { click("real-biometric-refresh"); return null; });
             idle();
             fx(() -> {
-                assertThat(label("real-biometric-reconciliation")).contains("A captura foi cancelada").doesNotContain("Pending[");
+                assertThat(stage.getScene().lookup("#real-biometric-reconciliation")).isNull();
+                assertThat(table("biometric-notifications").getItems()).anyMatch(n->((br.com.wadahouse.repository.BiometricNotificationRepository.Notification)n).details().contains("cancelada"));
                 // Saving an existing student must preserve its selection as well.
                 click("student-save"); return null;
             });
@@ -154,7 +179,7 @@ class StudentBiometricUiTest {
             });
             idle();
             fx(() -> {
-                assertThat(label("real-biometric-reconciliation")).contains("combinar", "MESMO DEDO");
+                assertThat(table("biometric-notifications").getItems()).anyMatch(n->((br.com.wadahouse.repository.BiometricNotificationRepository.Notification)n).details().contains("combinar"));
                 return null;
             });
             var enrolledId = new AtomicReference<Long>();
@@ -228,6 +253,13 @@ class StudentBiometricUiTest {
         javax.imageio.ImageIO.write(buffered, "png", Path.of("target", filename).toFile());
     }
 
+    private Button notificationAction(long id,String text){
+        return table("biometric-notifications").lookupAll(".button").stream().filter(n->{
+            if(!(n instanceof Button b)||!b.getText().equals(text))return false;
+            for(var parent=n.getParent();parent!=null;parent=parent.getParent())if(parent instanceof TableRow<?> row)return row.getItem() instanceof br.com.wadahouse.repository.BiometricNotificationRepository.Notification item && item.id()==id;
+            return false;
+        }).map(n->(Button)n).findFirst().orElseThrow();
+    }
     private TableView<?> table(String id) { return (TableView<?>) stage.getScene().lookup("#" + id); }
     private void selectDeviceId(long id) {
         var table = table("real-biometric-device-table");
@@ -276,7 +308,7 @@ class StudentBiometricUiTest {
 
     private void idle() throws Exception {
         await(() -> !stage.getScene().lookup("#students-root").isDisabled()
-                && !stage.getScene().lookup("#student-table").isDisabled());
+                && !stage.getScene().lookup("#student-table").isDisabled() && !table("biometric-notifications").isDisabled());
     }
 
     private void await(BooleanSupplier condition) throws Exception {

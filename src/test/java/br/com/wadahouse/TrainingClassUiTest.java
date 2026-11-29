@@ -36,6 +36,11 @@ class TrainingClassUiTest {
             idle();
             fx(() -> {click("class-new");fill("class-name","Adulto Iniciante");fill("class-modality","Jiu-Jitsu");fill("class-level","Iniciante");fill("class-capacity","2");click("class-save");return null;});
             idle();
+            fx(()->{tab(0);var table=table("class-table");table.requestFocus();table.getSelectionModel().selectFirst();return null;});idle();
+            fx(()->{var table=table("class-table");assertThat(table.isFocused()).isTrue();table.fireEvent(new javafx.scene.input.KeyEvent(javafx.scene.input.KeyEvent.KEY_PRESSED,"","",javafx.scene.input.KeyCode.DOWN,false,false,false,false));return null;});idle();
+            fx(()->{var table=table("class-table");assertThat(table.getSelectionModel().getSelectedIndex()).isEqualTo(1);assertThat(table.isFocused()).isTrue();table.fireEvent(new javafx.scene.input.KeyEvent(javafx.scene.input.KeyEvent.KEY_PRESSED,"","",javafx.scene.input.KeyCode.UP,false,false,false,false));return null;});idle();
+            fx(()->{var table=table("class-table");assertThat(table.getSelectionModel().getSelectedIndex()).isZero();assertThat(table.isFocused()).isTrue();stage.getScene().lookup("#class-search").requestFocus();stage.getScene().getRoot().applyCss();
+                var cell=table.lookupAll(".table-cell").stream().filter(n->n instanceof TableCell<?,?> c&&c.getTableRow()!=null&&c.getTableRow().isSelected()&&!c.getText().isBlank()).map(n->(TableCell<?,?>)n).findFirst().orElseThrow();assertThat(cell.getTextFill()).isEqualTo(javafx.scene.paint.Color.WHITE);return null;});
             long sourceId=fx(() -> {
                 assertThat(table("class-table").getItems()).hasSize(2);assertThat(text("class-selection")).contains("Adulto Iniciante","Vagas: 2");
                 var row=(TrainingClassService.Summary)table("class-table").getSelectionModel().getSelectedItem();
@@ -161,7 +166,7 @@ class TrainingClassUiTest {
             var pane=(DialogPane)window.getScene().getRoot();assertThat(pane.getContentText()).contains(text);((Button)pane.lookupButton(answer)).fire();return null;
         });
     }
-    private void idle() throws Exception {await(() -> !stage.getScene().lookup("#classes-root").isDisabled());}
+    private void idle() throws Exception {await(() -> !stage.getScene().lookup("#classes-root").isDisabled() && !br.com.wadahouse.view.AsyncAction.querying(stage.getScene().lookup("#classes-root")));}
     private void await(BooleanSupplier condition) throws Exception {
         long deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(20);
         while(!fx(condition::getAsBoolean)){if(System.nanoTime()>deadline)throw new AssertionError("Interface não concluiu a operação.");Thread.sleep(40);}

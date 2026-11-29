@@ -144,11 +144,11 @@ public class ClassAttendanceService {
         automation.event(lesson.id(),"SYSTEM_COMPLETED",time.now(),"Ausências automáticas após comprovação integral de disponibilidade");
     }
     private BiometricResult outcome(BiometricStatus status,Student pupil,TrainingSession lesson,String message) {
-        return new BiometricResult(status,pupil,lesson==null?null:new MonitorLesson(lesson,ops.requireClass(lesson.classId()).name()),message);
+        return new BiometricResult(status,pupil,lesson==null?null:new MonitorLesson(lesson,ops.requireSession(lesson).name()),message);
     }
     public List<Student> historyStudents() {
         return ops.read(VIEW_ATTENDANCE_HISTORY,() -> {
-            var allowed=ops.admin()?Set.<Long>of():lessons.studentsOfTeacher(ops.operator());
+            var allowed=new HashSet<Long>();if(!ops.admin()){allowed.addAll(lessons.studentsOfTeacher(ops.operator()));for(var lesson:lessons.taughtBy(ops.operator()))rosterInside(lesson).forEach(row->allowed.add(row.student().id()));}
             return students.search("",null).stream().filter(s -> ops.admin() || allowed.contains(s.id())).toList();
         });
     }
@@ -168,6 +168,25 @@ public class ClassAttendanceService {
             var lesson=required(sessionId);revision(lesson,expectedRevision);
             return registerInside(lesson,student(studentId),status,ClassAttendance.Source.MANUAL,AcademicOperations.reason(reason),confirmExceptional,false,null);
         });
+    }
+    void applyManagementEdit(TrainingSession lesson,TrainingSessionService.AttendanceEdit edit) {
+        if(lesson.status()!=TrainingSession.Status.IN_PROGRESS)throw new IllegalArgumentException("Inicie a aula antes de alterar a frequência.");
+        var old=lessons.attendance(lesson.id(),edit.studentId()).orElse(null);
+        if((old==null)!=(edit.attendanceId()==null) || old!=null && (old.id()!=edit.attendanceId() || old.revision()!=edit.revision()))
+            throw new IllegalArgumentException("A frequência foi alterada durante a edição. Preserve o rascunho e confira os registros atualizados.");
+        String reason=edit.justification()==null?"":edit.justification().strip();
+        if(old==null){
+            var status=edit.status()==null?ClassAttendance.Status.ABSENT:edit.status();
+            recordManual(lesson.id(),lessons.find(lesson.id()).orElseThrow().revision(),edit.studentId(),status,reason.isBlank()?"Frequência manual conferida pelo ministrante":reason,false);
+        }else if(edit.status()!=null && edit.status()!=old.status()){
+            correct(old.id(),old.revision(),edit.status(),AcademicOperations.reason(reason));
+        }else{
+            ops.read(RECORD_ATTENDANCE,()->true);
+            String justification=AcademicOperations.reason(reason);
+            lessons.annotateAttendance(old.id(),justification);
+            lessons.event(lesson.id(),old.studentId(),ops.operator(),"JUSTIFIED",snapshot(old),snapshot(lessons.attendanceById(old.id()).orElseThrow()),justification);
+            lessons.touch(lesson.id());
+        }
     }
     /** Common policy and write path for manual and trusted biometric attendance. */
     private ClassAttendance registerInside(TrainingSession lesson,Student student,ClassAttendance.Status status,
@@ -234,10 +253,10 @@ public class ClassAttendanceService {
     public History history(HistoryFilter filter) {
         return ops.read(VIEW_ATTENDANCE_HISTORY,() -> {
             TrainingSessionService.validatePeriod(filter.from(),filter.to());
-            if(filter.classId()!=null)ops.requireClass(filter.classId());
+            if(filter.classId()!=null)ops.requireSessionClass(filter.classId());
             List<HistoryRow> result=new ArrayList<>();int completed=0,present=0,absent=0,pending=0;
             for(var lesson:lessons.sessions(filter.from(),filter.to())) {
-                if(!ops.allowedClass(lesson.classId()) || filter.classId()!=null && lesson.classId()!=filter.classId()
+                if(!ops.allowedSession(lesson) || filter.classId()!=null && lesson.classId()!=filter.classId()
                     || filter.teacherId()!=null && lesson.teacherId()!=filter.teacherId() || filter.sessionStatus()!=null && lesson.status()!=filter.sessionStatus())continue;
                 var roster=rosterInside(lesson);
                 boolean realized=lesson.status()==TrainingSession.Status.COMPLETED && !time.at(lesson.date(),lesson.start()).isAfter(time.now());
@@ -247,7 +266,7 @@ public class ClassAttendanceService {
                     var a=row.attendance();
                     if(a==null) {if(realized && row.enrolled())pending++;continue;}
                     if(filter.status()!=null && a.status()!=filter.status() || filter.source()!=null && a.source()!=filter.source())continue;
-                    result.add(new HistoryRow(lesson,ops.requireClass(lesson.classId()).name(),userName(lesson.teacherId()),row.student(),a,userName(a.recordedBy())));
+                    result.add(new HistoryRow(lesson,ops.requireSession(lesson).name(),userName(lesson.teacherId()),row.student(),a,userName(a.recordedBy())));
                     if(realized){if(a.status()==ClassAttendance.Status.PRESENT)present++;else absent++;}
                 }
             }
@@ -257,7 +276,7 @@ public class ClassAttendanceService {
     private String userName(long id) {return users.findById(id).map(User::name).orElse("Conta indisponível");}
     private TrainingSession required(long id) {
         var lesson=lessons.find(id).orElseThrow(() -> new IllegalArgumentException("Aula não encontrada. Atualize a listagem."));
-        ops.requireClass(lesson.classId());return lesson;
+        ops.requireSession(lesson);return lesson;
     }
     private Student student(long id) {return students.find(id).orElseThrow(() -> new IllegalArgumentException("Aluno não encontrado."));}
     static void revision(TrainingSession lesson,long expected) {if(lesson.revision()!=expected)throw new IllegalArgumentException("A aula ou sua frequência foi alterada. Atualize e confira os dados antes de repetir.");}

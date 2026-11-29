@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.PresenceControls" spacing="6" alignment="CENTER_LEFT">
+    <fx:define><ToggleGroup fx:id="group"/></fx:define>
+    <RadioButton fx:id="present" text="Presente" toggleGroup="$group" onAction="#presentAction"/>
+    <RadioButton fx:id="absent" text="Ausente" toggleGroup="$group" onAction="#absentAction"/>
+</HBox>

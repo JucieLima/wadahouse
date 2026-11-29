@@ -20,6 +20,10 @@ final class TestSupport {
                         "--wadahouse.bootstrap.name=Juciê Lima", "--wadahouse.bootstrap.password-hash=" + HASH);
     }
 
+    static int seedStudents(br.com.wadahouse.service.StudentService service) {
+        for(int i=1;i<=5;i++)service.save(new br.com.wadahouse.model.Student(null,"Aluno de teste "+i,"","",null,null,null,true));
+        return 5;
+    }
     static void loginDeveloper(ConfigurableApplicationContext context) {
         context.getBean(JdbcTemplate.class).update("UPDATE app_user SET must_change_password = 0 WHERE username = 'jucie'");
         context.getBean(AuthenticationService.class).login("jucie", PASSWORD);

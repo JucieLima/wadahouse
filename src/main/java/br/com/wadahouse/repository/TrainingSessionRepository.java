@@ -38,6 +38,8 @@ public class TrainingSessionRepository {
                    OR (session_type<>'REGULAR' AND schedule_id IS NULL AND lineage_id IS NULL AND origin_date IS NULL)),
                 CHECK(session_type='REPLACEMENT' OR replaces_id IS NULL), UNIQUE(lineage_id,origin_date))
             """);
+        if(jdbc.queryForList("PRAGMA table_info(training_session)").stream().noneMatch(c -> "changes".equals(c.get("name"))))
+            jdbc.execute("ALTER TABLE training_session ADD COLUMN changes TEXT NOT NULL DEFAULT ''");
         jdbc.execute("CREATE INDEX IF NOT EXISTS idx_session_calendar ON training_session(session_date,class_id,teacher_id,status)");
         jdbc.execute("CREATE UNIQUE INDEX IF NOT EXISTS uq_session_slot ON training_session(class_id,session_date,start_time,end_time) WHERE status<>'CANCELLED'");
         jdbc.execute("""
@@ -54,6 +56,7 @@ public class TrainingSessionRepository {
         jdbc.execute("CREATE INDEX IF NOT EXISTS idx_attendance_events ON attendance_event(session_id,student_id,id)");
     });}
     public List<TrainingSession> sessions(LocalDate from,LocalDate to) { return jdbc.query("SELECT * FROM training_session WHERE session_date BETWEEN ? AND ? ORDER BY session_date,start_time,id",this::mapSession,from.toString(),to.toString()); }
+    public List<TrainingSession> taughtBy(long teacher){return jdbc.query("SELECT * FROM training_session WHERE teacher_id=? ORDER BY session_date,start_time,id",this::mapSession,teacher);}
     public List<TrainingSession> runningSessions() {return jdbc.query("SELECT * FROM training_session WHERE status='IN_PROGRESS' ORDER BY session_date,start_time,id",this::mapSession);}
     public List<TrainingSession> openSessions() {return jdbc.query("SELECT * FROM training_session WHERE status IN('SCHEDULED','IN_PROGRESS') ORDER BY session_date,start_time,id",this::mapSession);}
     public Optional<TrainingSession> find(long id) {return jdbc.query("SELECT * FROM training_session WHERE id=?",this::mapSession,id).stream().findFirst();}
@@ -66,6 +69,13 @@ public class TrainingSessionRepository {
             INSERT INTO training_session(class_id,schedule_id,lineage_id,origin_date,session_date,start_time,end_time,status,session_type,teacher_id,replaces_id,notes,created_at,updated_at,created_by)
             VALUES(?,?,?,?,?,?,?,'SCHEDULED',?,?,?,?,?,?,?) RETURNING id
             """,Long.class,classId,scheduleId,lineage,origin==null?null:origin.toString(),date.toString(),start.toString(),end.toString(),type.name(),teacher,replaces,notes,now,now,actor);
+    }
+    public String changes(long id) {return jdbc.queryForObject("SELECT changes FROM training_session WHERE id=?",String.class,id);}
+    public void details(long id,long teacher,String notes,String changes) {
+        jdbc.update("UPDATE training_session SET teacher_id=?,notes=?,changes=?,revision=revision+1,updated_at=? WHERE id=?",teacher,notes,changes,Instant.now().toString(),id);
+    }
+    public void annotateAttendance(long id,String reason) {
+        jdbc.update("UPDATE class_attendance SET justification=?,revision=revision+1,updated_at=? WHERE id=?",reason,Instant.now().toString(),id);
     }
     public void move(long id,LocalDate date,LocalTime start,LocalTime end,long teacher,String notes) {
         jdbc.update("UPDATE training_session SET session_date=?,start_time=?,end_time=?,teacher_id=?,notes=?,revision=revision+1,updated_at=? WHERE id=?",date.toString(),start.toString(),end.toString(),teacher,notes,Instant.now().toString(),id);

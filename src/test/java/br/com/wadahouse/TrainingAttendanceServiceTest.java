@@ -51,6 +51,70 @@ class TrainingAttendanceServiceTest {
     ClassAttendanceService.HistoryFilter history(Long student){return new ClassAttendanceService.HistoryFilter(time.today().minusDays(10),time.today().plusDays(30),null,null,student,null,null,null);}
     ClassSchedule schedule(long classId,LocalDate date,String start,String end){return classes.saveSchedule(null,classId,date.getDayOfWeek(),LocalTime.parse(start),LocalTime.parse(end));}
 
+    @Test void managementSavesSubstituteJustificationsAndClosesPendingWithoutChangingClassTeacher() {
+        var l=running();
+        long independent=context.getBean(UserRepository.class).insert("independent","Professor sem turma",TestSupport.HASH,Role.TEACHER,true,null);
+        var a=manual(l,pupil.id(),ClassAttendance.Status.PRESENT);
+        jdbc.update("UPDATE class_attendance SET source='BIOMETRIC' WHERE id=?",a.id());
+        var edit=new TrainingSessionService.AttendanceEdit(pupil.id(),a.id(),a.revision(),ClassAttendance.Status.PRESENT,"Participação conferida");
+        var saved=lessons.saveManagement(l.id(),current(l.id()).revision(),independent,"Técnicas de defesa","Professor substituto",List.of(edit),false);
+        assertThat(saved.teacherId()).isEqualTo(independent);
+        assertThat(classes.teachers(group.id(),true)).anyMatch(t->t.assignment().userId()==teacher && t.assignment().responsible());
+        assertThat(repo.attendance(l.id(),pupil.id()).orElseThrow().source()).isEqualTo(ClassAttendance.Source.BIOMETRIC);
+        assertThat(repo.attendance(l.id(),second.id())).isEmpty();
+        assertThat(lessons.management(l.id()).changes()).isEqualTo("Professor substituto");
+        var justified=new TrainingSessionService.AttendanceEdit(second.id(),null,0,null,"Atestado apresentado");
+        var closed=lessons.saveManagement(l.id(),saved.revision(),independent,saved.notes(),"Professor substituto",List.of(justified),true);
+        assertThat(closed.status()).isEqualTo(TrainingSession.Status.COMPLETED);
+        assertThat(repo.attendance(l.id())).hasSize(2);
+        assertThat(repo.attendance(l.id(),second.id()).orElseThrow()).satisfies(r->{assertThat(r.status()).isEqualTo(ClassAttendance.Status.ABSENT);assertThat(r.justification()).isEqualTo("Atestado apresentado");});
+        assertThat(repo.events(l.id())).extracting(AcademicEvent::action).contains("JUSTIFIED","DETAILS_UPDATED","COMPLETED");
+    }
+    @Test void managementRollsBackEntireDraftOnConcurrentReadingOrUnauthorizedCorrection() {
+        var l=running();long revision=l.revision();
+        manual(l,pupil.id(),ClassAttendance.Status.PRESENT);
+        var missing=new TrainingSessionService.AttendanceEdit(second.id(),null,0,ClassAttendance.Status.ABSENT,"Lista conferida");
+        assertThatThrownBy(()->lessons.saveManagement(l.id(),revision,otherTeacher,"Rascunho","Mudança",List.of(missing),false)).hasMessageContaining("alterada");
+        assertThat(current(l.id()).teacherId()).isEqualTo(teacher);assertThat(repo.attendance(l.id(),second.id())).isEmpty();
+        var a=repo.attendance(l.id(),pupil.id()).orElseThrow();
+        context.getBean(AuthenticationService.class).login("teacher42",TestSupport.PASSWORD);
+        var correction=new TrainingSessionService.AttendanceEdit(pupil.id(),a.id(),a.revision(),ClassAttendance.Status.ABSENT,"Correção sem autorização");
+        long liveRevision=current(l.id()).revision();
+        assertThatThrownBy(()->lessons.saveManagement(l.id(),liveRevision,otherTeacher,"Rascunho","",List.of(missing,correction),false)).isInstanceOf(SecurityException.class);
+        assertThat(repo.attendance(l.id(),second.id())).isEmpty();assertThat(current(l.id()).teacherId()).isEqualTo(teacher);
+    }
+    @Test void substituteWithoutClassAssignmentManagesOnlyOwnLessons() {
+        long substitute=context.getBean(UserRepository.class).insert("standalone","Professor sem turma",TestSupport.HASH,Role.TEACHER,true,null);
+        jdbc.update("UPDATE app_user SET must_change_password=0 WHERE id=?",substitute);
+        var own=lessons.create(new TrainingSessionService.Draft(group.id(),time.today(),LocalTime.of(0,0),LocalTime.of(0,1),substitute,TrainingSession.Type.EXTRAORDINARY,null,"Substituição",false),Set.of());
+        var unrelated=create(group.id(),time.today().plusDays(1),"19:00","20:00");
+        context.getBean(AuthenticationService.class).login("standalone",TestSupport.PASSWORD);
+        assertThat(lessons.classOptions()).extracting(TrainingClass::id).contains(group.id());
+        assertThat(lessons.list(new TrainingSessionService.Filter(time.today(),time.today().plusDays(1),group.id(),null,null))).extracting(r->r.session().id()).containsExactly(own.id());
+        assertThatThrownBy(()->attendance.roster(unrelated.id())).isInstanceOf(SecurityException.class);
+        assertThat(attendance.historyStudents()).extracting(Student::id).contains(pupil.id(),second.id());
+        var live=lessons.start(own.id(),own.revision());manual(live,pupil.id(),ClassAttendance.Status.PRESENT);
+        var closed=lessons.saveManagement(live.id(),current(live.id()).revision(),substitute,"Aula ministrada","",List.of(),true);
+        assertThat(closed.status()).isEqualTo(TrainingSession.Status.COMPLETED);
+        assertThat(attendance.history(history(null)).rows()).hasSize(2);
+        assertThatThrownBy(()->classes.details(group.id())).isInstanceOf(SecurityException.class);
+    }
+    @Test void substituteCanConfirmActualInstructorAndCloseAtomicallyBeforeLosingScope() {
+        long substitute=context.getBean(UserRepository.class).insert("temporary","Professor substituto",TestSupport.HASH,Role.TEACHER,true,null);
+        jdbc.update("UPDATE app_user SET must_change_password=0 WHERE id=?",substitute);
+        var lesson=lessons.create(new TrainingSessionService.Draft(group.id(),time.today(),LocalTime.of(0,0),LocalTime.of(0,1),substitute,TrainingSession.Type.EXTRAORDINARY,null,"Substituição",false),Set.of());
+        context.getBean(AuthenticationService.class).login("temporary",TestSupport.PASSWORD);
+        var live=lessons.start(lesson.id(),lesson.revision());
+        var closed=lessons.saveManagement(live.id(),live.revision(),teacher,"Ministrante confirmado","Conferência final",List.of(),true);
+        assertThat(closed.status()).isEqualTo(TrainingSession.Status.COMPLETED);assertThat(closed.teacherId()).isEqualTo(teacher);
+        assertThat(repo.attendance(lesson.id())).hasSize(2);
+        assertThatThrownBy(()->attendance.roster(lesson.id())).isInstanceOf(SecurityException.class);
+    }
+    @Test void additionalLessonsAcceptTeachersFromOtherClassesAndRequireReplacementOrigin() {
+        var d=new TrainingSessionService.Draft(group.id(),time.today(),LocalTime.of(4,0),LocalTime.of(5,0),otherTeacher,TrainingSession.Type.EXTRAORDINARY,null,"Treino adicional",false);
+        var l=lessons.create(d,Set.of());assertThat(l.teacherId()).isEqualTo(otherTeacher);
+        assertThatThrownBy(()->lessons.create(new TrainingSessionService.Draft(group.id(),time.today(),LocalTime.of(6,0),LocalTime.of(7,0),teacher,TrainingSession.Type.REPLACEMENT,null,"Reposição",false),Set.of())).hasMessageContaining("origem");
+    }
     @Test void generationIsExplicitIdempotentAndCancellationAndMoveKeepOrigin() {
         LocalDate day=time.today().plusDays(1);schedule(group.id(),day,"19:00","20:00");
         assertThat(lessons.generate(day,day,group.id()).created()).isEqualTo(1);
@@ -188,7 +252,8 @@ class TrainingAttendanceServiceTest {
         assertThatThrownBy(() -> attendance.correct(a.id(),a.revision(),ClassAttendance.Status.ABSENT,"Negado")).isInstanceOf(SecurityException.class);
         assertThatThrownBy(() -> lessons.generate(time.today(),time.today(),null)).isInstanceOf(SecurityException.class);
         jdbc.update("UPDATE class_teacher SET ended_at=? WHERE user_id=?",time.now().toString(),teacher);
-        assertThatThrownBy(() -> attendance.previewClose(l.id())).isInstanceOf(SecurityException.class);
+        assertThat(attendance.previewClose(l.id()).session().id()).isEqualTo(l.id());
+        assertThatThrownBy(() -> attendance.roster(denied.id())).isInstanceOf(SecurityException.class);
     }
     @Test void studentAndExpiredSessionCannotWriteAndLiveRoleIsRechecked() {
         var l=running();jdbc.update("UPDATE app_user SET role='STUDENT' WHERE username='jucie'");
@@ -219,7 +284,7 @@ class TrainingAttendanceServiceTest {
         var calls=new java.util.concurrent.atomic.AtomicInteger();
         org.mockito.Mockito.doAnswer(invocation -> {if(calls.incrementAndGet()==3)context.getBean(SessionService.class).logout();return invocation.callRealMethod();})
             .when(auth).require(Permission.RECORD_ATTENDANCE);
-        var operations=new AcademicOperations(context.getBean(TrainingClassRepository.class),auth,context.getBean(SessionService.class),context.getBean(org.springframework.transaction.PlatformTransactionManager.class));
+        var operations=new AcademicOperations(context.getBean(TrainingClassRepository.class),repo,auth,context.getBean(SessionService.class),context.getBean(org.springframework.transaction.PlatformTransactionManager.class));
         var service=new ClassAttendanceService(repo,context.getBean(StudentRepository.class),context.getBean(UserRepository.class),operations,time,context.getBean(StudentBiometricRepository.class),context.getBean(AttendanceAutomationRepository.class));
         assertThatThrownBy(() -> service.recordManual(l.id(),l.revision(),pupil.id(),ClassAttendance.Status.PRESENT,"Conferido",false)).isInstanceOf(IllegalStateException.class);
         assertThat(repo.attendance(l.id())).isEmpty();assertThat(current(l.id()).revision()).isEqualTo(l.revision());

@@ -214,7 +214,9 @@ public class MainController {
 
     @FXML private void logout() { leavePage("Sair da conta",()->{disposeDashboard();disposeMonitor();terminal.close();stopStatus();if(!biometricMonitor.automaticRun())biometricMonitor.stop();auth.logout();logoutAction.run();}); }
     private void leavePage(String destination,Runnable after) {
-        if(studentController!=null){
+        var sessionController=content.getChildren().stream().map(TrainingSessionController::from).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+        if(sessionController!=null){sessionController.requestLeave(destination,after);}
+        else if(studentController!=null){
             studentController.requestLeave(destination,()->{studentController=null;after.run();});
         }else if(operationsController!=null){
             operationsController.requestLeave(destination,()->{operationsController=null;after.run();});

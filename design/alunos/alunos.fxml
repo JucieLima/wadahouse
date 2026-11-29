@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.control.DatePicker?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="522.0" prefWidth="900.0" style="-fx-background-color: #f7f9fd;" stylesheets="@../../src/main/resources/css/wada_house.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <VBox prefHeight="400.0" prefWidth="225.0" style="-fx-background-color: #142238;" styleClass="main-menu" HBox.hgrow="NEVER">
+            <children>
+                <HBox prefHeight="37.0" prefWidth="100.0" style="-fx-background-color: #0f1a2b;">
+                    <children>
+                        <VBox style="-fx-background-color: #1e827c; -fx-background-radius: 5px;">
+                            <children>
+                                <FontIcon iconColor="WHITE" iconLiteral="mdi2k-kabaddi" iconSize="28" />
+                            </children>
+                            <HBox.margin>
+                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                            </HBox.margin>
+                            <padding>
+                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                            </padding>
+                        </VBox>
+                        <VBox layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0">
+                            <children>
+                                <Label style="-fx-text-fill: white;" text="WadaHouse" textFill="WHITE">
+                                    <font>
+                                        <Font name="System Bold" size="16.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets top="-2.0" />
+                                    </VBox.margin>
+                                </Label>
+                                <Label style="-fx-text-fill: white;" text="JIU-JITSU • GESTÃO" textFill="WHITE">
+                                    <font>
+                                        <Font size="10.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets top="-2.0" />
+                                    </VBox.margin>
+                                </Label>
+                            </children>
+                            <HBox.margin>
+                                <Insets top="10.0" />
+                            </HBox.margin>
+                        </VBox>
+                    </children>
+                    <padding>
+                        <Insets bottom="10.0" top="10.0" />
+                    </padding>
+                </HBox>
+                <Label style="-fx-text-fill: #64748b;" text="MENU OPERACIONAL" textFill="#64748b">
+                    <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" top="10.0" />
+                    </VBox.margin>
+                    <font>
+                        <Font name="System Bold" size="10.0" />
+                    </font>
+                </Label>
+                <ScrollPane hbarPolicy="NEVER" prefWidth="226.0" style="-fx-background-color: #142238;" stylesheets="@../../src/main/resources/css/wada_house.css" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox minHeight="0.0" minWidth="0.0" prefWidth="226.0" style="-fx-background-color: none;">
+                            <children>
+                                <VBox prefHeight="192.0" prefWidth="218.0" style="-fx-background-color: #142238;">
+                                    <children>
+                                        <VBox>
+                                            <children>
+                                                <Label style="-fx-font-weight: bold; -fx-text-fill: white;" text="Painel Geral" textFill="WHITE">
+                                                    <padding>
+                                                        <Insets left="5.0" />
+                                                    </padding>
+                                                    <graphic>
+                                                        <FontIcon iconColor="WHITE" iconLiteral="mdi2v-view-dashboard" iconSize="14" />
+                                                    </graphic>
+                                                </Label>
+                                            </children>
+                                            <VBox.margin>
+                                                <Insets left="10.0" right="10.0" />
+                                            </VBox.margin>
+                                            <padding>
+                                                <Insets bottom="10.0" left="10.0" right="5.0" top="10.0" />
+                                            </padding>
+                                            <styleClass>
+                                                <String fx:value="menu_item" />
+                                                <String fx:value="active" />
+                                            </styleClass>
+                                        </VBox>
+                                        <VBox layoutX="20.0" layoutY="10.0" style="-fx-background-radius: 10px;" styleClass="menu-item">
+                                            <children>
+                                                <Label text="Alunos" textFill="WHITE">
+                                                    <padding>
+                                                        <Insets left="5.0" />
+                                                    </padding>
+                                                    <graphic>
+                                                        <FontIcon iconColor="WHITE" iconLiteral="mdi2a-account-school" iconSize="14" />
+                                                    </graphic>
+                                                    <VBox.margin>
+                                                        <Insets left="10.0" right="10.0" />
+                                                    </VBox.margin>
+                                                </Label>
+                                            </children>
+                                            <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="3.0" />
+                                            </VBox.margin>
+                                            <padding>
+                                                <Insets bottom="10.0" top="10.0" />
+                                            </padding>
+                                        </VBox>
+                                        <VBox layoutX="10.0" layoutY="48.0" style="-fx-background-radius: 10px;" styleClass="menu-item">
+                                            <children>
+                                                <Label text="Planos e Mensalidades" textFill="WHITE">
+                                                    <padding>
+                                                        <Insets left="5.0" />
+                                                    </padding>
+                                                    <VBox.margin>
+                                                        <Insets left="10.0" right="10.0" />
+                                                    </VBox.margin>
+                                                    <graphic>
+                                                        <FontIcon iconColor="WHITE" iconLiteral="mdi2c-credit-card-outline" iconSize="14" />
+                                                    </graphic>
+                                                </Label>
+                                            </children>
+                                            <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="3.0" />
+                                            </VBox.margin>
+                                            <padding>
+                                                <Insets bottom="10.0" top="10.0" />
+                                            </padding>
+                                        </VBox>
+                                        <VBox layoutX="10.0" layoutY="87.0" style="-fx-background-radius: 10px;" styleClass="menu-item">
+                                            <children>
+                                                <Label text="Turma e Horários" textFill="WHITE">
+                                                    <padding>
+                                                        <Insets left="5.0" />
+                                                    </padding>
+                                                    <graphic>
+                                                        <FontIcon iconColor="WHITE" iconLiteral="mdi2c-calendar-clock" iconSize="14" />
+                                                    </graphic>
+                                                    <VBox.margin>
+                                                        <Insets left="10.0" right="10.0" />
+                                                    </VBox.margin>
+                                                </Label>
+                                            </children>
+                                            <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="3.0" />
+                                            </VBox.margin>
+                                            <padding>
+                                                <Insets bottom="10.0" top="10.0" />
+                                            </padding>
+                                        </VBox>
+                                        <VBox layoutX="10.0" layoutY="125.0" style="-fx-border-width: 0; -fx-background-radius: 10px;" styleClass="menu-item">
+                                            <children>
+                                                <Label text="Aulas e Frenquência" textFill="WHITE">
+                                                    <padding>
+                                                        <Insets left="5.0" />
+                                                    </padding>
+                                                    <graphic>
+                                                        <FontIcon iconColor="WHITE" iconLiteral="mdi2c-calendar-check" iconSize="14" />
+                                                    </graphic>
+                                                    <VBox.margin>
+                                                        <Insets left="10.0" right="10.0" />
+                                                    </VBox.margin>
+                                                </Label>
+                                            </children>
+                                            <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="3.0" />
+                                            </VBox.margin>
+                                            <padding>
+                                                <Insets bottom="10.0" top="10.0" />
+                                            </padding>
+                                        </VBox>
+                                        <VBox layoutX="10.0" layoutY="164.0" style="-fx-border-width: 0; -fx-background-radius: 10px;" styleClass="menu-item">
+                                            <children>
+                                                <Label text="Monitor Biométrico" textFill="WHITE">
+                                                    <padding>
+                                                        <Insets left="5.0" />
+                                                    </padding>
+                                                    <graphic>
+                                                        <FontIcon iconColor="WHITE" iconLiteral="mdi2f-fingerprint" iconSize="14" />
+                                                    </graphic>
+                                                    <VBox.margin>
+                                                        <Insets left="10.0" right="10.0" />
+                                                    </VBox.margin>
+                                                </Label>
+                                            </children>
+                                            <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="3.0" />
+                                            </VBox.margin>
+                                            <padding>
+                                                <Insets bottom="10.0" top="10.0" />
+                                            </padding>
+                                        </VBox>
+                                        <VBox layoutX="10.0" layoutY="202.0" style="-fx-border-width: 0; -fx-background-radius: 10px;" styleClass="menu-item">
+                                            <children>
+                                                <Label text="Usuários" textFill="WHITE">
+                                                    <padding>
+                                                        <Insets left="5.0" />
+                                                    </padding>
+                                                    <graphic>
+                                                        <FontIcon iconColor="WHITE" iconLiteral="mdi2a-account-group" iconSize="14" />
+                                                    </graphic>
+                                                    <VBox.margin>
+                                                        <Insets left="10.0" right="10.0" />
+                                                    </VBox.margin>
+                                                </Label>
+                                            </children>
+                                            <padding>
+                                                <Insets bottom="10.0" top="10.0" />
+                                            </padding>
+                                            <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="3.0" />
+                                            </VBox.margin>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+                <VBox prefHeight="200.0" prefWidth="100.0">
+                    <children>
+                        <VBox prefHeight="1.0" style="-fx-background-color: #4b5b71bf;">
+                            <VBox.margin>
+                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                            </VBox.margin>
+                        </VBox>
+                        <Label text="SISTEMA" textFill="#64748b">
+                            <font>
+                                <Font name="System Bold" size="10.0" />
+                            </font>
+                            <VBox.margin>
+                                <Insets left="20.0" />
+                            </VBox.margin>
+                        </Label>
+                        <VBox styleClass="menu-item">
+                            <children>
+                                <Label text="Minha Conta" textFill="#ffffffb2">
+                                    <padding>
+                                        <Insets left="5.0" />
+                                    </padding>
+                                    <graphic>
+                                        <FontIcon iconColor="#ffffffb2" iconLiteral="mdi2a-account" iconSize="14" />
+                                    </graphic>
+                                    <VBox.margin>
+                                        <Insets left="10.0" right="10.0" />
+                                    </VBox.margin>
+                                </Label>
+                            </children>
+                            <padding>
+                                <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
+                            </padding>
+                        </VBox>
+                        <VBox layoutX="10.0" layoutY="48.0" styleClass="menu-item">
+                            <children>
+                                <Label text="Configurações" textFill="#ffffffb2">
+                                    <padding>
+                                        <Insets left="5.0" />
+                                    </padding>
+                                    <graphic>
+                                        <FontIcon iconColor="#ffffffb2" iconLiteral="mdi2c-cogs" iconSize="14" />
+                                    </graphic>
+                                    <VBox.margin>
+                                        <Insets left="10.0" right="10.0" />
+                                    </VBox.margin>
+                                </Label>
+                            </children>
+                            <padding>
+                                <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
+                            </padding>
+                        </VBox>
+                        <VBox layoutX="10.0" layoutY="86.0" styleClass="menu-item">
+                            <children>
+                                <Label text="Sair" textFill="#ffffffb2">
+                                    <padding>
+                                        <Insets left="5.0" />
+                                    </padding>
+                                    <graphic>
+                                        <FontIcon iconColor="#ffffffb2" iconLiteral="mdi2l-logout" iconSize="14" selectionFill="#ffffffb2" />
+                                    </graphic>
+                                    <VBox.margin>
+                                        <Insets left="10.0" right="10.0" />
+                                    </VBox.margin>
+                                </Label>
+                            </children>
+                            <padding>
+                                <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
+                            </padding>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+        <VBox prefHeight="50.0" prefWidth="100.0" style="-fx-background-color: #f7f9fd;" HBox.hgrow="ALWAYS">
+            <children>
+                <HBox alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="200.0" spacing="10.0" style="-fx-background-color: #ffffff;" styleClass="dashboard_app_bar" VBox.vgrow="NEVER">
+                    <children>
+                        <Label text="Operacional">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                        <Label layoutX="30.0" layoutY="25.0" text="&gt;">
+                            <font>
+                                <Font name="Lucida Console" size="10.0" />
+                            </font>
+                        </Label>
+                        <Label layoutX="105.0" layoutY="25.0" style="-fx-text-fill: #1e827c;" text="Painel Geral" textFill="#1e827c">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                        <Pane prefHeight="200.0" prefWidth="200.0" HBox.hgrow="SOMETIMES" />
+                        <VBox alignment="CENTER_RIGHT" prefHeight="200.0" prefWidth="100.0">
+                            <children>
+                                <Label text="Juciê Lima">
+                                    <font>
+                                        <Font name="System Bold" size="11.0" />
+                                    </font>
+                                </Label>
+                                <Label layoutX="10.0" layoutY="10.0" style="-fx-text-fill: #1e827c;" text="ADMIN" textFill="#1e827c">
+                                    <font>
+                                        <Font size="10.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+                        <FontIcon iconColor="#1e827c" iconLiteral="mdi2a-account-circle" iconSize="35" />
+                    </children>
+                    <padding>
+                        <Insets left="20.0" right="20.0" />
+                    </padding></HBox>
+                <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:id="studentsRoot" id="students-root" spacing="18" styleClass="students-view" stylesheets="@../css/theme.css">
+                            <FlowPane hgap="10" vgap="10">
+                                <TextField fx:id="search" id="student-search" promptText="Pesquisar nome, telefone ou e-mail" prefWidth="280" onAction="#refresh"/>
+                                <ComboBox fx:id="statusFilter" id="student-filter" prefWidth="110"/>
+                                <Button text="Pesquisar" id="student-search-submit" onAction="#refresh"/>
+                                <Button fx:id="demoButton" text="Gerar demonstração" id="student-demo" onAction="#generateDemo">
+                                    <graphic>
+                                        <FontIcon iconLiteral="mdi2a-account-multiple-plus" iconSize="18"/>
+                                    </graphic>
+                                </Button>
+                            </FlowPane>
+                            <Label fx:id="message" id="student-message" wrapText="true" styleClass="student-message"/>
+                            <TableView fx:id="studentTable" id="student-table" prefHeight="280" minHeight="240">
+                                <columns>
+                                    <TableColumn fx:id="studentNameColumn" text="Nome completo" prefWidth="200"/>
+                                    <TableColumn fx:id="phoneColumn" text="Telefone" prefWidth="145"/>
+                                    <TableColumn fx:id="emailColumn" text="E-mail" prefWidth="210"/>
+                                    <TableColumn fx:id="birthColumn" text="Nascimento" prefWidth="110"/>
+                                    <TableColumn fx:id="beltColumn" text="Faixa" prefWidth="85"/>
+                                    <TableColumn fx:id="enrollmentDateColumn" text="Matrícula" prefWidth="110"/>
+                                    <TableColumn fx:id="studentStatusColumn" text="Situação" prefWidth="85"/>
+                                </columns>
+                                <placeholder>
+                                    <Label text="Nenhum aluno encontrado."/>
+                                </placeholder>
+                            </TableView>
+                            <VBox fx:id="studentForm" spacing="16" styleClass="student-form">
+                                <Label fx:id="formTitle" styleClass="card-title" wrapText="true"/>
+                                <Label text="Selecione uma linha para editar ou clique em Novo aluno. * Campo obrigatório." wrapText="true" styleClass="muted"/>
+                                <GridPane hgap="18" vgap="14">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="50"/>
+                                        <ColumnConstraints percentWidth="50"/>
+                                    </columnConstraints>
+                                    <VBox spacing="6" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                                        <Label text="Nome completo *"/>
+                                        <TextField fx:id="fullName" id="student-name"/>
+                                    </VBox>
+                                    <VBox spacing="6" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                                        <Label text="Telefone"/>
+                                        <TextField fx:id="phone" id="student-phone"/>
+                                    </VBox>
+                                    <VBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                                        <Label text="E-mail"/>
+                                        <TextField fx:id="email" id="student-email"/>
+                                    </VBox>
+                                    <VBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                                        <Label text="Data de nascimento"/>
+                                        <DatePicker fx:id="birthDate" id="student-birth" maxWidth="Infinity"/>
+                                    </VBox>
+                                    <VBox spacing="6" GridPane.rowIndex="2" GridPane.columnIndex="0">
+                                        <Label text="Faixa de Jiu-Jitsu"/>
+                                        <ComboBox fx:id="belt" id="student-belt" maxWidth="Infinity"/>
+                                    </VBox>
+                                    <VBox spacing="6" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                                        <Label text="Data de matrícula"/>
+                                        <DatePicker fx:id="enrollmentDate" id="student-enrollment" maxWidth="Infinity"/>
+                                    </VBox>
+                                    <VBox spacing="6" GridPane.rowIndex="3" GridPane.columnIndex="0">
+                                        <Label text="Situação"/>
+                                        <ComboBox fx:id="status" id="student-status" maxWidth="Infinity"/>
+                                    </VBox>
+                                </GridPane>
+                                <FlowPane hgap="12" vgap="10">
+                                    <Button text="Salvar aluno" id="student-save" onAction="#save" styleClass="primary-button">
+                                        <graphic>
+                                            <FontIcon iconLiteral="mdi2c-content-save" iconSize="18"/>
+                                        </graphic>
+                                    </Button>
+                                    <Button text="Novo aluno / Cancelar edição" id="student-new" onAction="#newStudent"/>
+                                    <Button fx:id="deactivate" text="Inativar selecionado" id="student-deactivate" onAction="#deactivateSelected"/>
+                                </FlowPane>
+                            </VBox>
+                            <VBox fx:id="biometricSlot" spacing="14">
+<!--                                <fx:include fx:id="biometricSection" source="student-biometrics.fxml"/>-->
+                            </VBox>
+                        </VBox>
+
+                    </content>
+                </ScrollPane>
+            </children></VBox>
+    </children>
+</HBox>

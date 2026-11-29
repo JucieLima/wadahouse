@@ -49,7 +49,7 @@ class UserManagementTest {
         try (var context = TestSupport.start(directory)) {
             TestSupport.loginDeveloper(context);
             var students = context.getBean(StudentService.class);
-            students.generateDemoData();
+            TestSupport.seedStudents(students);
             var own = students.search("", null).getFirst();
             var users = context.getBean(UserManagementService.class);
             var student = users.save(null, "student", "Student", Role.STUDENT, true, own.id(), TestSupport.PASSWORD);

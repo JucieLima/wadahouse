@@ -7,12 +7,7 @@
         <TextField fx:id="search" id="student-search" promptText="Pesquisar nome, telefone ou e-mail" prefWidth="280" onAction="#refresh"/>
         <ComboBox fx:id="statusFilter" id="student-filter" prefWidth="110"/>
         <Button text="Pesquisar" id="student-search-submit" onAction="#refresh"/>
-        <Button fx:id="demoButton" text="Gerar demonstração" id="student-demo" onAction="#generateDemo">
-            <graphic>
-                <FontIcon iconLiteral="mdi2a-account-multiple-plus" iconSize="18"/>
-            </graphic>
-        </Button>
-    </FlowPane>
+</FlowPane>
     <Label fx:id="message" id="student-message" wrapText="true" styleClass="student-message"/>
     <TableView fx:id="studentTable" id="student-table" prefHeight="280" minHeight="240">
         <columns>
@@ -74,6 +69,7 @@
             <Button text="Novo aluno / Cancelar edição" id="student-new" onAction="#newStudent"/>
             <Button fx:id="deactivate" text="Inativar selecionado" id="student-deactivate" onAction="#deactivateSelected"/>
         </FlowPane>
+        <VBox fx:id="biometricManagementSlot" spacing="14"/>
     </VBox>
     <VBox fx:id="biometricSlot" spacing="14">
         <fx:include fx:id="biometricSection" source="student-biometrics.fxml"/>
