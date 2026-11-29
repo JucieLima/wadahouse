@@ -1,0 +1,22 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< br.com.wadahouse:wadahouse >---------------------
+[INFO] Building WadaHouse 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ wadahouse ---
+[INFO] Deleting C:\Users\jucie\IdeaProjects\WadaHouse\target
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.850 s
+[INFO] Finished at: 2026-11-06T18:48:59-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-clean-plugin:3.4.1:clean (default-clean) on project wadahouse: Failed to clean project: Failed to delete C:\Users\jucie\IdeaProjects\WadaHouse\target\wadahouse-0.1.0-SNAPSHOT.jar: C:\Users\jucie\IdeaProjects\WadaHouse\target\wadahouse-0.1.0-SNAPSHOT.jar: O arquivo j� est� sendo usado por outro processo -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

@@ -244,7 +244,7 @@ public final class AccountController {
         if(file==null){success("Seleção de foto cancelada. Sua foto foi mantida.");return;}
         long revision=photoRevision;busy(true,"Salvando foto do perfil…");
         AsyncAction.run(tabs,operation,()->profiles.savePhoto(stamp,revision,file.toPath()),saved->{
-            if(!validScreen())return;showPhoto(saved);busy(false,"");success("Foto do perfil atualizada com sucesso. O formulário de dados pessoais é salvo separadamente.");
+            if(!validScreen())return;showPhoto(saved);onUpdated.accept(auth.requireUser());busy(false,"");success("Foto do perfil atualizada com sucesso. O formulário de dados pessoais é salvo separadamente.");
         },failure->{if(!validScreen())return;busy(false,"");showFailure(failure);});
     }
 }

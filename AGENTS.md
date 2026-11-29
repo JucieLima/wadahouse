@@ -449,3 +449,17 @@ versões candidatas à produção, homologação ou alterações com risco trans
 - Não utilizar comandos destrutivos que possam eliminar alterações do usuário.
 - Nunca versionar credenciais, dados pessoais, bancos de produção ou templates biométricos.
 - Utilizar o Git como mecanismo de recuperação do código, sem confundi-lo com o backup dos dados operacionais.
+
+### Preservação das referências visuais
+
+Quando o desenvolvedor fornecer arquivos FXML, CSS, imagens ou protótipos de interface na pasta `design`, esses materiais deverão ser considerados referências oficiais para a implementação visual.
+
+A IA deverá preservar as decisões de design estabelecidas pelo desenvolvedor, realizando as adaptações técnicas necessárias sem descaracterizar o resultado pretendido.
+
+A limpeza, organização e integração do código são responsabilidades da implementação, mas não autorizam alterações arbitrárias na identidade visual.
+
+Os arquivos de referência não deverão ser modificados sem solicitação expressa.
+
+Sempre que possível, manter a estrutura visual declarada em FXML, a estilização em CSS e os comportamentos nos controllers, preservando a compatibilidade com o Scene Builder.
+
+Uma entrega de interface somente será considerada completa quando estiver funcional e apresentar fidelidade visual às referências fornecidas.

@@ -28,7 +28,15 @@ class AccountProfileUiTest {
             jdbc.update("UPDATE app_user SET must_change_password=0,address='Endereço anterior sem formato definido',emergency_contact='Contato antigo' WHERE username='jucie'");
             fx(()->{stage=new Stage();context.getBean(MainWindow.class).show(stage);fill("login-username","jucie");fill("login-password",TestSupport.PASSWORD);click("login-submit");return null;});
             await(()->find("nav-account")!=null);
-            fx(()->{click("nav-account");return null;});awaitLoaded();
+            fx(()->{
+                assertThat(find("appbar-profile-fallback").isVisible()).isTrue();
+                assertThat(find("appbar-profile-photo").isVisible()).isFalse();
+                click("appbar-profile");return null;
+            });
+            await(()->profileMenu()!=null);
+            fx(()->{profileMenu().getItems().getFirst().getStyleableNode().fireEvent(new javafx.scene.input.MouseEvent(javafx.scene.input.MouseEvent.MOUSE_RELEASED,0,0,0,0,javafx.scene.input.MouseButton.PRIMARY,1,false,false,false,false,false,false,false,false,false,true,null));return null;});
+            awaitLoaded();
+            fx(()->{assertThat(find("breadcrumb").getAccessibleText()).isEqualTo("Sistema → Minha Conta");assertThat(find("nav-account").getPseudoClassStates()).contains(javafx.css.PseudoClass.getPseudoClass("current-page"));return null;});
             fx(()->{
                 assertThat(((TabPane)find("account-tabs")).getSelectionModel().getSelectedItem().getText()).isEqualTo("Dados pessoais");
                 assertThat(input("profile-fullName").getText()).isEqualTo("Juciê Lima");
@@ -96,10 +104,34 @@ class AccountProfileUiTest {
             profiles.savePhoto(profiles.sessionStamp(),0,sample);
             fx(()->{fill("profile-fullName","Rascunho para recarregar");click("profile-cancel");return null;});awaitLoaded();
             fx(()->{assertThat(find("account-photo").isVisible()).isTrue();assertThat(find("initials").isVisible()).isFalse();return null;});
+            fx(()->{fill("profile-fullName","Perfil com foto");click("profile-save");return null;});awaitLoaded();
+            await(()->find("appbar-profile-photo").isVisible());
+            fx(()->{
+                var image=(javafx.scene.image.ImageView)find("appbar-profile-photo");
+                assertThat(image.getImage().isError()).isFalse();assertThat(image.isPreserveRatio()).isTrue();
+                assertThat(image.getClip()).isInstanceOf(javafx.scene.shape.Circle.class);
+                assertThat(find("appbar-profile-fallback").isVisible()).isFalse();return null;
+            });
             for(int[] size:new int[][]{{1366,768},{1680,900},{1920,1080}}){
                 fx(()->{stage.setWidth(size[0]);stage.setHeight(size[1]);return null;});
                 await(()->stage.getScene().getWidth()>size[0]-40&&stage.getScene().getWidth()<=size[0]&&stage.getScene().getHeight()>size[1]-70);
                 fx(()->{stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();
+                    Node account=find("account-root");double width=account.getBoundsInLocal().getWidth();
+                    var profile=find("appbar-profile");var profileBounds=profile.localToScene(profile.getBoundsInLocal());
+                    assertThat(profileBounds.getMaxX()).isLessThanOrEqualTo(stage.getScene().getWidth());
+                    assertThat(profileBounds.getMinY()).isGreaterThanOrEqualTo(0);
+                    profile.requestFocus();assertThat(profile.isFocused()).isTrue();
+                    click("appbar-profile");return null;
+                });
+                await(()->profileMenu()!=null);
+                fx(()->{
+                    var profile=find("appbar-profile");var bounds=profile.localToScreen(profile.getBoundsInLocal());var menu=profileMenu();
+                    var screen=Screen.getScreensForRectangle(bounds.getMinX(),bounds.getMinY(),bounds.getWidth(),bounds.getHeight()).stream().findFirst().orElse(Screen.getPrimary()).getVisualBounds();
+                    if(bounds.getMaxX()<=screen.getMaxX())assertThat(menu.getX()+menu.getWidth()).isCloseTo(bounds.getMaxX(),within(2.0));
+                    else assertThat(menu.getX()+menu.getWidth()).isLessThanOrEqualTo(screen.getMaxX()+16);
+                    assertThat(menu.getY()).isGreaterThanOrEqualTo(bounds.getMaxY());
+                    menu.getItems().getFirst().getStyleableNode().fireEvent(new javafx.scene.input.KeyEvent(javafx.scene.input.KeyEvent.KEY_PRESSED,"","",javafx.scene.input.KeyCode.ESCAPE,false,false,false,false));
+                    assertThat(menu.isShowing()).isFalse();
                     Node account=find("account-root");double width=account.getBoundsInLocal().getWidth();
                     assertThat(width).isGreaterThan(700);
                     for(Node n:account.lookupAll(".text-field")){
@@ -128,6 +160,7 @@ class AccountProfileUiTest {
         }finally{fx(()->{for(Window w:List.copyOf(Window.getWindows()))if(w instanceof Stage s)s.hide();return null;});Platform.exit();}
     }
     private Node find(String id){return stage.getScene().lookup("#"+id);}
+    private ContextMenu profileMenu(){return Window.getWindows().stream().filter(w->w instanceof ContextMenu menu&&menu.isShowing()&&"profile-menu".equals(menu.getId())).map(w->(ContextMenu)w).findFirst().orElse(null);}
     private TextInputControl input(String id){return (TextInputControl)find(id);}
     private void fill(String id,String text){input(id).setText(text);}
     private void click(String id){((ButtonBase)find(id)).fire();}

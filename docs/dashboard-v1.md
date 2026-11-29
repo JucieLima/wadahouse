@@ -340,3 +340,41 @@ os três FXMLs de linhas e o tema conferidos contra a compilação/fontes atuais
 O JAR de componentes compartilhados continua contendo as máscaras, telefone,
 senha e seus recursos anteriores; o Dashboard usa controles JavaFX padrão e
 Ikonli, sem nova biblioteca de componentes.
+
+## Refinamento da AppBar — 28/11/2026
+
+A região de identificação inteira abre um ContextMenu com Minha Conta e Sair,
+reutilizando os handlers laterais e suas proteções de edição. O menu branco tem
+ícones, hover, borda, sombra e saída em vermelho discreto; alinha à direita abaixo
+do perfil, respeitando também o ajuste nativo aos limites do monitor.
+
+A foto existente vem de `AccountProfileService.loadPhoto`, restrito ao titular
+da sessão. Consulta e decodificação ocorrem em segundo plano; resultados antigos
+são descartados após logout ou atualização mais recente. O recorte central
+circular tem 34 px e preserva proporções. Ausência, arquivo inválido ou falha
+de consulta mantêm o ícone anterior. O sucesso da troca de foto em Minha Conta
+aciona a notificação já utilizada para atualizar a identidade do cabeçalho.
+FXML, tema, atalhos laterais e referências de `design` foram preservados.
+
+Verificação direcionada: 9 testes de `AccountProfileServiceTest`,
+`AccountProfileUiTest` e `NavigationUiTest` (cada gráfico em processo separado),
+todos aprovados. Cobertura: leitura de foto com validação de sessão, ausência e
+imagem inválida, atualização no cabeçalho pela notificação do perfil, recorte,
+navegação pelo menu, breadcrumb, seleção lateral, logout, foco, Esc e rolagem.
+Layouts e capturas de Minha Conta conferidos em 1366×768, 1680×900 e 1920×1080;
+quando a janela excede a tela física, o popup permanece limitado pelo JavaFX.
+
+```powershell
+.\mvnw.cmd -B test '-Dtest=AccountProfileServiceTest'
+.\mvnw.cmd -B test '-Dtest=AccountProfileUiTest' '-Dwadahouse.accountUiTest=true'
+.\mvnw.cmd -B test '-Dtest=NavigationUiTest' '-Dwadahouse.uiTest=true'
+.\mvnw.cmd -B package -DskipTests
+```
+
+Logs: `target/appbar-service-tests.log`, `target/appbar-profile-ui-tests.log`,
+`target/appbar-navigation-ui-tests.log` e `target/appbar-package.log`.
+Os testes usam SQLite temporário, imagens sintéticas e eventos JavaFX. O seletor
+nativo de arquivos, clique externo ao popup e Scene Builder não foram operados
+manualmente nesta rodada. Nenhum banco operacional ou leitor real foi utilizado;
+a suíte completa não foi executada. Persistência de foto é coberta no serviço;
+o callback após a escolha do arquivo foi conferido no código.

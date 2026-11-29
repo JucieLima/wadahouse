@@ -1,5 +1,18 @@
 @import "wada_house.css";
 
+/* AppBar: perfil e menu nativo, sem alterar os cartões do dashboard. */
+.shell-profile-button { -fx-background-color: transparent; -fx-padding: 0; -fx-border-color: transparent; -fx-border-width: 1; -fx-border-radius: 5; -fx-background-radius: 5; -fx-cursor: hand; }
+.shell-profile-button:hover, .shell-profile-button:armed { -fx-background-color: #f3f6f8; }
+.shell-profile-button:focused { -fx-border-color: #1e827c; }
+.profile-menu { -fx-background-color: white; -fx-background-radius: 6; -fx-border-color: #e0e5ed; -fx-border-radius: 6; -fx-padding: 6; -fx-effect: dropshadow(gaussian, rgba(20,34,56,0.16), 12, 0, 0, 3); }
+.profile-menu .menu-item { -fx-padding: 10 14; -fx-background-radius: 4; }
+.profile-menu .menu-item .label { -fx-text-fill: #17243a; -fx-font-family: "Segoe UI", "Noto Sans", sans-serif; -fx-font-size: 13px; }
+.profile-menu .menu-item .ikonli-font-icon { -fx-icon-color: #1e827c; }
+.profile-menu .menu-item:focused { -fx-background-color: #e8f3f0; }
+.profile-menu .profile-menu-logout .label { -fx-text-fill: #a93b43; }
+.profile-menu .profile-menu-logout .ikonli-font-icon { -fx-icon-color: #a93b43; }
+.profile-menu .profile-menu-logout:focused { -fx-background-color: #fff1f2; }
+
 .app-root {
     -fx-font-family: "Segoe UI", "Noto Sans", sans-serif;
     -fx-font-size: 14px;

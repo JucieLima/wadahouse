@@ -181,6 +181,8 @@ Configurações institucionais: nome, endereço, contatos, logotipo, funcionamen
 
 Minha conta: foto, dados pessoais, contato, endereço e troca de senha. A troca exige senha atual; no primeiro acesso é obrigatória. A interface utiliza FXML e CSS, com componentes reutilizáveis, máscaras e autocomplete. Layouts editáveis no Scene Builder.
 
+A AppBar exibe a foto circular do titular e mantém o ícone quando não há imagem válida. Clique no nome, função ou foto para abrir Minha Conta ou Sair; os atalhos laterais continuam disponíveis. A foto salva em Minha Conta atualiza o cabeçalho sem novo login.
+
 ## Organização do código
 
 ```text

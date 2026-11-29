@@ -75,6 +75,14 @@ própria são texto; destinos anteriores usam botões acessíveis. Contextos de 
 abas de turmas e gestão de aula publicam eventos para o cabeçalho compartilhado.
 O retorno respeita as proteções de edição existentes e o rascunho de alunos.
 
+A identificação inteira do usuário é um botão acessível por teclado, preservando
+nome e função. Foto de 34 px com recorte circular central, proporção preservada e
+ícone alternativo. O ContextMenu nativo alinha à direita abaixo do perfil, com
+Minha Conta e Sair; fechamento por seleção, clique externo ou Esc. Estilos
+`.shell-profile-button` e `.profile-menu` ficam no tema compartilhado. A consulta
+da foto usa `AccountProfileService` em segundo plano e descarta resultados de
+sessões encerradas; o sucesso da troca em Minha Conta notifica o cabeçalho.
+
 Cartões brancos com raio 5, borda `#ededed`, preenchimento 12; títulos de 16/14 px
 e números de 29 px. Quatro colunas a partir de 820 px úteis, duas entre 540–819 px,
 uma abaixo disso. Gráfico e agenda ficam lado a lado a partir de 820 px úteis;

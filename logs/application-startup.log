@@ -1,0 +1,6 @@
+nov. 05, 2026 11:50:37 PM com.sun.javafx.application.PlatformImpl startup
+WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @1c58145a'
+2026-11-05T23:50:39.339-03:00  INFO 23116 --- [WadaHouse] [JavaFX-Launcher] o.s.boot.SpringApplication               : Starting application using Java 21.0.3 with PID 23116 (C:\Users\jucie\IdeaProjects\WadaHouse\target\wadahouse-0.1.0-SNAPSHOT.jar started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-05T23:50:39.343-03:00  INFO 23116 --- [WadaHouse] [JavaFX-Launcher] o.s.boot.SpringApplication               : No active profile set, falling back to 1 default profile: "default"
+2026-11-05T23:50:40.609-03:00  INFO 23116 --- [WadaHouse] [JavaFX-Launcher] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\WadaHouse\wadahouse.db
+2026-11-05T23:50:41.329-03:00  INFO 23116 --- [WadaHouse] [JavaFX-Launcher] o.s.boot.SpringApplication               : Started application in 2.651 seconds (process running for 4.131)

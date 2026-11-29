@@ -1,0 +1,1068 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< br.com.wadahouse:wadahouse >---------------------
+[INFO] Building WadaHouse 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ wadahouse ---
+[INFO] Deleting C:\Users\jucie\IdeaProjects\WadaHouse\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ wadahouse ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 21 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ wadahouse ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 97 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ wadahouse ---
+[INFO] skip non existing resourceDirectory C:\Users\jucie\IdeaProjects\WadaHouse\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ wadahouse ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 31 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ wadahouse ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.com.wadahouse.AcademySettingsServiceTest
+2026-11-18T12:31:08.682-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:08.697-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:10.246-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-4248950719341413468\wadahouse.db
+2026-11-18T12:31:11.342-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 3.429 seconds (process running for 5.428)
+2026-11-18T12:31:12.301-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:12.301-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:12.736-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-4248950719341413468\wadahouse.db
+2026-11-18T12:31:13.175-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.923 seconds (process running for 7.262)
+2026-11-18T12:31:13.668-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:13.669-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:14.023-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1560226665828718748\wadahouse.db
+2026-11-18T12:31:14.578-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.951 seconds (process running for 8.664)
+2026-11-18T12:31:15.362-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:15.363-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:15.736-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11087056254426049688\wadahouse.db
+2026-11-18T12:31:16.280-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.962 seconds (process running for 10.367)
+2026-11-18T12:31:17.086-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:17.086-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:17.505-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10131757011630839879\wadahouse.db
+2026-11-18T12:31:18.056-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.99 seconds (process running for 12.142)
+2026-11-18T12:31:18.772-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:18.773-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:19.081-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-6155661303530258720\wadahouse.db
+2026-11-18T12:31:19.587-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.845 seconds (process running for 13.674)
+2026-11-18T12:31:20.270-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:20.271-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:20.570-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15751646860838998868\wadahouse.db
+2026-11-18T12:31:21.085-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.839 seconds (process running for 15.172)
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.49 s -- in br.com.wadahouse.AcademySettingsServiceTest
+[INFO] Running br.com.wadahouse.AcademySettingsUiTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.001 s -- in br.com.wadahouse.AcademySettingsUiTest
+[INFO] Running br.com.wadahouse.AccountProfileServiceTest
+2026-11-18T12:31:21.740-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:21.741-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:22.040-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9251320762637950486\wadahouse.db
+2026-11-18T12:31:22.515-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.823 seconds (process running for 16.602)
+2026-11-18T12:31:22.901-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:22.901-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:23.203-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10926701319444324828\wadahouse.db
+2026-11-18T12:31:23.757-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.879 seconds (process running for 17.844)
+2026-11-18T12:31:24.146-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:24.146-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:24.432-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10926701319444324828\wadahouse.db
+2026-11-18T12:31:24.779-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.666 seconds (process running for 18.874)
+2026-11-18T12:31:25.131-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:25.131-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:25.411-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9536247987227786555\wadahouse.db
+2026-11-18T12:31:25.885-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.784 seconds (process running for 19.975)
+2026-11-18T12:31:27.804-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:27.804-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:28.082-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-4757332153754145521\wadahouse.db
+2026-11-18T12:31:28.576-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.802 seconds (process running for 22.663)
+2026-11-18T12:31:29.220-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:29.220-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:29.445-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-6267775010782291973\wadahouse.db
+2026-11-18T12:31:29.978-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.781 seconds (process running for 24.065)
+2026-11-18T12:31:30.346-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:30.347-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:30.569-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-5416530889653824705\wadahouse.db
+2026-11-18T12:31:31.037-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.718 seconds (process running for 25.123)
+2026-11-18T12:31:31.942-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:31.942-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:32.291-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-5416530889653824705\wadahouse.db
+2026-11-18T12:31:32.689-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.779 seconds (process running for 26.78)
+2026-11-18T12:31:33.067-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:33.068-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:33.508-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13826156266906546459\wadahouse.db
+2026-11-18T12:31:34.044-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.007 seconds (process running for 28.13)
+2026-11-18T12:31:34.416-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:34.416-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:34.748-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13826156266906546459\wadahouse.db
+2026-11-18T12:31:35.151-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.752 seconds (process running for 29.238)
+2026-11-18T12:31:35.541-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:35.541-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:35.790-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15134101910469220356\wadahouse.db
+2026-11-18T12:31:36.243-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.726 seconds (process running for 30.33)
+2026-11-18T12:31:36.549-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:36.549-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:36.781-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1169297421671811167\wadahouse.db
+2026-11-18T12:31:37.247-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.705 seconds (process running for 31.334)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.19 s -- in br.com.wadahouse.AccountProfileServiceTest
+[INFO] Running br.com.wadahouse.AccountProfileUiTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in br.com.wadahouse.AccountProfileUiTest
+[INFO] Running br.com.wadahouse.ApplicationStartupTest
+2026-11-18T12:31:37.914-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:37.914-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:38.157-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9376113256857562343\dados persistentes\wadahouse.db
+2026-11-18T12:31:38.646-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.758 seconds (process running for 32.736)
+2026-11-18T12:31:38.738-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:38.738-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:38.960-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9376113256857562343\dados persistentes\wadahouse.db
+2026-11-18T12:31:39.309-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.604 seconds (process running for 33.395)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.439 s -- in br.com.wadahouse.ApplicationStartupTest
+[INFO] Running br.com.wadahouse.AuthenticationTest
+2026-11-18T12:31:39.364-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:39.365-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:39.586-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-5405473750420151164\wadahouse.db
+2026-11-18T12:31:40.058-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.723 seconds (process running for 34.145)
+2026-11-18T12:31:41.369-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:41.369-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:41.549-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-5405473750420151164\wadahouse.db
+2026-11-18T12:31:41.876-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.527 seconds (process running for 35.962)
+2026-11-18T12:31:42.467-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:42.467-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:42.668-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13680134391671798242\wadahouse.db
+2026-11-18T12:31:43.146-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.704 seconds (process running for 37.234)
+2026-11-18T12:31:45.971-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:45.971-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:46.173-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13680134391671798242\wadahouse.db
+2026-11-18T12:31:46.509-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.56 seconds (process running for 40.596)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.760 s -- in br.com.wadahouse.AuthenticationTest
+[INFO] Running br.com.wadahouse.AuthorizationTest
+2026-11-18T12:31:47.129-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:47.129-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:47.464-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9430701575383594738\wadahouse.db
+2026-11-18T12:31:47.998-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.902 seconds (process running for 42.085)
+2026-11-18T12:31:48.379-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:48.379-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:48.545-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-16093386754322820150\wadahouse.db
+2026-11-18T12:31:48.992-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.633 seconds (process running for 43.079)
+2026-11-18T12:31:49.594-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:49.594-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:49.771-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-641048620921165211\wadahouse.db
+2026-11-18T12:31:50.212-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.636 seconds (process running for 44.299)
+2026-11-18T12:31:50.799-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:50.800-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:50.949-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10152636793557393346\wadahouse.db
+2026-11-18T12:31:51.517-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.736 seconds (process running for 45.603)
+2026-11-18T12:31:52.147-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:52.147-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:52.323-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-12943912999267441477\wadahouse.db
+2026-11-18T12:31:52.767-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.634 seconds (process running for 46.853)
+2026-11-18T12:31:53.383-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:53.384-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:53.555-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-6773033761266373531\wadahouse.db
+2026-11-18T12:31:53.999-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.646 seconds (process running for 48.085)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.620 s -- in br.com.wadahouse.AuthorizationTest
+[INFO] Running br.com.wadahouse.AutoCompleteComboBoxUiTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in br.com.wadahouse.AutoCompleteComboBoxUiTest
+[INFO] Running br.com.wadahouse.BiometricAttendanceMonitorTest
+2026-11-18T12:31:54.763-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:54.763-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:31:54.954-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-6182238199139210813\wadahouse.db
+2026-11-18T12:31:55.470-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.741 seconds (process running for 49.557)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\jucie\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-18T12:31:59.608-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:31:59.610-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:00.222-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13878535238496244650\wadahouse.db
+2026-11-18T12:32:00.783-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.251 seconds (process running for 54.881)
+2026-11-18T12:32:02.983-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:02.984-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:03.450-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13259621455715409199\wadahouse.db
+2026-11-18T12:32:03.969-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.039 seconds (process running for 58.055)
+2026-11-18T12:32:06.012-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:06.013-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:06.349-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11703417851967522992\wadahouse.db
+2026-11-18T12:32:06.875-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.898 seconds (process running for 60.962)
+2026-11-18T12:32:08.206-03:00  WARN 17832 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: DataAccessResourceFailureException
+2026-11-18T12:32:08.329-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:08.329-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:08.917-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-949553565323141607\wadahouse.db
+2026-11-18T12:32:09.458-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.189 seconds (process running for 63.552)
+2026-11-18T12:32:11.100-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:11.101-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:11.488-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-2727932051777660695\wadahouse.db
+2026-11-18T12:32:11.971-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.915 seconds (process running for 66.058)
+2026-11-18T12:32:13.450-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:13.450-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:13.868-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9106748395260815791\wadahouse.db
+2026-11-18T12:32:14.342-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.931 seconds (process running for 68.429)
+2026-11-18T12:32:16.471-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:16.472-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:16.786-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-2406345910084261480\wadahouse.db
+2026-11-18T12:32:17.347-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.908 seconds (process running for 71.434)
+2026-11-18T12:32:18.875-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:18.875-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:19.274-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-8106738082761447955\wadahouse.db
+2026-11-18T12:32:19.821-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.98 seconds (process running for 73.908)
+2026-11-18T12:32:20.979-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:20.979-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:21.311-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13266994597371968864\wadahouse.db
+2026-11-18T12:32:21.819-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.874 seconds (process running for 75.917)
+2026-11-18T12:32:22.779-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:22.780-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:23.150-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-562132820944379379\wadahouse.db
+2026-11-18T12:32:23.658-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.904 seconds (process running for 77.751)
+2026-11-18T12:32:27.308-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:27.309-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:27.594-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-16001255115724611039\wadahouse.db
+2026-11-18T12:32:28.138-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.878 seconds (process running for 82.225)
+2026-11-18T12:32:29.767-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:29.767-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:29.954-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-6400663237848476871\wadahouse.db
+2026-11-18T12:32:30.451-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.713 seconds (process running for 84.538)
+2026-11-18T12:32:31.589-03:00  WARN 17832 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: IllegalStateException
+2026-11-18T12:32:31.884-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:31.884-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:32.086-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-17698462933157912204\wadahouse.db
+2026-11-18T12:32:32.550-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.673 seconds (process running for 86.649)
+2026-11-18T12:32:33.830-03:00  WARN 17832 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-18T12:32:33.885-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:33.885-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:34.077-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-2130685479786632418\wadahouse.db
+2026-11-18T12:32:34.539-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.665 seconds (process running for 88.626)
+2026-11-18T12:32:35.697-03:00  WARN 17832 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: IllegalStateException
+2026-11-18T12:32:35.736-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:35.736-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:35.974-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-14236346454311036283\wadahouse.db
+2026-11-18T12:32:36.418-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.7 seconds (process running for 90.518)
+2026-11-18T12:32:37.482-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:37.482-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:37.677-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13084959240844438627\wadahouse.db
+2026-11-18T12:32:38.131-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.655 seconds (process running for 92.218)
+2026-11-18T12:32:40.677-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:40.677-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:40.880-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-16032344947823715955\wadahouse.db
+2026-11-18T12:32:41.353-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.697 seconds (process running for 95.439)
+2026-11-18T12:32:42.541-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:42.541-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:42.743-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-12985882468661144180\wadahouse.db
+2026-11-18T12:32:43.221-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.698 seconds (process running for 97.308)
+2026-11-18T12:32:44.306-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:44.306-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:44.476-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7190415222578822104\wadahouse.db
+2026-11-18T12:32:44.879-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.6 seconds (process running for 98.966)
+2026-11-18T12:32:46.892-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:46.892-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:47.025-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-8931050073949715095\wadahouse.db
+2026-11-18T12:32:47.477-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.603 seconds (process running for 101.563)
+2026-11-18T12:32:48.779-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:48.779-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:48.927-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13311906516749156678\wadahouse.db
+2026-11-18T12:32:49.381-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.612 seconds (process running for 103.468)
+2026-11-18T12:32:50.311-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:50.311-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:50.484-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15284649104148061664\wadahouse.db
+2026-11-18T12:32:50.945-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.652 seconds (process running for 105.032)
+2026-11-18T12:32:51.547-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:51.547-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:51.702-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15284649104148061664\wadahouse.db
+2026-11-18T12:32:52.010-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.485 seconds (process running for 106.097)
+2026-11-18T12:32:53.346-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:53.346-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:53.479-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-4538005892063937612\wadahouse.db
+2026-11-18T12:32:53.945-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.609 seconds (process running for 108.034)
+2026-11-18T12:32:55.833-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:55.833-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:55.983-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11875386101177956904\wadahouse.db
+2026-11-18T12:32:56.404-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.588 seconds (process running for 110.491)
+2026-11-18T12:32:57.580-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:57.580-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:57.732-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-14065537386295944561\wadahouse.db
+2026-11-18T12:32:58.146-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.575 seconds (process running for 112.235)
+2026-11-18T12:32:59.371-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:32:59.372-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:32:59.494-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13131724596789085496\wadahouse.db
+2026-11-18T12:32:59.882-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.524 seconds (process running for 113.969)
+2026-11-18T12:33:00.849-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:00.849-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:00.997-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-16349830559494179238\wadahouse.db
+2026-11-18T12:33:01.414-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.571 seconds (process running for 115.5)
+2026-11-18T12:33:02.626-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:02.626-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:02.746-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-4348608970906995691\wadahouse.db
+2026-11-18T12:33:03.212-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.592 seconds (process running for 117.298)
+2026-11-18T12:33:04.418-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:04.418-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:04.546-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10935934329707184692\wadahouse.db
+2026-11-18T12:33:04.983-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.574 seconds (process running for 119.069)
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 71.36 s -- in br.com.wadahouse.BiometricAttendanceMonitorTest
+[INFO] Running br.com.wadahouse.BiometricMonitorUiTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.001 s -- in br.com.wadahouse.BiometricMonitorUiTest
+[INFO] Running br.com.wadahouse.config.BiometricConfigurationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.091 s -- in br.com.wadahouse.config.BiometricConfigurationTest
+[INFO] Running br.com.wadahouse.config.DataDirectoryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in br.com.wadahouse.config.DataDirectoryTest
+[INFO] Running br.com.wadahouse.DashboardServiceTest
+2026-11-18T12:33:06.202-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:06.202-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:06.381-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10479135893479839318\wadahouse.db
+2026-11-18T12:33:06.812-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.626 seconds (process running for 120.898)
+2026-11-18T12:33:08.413-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:08.413-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:08.547-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-979850989974917727\wadahouse.db
+2026-11-18T12:33:09.004-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.618 seconds (process running for 123.091)
+2026-11-18T12:33:10.757-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:10.757-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:10.907-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-8233330683373926766\wadahouse.db
+2026-11-18T12:33:11.375-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.632 seconds (process running for 125.462)
+2026-11-18T12:33:13.485-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:13.485-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:13.619-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-3322308183536874880\wadahouse.db
+2026-11-18T12:33:14.075-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.601 seconds (process running for 128.168)
+2026-11-18T12:33:15.864-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:15.864-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:16.013-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10912068058206439866\wadahouse.db
+2026-11-18T12:33:16.465-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.614 seconds (process running for 130.552)
+2026-11-18T12:33:18.360-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:18.360-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:18.484-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-483798239472917877\wadahouse.db
+2026-11-18T12:33:18.917-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.572 seconds (process running for 133.008)
+2026-11-18T12:33:20.381-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:20.381-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:20.577-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-14498483956889578143\wadahouse.db
+2026-11-18T12:33:20.969-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.593 seconds (process running for 135.055)
+2026-11-18T12:33:21.279-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:21.279-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:21.412-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-4621084523768067699\wadahouse.db
+2026-11-18T12:33:21.794-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.518 seconds (process running for 135.88)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.68 s -- in br.com.wadahouse.DashboardServiceTest
+[INFO] Running br.com.wadahouse.DashboardUiTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.001 s -- in br.com.wadahouse.DashboardUiTest
+[INFO] Running br.com.wadahouse.LegacySimulationRemovalTest
+2026-11-18T12:33:22.885-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:22.885-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:23.051-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15176586096208502049\wadahouse.db
+2026-11-18T12:33:23.414-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.541 seconds (process running for 137.501)
+2026-11-18T12:33:23.484-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:23.484-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:23.629-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15176586096208502049\wadahouse.db
+2026-11-18T12:33:23.946-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.479 seconds (process running for 138.032)
+2026-11-18T12:33:23.989-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:23.989-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:24.244-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15717163965727267698\wadahouse.db
+2026-11-18T12:33:24.642-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.668 seconds (process running for 138.734)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.805 s -- in br.com.wadahouse.LegacySimulationRemovalTest
+[INFO] Running br.com.wadahouse.MaskedTextFieldUiTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in br.com.wadahouse.MaskedTextFieldUiTest
+[INFO] Running br.com.wadahouse.NavigationUiTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in br.com.wadahouse.NavigationUiTest
+[INFO] Running br.com.wadahouse.ProvisioningTest
+2026-11-18T12:33:24.716-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:24.716-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:24.882-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15856849125691526021\wadahouse.db
+2026-11-18T12:33:25.266-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.575 seconds (process running for 139.352)
+2026-11-18T12:33:25.275-03:00  INFO 17832 --- [WadaHouse] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-11-18T12:33:25.305-03:00 ERROR 17832 --- [WadaHouse] [           main] o.s.boot.SpringApplication               : Application run failed
+
+java.lang.IllegalStateException: Primeira inicializa��o: configure WADAHOUSE_BOOTSTRAP_USERNAME (3 a 64 caracteres) e, opcionalmente, WADAHOUSE_BOOTSTRAP_NAME.
+	at br.com.wadahouse.service.DeveloperProvisioning.run(DeveloperProvisioning.java:41) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380) ~[spring-tx-6.2.19.jar:6.2.19]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728) ~[spring-aop-6.2.19.jar:6.2.19]
+	at br.com.wadahouse.service.DeveloperProvisioning$$SpringCGLIB$$0.run(<generated>) ~[classes/:na]
+	at org.springframework.boot.SpringApplication.lambda$callRunner$4(SpringApplication.java:784) ~[spring-boot-3.5.16.jar:3.5.16]
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82) ~[spring-core-6.2.19.jar:6.2.19]
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60) ~[spring-core-6.2.19.jar:6.2.19]
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86) ~[spring-core-6.2.19.jar:6.2.19]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:796) ~[spring-boot-3.5.16.jar:3.5.16]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:784) ~[spring-boot-3.5.16.jar:3.5.16]
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:772) ~[spring-boot-3.5.16.jar:3.5.16]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[na:na]
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[na:na]
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:772) ~[spring-boot-3.5.16.jar:3.5.16]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325) ~[spring-boot-3.5.16.jar:3.5.16]
+	at org.springframework.boot.builder.SpringApplicationBuilder.run(SpringApplicationBuilder.java:149) ~[spring-boot-3.5.16.jar:3.5.16]
+	at br.com.wadahouse.ProvisioningTest.withoutBootstrap(ProvisioningTest.java:114) ~[test-classes/:na]
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66) ~[assertj-core-3.27.7.jar:na]
+	at org.assertj.core.api.AssertionsForClassTypes.catchThrowable(AssertionsForClassTypes.java:908) ~[assertj-core-3.27.7.jar:na]
+	at org.assertj.core.api.Assertions.catchThrowable(Assertions.java:1476) ~[assertj-core-3.27.7.jar:na]
+	at org.assertj.core.api.Assertions.assertThatThrownBy(Assertions.java:1319) ~[assertj-core-3.27.7.jar:na]
+	at br.com.wadahouse.ProvisioningTest.missingConfigurationRollsBackMarkerAndAllowsLaterProvisioning(ProvisioningTest.java:36) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775) ~[junit-platform-commons-1.12.2.jar:1.12.2]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479) ~[junit-platform-commons-1.12.2.jar:1.12.2]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.6.jar:3.5.6]
+
+2026-11-18T12:33:25.341-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:25.341-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:25.525-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15856849125691526021\wadahouse.db
+2026-11-18T12:33:25.846-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.522 seconds (process running for 139.941)
+2026-11-18T12:33:25.879-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:25.879-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:26.009-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15635059284573197791\wadahouse.db
+2026-11-18T12:33:26.377-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.501 seconds (process running for 140.464)
+2026-11-18T12:33:26.678-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:26.678-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:26.811-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15635059284573197791\wadahouse.db
+2026-11-18T12:33:27.144-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.475 seconds (process running for 141.23)
+2026-11-18T12:33:27.206-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:27.206-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:27.406-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-4771591440495226264\wadahouse.db
+2026-11-18T12:33:27.848-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.665 seconds (process running for 141.935)
+2026-11-18T12:33:28.158-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:28.159-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:28.315-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-4771591440495226264\wadahouse.db
+2026-11-18T12:33:28.619-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.479 seconds (process running for 142.705)
+2026-11-18T12:33:28.648-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:28.648-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:28.780-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-4632776942518812043\wadahouse.db
+2026-11-18T12:33:29.182-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.548 seconds (process running for 143.271)
+2026-11-18T12:33:29.188-03:00  INFO 17832 --- [WadaHouse] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-11-18T12:33:29.190-03:00 ERROR 17832 --- [WadaHouse] [           main] o.s.boot.SpringApplication               : Application run failed
+
+java.lang.IllegalArgumentException: Configure WADAHOUSE_BOOTSTRAP_PASSWORD_HASH com um hash BCrypt de custo 12 a 16.
+	at br.com.wadahouse.service.PasswordService.validateBootstrapHash(PasswordService.java:30) ~[classes/:na]
+	at br.com.wadahouse.service.DeveloperProvisioning.run(DeveloperProvisioning.java:43) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380) ~[spring-tx-6.2.19.jar:6.2.19]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728) ~[spring-aop-6.2.19.jar:6.2.19]
+	at br.com.wadahouse.service.DeveloperProvisioning$$SpringCGLIB$$0.run(<generated>) ~[classes/:na]
+	at org.springframework.boot.SpringApplication.lambda$callRunner$4(SpringApplication.java:784) ~[spring-boot-3.5.16.jar:3.5.16]
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82) ~[spring-core-6.2.19.jar:6.2.19]
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60) ~[spring-core-6.2.19.jar:6.2.19]
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86) ~[spring-core-6.2.19.jar:6.2.19]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:796) ~[spring-boot-3.5.16.jar:3.5.16]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:784) ~[spring-boot-3.5.16.jar:3.5.16]
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:772) ~[spring-boot-3.5.16.jar:3.5.16]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[na:na]
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[na:na]
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:772) ~[spring-boot-3.5.16.jar:3.5.16]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325) ~[spring-boot-3.5.16.jar:3.5.16]
+	at org.springframework.boot.builder.SpringApplicationBuilder.run(SpringApplicationBuilder.java:149) ~[spring-boot-3.5.16.jar:3.5.16]
+	at br.com.wadahouse.ProvisioningTest.lambda$rejectsInvalidBootstrapHashWithoutPersistingPlaintext$0(ProvisioningTest.java:81) ~[test-classes/:na]
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66) ~[assertj-core-3.27.7.jar:na]
+	at org.assertj.core.api.AssertionsForClassTypes.catchThrowable(AssertionsForClassTypes.java:908) ~[assertj-core-3.27.7.jar:na]
+	at org.assertj.core.api.Assertions.catchThrowable(Assertions.java:1476) ~[assertj-core-3.27.7.jar:na]
+	at org.assertj.core.api.Assertions.assertThatThrownBy(Assertions.java:1319) ~[assertj-core-3.27.7.jar:na]
+	at br.com.wadahouse.ProvisioningTest.rejectsInvalidBootstrapHashWithoutPersistingPlaintext(ProvisioningTest.java:80) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775) ~[junit-platform-commons-1.12.2.jar:1.12.2]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479) ~[junit-platform-commons-1.12.2.jar:1.12.2]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.6.jar:3.5.6]
+
+2026-11-18T12:33:29.211-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:29.211-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:29.315-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1093350055116668808\wadahouse.db
+2026-11-18T12:33:29.682-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.482 seconds (process running for 143.774)
+2026-11-18T12:33:29.731-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:29.731-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:29.843-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1093350055116668808\wadahouse.db
+2026-11-18T12:33:30.136-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.418 seconds (process running for 144.222)
+2026-11-18T12:33:30.139-03:00  WARN 17832 --- [WadaHouse] [           main] b.c.w.service.DeveloperProvisioning      : Provisionamento de DEVELOPER pendente. Login dispon�vel para as contas existentes, mantendo seus pap�is.
+2026-11-18T12:33:31.387-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:31.387-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:31.519-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1093350055116668808\wadahouse.db
+2026-11-18T12:33:31.822-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.442 seconds (process running for 145.909)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.165 s -- in br.com.wadahouse.ProvisioningTest
+[INFO] Running br.com.wadahouse.service.biometric.controlid.ControlIdBiometricReaderTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.360 s -- in br.com.wadahouse.service.biometric.controlid.ControlIdBiometricReaderTest
+[INFO] Running br.com.wadahouse.service.biometric.controlid.ControlIdDiagnosticTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in br.com.wadahouse.service.biometric.controlid.ControlIdDiagnosticTest
+[INFO] Running br.com.wadahouse.service.SessionServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.161 s -- in br.com.wadahouse.service.SessionServiceTest
+[INFO] Running br.com.wadahouse.StudentBiometricServiceTest
+2026-11-18T12:33:32.451-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:32.451-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:32.640-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-18339245441992127728\wadahouse.db
+2026-11-18T12:33:33.050-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.63 seconds (process running for 147.136)
+2026-11-18T12:33:33.585-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:33.585-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:33.716-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9675776303224510232\wadahouse.db
+2026-11-18T12:33:34.081-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.503 seconds (process running for 148.179)
+2026-11-18T12:33:34.638-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:34.638-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:34.806-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7116943860006387748\wadahouse.db
+2026-11-18T12:33:35.181-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.567 seconds (process running for 149.273)
+2026-11-18T12:33:35.567-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:35.567-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:35.696-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-12908546776188170027\wadahouse.db
+2026-11-18T12:33:36.071-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.518 seconds (process running for 150.158)
+2026-11-18T12:33:36.517-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:36.517-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:36.634-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-12908546776188170027\wadahouse.db
+2026-11-18T12:33:36.925-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.42 seconds (process running for 151.011)
+2026-11-18T12:33:37.274-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:37.274-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:37.409-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7260737813747162630\wadahouse.db
+2026-11-18T12:33:37.776-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.515 seconds (process running for 151.863)
+2026-11-18T12:33:38.206-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:38.206-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:38.349-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-17671366961453978616\wadahouse.db
+2026-11-18T12:33:38.738-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.55 seconds (process running for 152.824)
+2026-11-18T12:33:39.510-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:39.510-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:39.706-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7809890005949377429\wadahouse.db
+2026-11-18T12:33:40.113-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.624 seconds (process running for 154.204)
+2026-11-18T12:33:40.986-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:40.986-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:41.143-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7857173501754318365\wadahouse.db
+2026-11-18T12:33:41.511-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.528 seconds (process running for 155.598)
+2026-11-18T12:33:42.177-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:42.177-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:42.317-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-6247014731061943436\wadahouse.db
+2026-11-18T12:33:42.674-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.524 seconds (process running for 156.76)
+2026-11-18T12:33:43.099-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:43.099-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:43.276-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13246263311964781288\wadahouse.db
+2026-11-18T12:33:43.637-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.555 seconds (process running for 157.723)
+2026-11-18T12:33:44.022-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:44.022-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:44.170-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-4666187096618664819\wadahouse.db
+2026-11-18T12:33:44.532-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.518 seconds (process running for 158.618)
+2026-11-18T12:33:44.933-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:44.933-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:45.097-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7283651832633775336\wadahouse.db
+2026-11-18T12:33:45.451-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.546 seconds (process running for 159.537)
+2026-11-18T12:33:45.783-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:45.784-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:45.908-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-6745663876053285883\wadahouse.db
+2026-11-18T12:33:46.268-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.501 seconds (process running for 160.355)
+2026-11-18T12:33:46.817-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:46.817-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:47.017-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15553268100164779929\wadahouse.db
+2026-11-18T12:33:47.519-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.706 seconds (process running for 161.606)
+2026-11-18T12:33:48.514-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:48.514-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:48.714-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9346484133437581292\wadahouse.db
+2026-11-18T12:33:49.145-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.647 seconds (process running for 163.232)
+2026-11-18T12:33:49.774-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:49.774-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:49.978-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-18240501151078861551\wadahouse.db
+2026-11-18T12:33:50.352-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.597 seconds (process running for 164.44)
+2026-11-18T12:33:51.005-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:51.006-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:51.211-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9358544998287076181\wadahouse.db
+2026-11-18T12:33:51.592-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.607 seconds (process running for 165.679)
+2026-11-18T12:33:52.182-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:52.182-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:52.316-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15880870429680120998\wadahouse.db
+2026-11-18T12:33:52.676-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.502 seconds (process running for 166.762)
+2026-11-18T12:33:53.247-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:53.247-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:53.403-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11963723242623067916\wadahouse.db
+2026-11-18T12:33:53.768-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.525 seconds (process running for 167.854)
+2026-11-18T12:33:54.345-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:54.345-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:54.478-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9970957380627142659\wadahouse.db
+2026-11-18T12:33:54.853-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.519 seconds (process running for 168.95)
+2026-11-18T12:33:55.461-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:55.461-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:55.596-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7715777464013771128\wadahouse.db
+2026-11-18T12:33:56.084-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.634 seconds (process running for 170.173)
+2026-11-18T12:33:56.667-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:56.668-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:56.849-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-3557200264542789699\wadahouse.db
+2026-11-18T12:33:57.234-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.584 seconds (process running for 171.321)
+2026-11-18T12:33:57.835-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:57.836-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:58.001-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-3345044693966885879\wadahouse.db
+2026-11-18T12:33:58.346-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.528 seconds (process running for 172.443)
+2026-11-18T12:33:59.077-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:33:59.077-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:33:59.250-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9062853434897690545\wadahouse.db
+2026-11-18T12:33:59.611-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.547 seconds (process running for 173.697)
+2026-11-18T12:34:00.140-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:00.140-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:00.285-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-2868291883563941654\wadahouse.db
+2026-11-18T12:34:00.647-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.52 seconds (process running for 174.734)
+2026-11-18T12:34:01.183-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:01.183-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:01.316-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1908388119909455029\wadahouse.db
+2026-11-18T12:34:01.668-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.488 seconds (process running for 175.755)
+2026-11-18T12:34:02.235-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:02.236-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:02.379-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-17986112536668423914\wadahouse.db
+2026-11-18T12:34:02.734-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.518 seconds (process running for 176.82)
+2026-11-18T12:34:03.438-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:03.438-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:03.602-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-4820873292908541461\wadahouse.db
+2026-11-18T12:34:03.967-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.537 seconds (process running for 178.054)
+2026-11-18T12:34:04.752-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:04.752-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:04.885-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-8108805289200081426\wadahouse.db
+2026-11-18T12:34:05.317-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.573 seconds (process running for 179.411)
+2026-11-18T12:34:05.883-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:05.883-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:06.008-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1979299996910056875\wadahouse.db
+2026-11-18T12:34:06.370-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.496 seconds (process running for 180.457)
+2026-11-18T12:34:06.981-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:06.981-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:07.170-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-17429788929545204645\wadahouse.db
+2026-11-18T12:34:07.556-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.58 seconds (process running for 181.648)
+2026-11-18T12:34:08.244-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:08.244-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:08.407-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-17532745990468983769\wadahouse.db
+2026-11-18T12:34:08.771-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.542 seconds (process running for 182.857)
+2026-11-18T12:34:09.651-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:09.651-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:09.783-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-2079262442095691963\wadahouse.db
+2026-11-18T12:34:10.150-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.501 seconds (process running for 184.25)
+[INFO] Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 38.56 s -- in br.com.wadahouse.StudentBiometricServiceTest
+[INFO] Running br.com.wadahouse.StudentBiometricUiTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in br.com.wadahouse.StudentBiometricUiTest
+[INFO] Running br.com.wadahouse.StudentServiceTest
+2026-11-18T12:34:11.000-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:11.000-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:11.149-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-871770643098950505\wadahouse.db
+2026-11-18T12:34:11.626-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.644 seconds (process running for 185.716)
+2026-11-18T12:34:12.173-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:12.173-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:12.289-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-6125142048818032809\wadahouse.db
+2026-11-18T12:34:12.646-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.492 seconds (process running for 186.738)
+2026-11-18T12:34:12.978-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:12.978-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:13.105-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-3941314919401324982\wadahouse.db
+2026-11-18T12:34:13.468-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.502 seconds (process running for 187.554)
+2026-11-18T12:34:13.852-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:13.852-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:13.985-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11503875482159652859\wadahouse.db
+2026-11-18T12:34:14.343-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.501 seconds (process running for 188.429)
+2026-11-18T12:34:14.651-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:14.651-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:14.775-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11503875482159652859\wadahouse.db
+2026-11-18T12:34:15.069-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.435 seconds (process running for 189.16)
+2026-11-18T12:34:15.367-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:15.375-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:15.492-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-3002491912790064580\wadahouse.db
+2026-11-18T12:34:15.849-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.49 seconds (process running for 189.936)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.230 s -- in br.com.wadahouse.StudentServiceTest
+[INFO] Running br.com.wadahouse.TrainingAttendanceServiceTest
+2026-11-18T12:34:16.215-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:16.215-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:16.377-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-16299649991974131819\wadahouse.db
+2026-11-18T12:34:16.735-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.52 seconds (process running for 190.821)
+2026-11-18T12:34:17.487-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:17.487-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:17.679-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-547616511128568691\wadahouse.db
+2026-11-18T12:34:18.102-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.631 seconds (process running for 192.189)
+2026-11-18T12:34:18.748-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:18.748-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:18.874-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-12530799265332903653\wadahouse.db
+2026-11-18T12:34:19.236-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.517 seconds (process running for 193.322)
+2026-11-18T12:34:20.046-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:20.046-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:20.183-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10245596061342267712\wadahouse.db
+2026-11-18T12:34:20.549-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.52 seconds (process running for 194.635)
+2026-11-18T12:34:21.347-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:21.347-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:21.475-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10803995863943716481\wadahouse.db
+2026-11-18T12:34:21.833-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.519 seconds (process running for 195.919)
+2026-11-18T12:34:22.678-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:22.678-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:22.818-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-8566216040423807666\wadahouse.db
+2026-11-18T12:34:23.180-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.504 seconds (process running for 197.267)
+2026-11-18T12:34:23.893-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:23.893-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:24.051-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-409536218416909917\wadahouse.db
+2026-11-18T12:34:24.417-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.531 seconds (process running for 198.51)
+2026-11-18T12:34:25.075-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:25.076-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:25.208-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15109634102813089237\wadahouse.db
+2026-11-18T12:34:25.565-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.516 seconds (process running for 199.652)
+2026-11-18T12:34:26.147-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:26.147-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:26.273-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15830308460977581445\wadahouse.db
+2026-11-18T12:34:26.632-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.49 seconds (process running for 200.718)
+2026-11-18T12:34:27.381-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:27.381-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:27.509-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-14805869023757195190\wadahouse.db
+2026-11-18T12:34:27.870-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.511 seconds (process running for 201.957)
+2026-11-18T12:34:28.409-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:28.409-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:28.540-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-14805869023757195190\wadahouse.db
+2026-11-18T12:34:28.842-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.446 seconds (process running for 202.929)
+2026-11-18T12:34:29.178-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:29.178-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:29.307-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-128031042244630736\wadahouse.db
+2026-11-18T12:34:29.649-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.484 seconds (process running for 203.744)
+2026-11-18T12:34:30.281-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:30.281-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:30.408-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9194110014646546624\wadahouse.db
+2026-11-18T12:34:30.808-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.529 seconds (process running for 204.895)
+2026-11-18T12:34:31.540-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:31.541-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:31.671-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-17748777582528976164\wadahouse.db
+2026-11-18T12:34:32.031-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.51 seconds (process running for 206.118)
+2026-11-18T12:34:32.773-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:32.773-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:32.885-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-12756308056551773700\wadahouse.db
+2026-11-18T12:34:33.248-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.49 seconds (process running for 207.335)
+2026-11-18T12:34:33.950-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:33.950-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:34.070-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-8968943191416301291\wadahouse.db
+2026-11-18T12:34:34.473-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.532 seconds (process running for 208.559)
+2026-11-18T12:34:35.218-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:35.219-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:35.347-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7883163742116318668\wadahouse.db
+2026-11-18T12:34:35.704-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.498 seconds (process running for 209.791)
+2026-11-18T12:34:36.278-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:36.278-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:36.433-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-2529684427875437175\wadahouse.db
+2026-11-18T12:34:36.778-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.516 seconds (process running for 210.876)
+2026-11-18T12:34:37.359-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:37.359-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:37.474-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-2529684427875437175\wadahouse.db
+2026-11-18T12:34:37.766-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.419 seconds (process running for 211.853)
+2026-11-18T12:34:38.105-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:38.105-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:38.217-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-171442870398214754\wadahouse.db
+2026-11-18T12:34:38.579-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.495 seconds (process running for 212.666)
+2026-11-18T12:34:39.441-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:39.442-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:39.581-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-8300183785460200034\wadahouse.db
+2026-11-18T12:34:39.940-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.516 seconds (process running for 214.031)
+2026-11-18T12:34:40.646-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:40.646-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:40.775-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9582539549093352619\wadahouse.db
+2026-11-18T12:34:41.133-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.487 seconds (process running for 215.219)
+2026-11-18T12:34:42.150-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:42.150-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:42.285-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-523449907646523111\wadahouse.db
+2026-11-18T12:34:42.643-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.505 seconds (process running for 216.729)
+2026-11-18T12:34:43.267-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:43.267-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:43.392-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-14851431130634839158\wadahouse.db
+2026-11-18T12:34:43.750-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.497 seconds (process running for 217.837)
+2026-11-18T12:34:44.443-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:44.444-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:44.579-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-8139775597417006423\wadahouse.db
+2026-11-18T12:34:44.934-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.52 seconds (process running for 219.02)
+2026-11-18T12:34:45.645-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:45.661-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:45.779-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7123647247638002337\wadahouse.db
+2026-11-18T12:34:46.145-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.5 seconds (process running for 220.233)
+2026-11-18T12:34:46.812-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:46.812-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:46.974-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-17646169316978789578\wadahouse.db
+2026-11-18T12:34:47.340-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.555 seconds (process running for 221.426)
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 31.71 s -- in br.com.wadahouse.TrainingAttendanceServiceTest
+[INFO] Running br.com.wadahouse.TrainingClassServiceTest
+2026-11-18T12:34:47.947-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:47.947-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:48.102-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-6167253740195309040\wadahouse.db
+2026-11-18T12:34:48.468-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.538 seconds (process running for 222.558)
+2026-11-18T12:34:49.300-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:49.301-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:49.414-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-18117226059984523674\wadahouse.db
+2026-11-18T12:34:49.780-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.499 seconds (process running for 223.868)
+2026-11-18T12:34:50.175-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:50.175-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:50.279-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-18117226059984523674\wadahouse.db
+2026-11-18T12:34:50.587-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.427 seconds (process running for 224.675)
+2026-11-18T12:34:50.918-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:50.918-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:51.050-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10481231019158633748\wadahouse.db
+2026-11-18T12:34:51.440-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.535 seconds (process running for 225.526)
+2026-11-18T12:34:51.811-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:51.812-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:51.935-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10481231019158633748\wadahouse.db
+2026-11-18T12:34:52.247-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.453 seconds (process running for 226.334)
+2026-11-18T12:34:52.614-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:52.615-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:52.738-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-3618872082905172040\wadahouse.db
+2026-11-18T12:34:53.105-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.501 seconds (process running for 227.191)
+2026-11-18T12:34:53.814-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:53.814-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:53.944-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-12761886230188848571\wadahouse.db
+2026-11-18T12:34:54.313-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.499 seconds (process running for 228.408)
+2026-11-18T12:34:54.846-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:54.846-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:54.969-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7582660896878605996\wadahouse.db
+2026-11-18T12:34:55.428-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.587 seconds (process running for 229.515)
+2026-11-18T12:34:56.023-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:56.023-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:56.185-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-3773451293185780920\wadahouse.db
+2026-11-18T12:34:56.639-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.627 seconds (process running for 230.725)
+2026-11-18T12:34:57.249-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:57.249-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:57.383-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-17748973487535097071\wadahouse.db
+2026-11-18T12:34:57.815-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.58 seconds (process running for 231.914)
+2026-11-18T12:34:58.534-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:58.534-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:34:58.647-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-18042621147467254595\wadahouse.db
+2026-11-18T12:34:59.047-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.533 seconds (process running for 233.147)
+2026-11-18T12:34:59.887-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:34:59.887-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:00.012-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-2557316834423337989\wadahouse.db
+2026-11-18T12:35:00.448-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.572 seconds (process running for 234.534)
+2026-11-18T12:35:01.138-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:01.138-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:01.275-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11776709772499715188\wadahouse.db
+2026-11-18T12:35:01.734-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.616 seconds (process running for 235.82)
+2026-11-18T12:35:02.202-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:02.202-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:02.383-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11776709772499715188\wadahouse.db
+2026-11-18T12:35:02.744-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.561 seconds (process running for 236.831)
+2026-11-18T12:35:03.298-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:03.298-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:03.480-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-3833443188390262377\wadahouse.db
+2026-11-18T12:35:03.922-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.648 seconds (process running for 238.015)
+2026-11-18T12:35:04.674-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:04.674-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:04.793-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-5453516879396894000\wadahouse.db
+2026-11-18T12:35:05.215-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.555 seconds (process running for 239.301)
+2026-11-18T12:35:05.851-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:05.851-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:05.974-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-12091793313638763321\wadahouse.db
+2026-11-18T12:35:06.413-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.573 seconds (process running for 240.499)
+2026-11-18T12:35:07.507-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:07.507-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:07.648-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-6064411397326101617\wadahouse.db
+2026-11-18T12:35:08.089-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.598 seconds (process running for 242.182)
+2026-11-18T12:35:08.639-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:08.640-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:08.777-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-16471722115104195532\wadahouse.db
+2026-11-18T12:35:09.200-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.579 seconds (process running for 243.287)
+2026-11-18T12:35:09.739-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:09.740-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:09.871-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1424354074208122660\wadahouse.db
+2026-11-18T12:35:10.313-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.594 seconds (process running for 244.4)
+2026-11-18T12:35:10.839-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:10.839-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:11.028-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7035364209676494849\wadahouse.db
+2026-11-18T12:35:11.511-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.684 seconds (process running for 245.598)
+2026-11-18T12:35:12.063-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:12.063-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:12.209-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1245242740207458685\wadahouse.db
+2026-11-18T12:35:12.647-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.599 seconds (process running for 246.735)
+2026-11-18T12:35:14.375-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:14.375-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:14.486-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13339194231678623370\wadahouse.db
+2026-11-18T12:35:14.918-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.565 seconds (process running for 249.011)
+2026-11-18T12:35:15.470-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:15.470-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:15.586-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-14086714084754733780\wadahouse.db
+2026-11-18T12:35:16.050-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.598 seconds (process running for 250.138)
+2026-11-18T12:35:16.615-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:16.615-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:16.745-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-878412610416922085\wadahouse.db
+2026-11-18T12:35:17.181-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.566 seconds (process running for 251.269)
+2026-11-18T12:35:18.033-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:18.033-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:18.164-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11917928243637444576\wadahouse.db
+2026-11-18T12:35:18.607-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.594 seconds (process running for 252.694)
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 31.46 s -- in br.com.wadahouse.TrainingClassServiceTest
+[INFO] Running br.com.wadahouse.TrainingClassUiTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in br.com.wadahouse.TrainingClassUiTest
+[INFO] Running br.com.wadahouse.TrainingSessionUiTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in br.com.wadahouse.TrainingSessionUiTest
+[INFO] Running br.com.wadahouse.UserManagementTest
+2026-11-18T12:35:19.427-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:19.429-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:19.636-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-409578496437825342\wadahouse.db
+2026-11-18T12:35:20.084-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.681 seconds (process running for 254.182)
+2026-11-18T12:35:22.047-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 17832 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-18T12:35:22.047-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-18T12:35:22.171-03:00  INFO 17832 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-12518600718259544384\wadahouse.db
+2026-11-18T12:35:22.580-03:00  INFO 17832 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.541 seconds (process running for 256.667)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.550 s -- in br.com.wadahouse.UserManagementTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 200, Failures: 0, Errors: 0, Skipped: 10
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ wadahouse ---
+[INFO] Building jar: C:\Users\jucie\IdeaProjects\WadaHouse\target\wadahouse-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.4.2:jar (scene-builder-components) @ wadahouse ---
+[INFO] Building jar: C:\Users\jucie\IdeaProjects\WadaHouse\target\wadahouse-0.1.0-SNAPSHOT-scene-builder-components.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ wadahouse ---
+[INFO] Replacing main artifact C:\Users\jucie\IdeaProjects\WadaHouse\target\wadahouse-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\jucie\IdeaProjects\WadaHouse\target\wadahouse-0.1.0-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  04:40 min
+[INFO] Finished at: 2026-11-18T12:35:29-03:00
+[INFO] ------------------------------------------------------------------------

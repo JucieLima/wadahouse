@@ -1,0 +1,1672 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< br.com.wadahouse:wadahouse >---------------------
+[INFO] Building WadaHouse 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ wadahouse ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 23 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ wadahouse ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 108 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ wadahouse ---
+[INFO] skip non existing resourceDirectory C:\Users\jucie\IdeaProjects\WadaHouse\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ wadahouse ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 31 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ wadahouse ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.com.wadahouse.AcademySettingsServiceTest
+2026-11-21T15:49:29.876-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:49:29.876-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:49:31.207-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13711026800046180433\wadahouse.db
+2026-11-21T15:49:32.375-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 3.186 seconds (process running for 4.618)
+2026-11-21T15:49:33.797-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:49:33.798-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:49:34.264-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-13711026800046180433\wadahouse.db
+2026-11-21T15:49:34.725-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.964 seconds (process running for 6.967)
+2026-11-21T15:49:35.195-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:49:35.195-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:49:35.555-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-16708486008986146072\wadahouse.db
+2026-11-21T15:49:36.234-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.074 seconds (process running for 8.477)
+2026-11-21T15:49:36.906-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:49:36.906-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:49:37.338-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-14869145591135967403\wadahouse.db
+2026-11-21T15:49:37.826-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.932 seconds (process running for 10.069)
+2026-11-21T15:49:38.492-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:49:38.493-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:49:38.703-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-8792601318205949880\wadahouse.db
+2026-11-21T15:49:39.197-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.729 seconds (process running for 11.439)
+2026-11-21T15:49:39.811-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:49:39.817-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:49:40.023-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-14117464967660931119\wadahouse.db
+2026-11-21T15:49:40.499-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.708 seconds (process running for 12.742)
+2026-11-21T15:49:41.109-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:49:41.109-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:49:41.306-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-5458452339138768486\wadahouse.db
+2026-11-21T15:49:41.765-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.673 seconds (process running for 14.008)
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.70 s -- in br.com.wadahouse.AcademySettingsServiceTest
+[INFO] Running br.com.wadahouse.BiometricAttendanceMonitorTest
+2026-11-21T15:49:42.353-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:49:42.353-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:49:42.571-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11654921810262753787\wadahouse.db
+2026-11-21T15:49:43.012-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.698 seconds (process running for 15.261)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\jucie\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-21T15:49:46.272-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:49:46.290-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:49:46.418-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:49:46.418-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:49:47.123-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7989524835459968003\wadahouse.db
+2026-11-21T15:49:47.870-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.541 seconds (process running for 20.113)
+2026-11-21T15:49:48.817-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:49:48.822-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:49:56.774-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:49:56.774-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:49:57.131-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-365856937338121716\wadahouse.db
+2026-11-21T15:49:57.691-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.966 seconds (process running for 29.933)
+2026-11-21T15:49:58.570-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:49:58.575-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:06.489-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:06.489-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:06.794-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-3607988303766270096\wadahouse.db
+2026-11-21T15:50:07.288-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.831 seconds (process running for 39.531)
+2026-11-21T15:50:08.345-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: DataAccessResourceFailureException
+2026-11-21T15:50:08.350-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:08.409-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:08.416-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:08.675-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10158339715483862969\wadahouse.db
+2026-11-21T15:50:09.164-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.777 seconds (process running for 41.406)
+2026-11-21T15:50:10.272-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:50:10.277-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:10.301-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:10.302-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:10.505-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7186951178239064148\wadahouse.db
+2026-11-21T15:50:10.994-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.717 seconds (process running for 43.237)
+2026-11-21T15:50:12.005-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:50:12.005-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:12.032-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:12.033-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:12.257-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-5216929599291211875\wadahouse.db
+2026-11-21T15:50:12.706-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.701 seconds (process running for 44.949)
+2026-11-21T15:50:13.568-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:13.569-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:13.775-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:50:13.791-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:13.793-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-4494543254553978566\wadahouse.db
+2026-11-21T15:50:14.237-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.733 seconds (process running for 46.479)
+2026-11-21T15:50:15.278-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:50:15.291-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:15.305-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:15.305-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:15.547-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-12397147607635399909\wadahouse.db
+2026-11-21T15:50:16.025-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.732 seconds (process running for 48.267)
+2026-11-21T15:50:16.923-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:16.969-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:16.969-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:17.182-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-4850618487517101385\wadahouse.db
+2026-11-21T15:50:17.643-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.684 seconds (process running for 49.891)
+2026-11-21T15:50:18.398-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:18.398-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:18.598-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1788788406808585232\wadahouse.db
+2026-11-21T15:50:19.095-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.72 seconds (process running for 51.337)
+2026-11-21T15:50:20.074-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:50:20.074-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:28.137-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:28.137-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:28.317-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-16377167636943635963\wadahouse.db
+2026-11-21T15:50:28.773-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.665 seconds (process running for 61.017)
+2026-11-21T15:50:29.962-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:29.963-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:30.019-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: CannotGetJdbcConnectionException
+2026-11-21T15:50:30.023-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:30.138-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1560450482817544728\wadahouse.db
+2026-11-21T15:50:30.594-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.656 seconds (process running for 62.837)
+2026-11-21T15:50:31.335-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: IllegalStateException
+2026-11-21T15:50:31.581-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:31.629-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:31.630-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:31.780-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-3160618920153647743\wadahouse.db
+2026-11-21T15:50:32.343-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.733 seconds (process running for 64.587)
+2026-11-21T15:50:33.481-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:50:33.496-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:33.560-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:33.560-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:33.706-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-2357586861634222589\wadahouse.db
+2026-11-21T15:50:34.414-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.872 seconds (process running for 66.663)
+2026-11-21T15:50:35.553-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: IllegalStateException
+2026-11-21T15:50:35.557-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:35.609-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:35.609-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:35.836-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1172991378849790229\wadahouse.db
+2026-11-21T15:50:36.506-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.915 seconds (process running for 68.749)
+2026-11-21T15:50:37.410-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:37.608-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:37.608-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:37.831-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1026149213037390751\wadahouse.db
+2026-11-21T15:50:38.506-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.911 seconds (process running for 70.752)
+2026-11-21T15:50:39.647-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:50:39.651-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:39.699-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:39.699-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:39.837-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-5073271239746029645\wadahouse.db
+2026-11-21T15:50:40.445-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.773 seconds (process running for 72.688)
+2026-11-21T15:50:41.072-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:41.072-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:41.238-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-17090198216723449508\wadahouse.db
+2026-11-21T15:50:41.709-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.653 seconds (process running for 73.952)
+2026-11-21T15:50:42.741-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:50:42.760-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:42.796-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:42.796-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:43.173-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-241791630518121716\wadahouse.db
+2026-11-21T15:50:43.731-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.957 seconds (process running for 75.974)
+2026-11-21T15:50:44.497-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:44.497-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:44.660-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-14265877790375151214\wadahouse.db
+2026-11-21T15:50:44.674-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:50:44.677-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:45.255-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.77 seconds (process running for 77.498)
+2026-11-21T15:50:46.392-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:50:46.396-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:54.171-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:54.171-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:54.331-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-2104036728646320871\wadahouse.db
+2026-11-21T15:50:54.933-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.776 seconds (process running for 87.176)
+2026-11-21T15:50:55.833-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:55.834-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:55.893-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: CannotGetJdbcConnectionException
+2026-11-21T15:50:55.895-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:56.075-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7019007105044523868\wadahouse.db
+2026-11-21T15:50:56.825-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.028 seconds (process running for 89.067)
+2026-11-21T15:50:57.788-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:50:57.827-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:57.828-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:58.039-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-16208036509275057185\wadahouse.db
+2026-11-21T15:50:58.630-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.817 seconds (process running for 90.873)
+2026-11-21T15:50:59.201-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:50:59.201-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:50:59.351-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-16208036509275057185\wadahouse.db
+2026-11-21T15:50:59.661-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.472 seconds (process running for 91.906)
+2026-11-21T15:51:00.296-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:00.297-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:00.477-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11341860316828898572\wadahouse.db
+2026-11-21T15:51:00.529-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:51:00.543-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:51:01.074-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.799 seconds (process running for 93.317)
+2026-11-21T15:51:01.802-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:01.802-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:01.999-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11395836951719649524\wadahouse.db
+2026-11-21T15:51:02.624-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.835 seconds (process running for 94.867)
+2026-11-21T15:51:03.741-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:51:03.743-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:51:03.762-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:03.763-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:03.911-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9965800125302482854\wadahouse.db
+2026-11-21T15:51:04.475-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.727 seconds (process running for 96.717)
+2026-11-21T15:51:05.521-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:51:05.566-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:05.566-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:05.842-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-16630295428970519971\wadahouse.db
+2026-11-21T15:51:06.439-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.896 seconds (process running for 98.681)
+2026-11-21T15:51:07.140-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:07.140-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:07.392-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-6454885189285306673\wadahouse.db
+2026-11-21T15:51:07.965-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.842 seconds (process running for 100.208)
+2026-11-21T15:51:09.269-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:51:09.283-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+2026-11-21T15:51:09.302-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:09.302-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:09.616-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10646129096546783701\wadahouse.db
+2026-11-21T15:51:10.590-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.302 seconds (process running for 102.833)
+2026-11-21T15:51:12.350-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Monitor biom�trico interrompido: UncategorizedSQLException
+2026-11-21T15:51:12.356-03:00  WARN 7780 --- [WadaHouse] [endance-monitor] b.c.w.s.BiometricAttendanceMonitor       : Disponibilidade n�o persistida; coleta sem comprova��o.
+[ERROR] Tests run: 30, Failures: 6, Errors: 15, Skipped: 0, Time elapsed: 97.64 s <<< FAILURE! -- in br.com.wadahouse.BiometricAttendanceMonitorTest
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.noEnrollmentCannotCreateExceptionalParticipation -- Time elapsed: 3.994 s <<< ERROR!
+org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+	at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.shutdown(BiometricAttendanceMonitorTest.java:76)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: org.junit.platform.commons.JUnitException: Failed to close extension context
+		... 2 more
+	Caused by: java.io.IOException: Failed to delete temp directory C:\Users\jucie\AppData\Local\Temp\junit-11654921810262753787. The following paths could not be deleted (see suppressed exceptions for details): <root>, wadahouse.db, wadahouse.db-wal
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+		at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+		at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+		at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+		... 2 more
+		Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\jucie\AppData\Local\Temp\junit-11654921810262753787
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:270)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2803)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+		Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-11654921810262753787\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+			at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2786)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+			Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-11654921810262753787\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+				... 21 more
+		Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-11654921810262753787\wadahouse.db-wal: O arquivo j� est� sendo usado por outro processo
+			at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2786)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+			Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-11654921810262753787\wadahouse.db-wal: O arquivo j� est� sendo usado por outro processo
+				... 21 more
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+	at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+	at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 19 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.timeoutAndCancellationRecoverWithoutAggressiveLoop(Reason)[1] -- Time elapsed: 10.40 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.waitFor(BiometricAttendanceMonitorTest.java:84)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.timeoutAndCancellationRecoverWithoutAggressiveLoop(BiometricAttendanceMonitorTest.java:154)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.Iterator.forEachRemaining(Iterator.java:133)
+	at java.base/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.timeoutAndCancellationRecoverWithoutAggressiveLoop(Reason)[2] -- Time elapsed: 9.734 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.waitFor(BiometricAttendanceMonitorTest.java:84)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.timeoutAndCancellationRecoverWithoutAggressiveLoop(BiometricAttendanceMonitorTest.java:154)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.Iterator.forEachRemaining(Iterator.java:133)
+	at java.base/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.existingAbsenceIsNeverOverwritten -- Time elapsed: 1.892 s <<< ERROR!
+org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+	at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.shutdown(BiometricAttendanceMonitorTest.java:76)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: org.junit.platform.commons.JUnitException: Failed to close extension context
+		... 2 more
+	Caused by: java.io.IOException: Failed to delete temp directory C:\Users\jucie\AppData\Local\Temp\junit-10158339715483862969. The following paths could not be deleted (see suppressed exceptions for details): <root>
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+		at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+		at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+		at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+		... 2 more
+		Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\jucie\AppData\Local\Temp\junit-10158339715483862969
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:270)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2803)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+	at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+	at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 19 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.unassociatedTemplateDoesNotRecord -- Time elapsed: 1.728 s <<< ERROR!
+org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+	at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.shutdown(BiometricAttendanceMonitorTest.java:76)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: org.junit.platform.commons.JUnitException: Failed to close extension context
+		... 2 more
+	Caused by: java.io.IOException: Failed to delete temp directory C:\Users\jucie\AppData\Local\Temp\junit-7186951178239064148. The following paths could not be deleted (see suppressed exceptions for details): <root>, wadahouse.db
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+		at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+		at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+		at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+		... 2 more
+		Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\jucie\AppData\Local\Temp\junit-7186951178239064148
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:270)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2803)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+		Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-7186951178239064148\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+			at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2786)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+			Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-7186951178239064148\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+				... 21 more
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+	at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+	at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 19 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.pauseAndResumeKeepLeaseAndDoNotPersistCancelledResult -- Time elapsed: 1.485 s <<< ERROR!
+org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+	at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.pause(BiometricAttendanceMonitor.java:199)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.pauseAndResumeKeepLeaseAndDoNotPersistCancelledResult(BiometricAttendanceMonitorTest.java:164)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+		at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+		at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+		at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+		at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+		at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+		at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+		at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+		at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+		at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+		at br.com.wadahouse.BiometricAttendanceMonitorTest.shutdown(BiometricAttendanceMonitorTest.java:76)
+		... 3 more
+	Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+		at org.sqlite.core.DB.newSQLException(DB.java:1182)
+		at org.sqlite.core.DB.newSQLException(DB.java:1193)
+		at org.sqlite.core.DB.throwex(DB.java:1153)
+		at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+		at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+		at org.sqlite.core.DB.prepare(DB.java:265)
+		at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+		at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+		at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+		at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+		at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+		at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+		at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+		at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+		... 19 more
+	Suppressed: org.junit.platform.commons.JUnitException: Failed to close extension context
+		... 2 more
+	Caused by: java.io.IOException: Failed to delete temp directory C:\Users\jucie\AppData\Local\Temp\junit-5216929599291211875. The following paths could not be deleted (see suppressed exceptions for details): <root>, wadahouse.db, wadahouse.db-shm
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+		at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+		at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+		at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+		... 2 more
+		Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\jucie\AppData\Local\Temp\junit-5216929599291211875
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:270)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2803)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+		Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-5216929599291211875\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+			at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2786)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+			Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-5216929599291211875\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+				... 21 more
+		Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-5216929599291211875\wadahouse.db-shm: O arquivo j� est� sendo usado por outro processo
+			at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2786)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+			Suppressed: java.nio.file.NoSuchFileException: C:\Users\jucie\AppData\Local\Temp\junit-5216929599291211875\wadahouse.db-shm
+				at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:85)
+				... 20 more
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+	at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+	at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 19 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.simultaneousManualAndBiometricWritesProduceSingleRecordAndAudit -- Time elapsed: 1.797 s <<< ERROR!
+org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+	at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.shutdown(BiometricAttendanceMonitorTest.java:76)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: org.junit.platform.commons.JUnitException: Failed to close extension context
+		... 2 more
+	Caused by: java.io.IOException: Failed to delete temp directory C:\Users\jucie\AppData\Local\Temp\junit-4494543254553978566. The following paths could not be deleted (see suppressed exceptions for details): <root>, wadahouse.db
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+		at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+		at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+		at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+		... 2 more
+		Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\jucie\AppData\Local\Temp\junit-4494543254553978566
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:270)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2803)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+		Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-4494543254553978566\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+			at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2786)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+			Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-4494543254553978566\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+				... 21 more
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+	at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+	at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 19 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.recordsCommittedBiometricAttendanceAuditAndRepeatedFingerIsIdempotent -- Time elapsed: 9.733 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.waitFor(BiometricAttendanceMonitorTest.java:84)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.recordsCommittedBiometricAttendanceAuditAndRepeatedFingerIsIdempotent(BiometricAttendanceMonitorTest.java:91)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.closingFixedLessonSuspendsAndCancelsCapture -- Time elapsed: 1.830 s <<< ERROR!
+org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+	at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.shutdown(BiometricAttendanceMonitorTest.java:76)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+	at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+	at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 19 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.sameFingerCanAttendAnotherConcreteLesson -- Time elapsed: 2.081 s <<< ERROR!
+org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+	at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.sameFingerCanAttendAnotherConcreteLesson(BiometricAttendanceMonitorTest.java:222)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+	at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+	at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 19 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.automaticModeSelectsMostRecentStartIncludingAdvanceWindow -- Time elapsed: 1.381 s <<< ERROR!
+java.lang.IllegalArgumentException: A aula ainda � futura. Aguarde a data e o hor�rio inicial para iniciar.
+	at br.com.wadahouse.service.TrainingSessionService.lambda$start$19(TrainingSessionService.java:223)
+	at br.com.wadahouse.service.AcademicOperations.lambda$write$0(AcademicOperations.java:34)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at br.com.wadahouse.service.AcademicOperations.write(AcademicOperations.java:34)
+	at br.com.wadahouse.service.TrainingSessionService.start(TrainingSessionService.java:217)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.automaticModeSelectsMostRecentStartIncludingAdvanceWindow(BiometricAttendanceMonitorTest.java:110)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.unknownFingerDoesNotRecord -- Time elapsed: 1.716 s <<< ERROR!
+org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+	at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.shutdown(BiometricAttendanceMonitorTest.java:76)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+	at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+	at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 19 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.cancellationMustAlsoCompleteBeforeReaderLeaseIsReleased -- Time elapsed: 1.710 s <<< ERROR!
+org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+	at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.cancellationMustAlsoCompleteBeforeReaderLeaseIsReleased(BiometricAttendanceMonitorTest.java:171)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+		at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+		at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+		at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+		at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+		at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+		at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+		at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+		at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+		at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+		at br.com.wadahouse.BiometricAttendanceMonitorTest.shutdown(BiometricAttendanceMonitorTest.java:76)
+		... 3 more
+	Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+		at org.sqlite.core.DB.newSQLException(DB.java:1182)
+		at org.sqlite.core.DB.newSQLException(DB.java:1193)
+		at org.sqlite.core.DB.throwex(DB.java:1153)
+		at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+		at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+		at org.sqlite.core.DB.prepare(DB.java:265)
+		at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+		at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+		at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+		at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+		at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+		at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+		at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+		at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+		... 19 more
+	Suppressed: org.junit.platform.commons.JUnitException: Failed to close extension context
+		... 2 more
+	Caused by: java.io.IOException: Failed to delete temp directory C:\Users\jucie\AppData\Local\Temp\junit-241791630518121716. The following paths could not be deleted (see suppressed exceptions for details): <root>, wadahouse.db
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+		at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+		at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+		at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+		... 2 more
+		Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\jucie\AppData\Local\Temp\junit-241791630518121716
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:270)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2803)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+		Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-241791630518121716\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+			at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2786)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+			Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-241791630518121716\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+				... 21 more
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+	at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+	at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 19 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.pauseDuringTransactionalWriteRollsBackAndCanResumeWithoutRevokingSession -- Time elapsed: 9.661 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.waitFor(BiometricAttendanceMonitorTest.java:84)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.pauseDuringTransactionalWriteRollsBackAndCanResumeWithoutRevokingSession(BiometricAttendanceMonitorTest.java:183)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.stopWaitsForNativeReleaseAndEnrollmentInventoryCannotInterleave -- Time elapsed: 1.637 s <<< ERROR!
+org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+	at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.stopWaitsForNativeReleaseAndEnrollmentInventoryCannotInterleave(BiometricAttendanceMonitorTest.java:156)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+		at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+		at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+		at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+		at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+		at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+		at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+		at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+		at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+		at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+		at br.com.wadahouse.BiometricAttendanceMonitorTest.shutdown(BiometricAttendanceMonitorTest.java:76)
+		... 3 more
+	Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+		at org.sqlite.core.DB.newSQLException(DB.java:1182)
+		at org.sqlite.core.DB.newSQLException(DB.java:1193)
+		at org.sqlite.core.DB.throwex(DB.java:1153)
+		at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+		at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+		at org.sqlite.core.DB.prepare(DB.java:265)
+		at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+		at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+		at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+		at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+		at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+		at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+		at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+		at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+		... 19 more
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+	at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+	at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 19 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.biometricWritesFromTwoApplicationContextsAreSerializedBySqlite -- Time elapsed: 2.460 s <<< ERROR!
+java.lang.IllegalArgumentException: Selecione uma aula em andamento.
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.start(BiometricAttendanceMonitor.java:179)
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.start(BiometricAttendanceMonitor.java:169)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.biometricWritesFromTwoApplicationContextsAreSerializedBySqlite(BiometricAttendanceMonitorTest.java:212)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+		at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+		at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+		at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+		at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+		at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+		at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+		at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+		at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+		at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+		at br.com.wadahouse.BiometricAttendanceMonitorTest.shutdown(BiometricAttendanceMonitorTest.java:76)
+		... 3 more
+	Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+		at org.sqlite.core.DB.newSQLException(DB.java:1182)
+		at org.sqlite.core.DB.newSQLException(DB.java:1193)
+		at org.sqlite.core.DB.throwex(DB.java:1153)
+		at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+		at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+		at org.sqlite.core.DB.prepare(DB.java:265)
+		at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+		at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+		at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+		at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+		at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+		at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+		at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+		at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+		... 19 more
+	Suppressed: org.junit.platform.commons.JUnitException: Failed to close extension context
+		... 2 more
+	Caused by: java.io.IOException: Failed to delete temp directory C:\Users\jucie\AppData\Local\Temp\junit-16208036509275057185. The following paths could not be deleted (see suppressed exceptions for details): <root>, wadahouse.db
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+		at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+		at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+		at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+		... 2 more
+		Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\jucie\AppData\Local\Temp\junit-16208036509275057185
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:270)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2803)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+		Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-16208036509275057185\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+			at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2786)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+			Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-16208036509275057185\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+				... 21 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.automaticModeUsesOnlyClassesWithValidEnrollment -- Time elapsed: 1.502 s <<< ERROR!
+java.lang.IllegalArgumentException: A aula ainda � futura. Aguarde a data e o hor�rio inicial para iniciar.
+	at br.com.wadahouse.service.TrainingSessionService.lambda$start$19(TrainingSessionService.java:223)
+	at br.com.wadahouse.service.AcademicOperations.lambda$write$0(AcademicOperations.java:34)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at br.com.wadahouse.service.AcademicOperations.write(AcademicOperations.java:34)
+	at br.com.wadahouse.service.TrainingSessionService.start(TrainingSessionService.java:217)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.automaticModeUsesOnlyClassesWithValidEnrollment(BiometricAttendanceMonitorTest.java:117)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.inactivePupilCannotRecord -- Time elapsed: 1.969 s <<< ERROR!
+org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+	at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.shutdown(BiometricAttendanceMonitorTest.java:76)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: org.junit.platform.commons.JUnitException: Failed to close extension context
+		... 2 more
+	Caused by: java.io.IOException: Failed to delete temp directory C:\Users\jucie\AppData\Local\Temp\junit-11395836951719649524. The following paths could not be deleted (see suppressed exceptions for details): <root>
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+		at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+		at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+		at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+		... 2 more
+		Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\jucie\AppData\Local\Temp\junit-11395836951719649524
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:270)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2803)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 13 more
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+	at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+	at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 19 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.onlyRunningSessionsAreEligible(Status)[1] -- Time elapsed: 1.574 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.onlyRunningSessionsAreEligible(BiometricAttendanceMonitorTest.java:106)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.Iterator.forEachRemaining(Iterator.java:133)
+	at java.base/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+		at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+		at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+		at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+		at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+		at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+		at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+		at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+		at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+		at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+		at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+		at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+		at br.com.wadahouse.BiometricAttendanceMonitorTest.shutdown(BiometricAttendanceMonitorTest.java:76)
+		... 36 more
+	Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+		at org.sqlite.core.DB.newSQLException(DB.java:1182)
+		at org.sqlite.core.DB.newSQLException(DB.java:1193)
+		at org.sqlite.core.DB.throwex(DB.java:1153)
+		at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+		at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+		at org.sqlite.core.DB.prepare(DB.java:265)
+		at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+		at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+		at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+		at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+		at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+		at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+		at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+		at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+		... 52 more
+	Suppressed: org.junit.platform.commons.JUnitException: Failed to close extension context
+		... 35 more
+	Caused by: java.io.IOException: Failed to delete temp directory C:\Users\jucie\AppData\Local\Temp\junit-16630295428970519971. The following paths could not be deleted (see suppressed exceptions for details): <root>, wadahouse.db, wadahouse.db-shm, wadahouse.db-wal
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+		at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+		at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+		at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+		... 35 more
+		Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\jucie\AppData\Local\Temp\junit-16630295428970519971
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:270)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2803)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 46 more
+		Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-16630295428970519971\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+			at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2786)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 46 more
+			Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-16630295428970519971\wadahouse.db: O arquivo j� est� sendo usado por outro processo
+				... 54 more
+		Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-16630295428970519971\wadahouse.db-shm: O arquivo j� est� sendo usado por outro processo
+			at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2786)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 46 more
+			Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-16630295428970519971\wadahouse.db-shm: O arquivo j� est� sendo usado por outro processo
+				... 54 more
+		Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-16630295428970519971\wadahouse.db-wal: O arquivo j� est� sendo usado por outro processo
+			at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:273)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2786)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 46 more
+			Suppressed: java.nio.file.FileSystemException: C:\Users\jucie\AppData\Local\Temp\junit-16630295428970519971\wadahouse.db-wal: O arquivo j� est� sendo usado por outro processo
+				... 54 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.onlyRunningSessionsAreEligible(Status)[2] -- Time elapsed: 2.163 s <<< ERROR!
+org.springframework.jdbc.UncategorizedSQLException: PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1557)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository.availability(AttendanceAutomationRepository.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at br.com.wadahouse.repository.AttendanceAutomationRepository$$SpringCGLIB$$0.availability(<generated>)
+	at br.com.wadahouse.service.OperationalAvailability.interrupted(OperationalAvailability.java:26)
+	at br.com.wadahouse.service.BiometricAttendanceMonitor.stop(BiometricAttendanceMonitor.java:223)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.shutdown(BiometricAttendanceMonitorTest.java:76)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.Iterator.forEachRemaining(Iterator.java:133)
+	at java.base/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: org.junit.platform.commons.JUnitException: Failed to close extension context
+		... 35 more
+	Caused by: java.io.IOException: Failed to delete temp directory C:\Users\jucie\AppData\Local\Temp\junit-6454885189285306673. The following paths could not be deleted (see suppressed exceptions for details): <root>
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+		at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+		at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+		at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+		at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+		... 35 more
+		Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\jucie\AppData\Local\Temp\junit-6454885189285306673
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:270)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:104)
+			at java.base/java.nio.file.Files.delete(Files.java:1152)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2803)
+			at java.base/java.nio.file.Files.walkFileTree(Files.java:2857)
+			... 46 more
+Caused by: org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:33)
+	at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+	at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:226)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:206)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 52 more
+
+[ERROR] br.com.wadahouse.BiometricAttendanceMonitorTest.onlyRunningSessionsAreEligible(Status)[3] -- Time elapsed: 10.66 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting value to be true but was false
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.waitFor(BiometricAttendanceMonitorTest.java:84)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.result(BiometricAttendanceMonitorTest.java:83)
+	at br.com.wadahouse.BiometricAttendanceMonitorTest.onlyRunningSessionsAreEligible(BiometricAttendanceMonitorTest.java:107)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.Iterator.forEachRemaining(Iterator.java:133)
+	at java.base/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running br.com.wadahouse.TrainingAttendanceServiceTest
+2026-11-21T15:51:20.063-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:20.064-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:20.541-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1876197682023682982\wadahouse.db
+2026-11-21T15:51:21.372-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.405 seconds (process running for 113.614)
+2026-11-21T15:51:22.338-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:22.338-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:22.604-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1807322159797919218\wadahouse.db
+2026-11-21T15:51:23.135-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.82 seconds (process running for 115.377)
+2026-11-21T15:51:24.032-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:24.032-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:24.261-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11168702105485347123\wadahouse.db
+2026-11-21T15:51:24.952-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.938 seconds (process running for 117.197)
+2026-11-21T15:51:26.470-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:26.470-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:26.726-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-782638817150108356\wadahouse.db
+2026-11-21T15:51:27.471-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.035 seconds (process running for 119.721)
+2026-11-21T15:51:28.621-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:28.621-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:28.906-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15915331555161477045\wadahouse.db
+2026-11-21T15:51:29.628-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.022 seconds (process running for 121.87)
+2026-11-21T15:51:30.635-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:30.635-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:30.804-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-3396156035712306341\wadahouse.db
+2026-11-21T15:51:31.452-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.839 seconds (process running for 123.695)
+2026-11-21T15:51:32.650-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:32.650-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:33.069-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-17133397573632380602\wadahouse.db
+2026-11-21T15:51:33.814-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.193 seconds (process running for 126.059)
+2026-11-21T15:51:34.941-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:34.941-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:35.226-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-12209484222158905376\wadahouse.db
+2026-11-21T15:51:35.825-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.899 seconds (process running for 128.068)
+2026-11-21T15:51:36.855-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:36.855-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:37.037-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-14797810834654482721\wadahouse.db
+2026-11-21T15:51:37.564-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.721 seconds (process running for 129.807)
+2026-11-21T15:51:38.162-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:38.162-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:38.328-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-14797810834654482721\wadahouse.db
+2026-11-21T15:51:38.758-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.623 seconds (process running for 131.001)
+2026-11-21T15:51:39.175-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:39.175-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:39.397-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9490690675090989013\wadahouse.db
+2026-11-21T15:51:40.060-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.895 seconds (process running for 132.303)
+2026-11-21T15:51:41.085-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:41.087-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:41.268-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-18039274802575898067\wadahouse.db
+2026-11-21T15:51:41.904-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.838 seconds (process running for 134.148)
+2026-11-21T15:51:42.876-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:42.876-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:43.077-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-941720821760896450\wadahouse.db
+2026-11-21T15:51:43.741-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.88 seconds (process running for 135.983)
+2026-11-21T15:51:44.655-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:44.655-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:44.853-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-9479037700123054393\wadahouse.db
+2026-11-21T15:51:45.505-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.872 seconds (process running for 137.747)
+2026-11-21T15:51:46.369-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:46.369-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:46.508-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1120684087749055527\wadahouse.db
+2026-11-21T15:51:47.112-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.757 seconds (process running for 139.355)
+2026-11-21T15:51:47.853-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:47.853-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:47.994-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-15054796914351737149\wadahouse.db
+2026-11-21T15:51:48.440-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.6 seconds (process running for 140.683)
+2026-11-21T15:51:49.002-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:49.003-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:49.159-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1477935451676462374\wadahouse.db
+2026-11-21T15:51:49.698-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.709 seconds (process running for 141.94)
+2026-11-21T15:51:50.370-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:50.370-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:50.550-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-1477935451676462374\wadahouse.db
+2026-11-21T15:51:50.908-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.567 seconds (process running for 143.151)
+2026-11-21T15:51:51.239-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:51.239-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:51.382-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-7195061651564007629\wadahouse.db
+2026-11-21T15:51:52.175-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.948 seconds (process running for 144.417)
+15:51:52,968 |-WARN in Logger[org.springframework.jdbc.core.JdbcTemplate] - No appenders present in context [default] for logger [org.springframework.jdbc.core.JdbcTemplate].
+2026-11-21T15:51:52.972-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:52.972-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:53.118-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-2511487603757817130\wadahouse.db
+2026-11-21T15:51:53.602-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.646 seconds (process running for 145.844)
+2026-11-21T15:51:54.340-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:54.340-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:54.507-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-5036209223001595416\wadahouse.db
+2026-11-21T15:51:55.025-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.691 seconds (process running for 147.268)
+2026-11-21T15:51:56.143-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:56.143-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:56.317-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-8984552381631879054\wadahouse.db
+2026-11-21T15:51:56.815-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.687 seconds (process running for 149.058)
+2026-11-21T15:51:57.399-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:57.399-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:57.536-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-10281015326649645843\wadahouse.db
+2026-11-21T15:51:57.980-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.6 seconds (process running for 150.222)
+2026-11-21T15:51:58.646-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:51:58.646-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:51:58.860-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-5300796682657999020\wadahouse.db
+2026-11-21T15:51:59.395-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.769 seconds (process running for 151.637)
+2026-11-21T15:52:00.100-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:52:00.100-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:52:00.249-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-2230773437097892207\wadahouse.db
+2026-11-21T15:52:00.707-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.621 seconds (process running for 152.949)
+2026-11-21T15:52:01.390-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:52:01.391-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:52:01.562-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-16440517924154940461\wadahouse.db
+2026-11-21T15:52:02.026-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.653 seconds (process running for 154.269)
+2026-11-21T15:52:02.725-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 21.0.3 with PID 7780 (started by jucie in C:\Users\jucie\IdeaProjects\WadaHouse)
+2026-11-21T15:52:02.726-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T15:52:02.848-03:00  INFO 7780 --- [WadaHouse] [           main] b.c.w.config.DatabaseConfiguration       : SQLite inicializado em C:\Users\jucie\AppData\Local\Temp\junit-11798258752693090964\wadahouse.db
+2026-11-21T15:52:03.307-03:00  INFO 7780 --- [WadaHouse] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.598 seconds (process running for 155.549)
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 43.96 s -- in br.com.wadahouse.TrainingAttendanceServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   BiometricAttendanceMonitorTest.onlyRunningSessionsAreEligible:106 
+Expecting code to raise a throwable.
+[ERROR]   BiometricAttendanceMonitorTest.onlyRunningSessionsAreEligible:107->result:83->waitFor:84 
+Expecting value to be true but was false
+[ERROR]   BiometricAttendanceMonitorTest.pauseDuringTransactionalWriteRollsBackAndCanResumeWithoutRevokingSession:183->waitFor:84 
+Expecting value to be true but was false
+[ERROR]   BiometricAttendanceMonitorTest.recordsCommittedBiometricAttendanceAuditAndRepeatedFingerIsIdempotent:91->waitFor:84 
+Expecting value to be true but was false
+[ERROR]   BiometricAttendanceMonitorTest.timeoutAndCancellationRecoverWithoutAggressiveLoop:154->waitFor:84 
+Expecting value to be true but was false
+[ERROR]   BiometricAttendanceMonitorTest.timeoutAndCancellationRecoverWithoutAggressiveLoop:154->waitFor:84 
+Expecting value to be true but was false
+[ERROR] Errors: 
+[ERROR]   BiometricAttendanceMonitorTest.automaticModeSelectsMostRecentStartIncludingAdvanceWindow:110 � IllegalArgument A aula ainda � futura. Aguarde a data e o hor�rio inicial para iniciar.
+[ERROR]   BiometricAttendanceMonitorTest.automaticModeUsesOnlyClassesWithValidEnrollment:117 � IllegalArgument A aula ainda � futura. Aguarde a data e o hor�rio inicial para iniciar.
+[ERROR]   BiometricAttendanceMonitorTest.biometricWritesFromTwoApplicationContextsAreSerializedBySqlite:212 � IllegalArgument Selecione uma aula em andamento.
+[ERROR]   BiometricAttendanceMonitorTest.cancellationMustAlsoCompleteBeforeReaderLeaseIsReleased:171 � UncategorizedSQL PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+[ERROR]   BiometricAttendanceMonitorTest.shutdown:76 � UncategorizedSQL PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+[ERROR]   BiometricAttendanceMonitorTest.shutdown:76 � UncategorizedSQL PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+[ERROR]   BiometricAttendanceMonitorTest.shutdown:76 � UncategorizedSQL PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+[ERROR]   BiometricAttendanceMonitorTest.shutdown:76 � UncategorizedSQL PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+[ERROR]   BiometricAttendanceMonitorTest.shutdown:76 � UncategorizedSQL PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+[ERROR]   BiometricAttendanceMonitorTest.pauseAndResumeKeepLeaseAndDoNotPersistCancelledResult:164 � UncategorizedSQL PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+[ERROR]   BiometricAttendanceMonitorTest.sameFingerCanAttendAnotherConcreteLesson:222 � UncategorizedSQL PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+[ERROR]   BiometricAttendanceMonitorTest.shutdown:76 � UncategorizedSQL PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+[ERROR]   BiometricAttendanceMonitorTest.stopWaitsForNativeReleaseAndEnrollmentInventoryCannotInterleave:156 � UncategorizedSQL PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+[ERROR]   BiometricAttendanceMonitorTest.shutdown:76 � UncategorizedSQL PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+[ERROR]   BiometricAttendanceMonitorTest.shutdown:76 � UncategorizedSQL PreparedStatementCallback; uncategorized SQLException for SQL [INSERT INTO biometric_availability(boot,from_at,through_at,healthy,detail) VALUES(?,?,?,?,?,?)]; SQL state [null]; error code [1]; [SQLITE_ERROR] SQL error or missing database (6 values for 5 columns)
+[INFO] 
+[ERROR] Tests run: 62, Failures: 6, Errors: 15, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:50 min
+[INFO] Finished at: 2026-11-21T15:52:04-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project wadahouse: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\jucie\IdeaProjects\WadaHouse\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

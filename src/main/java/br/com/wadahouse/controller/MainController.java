@@ -20,6 +20,11 @@ import org.springframework.stereotype.Component;
 public class MainController {
     @FXML private VBox navigation;
     @FXML private Label pageTitle, pageSubtitle, userName, userRole;
+    @FXML private Button profileButton;
+    @FXML private ContextMenu profileMenu;
+    @FXML private javafx.scene.image.ImageView profilePhoto;
+    @FXML private org.kordamp.ikonli.javafx.FontIcon profileFallback;
+    private long photoRequest;
     @FXML private Label databaseStatus,readerStatus,monitorStatus,versionStatus;
     @FXML private ScrollPane pageScroll;
     @FXML private BreadcrumbController breadcrumbsController;
@@ -176,6 +181,15 @@ public class MainController {
         leavePage("Minha conta",()->{group.selectToggle(null);showAccount();});
     }
 
+    @FXML private void toggleProfileMenu() {
+        if(profileMenu.isShowing()){profileMenu.hide();return;}
+        profileMenu.setOnShown(event->{
+            var bounds=profileButton.localToScreen(profileButton.getBoundsInLocal());
+            if(bounds!=null){profileMenu.setX(bounds.getMaxX()-profileMenu.getWidth());profileMenu.setY(bounds.getMaxY()+4);}
+        });
+        profileMenu.show(profileButton,javafx.geometry.Side.BOTTOM,0,4);
+    }
+
     @FXML private void settingsAction(){
         if(settingsController!=null)return;
         leavePage("Configurações",()->{
@@ -266,6 +280,31 @@ public class MainController {
     private void setUser(br.com.wadahouse.model.User user) {
         userName.setText(user.name());
         userRole.setText(switch(user.role()){case DEVELOPER->"Desenvolvedor";case ADMIN->"Administrador";case TEACHER->"Professor";case STUDENT->"Aluno";});
+        refreshPhoto();
+    }
+
+    private void refreshPhoto() {
+        long request=++photoRequest,stamp=profiles.sessionStamp();
+        var task=new javafx.concurrent.Task<javafx.scene.image.Image>() {
+            protected javafx.scene.image.Image call() {
+                byte[] bytes=profiles.loadPhoto(stamp).bytes();
+                return bytes==null?null:new javafx.scene.image.Image(new java.io.ByteArrayInputStream(bytes),68,68,true,true);
+            }
+        };
+        task.setOnSucceeded(event->{if(!closed&&request==photoRequest&&profiles.isCurrent(stamp))showPhoto(task.getValue());});
+        task.setOnFailed(event->{if(!closed&&request==photoRequest&&profiles.isCurrent(stamp))showPhoto(null);});
+        var worker=new Thread(task,"appbar-profile-photo");worker.setDaemon(true);worker.start();
+    }
+
+    private void showPhoto(javafx.scene.image.Image image) {
+        boolean available=image!=null&&!image.isError()&&image.getWidth()>0&&image.getHeight()>0;
+        if(available){
+            double side=Math.min(image.getWidth(),image.getHeight());
+            profilePhoto.setViewport(new javafx.geometry.Rectangle2D((image.getWidth()-side)/2,(image.getHeight()-side)/2,side,side));
+        }
+        profilePhoto.setImage(available?image:null);
+        profilePhoto.setVisible(available);profilePhoto.setManaged(available);
+        profileFallback.setVisible(!available);profileFallback.setManaged(!available);
     }
     private String defaultContext(NavigationPage page) {
         return switch(page){case DASHBOARD->"Painel Geral";case STUDENTS->"Alunos Matriculados";case CLASSES->"Turmas e Horários";case SESSIONS->"Calendário de aulas";case PLANS->"Planos e Mensalidades";};
@@ -303,7 +342,7 @@ public class MainController {
         task.setOnFailed(event->{statusBusy=false;if(closed||!identity.isCurrent(stamp))return;databaseStatus.setText("Estado indisponível — tente novamente");readerStatus.setText("Leitor: estado indisponível");monitorStatus.setText("Monitor: estado indisponível");});
         var worker=new Thread(task,"application-status");worker.setDaemon(true);worker.start();
     }
-    private void stopStatus(){closed=true;if(statusUpdates!=null)statusUpdates.stop();}
+    private void stopStatus(){closed=true;profileMenu.hide();if(statusUpdates!=null)statusUpdates.stop();}
 
     private Permission permissionFor(NavigationPage page) {
         return switch (page) {

@@ -24,6 +24,7 @@ class AccountProfileServiceTest {
             assertThat(before.photo().bytes()).isNull();
             var photo=service.savePhoto(before.generation(),0,file);saved=photo.bytes();
             assertThat(photo.revision()).isEqualTo(1);
+            assertThat(service.loadPhoto(before.generation()).bytes()).isEqualTo(saved);
             var decoded=javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(saved));
             assertThat(decoded.getWidth()).isEqualTo(512);assertThat(decoded.getHeight()).isEqualTo(512);
             assertThat(service.load().data()).isEqualTo(before.data());assertThat(service.load().revision()).isEqualTo(before.revision());
@@ -39,6 +40,7 @@ class AccountProfileServiceTest {
             jdbc.update("UPDATE app_user SET must_change_password=0 WHERE username='jucie'");
             context.getBean(AuthenticationService.class).logout();TestSupport.loginDeveloper(context);
             assertThatThrownBy(()->service.savePhoto(before.generation(),2,file)).isInstanceOf(SecurityException.class);
+            assertThatThrownBy(()->service.loadPhoto(before.generation())).isInstanceOf(SecurityException.class);
         }
         try(var context=TestSupport.start(directory)){
             TestSupport.loginDeveloper(context);var photo=context.getBean(AccountProfileService.class).load().photo();

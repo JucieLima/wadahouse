@@ -27,6 +27,8 @@ class NavigationUiTest {
         Platform.startup(() -> { Platform.setImplicitExit(false); ready.complete(null); });
         ready.get(20, TimeUnit.SECONDS);
         try (var context = TestSupport.start(directory)) {
+            context.getBean(org.springframework.jdbc.core.JdbcTemplate.class).update(
+                    "INSERT INTO account_photo(user_id,image,revision) SELECT id,?,1 FROM app_user WHERE username='jucie'",new byte[]{1,2,3});
             fx(() -> {
                 stage = new Stage();
                 context.getBean(MainWindow.class).show(stage);
@@ -43,6 +45,8 @@ class NavigationUiTest {
             });
             await(() -> stage.getScene().lookup("#current-password") != null);
             fx(() -> {
+                assertThat(stage.getScene().lookup("#appbar-profile-fallback").isVisible()).isTrue();
+                assertThat(stage.getScene().lookup("#appbar-profile-photo").isVisible()).isFalse();
                 assertThat(stage.getScene().lookup("#nav-dashboard").isDisabled()).isTrue();
                 fill("current-password", TestSupport.PASSWORD);
                 fill("new-password", "abc123");
@@ -133,7 +137,10 @@ class NavigationUiTest {
             await(()->!stage.getScene().lookup("#account-tabs").isDisabled());
             fx(()->{
                 assertThat(((TabPane)stage.getScene().lookup("#account-tabs")).getSelectionModel().getSelectedItem().getText()).isEqualTo("Dados pessoais");
-                click("logout");
+                click("appbar-profile");
+                var menu=javafx.stage.Window.getWindows().stream().filter(w->w instanceof ContextMenu m&&m.isShowing()&&"profile-menu".equals(m.getId())).map(w->(ContextMenu)w).findFirst().orElseThrow();
+                menu.getItems().get(1).getStyleableNode().fireEvent(new javafx.scene.input.MouseEvent(javafx.scene.input.MouseEvent.MOUSE_RELEASED,0,0,0,0,javafx.scene.input.MouseButton.PRIMARY,1,false,false,false,false,false,false,false,false,false,true,null));
+                assertThat(menu.isShowing()).isFalse();
                 assertThat(stage.getScene().lookup("#login-username")).isNotNull();
                 assertThat(stage.getScene().lookup("#nav-dashboard")).isNull();
                 context.getBean(org.springframework.jdbc.core.JdbcTemplate.class)

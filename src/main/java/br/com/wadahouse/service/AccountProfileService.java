@@ -24,6 +24,12 @@ public class AccountProfileService {
     }
     public long sessionStamp() { return session.currentGeneration(); }
     public boolean isCurrent(long stamp) { return session.isCurrent(stamp); }
+    public AccountProfileRepository.Photo loadPhoto(long stamp) {
+        synchronized(session) {
+            if(!session.isCurrent(stamp)) throw new SecurityException("A sessão mudou. Entre novamente para continuar.");
+            return profiles.photo(session.requireUser().id());
+        }
+    }
     public Snapshot load(long stamp) {
         synchronized(session) {
             if(!session.isCurrent(stamp)) throw new SecurityException("A sessão mudou. Entre novamente para continuar.");

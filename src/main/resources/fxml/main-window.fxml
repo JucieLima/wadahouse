@@ -3,9 +3,21 @@
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.Circle?>
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.MainController" styleClass="app-root" stylesheets="@../css/theme.css">
     <fx:define>
         <ToggleGroup fx:id="group"/>
+        <ContextMenu fx:id="profileMenu" id="profile-menu" styleClass="profile-menu" autoHide="true" hideOnEscape="true">
+            <items>
+                <MenuItem id="profile-menu-account" text="Minha Conta" onAction="#accountAction">
+                    <graphic><FontIcon iconLiteral="mdi2a-account-circle-outline" iconSize="18"/></graphic>
+                </MenuItem>
+                <MenuItem id="profile-menu-logout" text="Sair" onAction="#logout" styleClass="profile-menu-logout">
+                    <graphic><FontIcon iconLiteral="mdi2l-logout" iconSize="18"/></graphic>
+                </MenuItem>
+            </items>
+        </ContextMenu>
     </fx:define>
     <left>
         <VBox prefWidth="225" minWidth="225" maxWidth="225" styleClass="sidebar" spacing="4">
@@ -72,11 +84,22 @@
             <top>
                 <HBox alignment="CENTER_LEFT" spacing="16" styleClass="shell-topbar">
                     <fx:include fx:id="breadcrumbs" source="components/breadcrumb.fxml" HBox.hgrow="ALWAYS"/>
-                    <VBox alignment="CENTER_RIGHT" minWidth="140" spacing="2">
-                        <Label fx:id="userName" styleClass="shell-user"/>
-                        <Label fx:id="userRole" styleClass="shell-role"/>
-                    </VBox>
-                    <FontIcon iconLiteral="mdi2a-account-circle" iconSize="32" styleClass="shell-user-icon"/>
+                    <Button fx:id="profileButton" id="appbar-profile" onAction="#toggleProfileMenu" styleClass="shell-profile-button" accessibleText="Menu do perfil: Minha Conta e Sair">
+                        <graphic>
+                            <HBox alignment="CENTER_LEFT" spacing="16">
+                                <VBox alignment="CENTER_RIGHT" minWidth="140" spacing="2">
+                                    <Label fx:id="userName" styleClass="shell-user"/>
+                                    <Label fx:id="userRole" styleClass="shell-role"/>
+                                </VBox>
+                                <StackPane minWidth="34" prefWidth="34" maxWidth="34" minHeight="34" prefHeight="34" maxHeight="34">
+                                    <FontIcon fx:id="profileFallback" id="appbar-profile-fallback" iconLiteral="mdi2a-account-circle" iconSize="32" styleClass="shell-user-icon"/>
+                                    <ImageView fx:id="profilePhoto" id="appbar-profile-photo" fitWidth="34" fitHeight="34" preserveRatio="true" visible="false" managed="false">
+                                        <clip><Circle centerX="17" centerY="17" radius="17"/></clip>
+                                    </ImageView>
+                                </StackPane>
+                            </HBox>
+                        </graphic>
+                    </Button>
                 </HBox>
             </top>
             <center>
