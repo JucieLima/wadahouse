@@ -9,6 +9,8 @@ import static org.mockito.Mockito.*;
 import static org.assertj.core.api.Assertions.*;
 
 class TemplateDiagnosticTest {
+    private static final String FIRST=Base64.getEncoder().encodeToString("FIRST_TEST_ONLY".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    private static final String SECOND=Base64.getEncoder().encodeToString("SECOND_TEST_ONLY".getBytes(java.nio.charset.StandardCharsets.UTF_8));
     ControlIdSdk sdk;BiometricTemplateRepository vault;StudentBiometricRepository links;
     @BeforeEach void setup() {
         sdk=mock(ControlIdSdk.class);vault=mock(BiometricTemplateRepository.class);links=mock(StudentBiometricRepository.class);
@@ -23,7 +25,7 @@ class TemplateDiagnosticTest {
     }
     String run(String commands)throws Exception {
         var output=new ByteArrayOutputStream();
-        TemplateDiagnostic.run(sdk,"COM5",vault,links,new BufferedReader(new StringReader(commands)),new PrintStream(output));
+        TemplateDiagnostic.run(sdk,"COM5",vault,links,new BufferedReader(new StringReader(commands)),new PrintStream(output,true,java.nio.charset.StandardCharsets.UTF_8));
         verify(sdk,never()).setBuzzer(anyString());verify(sdk,never()).enroll(anyLong());verify(sdk,never()).deleteTemplate(anyLong());verify(sdk,never()).cancelCapture();
         return output.toString(java.nio.charset.StandardCharsets.UTF_8);
     }
@@ -55,5 +57,91 @@ class TemplateDiagnosticTest {
         when(sdk.initialize()).thenReturn(WARNING_ALREADY_INIT);
         assertThatThrownBy(()->run("SAIR\n")).hasMessageContaining("feche outros programas");
         verify(sdk,never()).terminate();
+    }
+
+    private void matches() {
+        when(sdk.matchTemplates(anyString(),anyString())).thenReturn(new CIDBio.MatchResult(ERROR_MATCHING,0));
+        when(sdk.matchTemplateById(anyLong(),anyString())).thenReturn(new CIDBio.MatchResult(ERROR_MATCHING,0));
+    }
+    private void noWrites() {
+        verify(sdk,never()).saveTemplate(anyLong(),anyString());
+        verify(vault,never()).store(any(),anyString(),anyString());verify(vault,never()).delete(anyString(),anyLong());
+    }
+    @Test void selfComparisonUsesExtractedTemplateAndDatabaseInTheVerifiedArgumentOrderWithoutCapture()throws Exception {
+        matches();
+        when(sdk.template(1)).thenReturn(new CIDBio.Template(SUCCESS,FIRST));
+        when(vault.read("serial",1)).thenReturn(Optional.of(SECOND));
+        String output=run("AUTOCOMPARAR 1\nSAIR\n");
+        assertThat(output).contains("AUTOCOMPARAR GetTemplate ID=1: SUCCESS","Base64=VÁLIDA","igualdade exata=false",
+                "MatchTemplates extraído versus ele mesmo ID=1: ERROR_MATCHING score=0",
+                "MatchTemplateByID ID=1 versus template extraído: ERROR_MATCHING score=0",
+                "MatchTemplates extraído versus SQLite ID=1: ERROR_MATCHING score=0").doesNotContain(FIRST,SECOND,"FIRST_TEST_ONLY","SECOND_TEST_ONLY");
+        var order=inOrder(sdk,vault);
+        order.verify(sdk).matchTemplates(FIRST,FIRST);order.verify(sdk).matchTemplateById(1,FIRST);
+        order.verify(vault).read("serial",1);order.verify(sdk).matchTemplates(FIRST,SECOND);
+        verify(sdk,never()).captureTemplate();verify(sdk,never()).identify();noWrites();
+    }
+    @Test void missingDatabaseCopyDoesNotPreventDeviceSelfComparisons()throws Exception {
+        matches();when(vault.read("serial",1)).thenReturn(Optional.empty());
+        assertThat(run("AUTOCOMPARAR 1\nSAIR\n")).contains("Cópia SQLite ID=1: AUSENTE");
+        verify(sdk).matchTemplates("SECRET_DEVICE","SECRET_DEVICE");verify(sdk).matchTemplateById(1,"SECRET_DEVICE");
+        verify(sdk,never()).captureTemplate();noWrites();
+    }
+    @Test void extractionFailureDoesNotCaptureOrMatch()throws Exception {
+        when(sdk.template(1)).thenReturn(new CIDBio.Template(ERROR_NO_TEMPLATE_WITH_ID,""));
+        assertThat(run("AUTOCOMPARAR 1\nSAIR\n")).contains("ERROR_NO_TEMPLATE_WITH_ID","Autocomparação não executada");
+        verify(sdk,never()).matchTemplates(anyString(),anyString());verify(sdk,never()).matchTemplateById(anyLong(),anyString());
+        verify(sdk,never()).captureTemplate();noWrites();
+    }
+    @Test void captureTestReportsAllThreeMatchesEvenWhenTheFirstSelfMatchFails()throws Exception {
+        matches();
+        when(sdk.captureTemplate()).thenReturn(new CIDBio.Template(SUCCESS,FIRST,38),new CIDBio.Template(SUCCESS,SECOND,83));
+        when(sdk.matchTemplates(FIRST,SECOND)).thenReturn(new CIDBio.MatchResult(SUCCESS,12345));
+        String output=run("TESTAR_CAPTURA\n\nSAIR\n");
+        assertThat(output).contains("qualidade=38","qualidade=83","tamanhoCaracteres="+FIRST.length(),
+                "tamanhoDecodificadoBytes=15","Base64=VÁLIDA","MESMO DEDO",
+                "primeira captura versus ela mesma: ERROR_MATCHING score=0",
+                "primeira versus segunda captura: SUCCESS score=12345",
+                "segunda captura versus ela mesma: ERROR_MATCHING score=0").doesNotContain(FIRST,SECOND);
+        var order=inOrder(sdk);
+        order.verify(sdk).captureTemplate();order.verify(sdk).matchTemplates(FIRST,FIRST);
+        order.verify(sdk).captureTemplate();order.verify(sdk).matchTemplates(FIRST,SECOND);order.verify(sdk).matchTemplates(SECOND,SECOND);
+        verify(sdk,times(2)).captureTemplate();verify(sdk,never()).matchTemplateById(anyLong(),anyString());noWrites();
+    }
+    @Test void negativeControlRequestsDifferentFingersAndOnlyComparesTheTwoSamples()throws Exception {
+        matches();when(sdk.captureTemplate()).thenReturn(new CIDBio.Template(SUCCESS,FIRST,60),new CIDBio.Template(SUCCESS,SECOND,70));
+        assertThat(run("TESTAR_DISTINTOS\n\nSAIR\n")).contains("OUTRO DEDO","controle negativo","ERROR_MATCHING score=0","qualidade=60","qualidade=70").doesNotContain(FIRST,SECOND);
+        verify(sdk,times(2)).captureTemplate();verify(sdk,times(1)).matchTemplates(FIRST,SECOND);
+        verify(sdk,never()).matchTemplates(FIRST,FIRST);verify(sdk,never()).matchTemplates(SECOND,SECOND);noWrites();
+    }
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings={"TESTAR_CAPTURA","TESTAR_DISTINTOS"})
+    void failedFirstCaptureSkipsAllComparisonsAndTheSecondCapture(String command)throws Exception {
+        when(sdk.captureTemplate()).thenReturn(new CIDBio.Template(ERROR_CAPTURE_TIMEOUT,"",0));
+        assertThat(run(command+"\nSAIR\n")).contains("ERROR_CAPTURE_TIMEOUT","Comparações restantes não executadas","tamanhoCaracteres=0");
+        verify(sdk,times(1)).captureTemplate();verify(sdk,never()).matchTemplates(anyString(),anyString());noWrites();
+    }
+    @Test void failedSecondCaptureSkipsCrossAndSecondSelfComparison()throws Exception {
+        matches();when(sdk.captureTemplate()).thenReturn(new CIDBio.Template(SUCCESS,FIRST,50),new CIDBio.Template(ERROR_CAPTURE,"",0));
+        assertThat(run("TESTAR_CAPTURA\n\nSAIR\n")).contains("Segunda captura CaptureImageAndTemplate: ERROR_CAPTURE");
+        verify(sdk,times(1)).matchTemplates(FIRST,FIRST);verify(sdk,times(1)).matchTemplates(anyString(),anyString());noWrites();
+    }
+    @Test void operatorCanCancelBeforeSecondCapture()throws Exception {
+        matches();when(sdk.captureTemplate()).thenReturn(new CIDBio.Template(SUCCESS,FIRST,50));
+        assertThat(run("TESTAR_CAPTURA\nSAIR\nSAIR\n")).contains("Segunda captura cancelada");
+        verify(sdk,times(1)).captureTemplate();noWrites();
+    }
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings={"not_base64!", " QQ==", "QQ==\n", "QQ===", "Q"})
+    void invalidBase64IsReportedWithoutNormalizingTheStringPassedToSdk(String original)throws Exception {
+        matches();when(sdk.template(1)).thenReturn(new CIDBio.Template(SUCCESS,original));when(vault.read("serial",1)).thenReturn(Optional.empty());
+        String output=run("AUTOCOMPARAR 1\nSAIR\n");
+        assertThat(output).contains("Base64=INVÁLIDA","sem correção");
+        if(original.length()>1)assertThat(output).doesNotContain(original);
+        verify(sdk).matchTemplates(original,original);verify(sdk).matchTemplateById(1,original);noWrites();
+    }
+    @Test void invalidCommandArgumentsNeverStartCaptureOrSelfComparison()throws Exception {
+        assertThat(run("AUTOCOMPARAR -1\nAUTOCOMPARAR 1 2\nTESTAR_CAPTURA 1\nTESTAR_DISTINTOS 1\nSAIR\n")).contains("ID positivo","sem argumentos");
+        verify(sdk,never()).captureTemplate();verify(sdk,never()).matchTemplates(anyString(),anyString());noWrites();
     }
 }

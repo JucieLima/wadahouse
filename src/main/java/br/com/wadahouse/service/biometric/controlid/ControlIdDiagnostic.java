@@ -14,6 +14,7 @@ public final class ControlIdDiagnostic {
     private ControlIdDiagnostic() { }
 
     public static void main(String[] args) throws IOException {
+        DiagnosticConsole.configureUtf8();
         if(args.length>0 && "--backup-export".equals(args[0])){
             exportBackup(new NativeControlIdSdk(),args.length>1?args[1]:"COM5",System.out);
             return;

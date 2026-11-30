@@ -357,3 +357,5 @@ interface e não exige restaurar esse commit. Consulte
 ## Persistência biométrica e diagnóstico
 
 Templates dos novos cadastros e vínculos explícitos são persistidos no SQLite com AES-256-GCM e SHA-256. Configure a chave externa antes de cadastrar digitais. O diagnóstico independente compara banco/equipamento e permite restauração individual com confirmação, sem sincronização automática. Veja [preparação e testes físicos](docs/biometric-template-persistence.md).
+
+O diagnóstico inclui `AUTOCOMPARAR <ID>`, `TESTAR_CAPTURA` e `TESTAR_DISTINTOS`, com validação Base64 sem modificar templates e saída UTF-8. Esses comandos usam templates somente em memória e não gravam digitais. Use a nova versão somente após encerrar a sessão anterior de diagnóstico.
