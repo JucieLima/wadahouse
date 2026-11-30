@@ -96,6 +96,10 @@
                         <configuration>
                             <classifier>scene-builder-components</classifier>
                             <includes>
+                                <include>br/com/wadahouse/view/BrandMark*.class</include>
+                                <include>br/com/wadahouse/view/VisualTheme.class</include>
+                                <include>fxml/components/brand-mark.fxml</include>
+                                <include>img/themes/*</include>
                                 <include>br/com/wadahouse/view/MaskedTextField*.class</include>
                                 <include>br/com/wadahouse/view/PasswordInput*.class</include>
                                 <include>br/com/wadahouse/view/PhoneInput*.class</include>

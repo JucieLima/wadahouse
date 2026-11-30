@@ -1,5 +1,9 @@
 # Diretrizes visuais adotadas — WadaHouse
 
+> A versão atual oferece Kimura Wada como padrão e preserva o tema original.
+> Consulte [Identidades visuais](visual-themes.md) para arquitetura, seleção e paleta.
+> As decisões anteriores abaixo documentam o tema original e os fluxos preservados.
+
 A referência é o conjunto Stitch entregue para Minha conta (`screen 1–5.png`,
 `code 1–5.html` e `DESIGN 1.md`). Os protótipos orientam hierarquia, cartões,
 estados e interação. Seus textos, métricas, verificações e integrações são exemplos,
@@ -149,3 +153,13 @@ refinamento solicitado, sem recriar o shell do protótipo dentro da página.
 As colunas novas usam redimensionamento restrito para evitar rolagem horizontal.
 O CSS global cobre texto, labels, ícones, botões e controles das linhas selecionadas,
 inclusive quando o foco está em outro componente.
+
+
+## Logo institucional como marca do aplicativo
+
+A logo salva em Configurações também identifica login, menu, terminal e janelas,
+independentemente do tema. A prévia não muda a aplicação antes do salvamento.
+Sem logo, o componente `BrandMark` mostra o símbolo branco em verde no tema
+original e em vermelho no Kimura. Logos retangulares preservam a proporção nas
+páginas e recebem margens transparentes no ícone nativo quadrado. Remover e salvar
+restaura o símbolo em todas as janelas abertas, sem interferir nos rascunhos.

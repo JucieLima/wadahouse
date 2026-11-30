@@ -2,7 +2,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
-<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.BiometricMonitorController" id="biometric-monitor" fitToWidth="true" stylesheets="@../css/theme.css">
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.BiometricMonitorController" id="biometric-monitor" fitToWidth="true" stylesheets="@../css/base.css">
   <content><VBox fx:id="root" spacing="12" styleClass="biometric-monitor">
     <padding><Insets top="20" right="24" bottom="24" left="24"/></padding>
     <Button id="monitor-back" text="Voltar ao calendário" onAction="#back"/>

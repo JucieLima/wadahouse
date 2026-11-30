@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.VBox?>
-<DialogPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.AttendanceJustificationController" prefWidth="560" stylesheets="@../css/theme.css">
+<DialogPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.AttendanceJustificationController" prefWidth="560" stylesheets="@../css/base.css">
     <buttonTypes>
         <ButtonType text="Cancelar" buttonData="CANCEL_CLOSE"/>
         <ButtonType fx:id="apply" text="Justificar" buttonData="OK_DONE"/>

@@ -36,6 +36,9 @@ public final class AcademySettingsController {
     private final Map<String,Node> editors=new LinkedHashMap<>();
     private final Map<String,String> sectionFor=new HashMap<>();
     private Map<String,String> errors=Map.of();
+    @FXML private ComboBox<VisualTheme> visualTheme;
+    @FXML private Label themeResult;
+    private boolean settingTheme;
     @FXML private VBox root,form,errorSummary,previewDetails,deviceSection;
     @FXML private HBox loading;
     @FXML private Label operation,status,updatedAt,summaryText,result,previewName,previewLegal,previewLocation,previewPhone,previewEmail,previewCnpj,zone;
@@ -61,6 +64,8 @@ public final class AcademySettingsController {
         this.service=service;this.devices=devices;this.authorization=authorization;stamp=service.sessionStamp();
     }
     @FXML private void initialize(){
+        settingTheme=true;visualTheme.getItems().setAll(VisualTheme.values());visualTheme.setValue(ThemeManager.current().theme());settingTheme=false;
+        themeResult.setText(ThemeManager.current().warning());
         editors.put("name",academyName);editors.put("tradeName",tradeName);editors.put("legalName",legalName);editors.put("cnpj",cnpj);
         editors.put("foundedOn",foundedOn);editors.put("responsible",responsible);editors.put("postalCode",postalCode);editors.put("street",street);
         editors.put("number",houseNumber);editors.put("complement",complement);editors.put("neighborhood",neighborhood);editors.put("city",city);editors.put("state",state);
@@ -118,6 +123,13 @@ public final class AcademySettingsController {
         soundVolume.valueProperty().addListener((o,a,b)->{soundVolumeText.setText(Math.round(b.doubleValue())+"%");changed();});
         soundVolumeText.setText("50%");
         reload();
+    }
+    @FXML private void changeVisualTheme(){
+        if(settingTheme || visualTheme.getValue()==null || visualTheme.getValue()==ThemeManager.current().theme())return;
+        var selected=visualTheme.getValue();
+        AsyncAction.run(visualTheme,themeResult,()->{authorization.require(Permission.MANAGE_ACADEMY_SETTINGS);ThemeManager.current().persist(selected);return selected;},saved->{
+            ThemeManager.current().apply(saved);themeResult.setText("Identidade visual aplicada e salva: "+saved+".");
+        },failure->{settingTheme=true;visualTheme.setValue(ThemeManager.current().theme());settingTheme=false;themeResult.setText(UserFeedback.description(failure));UserFeedback.error(root,UserFeedback.description(failure));});
     }
     private String editorSection(Node editor){
         if(editor==attendanceTarget || editor==collectionTolerance)return "preferences";

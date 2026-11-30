@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
+<?import br.com.wadahouse.view.BrandMark?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.shape.Circle?>
-<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.MainController" styleClass="app-root" stylesheets="@../css/theme.css">
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.MainController" styleClass="app-root" stylesheets="@../css/base.css">
     <fx:define>
         <ToggleGroup fx:id="group"/>
         <ContextMenu fx:id="profileMenu" id="profile-menu" styleClass="profile-menu" autoHide="true" hideOnEscape="true">
@@ -22,7 +23,7 @@
     <left>
         <VBox prefWidth="225" minWidth="225" maxWidth="225" styleClass="sidebar" spacing="4">
             <HBox alignment="CENTER_LEFT" spacing="10" styleClass="shell-brand">
-                <StackPane styleClass="shell-brand-icon"><FontIcon iconLiteral="mdi2k-kabaddi" iconSize="28"/></StackPane>
+                <BrandMark id="shell-brand-mark" styleClass="shell-brand-icon"/>
                 <VBox spacing="2"><Label text="WadaHouse" styleClass="brand"/><Label text="JIU-JITSU • GESTÃO" styleClass="brand-caption"/></VBox>
             </HBox>
             <Label text="MENU OPERACIONAL" styleClass="nav-caption"/>

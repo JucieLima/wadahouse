@@ -182,3 +182,15 @@ acima, abra `dashboard.fxml` e os três FXMLs de linhas com Java 21 compatível.
 A prévia do editor não consulta o banco nem executa autenticação. O editor Scene
 Builder não foi operado nesta entrega; a integridade foi verificada pelo
 FXMLLoader nos testes e pela conferência dos recursos empacotados.
+
+
+### Marca intercambiável
+
+O mesmo JAR de componentes inclui `BrandMark`, `VisualTheme`, seu FXML e as
+imagens oficiais. O componente declara o conteúdo em FXML e não depende do Spring
+para ser aberto no Scene Builder. O preview isolado mostra o símbolo original;
+na aplicação, `ThemeManager` coordena a identidade selecionada. `originalExtent`
+define o espaço do símbolo e `themeExtent` o espaço da logo cadastrada, em ambos
+os temas. As imagens usam
+`preserveRatio`, sem viewport ou recorte. Não importar o executável Spring Boot
+como biblioteca de componentes.

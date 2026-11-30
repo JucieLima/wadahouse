@@ -5,11 +5,17 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.image.ImageView?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
-<VBox fx:id="root" id="academy-root" minWidth="0" spacing="18" styleClass="academy-view,account-view" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.AcademySettingsController">
+<VBox fx:id="root" id="academy-root" minWidth="0" spacing="18" styleClass="academy-view,account-view" stylesheets="@../css/base.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.AcademySettingsController">
     <FlowPane hgap="18" vgap="8">
         <Label fx:id="status" id="academy-status" text="Carregando configurações…" styleClass="badge" wrapText="true"/>
         <Label fx:id="updatedAt" id="academy-updated-at" styleClass="footer-note" wrapText="true"/>
     </FlowPane>
+    <VBox spacing="10" minWidth="0" styleClass="account-card" id="academy-appearance">
+        <Label text="Identidade visual" styleClass="account-section-title" labelFor="$visualTheme"/>
+        <ComboBox fx:id="visualTheme" id="academy-theme" maxWidth="400" onAction="#changeVisualTheme"/>
+        <Label text="A seleção é aplicada e salva imediatamente para toda a instalação, sem alterar os dados em edição." wrapText="true" styleClass="footer-note"/>
+        <Label fx:id="themeResult" id="academy-theme-result" wrapText="true"/>
+    </VBox>
     <HBox fx:id="loading" id="academy-loading" alignment="CENTER_LEFT" spacing="12">
         <ProgressIndicator prefWidth="24" prefHeight="24"/><Label fx:id="operation" wrapText="true"/>
     </HBox>
@@ -32,7 +38,7 @@
                     <Label text="Identidade visual" styleClass="academy-subheading"/>
                     <Label text="PNG ou JPG · até 5 MB" styleClass="footer-note" wrapText="true"/>
                     <Button id="academy-change-logo" text="Alterar logotipo" onAction="#chooseLogo" graphicTextGap="7"><graphic><FontIcon iconLiteral="mdi2u-upload" iconSize="17"/></graphic></Button>
-                    <Button fx:id="removeLogo" id="academy-remove-logo" text="Remover logotipo" onAction="#removeLogo" graphicTextGap="7" visible="false" managed="false"><graphic><FontIcon iconLiteral="mdi2t-trash-can-outline" iconSize="17"/></graphic></Button>
+                    <Button styleClass="destructive-button" fx:id="removeLogo" id="academy-remove-logo" text="Remover logotipo" onAction="#removeLogo" graphicTextGap="7" visible="false" managed="false"><graphic><FontIcon iconLiteral="mdi2t-trash-can-outline" iconSize="17"/></graphic></Button>
                 </VBox>
             </HBox>
             <VBox fx:id="previewDetails" spacing="9" minWidth="0" styleClass="academy-preview" GridPane.columnIndex="1">

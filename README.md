@@ -331,3 +331,25 @@ O campo `training_session.changes` e a caixa de notificações são acrescentado
 migrações idempotentes. A identificação do aluno na chamada usa o ID existente;
 um número de matrícula permanente e exclusivo permanece como evolução futura.
 Consulte o [guia de aulas e frequência](docs/phase4-2-sessions-and-attendance.md).
+
+
+### Identidade visual intercambiável — Kimura Wada
+
+Esta versão inicia com **Kimura Wada — Vermelho e preto**. Administradores e
+Desenvolvedores podem alternar em **Configurações → Identidade visual** para
+**WadaHouse — Tema original**, ou retornar ao Kimura. A seleção é aplicada e salva
+imediatamente, sem reiniciar nem descartar a página ou os dados em edição; não é
+necessário clicar em Salvar configurações para confirmar a aparência.
+
+A escolha vale para a instalação e fica em `appearance.properties`, dentro de
+`wadahouse.data-dir`, sem alterar registros do SQLite. Novas janelas, modais,
+menus e o terminal acompanham a identidade. A logo salva em Configurações é reutilizada no login, no menu e nos ícones das
+janelas e do aplicativo em execução, nos dois temas. A prévia só passa a valer
+depois de Salvar configurações. Sem logo, o símbolo branco usa fundo verde no
+tema original e vermelho no Kimura; remover e salvar restaura esse símbolo.
+A foto do usuário continua independente.
+
+O checkpoint anterior é `319a54b`, com a tag
+`checkpoint/pre-kimura-wada-20261129`. A troca para o tema original funciona pela
+interface e não exige restaurar esse commit. Consulte
+[Gerenciamento das identidades visuais](docs/visual-themes.md).

@@ -46,6 +46,8 @@ public final class StudentTerminalController {
         if(disposed)return;
         var s=queue.poll();if(s==null){lastResponse=null;waiting();return;}
         showing=true;var r=s.result();
+        br.com.wadahouse.view.FeedbackTone.apply(title,r==null?"error":br.com.wadahouse.view.FeedbackTone.of(r.status()));
+        br.com.wadahouse.view.FeedbackTone.apply(message,r==null?"error":br.com.wadahouse.view.FeedbackTone.of(r.status()));
         title.setText(r==null?"Digital não reconhecida":r.status()==ClassAttendanceService.BiometricStatus.UNASSOCIATED?"Digital reconhecida — cadastro a verificar":r.student()==null?"Identificação recebida":r.student().fullName());
         lesson.setText(r!=null && r.lesson()!=null?r.lesson().className()+" — "+r.lesson().session().start()+" às "+r.lesson().session().end():"");
         if(r==null)message.setText("Reposicione o dedo e tente novamente.");
@@ -54,6 +56,7 @@ public final class StudentTerminalController {
         reset.playFromStart();
     }
     private void waiting(){
+        br.com.wadahouse.view.FeedbackTone.apply(title,"info");br.com.wadahouse.view.FeedbackTone.apply(message,"info");
         var s=monitor.snapshot();title.setText("Apresente sua digital");lesson.setText("");
         message.setText(!monitor.enabled()?"Biometria desabilitada nesta instalação. Registre a presença com o professor."
                 :s.state()==BiometricAttendanceMonitor.State.WAITING?"Aguarde a identificação para confirmar sua presença."

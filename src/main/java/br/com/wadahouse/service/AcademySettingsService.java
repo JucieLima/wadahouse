@@ -33,6 +33,8 @@ public class AcademySettingsService {
         this.session=session;this.authorization=authorization;this.repository=repository;this.time=time;
         transactions=new TransactionTemplate(manager);
     }
+    /** Login and window branding are public; all administrative reads keep their existing authorization. */
+    public br.com.wadahouse.model.AcademyLogo applicationLogo(){return repository.applicationLogo();}
     public long sessionStamp(){return session.currentGeneration();}
     public boolean isCurrent(long stamp){return session.isCurrent(stamp);}
     public ZoneId zone(){return time.zone();}
@@ -75,6 +77,9 @@ public class AcademySettingsService {
                 if(sound!=null)repository.updateSound(sound);
                 return repository.read();
             });
+            // The transaction has committed. Drafts and failed saves never become application branding.
+            if(events!=null)try{events.publishEvent(new br.com.wadahouse.model.AcademyLogo(saved.logo(),saved.revision()));}
+            catch(RuntimeException | LinkageError failure){org.slf4j.LoggerFactory.getLogger(getClass()).warn("Dados salvos; atualização da marca indisponível nesta janela.");}
             notifySound(new br.com.wadahouse.model.SoundPreferences.Saved(saved.sound()));
             return saved;
         }

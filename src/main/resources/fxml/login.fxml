@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
+<?import br.com.wadahouse.view.BrandMark?>
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.LoginController" alignment="CENTER" styleClass="app-root,workspace" stylesheets="@../css/theme.css">
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.LoginController" alignment="CENTER" styleClass="app-root,workspace" stylesheets="@../css/base.css">
     <VBox spacing="16" maxWidth="460" styleClass="placeholder-card">
         <Label text="WADA HOUSE" styleClass="page-title">
             <graphic>
-                <FontIcon iconLiteral="mdi2k-karate" iconSize="20"/>
+                <BrandMark id="login-brand-mark" originalExtent="38" themeExtent="64" iconLiteral="mdi2k-kabaddi" iconSize="28"/>
             </graphic>
         </Label>
         <Label text="Entre no seu espaço de gestão" styleClass="card-title"/>

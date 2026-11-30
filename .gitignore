@@ -12,3 +12,6 @@
 
 /verification/restore-points/
 /biometric-test/private-backups/
+
+# Preferência visual local da instalação
+appearance.properties

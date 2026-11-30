@@ -18,7 +18,7 @@ public class StudentView {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/students.fxml"));
         loader.setControllerFactory(context::getBean);
         try {
-            Region root=loader.load();return new Page(root,loader.getController());
+            Region root=loader.load();ThemeManager.install(root);return new Page(root,loader.getController());
         } catch (IOException exception) {
             throw new IllegalStateException("Não foi possível carregar a tela de alunos.", exception);
         }

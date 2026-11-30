@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<VBox id="sessions-root" fx:id="root" spacing="14" styleClass="students-view" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.TrainingSessionController">
+<VBox id="sessions-root" fx:id="root" spacing="14" styleClass="students-view" stylesheets="@../css/base.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.TrainingSessionController">
     <VBox fx:id="listingHeader" spacing="12">
     <Label styleClass="card-title" text="Aulas e Frequência" />
     <Label styleClass="muted" text="Aulas concretas, frequência manual e monitor de presença biométrica em aulas em andamento." wrapText="true" />
@@ -158,7 +158,7 @@
             <FlowPane hgap="10" vgap="10">
                 <Button id="lesson-create" fx:id="create" onAction="#create" text="Criar aula" />
                 <Button id="lesson-reschedule" fx:id="reschedule" onAction="#reschedule" text="Salvar reagendamento" />
-                <Button id="lesson-cancel" fx:id="cancel" onAction="#cancel" text="Cancelar aula" />
+                <Button styleClass="destructive-button" id="lesson-cancel" fx:id="cancel" onAction="#cancel" text="Cancelar aula" />
             </FlowPane>
         <Label text="Justificativa de criação, reagendamento ou cancelamento" />
         <TextArea id="lesson-sessionReason" fx:id="sessionReason" prefRowCount="2" promptText="Informe o motivo do cadastro, reagendamento, cancelamento ou encerramento" wrapText="true" />

@@ -1,0 +1,169 @@
+/* Identity palette. Shared geometry lives in ../base.css. */
+.root {
+    -w-brand-border: #E5E5E5;
+    -w-brand-border-subtle: #E5E5E5;
+    -w-brand-canvas: #F2F2F2;
+    -w-brand-input-border: #E5E5E5;
+    -w-brand-neutral-core: #0D0D0D;
+    -w-brand-primary: #F20519;
+    -w-brand-primary-alt: #F20519;
+    -w-brand-primary-strong: #F20519;
+    -w-brand-surface: #FFFFFF;
+    -w-brand-text-muted: #555555;
+    -w-brand-text-primary: #0D0D0D;
+    -w-brand-text-secondary: #555555;
+    -w-brand-tone-00544f: #A60311;
+    -w-brand-tone-006762: #F20519;
+    -w-brand-tone-006947: #F20519;
+    -w-brand-tone-0f1a2b: #0D0D0D;
+    -w-brand-tone-123f3c: #A60311;
+    -w-brand-tone-166b66: #A60311;
+    -w-brand-tone-17283d: #0D0D0D;
+    -w-brand-tone-173d4b: #262626;
+    -w-brand-tone-185e59: #A60311;
+    -w-brand-tone-19665f: #A60311;
+    -w-brand-tone-1d2e49: #262626;
+    -w-brand-tone-21695d: #F20519;
+    -w-brand-tone-25395b: #262626;
+    -w-brand-tone-2b4163: #262626;
+    -w-brand-tone-344359: #E5E5E5;
+    -w-brand-tone-34465f: #0D0D0D;
+    -w-brand-tone-354c71: #0D0D0D;
+    -w-brand-tone-3b82f6: #3b82f6;
+    -w-brand-tone-3e4948: #0D0D0D;
+    -w-brand-tone-44546b: #0D0D0D;
+    -w-brand-tone-47918c: #F20519;
+    -w-brand-tone-515f78: #0D0D0D;
+    -w-brand-tone-56667c: #555555;
+    -w-brand-tone-64748b: #666666;
+    -w-brand-tone-67778e: #666666;
+    -w-brand-tone-6ffbbe: #FFF1F2;
+    -w-brand-tone-93c5fd: #93c5fd;
+    -w-brand-tone-94a3b8: #94a3b8;
+    -w-brand-tone-99f2ea: #FFF1F2;
+    -w-brand-tone-9ebfba: #E5E5E5;
+    -w-brand-tone-a3b2c5: #CCCCCC;
+    -w-brand-tone-a51620: #a51620;
+    -w-brand-tone-aa3540: #aa3540;
+    -w-brand-tone-b6ceca: #E5E5E5;
+    -w-brand-tone-b7d8d2: #E5E5E5;
+    -w-brand-tone-ba1a1a: #ba1a1a;
+    -w-brand-tone-c1cddd: #CCCCCC;
+    -w-brand-tone-d2e0fe: #F2F2F2;
+    -w-brand-tone-dce3e9: #E5E5E5;
+    -w-brand-tone-dce3ed: #E5E5E5;
+    -w-brand-tone-deeeeb: #FFF1F2;
+    -w-brand-tone-dfe9e7: #FFF1F2;
+    -w-brand-tone-e0eee9: #FFF1F2;
+    -w-brand-tone-e0eeee: #FFF1F2;
+    -w-brand-tone-e3eeec: #FFF1F2;
+    -w-brand-tone-e4efed: #FFF1F2;
+    -w-brand-tone-e6e8ec: #F2F2F2;
+    -w-brand-tone-e8f3f0: #FFF1F2;
+    -w-brand-tone-e9edf3: #F2F2F2;
+    -w-brand-tone-eaf0f6: #FAFAFA;
+    -w-brand-tone-eaf5f1: #FFF1F2;
+    -w-brand-tone-ecf1f7: #FFFFFF;
+    -w-brand-tone-edf0f4: #F2F2F2;
+    -w-brand-tone-edf0f5: #F2F2F2;
+    -w-brand-tone-edf2f5: #F2F2F2;
+    -w-brand-tone-edf2fa: #F2F2F2;
+    -w-brand-tone-f0f3f6: #F2F2F2;
+    -w-brand-tone-f0f7f6: #FFF1F2;
+    -w-brand-tone-f3f6f8: #F2F2F2;
+    -w-brand-tone-f4f7fb: #FAFAFA;
+    -w-brand-tone-f7f9fd: #F2F2F2;
+    -w-brand-tone-fff1f2: #fff1f2;
+    -w-brand-tone-rgba203456016: rgba(13,13,13,0.12);
+    -w-brand-tone-rgba30130124016: rgba(242,5,25,0.12);
+    -w-error-tone-a51620: #a51620;
+    -w-error-tone-a93b43: #a93b43;
+    -w-error-tone-b91c1c: #b91c1c;
+    -w-error-tone-f3bfc3: #f3bfc3;
+    -w-error-tone-fff1f2: #fff1f2;
+    -w-success-primary: #1e827c;
+    -w-success-tone-006748: #006748;
+    -w-success-tone-15803d: #15803d;
+    -w-success-tone-a5dfc6: #a5dfc6;
+    -w-success-tone-eaf5f1: #eaf5f1;
+    -w-success-tone-ecfdf5: #ecfdf5;
+    -w-warning-surface: white;
+    -w-warning-tone-006762: #92400E;
+    -w-warning-tone-0f6560: #92400E;
+    -w-warning-tone-57b6b0: #FDE68A;
+    -w-warning-tone-82d9d5: #FFFBEB;
+    -w-warning-tone-e9f7f5: #e9f7f5;
+}
+
+.root {
+    -brand-primary: #F20519;
+    -brand-secondary: #A60311;
+    -brand-tertiary: #F20530;
+    -brand-neutral: #0D0D0D;
+    -brand-canvas: #F2F2F2;
+    -brand-surface: #FFFFFF;
+    -brand-border: #E5E5E5;
+    -brand-text: #0D0D0D;
+    -brand-text-secondary: #555555;
+    -brand-text-muted: #888888;
+    -brand-inverse: #FFFFFF;
+    /* Slightly darker fill gives small white action labels AA contrast. */
+    -brand-action: #D90416;
+    -fx-base: #FFFFFF;
+    -fx-background: #F2F2F2;
+    -fx-control-inner-background: #FFFFFF;
+    -fx-accent: #A60311;
+    -fx-focus-color: #F20519;
+    -fx-faint-focus-color: rgba(242,5,25,0.14);
+    -fx-selection-bar: #A60311;
+    -fx-selection-bar-non-focused: #A60311;
+}
+.theme-kimura .primary-button { -fx-background-color: -brand-action; -fx-text-fill: -brand-inverse; }
+.theme-kimura .primary-button:hover { -fx-background-color: -brand-secondary; }
+.theme-kimura .button:focused, .theme-kimura .toggle-button:focused { -fx-border-color: -brand-primary; }
+.theme-kimura .text-input { -fx-text-fill: -brand-text; -fx-prompt-text-fill: #666666; }
+.theme-kimura .text-area, .theme-kimura .text-area .content { -fx-background-color: -brand-surface; }
+.theme-kimura .tab:selected { -fx-border-color: transparent transparent -brand-primary transparent; }
+.theme-kimura .table-row-cell { -fx-background-color: -brand-surface; }
+.theme-kimura .table-row-cell:odd { -fx-background-color: #FAFAFA; }
+.theme-kimura .table-view .table-row-cell:selected { -fx-background-color: #FFF1F2; -fx-border-color: transparent transparent transparent -brand-primary; -fx-border-width: 0 0 0 3; -fx-text-background-color: -brand-text; }
+.theme-kimura .table-view .table-row-cell:selected .table-cell,
+.theme-kimura .table-view .table-row-cell:selected .label,
+.theme-kimura .table-view .table-row-cell:selected .text { -fx-text-fill: -brand-text; -fx-fill: -brand-text; }
+.theme-kimura .table-view .table-row-cell:selected .ikonli-font-icon { -fx-icon-color: -brand-text; }
+.theme-kimura .table-view .table-row-cell:selected .button,
+.theme-kimura .table-view .table-row-cell:selected .toggle-button { -fx-background-color: #FFFFFF; -fx-text-fill: -brand-text; }
+.theme-kimura .table-view .table-row-cell:selected .button .text { -fx-fill: -brand-text; }
+.theme-kimura .destructive-button { -fx-background-color: transparent; -fx-border-color: -brand-secondary; -fx-text-fill: -brand-secondary; }
+.theme-kimura .destructive-button .ikonli-font-icon { -fx-icon-color: -brand-secondary; }
+.theme-kimura .destructive-button:hover { -fx-background-color: #FFF1F2; }
+.theme-kimura .dialog-pane { -fx-background-color: -brand-surface; }
+.theme-kimura .context-menu { -fx-background-color: -brand-surface; -fx-border-color: -brand-border; }
+.theme-kimura .menu-item:focused { -fx-background-color: #FFF1F2; }
+.theme-kimura .menu-item:focused .label { -fx-text-fill: -brand-text; }
+.theme-kimura .tooltip { -fx-background-color: -brand-neutral; -fx-text-fill: -brand-inverse; }
+.theme-kimura .terminal-title { -fx-text-fill: -brand-text; }
+.theme-kimura .status-success { -fx-text-fill: #166534; }
+.theme-kimura .status-error { -fx-text-fill: #A51620; }
+.theme-kimura .status-warning { -fx-text-fill: #92400E; }
+.theme-kimura .status-info { -fx-text-fill: #1D4ED8; }
+
+.theme-kimura .dashboard-view .primary-button, .theme-kimura .account-view .primary-button { -fx-background-color: -brand-action; }
+.theme-kimura .dashboard-view .primary-button:hover, .theme-kimura .account-view .primary-button:hover { -fx-background-color: -brand-secondary; }
+.theme-kimura.dialog-pane { -fx-background-color: -brand-surface; }
+.theme-kimura.tooltip { -fx-background-color: -brand-neutral; -fx-text-fill: -brand-inverse; }
+.theme-kimura .brand-mark:default-logo, .theme-kimura .shell-brand-icon:default-logo { -fx-background-color: -brand-primary; -fx-padding: 5; }
+.theme-kimura .brand-mark:custom-logo, .theme-kimura .shell-brand-icon:custom-logo { -fx-background-color: transparent; -fx-padding: 0; }
+
+.theme-kimura {
+    -fx-text-background-color: #0D0D0D;
+    -fx-text-base-color: #0D0D0D;
+    -fx-text-inner-color: #0D0D0D;
+    -fx-mark-color: #A60311;
+    -w-success-primary: #166534;
+    -w-success-primary-alt: #166534;
+}
+.theme-kimura .breadcrumb-current, .theme-kimura .shell-role,
+.theme-kimura .dashboard-link, .theme-kimura .dashboard-link-caption,
+.theme-kimura .account-tabs .tab:selected .tab-label,
+.theme-kimura .eyebrow, .theme-kimura .badge { -fx-text-fill: -brand-secondary; }

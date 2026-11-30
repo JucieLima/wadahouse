@@ -2,7 +2,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
-<VBox minWidth="0" spacing="7" styleClass="dashboard-agenda-row" stylesheets="@../../css/theme.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.DashboardAgendaController">
+<VBox minWidth="0" spacing="7" styleClass="dashboard-agenda-row" stylesheets="@../../css/base.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.DashboardAgendaController">
     <Label fx:id="interval" styleClass="dashboard-row-title" wrapText="true"/>
     <Label fx:id="name" styleClass="dashboard-row-title" wrapText="true" maxWidth="Infinity"/>
     <Label fx:id="teacher" styleClass="dashboard-row-meta" wrapText="true" maxWidth="Infinity"/>

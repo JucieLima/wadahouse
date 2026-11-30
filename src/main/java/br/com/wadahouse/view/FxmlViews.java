@@ -14,7 +14,7 @@ public final class FxmlViews {
             if(!type.isInstance(controller))throw new IllegalStateException("Controller incompatível com "+resource);
             return controller;
         });
-        try {return loader.load();}
+        try {T root=loader.load();ThemeManager.install(root);return root;}
         catch(IOException failure){throw new IllegalStateException("Não foi possível carregar a tela "+resource+".",failure);}
     }
 }

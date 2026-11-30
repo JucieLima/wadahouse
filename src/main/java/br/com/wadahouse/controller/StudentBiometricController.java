@@ -64,6 +64,7 @@ public final class StudentBiometricController {
             @Override protected void updateItem(br.com.wadahouse.repository.BiometricNotificationRepository.Notification row,boolean empty){super.updateItem(row,empty);setText(null);setGraphic(null);if(empty||row==null)return;
                 Button details=new Button("Ver detalhes",new org.kordamp.ikonli.javafx.FontIcon("mdi2i-information-outline"));
                 Button remove=new Button("Excluir",new org.kordamp.ikonli.javafx.FontIcon("mdi2d-delete-outline"));
+                remove.getStyleClass().add("destructive-button");
                 details.setOnAction(e->{var alert=new Alert(Alert.AlertType.INFORMATION);alert.setTitle("Detalhes da notificação");alert.setHeaderText(row.type()+" • "+row.at());alert.initOwner(root.getScene().getWindow());TextArea text=FxmlViews.load("/fxml/components/diagnostic-details.fxml",null);text.setText(row.details());text.setEditable(false);alert.getDialogPane().setContent(text);alert.showAndWait();});
                 remove.setOnAction(e->notificationWork(()->{notificationService.dismiss(row.id());return notificationService.list();},"Notificação excluída."));
                 setGraphic(new HBox(8,details,remove));

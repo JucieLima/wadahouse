@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
+<?import br.com.wadahouse.view.BrandMark?>
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 <ScrollPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.StudentTerminalController" fitToWidth="true" styleClass="student-terminal" id="student-terminal">
     <content><VBox alignment="CENTER" spacing="28" minHeight="600" fillWidth="true" styleClass="terminal-content">
-        <Label text="WadaHouse" styleClass="terminal-brand"/>
+        <Label text="WadaHouse" styleClass="terminal-brand"><graphic><BrandMark id="terminal-brand-mark" originalExtent="38" themeExtent="64" iconLiteral="mdi2k-kabaddi" iconSize="28"/></graphic></Label>
         <FontIcon iconLiteral="mdi2f-fingerprint" iconSize="100" styleClass="terminal-fingerprint"/>
         <Label fx:id="title" id="terminal-title" text="Apresente sua digital" wrapText="true" alignment="CENTER" maxWidth="900" styleClass="terminal-title"/>
         <Label fx:id="message" id="terminal-message" text="Aguarde a identificação para confirmar sua presença." wrapText="true" alignment="CENTER" maxWidth="900" styleClass="terminal-message"/>

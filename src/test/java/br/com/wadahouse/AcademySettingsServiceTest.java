@@ -27,6 +27,26 @@ class AcademySettingsServiceTest {
             values.getOrDefault("email",""),values.getOrDefault("website",""),values.getOrDefault("instagram",""),values.getOrDefault("opensAt",""),
             values.getOrDefault("closesAt",""),values.getOrDefault("attendanceTarget",""),Set.of(DayOfWeek.MONDAY,DayOfWeek.SATURDAY));
     }
+    @Test void applicationLogoIsPublicAndEventsFollowOnlyCommittedSaves() throws Exception {
+        try(var context=TestSupport.start(directory)){
+            TestSupport.loginDeveloper(context);var service=context.getBean(AcademySettingsService.class);var jdbc=context.getBean(JdbcTemplate.class);
+            var events=new java.util.concurrent.CopyOnWriteArrayList<AcademyLogo>();
+            context.addApplicationListener(event->{if(event instanceof org.springframework.context.PayloadApplicationEvent<?> payload && payload.getPayload() instanceof AcademyLogo logo)events.add(logo);});
+            var prepared=service.prepareLogo(service.sessionStamp(),logo());assertThat(events).isEmpty();
+            var saved=service.save(service.sessionStamp(),0,data(Map.of()),prepared);
+            assertThat(events).singleElement().satisfies(event->{assertThat(event.image()).isEqualTo(saved.logo());assertThat(event.revision()).isEqualTo(saved.revision());});
+            jdbc.execute("CREATE TRIGGER reject_brand_sound BEFORE UPDATE ON sound_settings BEGIN SELECT RAISE(ABORT,'branding rollback test'); END");
+            assertThatThrownBy(()->service.save(service.sessionStamp(),saved.revision(),data(Map.of()),null,50,new SoundPreferences(false,20))).isInstanceOf(DataAccessException.class);
+            assertThat(events).hasSize(1);assertThat(service.applicationLogo().image()).isEqualTo(saved.logo());
+            jdbc.execute("DROP TRIGGER reject_brand_sound");
+            context.getBean(AuthenticationService.class).logout();
+            var publicLogo=service.applicationLogo();assertThat(publicLogo.image()).isEqualTo(saved.logo());
+            byte[] copy=publicLogo.image();copy[0]=0;assertThat(publicLogo.image()).isEqualTo(saved.logo());
+            assertThatThrownBy(service::institutionalIdentity).isInstanceOf(IllegalStateException.class);
+            TestSupport.loginDeveloper(context);service.save(service.sessionStamp(),saved.revision(),data(Map.of()),null);
+            assertThat(events).hasSize(2);assertThat(events.getLast().image()).isNull();assertThat(service.applicationLogo().image()).isNull();
+        }
+    }
     @Test void soundPreferencesAreAtomicRevisionProtectedAndSurviveRestart(){
         try(var context=TestSupport.start(directory)){
             TestSupport.loginDeveloper(context);var service=context.getBean(AcademySettingsService.class);

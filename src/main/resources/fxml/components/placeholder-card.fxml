@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.PlaceholderController" spacing="18" maxWidth="Infinity" styleClass="placeholder-card" stylesheets="@../../css/theme.css">
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.PlaceholderController" spacing="18" maxWidth="Infinity" styleClass="placeholder-card" stylesheets="@../../css/base.css">
     <Label text="EM PREPARAÇÃO" styleClass="badge"/>
     <Label fx:id="heading" text="Título do módulo" wrapText="true" styleClass="card-title"/>
     <Label fx:id="description" text="Descrição do módulo" wrapText="true" styleClass="muted"/>

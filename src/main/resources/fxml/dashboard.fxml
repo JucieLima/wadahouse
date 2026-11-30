@@ -3,7 +3,7 @@
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 <?import javafx.scene.chart.*?>
-<VBox fx:id="root" id="dashboard-root" minWidth="0" spacing="12" styleClass="dashboard-view" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.DashboardController">
+<VBox fx:id="root" id="dashboard-root" minWidth="0" spacing="12" styleClass="dashboard-view" stylesheets="@../css/base.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.DashboardController">
     <fx:define><ToggleGroup fx:id="periodGroup"/></fx:define>
     <HBox fx:id="warningBox" id="dashboard-warnings" visible="false" managed="false" alignment="CENTER_LEFT" spacing="12" styleClass="dashboard-warning">
         <VBox spacing="3" minWidth="0" HBox.hgrow="ALWAYS"><Label text="Atenção!" styleClass="dashboard-section-title"/><Label fx:id="warningText" wrapText="true"/></VBox>

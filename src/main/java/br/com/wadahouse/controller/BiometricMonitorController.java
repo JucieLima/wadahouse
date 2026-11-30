@@ -77,7 +77,7 @@ public final class BiometricMonitorController {
         });
         result.setText(monitor.enabled()?s.message():"Biometria indisponível na configuração. Habilite a integração real e reinicie a aplicação para conectar o leitor.");
         occurrence.setText("Última ocorrência: "+java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss").withZone(attendance.academyZone()).format(s.occurredAt()));
-        var r=s.result();var student=r==null?null:r.student();
+        var r=s.result();br.com.wadahouse.view.FeedbackTone.apply(result,r==null?(s.state()==BiometricAttendanceMonitor.State.ERROR?"error":"info"):br.com.wadahouse.view.FeedbackTone.of(r.status()));var student=r==null?null:r.student();
         pupil.setText(student==null?"Aguardando identificação":student.fullName());
         belt.setText(student==null?"Faixa: —":"Faixa: "+(student.belt()==null?"Não informada":student.belt()));
         registration.setText(student==null?"Cadastro: —":"Cadastro: "+(student.active()?"Ativo":"Inativo"));

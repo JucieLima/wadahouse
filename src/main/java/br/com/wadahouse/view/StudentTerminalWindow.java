@@ -23,7 +23,7 @@ public final class StudentTerminalWindow {
         controller=new StudentTerminalController(monitor);
         var root=FxmlViews.<javafx.scene.control.ScrollPane>load("/fxml/student-terminal.fxml",controller);
         stage=new Stage();stage.setTitle("WadaHouse | Terminal do aluno");stage.setMinWidth(640);stage.setMinHeight(480);
-        var scene=new Scene(root,960,700);scene.getStylesheets().add(getClass().getResource("/css/theme.css").toExternalForm());stage.setScene(scene);
+        var scene=new Scene(root,960,700);scene.getStylesheets().add(getClass().getResource("/css/base.css").toExternalForm());stage.setScene(scene);
         stage.setOnCloseRequest(e->{Screen.getScreens().removeListener(screens);controller.dispose();stage=null;});
         Screen.getScreens().addListener(screens);stage.show();place();
     }

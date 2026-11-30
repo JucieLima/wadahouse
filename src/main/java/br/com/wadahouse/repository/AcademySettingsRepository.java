@@ -51,6 +51,9 @@ public class AcademySettingsRepository {
         @Override public byte[] logo(){return logo==null?null:logo.clone();}
     }
 
+    public br.com.wadahouse.model.AcademyLogo applicationLogo(){
+        return jdbc.queryForObject("SELECT logo,revision FROM academy_settings WHERE id=1",(r,n)->new br.com.wadahouse.model.AcademyLogo(r.getBytes("logo"),r.getLong("revision")));
+    }
     public Snapshot read() {
         return jdbc.queryForObject("SELECT a.*,s.tolerance,b.enabled,b.volume FROM academy_settings a JOIN attendance_automation_settings s ON s.id=a.id JOIN sound_settings b ON b.id=a.id WHERE a.id=1",(r,n)->
             new Snapshot(new AcademyData(r.getString("name"),r.getString("trade_name"),r.getString("legal_name"),

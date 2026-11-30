@@ -22,10 +22,11 @@ public class MainWindow {
     public void show(Stage stage) throws IOException {
         auth.logout();
         Scene scene = new Scene(LoginView.create(auth, () -> openPanel(stage)), 1180, 760);
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/css/theme.css")).toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/css/base.css")).toExternalForm());
         stage.setTitle("WadaHouse | Acesso à Academia");
         stage.setMinWidth(960);
         stage.setMinHeight(640);
+        context.getBean(ThemeManager.class).watch(scene);
         stage.setScene(scene);
         stage.setOnCloseRequest(null);
         stage.setOnHidden(event -> auth.logout());
@@ -55,10 +56,11 @@ public class MainWindow {
                 throw new IllegalStateException(exception);
             }
         });
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/css/theme.css")).toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/css/base.css")).toExternalForm());
         stage.setTitle("WadaHouse | Gestão da Academia");
         stage.setMinWidth(960);
         stage.setMinHeight(640);
+        context.getBean(ThemeManager.class).watch(scene);
         stage.setScene(scene);
         stage.setOnCloseRequest(event->{event.consume();controller.requestClose(stage::hide);});
         stage.show();

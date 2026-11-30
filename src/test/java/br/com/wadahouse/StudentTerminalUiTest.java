@@ -45,6 +45,7 @@ class StudentTerminalUiTest {
             fx(()->{assertThat(stage.isShowing()).isTrue();assertThat(Window.getWindows().stream().filter(w->w instanceof Stage s&&s.getTitle().contains("Terminal do aluno")).count()).isEqualTo(1);return null;});
             f.scan(900001);
             await(()->label("terminal-message").getText().contains("registrada com sucesso"));assertThat(f.repo.attendance(lesson.id())).hasSize(1);
+            fx(()->{stage.getScene().getRoot().applyCss();assertThat(label("terminal-title").getTextFill()).isEqualTo(javafx.scene.paint.Color.web("#166534"));return null;});
             f.waitFor(()->f.captures.get()==2);f.scan(900001);
             await(()->label("terminal-message").getText().contains("já registrada"));
             await(()->label("terminal-title").getText().equals("Apresente sua digital"));
@@ -52,7 +53,7 @@ class StudentTerminalUiTest {
             f.monitor.allowAutomatic();int before=f.captures.get();f.context.getBean(br.com.wadahouse.service.AutomaticBiometricCoordinator.class).tick();
             f.waitFor(()->f.captures.get()>before);f.scan(900001);
             await(()->label("terminal-message").getText().contains("Nenhuma aula"));
-            fx(()->{assertThat(label("terminal-title").getText()).isEqualTo(f.pupil.fullName());return null;});
+            fx(()->{assertThat(label("terminal-title").getText()).isEqualTo(f.pupil.fullName());stage.getScene().getRoot().applyCss();assertThat(label("terminal-title").getTextFill()).isEqualTo(javafx.scene.paint.Color.web("#92400E"));return null;});
             fx(()->{stage.fireEvent(new WindowEvent(stage,WindowEvent.WINDOW_CLOSE_REQUEST));stage.hide();return null;});
             assertThat(f.monitor.running()).isTrue();assertThat(f.repo.attendance(lesson.id())).hasSize(1);
         }finally{fx(()->{for(var w:List.copyOf(Window.getWindows()))w.hide();return null;});f.shutdown();Platform.exit();}

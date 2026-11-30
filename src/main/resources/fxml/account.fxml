@@ -22,7 +22,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox id="account-root" fx:id="root" minWidth="0" spacing="18" styleClass="account-view" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.AccountController">
+<VBox id="account-root" fx:id="root" minWidth="0" spacing="18" styleClass="account-view" stylesheets="@../css/base.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.AccountController">
     <VBox styleClass="account-header" spacing="0">
         <StackPane alignment="CENTER_RIGHT" minHeight="62" prefHeight="62" styleClass="account-header-cover">
             <FontIcon iconLiteral="mdi2k-karate" iconSize="56" styleClass="account-cover-icon" />

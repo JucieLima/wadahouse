@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.image.ImageView?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<fx:root type="StackPane" styleClass="brand-mark" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" minWidth="38" prefWidth="38" maxWidth="38" minHeight="38" prefHeight="38" maxHeight="38">
+    <FontIcon fx:id="original" iconLiteral="mdi2k-kabaddi" iconSize="28"/>
+    <ImageView fx:id="customLogo" preserveRatio="true" smooth="true" visible="false" managed="false"/>
+</fx:root>
