@@ -12,25 +12,13 @@ import org.springframework.stereotype.Component;
 @Component
 public class TemplateCipher {
     private final SecureRandom random = new SecureRandom();
+    private final BiometricKeyFiles files;
+    public TemplateCipher() { this(new BiometricKeyFiles(br.com.wadahouse.config.DataDirectory.resolve(System.getProperty("wadahouse.data-dir","")))); }
+    @org.springframework.beans.factory.annotation.Autowired
+    public TemplateCipher(BiometricKeyFiles files) { this.files=files; }
+    public BiometricKeyFiles files() { return files; }
     private byte[] key() {
-        try {
-            String file = System.getProperty("wadahouse.biometric.key-file", System.getenv("WADAHOUSE_BIOMETRIC_KEY_FILE"));
-            if (file == null || file.isBlank()) throw new IllegalStateException();
-            Path path=Path.of(file);
-            var acl=Files.getFileAttributeView(path,java.nio.file.attribute.AclFileAttributeView.class);
-            if(acl!=null) {
-                var owner=Files.getOwner(path);
-                if(acl.getAcl().stream().anyMatch(a->a.type()==java.nio.file.attribute.AclEntryType.ALLOW && !a.principal().equals(owner)))throw new IllegalStateException();
-            } else {
-                var permissions=Files.getPosixFilePermissions(path);
-                if(permissions.stream().anyMatch(p->p.name().startsWith("GROUP_") || p.name().startsWith("OTHERS_")))throw new IllegalStateException();
-            }
-            byte[] key = Base64.getDecoder().decode(Files.readString(path).strip());
-            if (key.length != 32) { Arrays.fill(key, (byte)0); throw new IllegalStateException(); }
-            return key;
-        } catch (Exception e) {
-            throw new IllegalStateException("Chave biométrica indisponível. Configure WADAHOUSE_BIOMETRIC_KEY_FILE com o arquivo protegido da instalação; não gere outra chave para um banco existente.");
-        }
+        return files.load();
     }
     public void checkKey() { byte[] value=key(); Arrays.fill(value,(byte)0); }
     public byte[] encrypt(String value, String context) { return crypt(true, value.getBytes(StandardCharsets.UTF_8), context); }
@@ -39,8 +27,15 @@ public class TemplateCipher {
         try { return new String(plain,StandardCharsets.UTF_8); }
         finally { Arrays.fill(plain,(byte)0); }
     }
+    public String decryptWithKey(byte[] value,String context,Path candidate) {
+        byte[] plain=crypt(false,value,context,files.load(candidate));
+        try{return new String(plain,StandardCharsets.UTF_8);}finally{Arrays.fill(plain,(byte)0);}
+    }
+    public byte[] encryptWithKey(String value,String context,Path candidate) { return crypt(true,value.getBytes(StandardCharsets.UTF_8),context,files.load(candidate)); }
     private byte[] crypt(boolean encrypt, byte[] value, String context) {
-        byte[] secret=key();
+        return crypt(encrypt,value,context,key());
+    }
+    private byte[] crypt(boolean encrypt, byte[] value,String context,byte[] secret) {
         try {
             byte[] nonce = encrypt ? new byte[12] : Arrays.copyOf(value,12);
             if(encrypt) random.nextBytes(nonce);

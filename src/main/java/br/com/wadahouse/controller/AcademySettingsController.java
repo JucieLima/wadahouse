@@ -27,6 +27,11 @@ public final class AcademySettingsController {
     private final AcademySettingsService service;
     private final BiometricDeviceManager devices;
     private final AuthorizationService authorization;
+    private final br.com.wadahouse.service.BiometricKeyService keys;
+    private boolean keyBusy;
+    @FXML private VBox keySection;
+    @FXML private Label keyState,keyPath,keyMessage;
+    @FXML private Button keyInitialize;
     private final long stamp;
     private Snapshot baseline;
     private AcademyData baselineForm;
@@ -60,8 +65,8 @@ public final class AcademySettingsController {
     private javafx.animation.Timeline deviceUpdates;
     private final DateTimeFormatter dateFormat=DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
-    public AcademySettingsController(AcademySettingsService service,BiometricDeviceManager devices,AuthorizationService authorization){
-        this.service=service;this.devices=devices;this.authorization=authorization;stamp=service.sessionStamp();
+    public AcademySettingsController(AcademySettingsService service,BiometricDeviceManager devices,AuthorizationService authorization,br.com.wadahouse.service.BiometricKeyService keys){
+        this.service=service;this.devices=devices;this.authorization=authorization;this.keys=keys;stamp=service.sessionStamp();
     }
     @FXML private void initialize(){
         settingTheme=true;visualTheme.getItems().setAll(VisualTheme.values());visualTheme.setValue(ThemeManager.current().theme());settingTheme=false;
@@ -101,6 +106,9 @@ public final class AcademySettingsController {
             label.maxWidthProperty().bind(javafx.beans.binding.Bindings.max(0,previewDetails.widthProperty().subtract(36)));
         zone.setText("Fuso em uso: "+service.zone().getId());
         boolean canManageDevices=authorization.can(Permission.MANAGE_BIOMETRICS);
+        boolean canManageKey=canManageDevices&&authorization.can(Permission.MANAGE_ACADEMY_SETTINGS);
+        visible(keySection,canManageKey);
+        if(canManageKey)refreshKey();
         visible(deviceSection,canManageDevices);
         if(canManageDevices){
             renderDevice(devices.snapshot());
@@ -188,6 +196,41 @@ public final class AcademySettingsController {
         deviceBuzzer.setText(value(device.buzzer()));
         deviceMode.setText(value(device.mode()));
         deviceTemplates.setText(device.queriedAt()==null?"Não consultado":Integer.toString(device.templateCount())+" digital(is) no equipamento");
+    }
+    @FXML private void refreshKey(){keyAction(()->keys.status(stamp));}
+    @FXML private void initializeKey(){
+        if(keyBusy||!validScreen())return;
+        var create=new ButtonType("Inicializar chave",ButtonBar.ButtonData.OK_DONE);
+        var dismiss=new ButtonType("Cancelar",ButtonBar.ButtonData.CANCEL_CLOSE);
+        var dialog=new Alert(Alert.AlertType.CONFIRMATION,"Criar a primeira chave desta instalação? Guarde uma cópia de segurança protegida e separada do banco. A aplicação verificará novamente se há dados ou evidências anteriores antes de criar o arquivo.",create,dismiss);
+        dialog.setTitle("Inicializar chave biométrica");dialog.setHeaderText("Primeira chave da instalação");dialog.initOwner(root.getScene().getWindow());dialog.getDialogPane().setId("academy-key-initialize-dialog");
+        promptOpen=true;
+        dialog.setOnHidden(e->{promptOpen=false;if(dialog.getResult()==create)keyAction(()->keys.initialize(stamp));else keyMessage.setText("Inicialização cancelada. Nenhuma chave foi criada.");});dialog.show();
+    }
+    @FXML private void locateKey(){
+        if(keyBusy||!validScreen())return;
+        var chooser=new FileChooser();chooser.setTitle("Localizar chave biométrica existente");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Arquivos de chave","*.key"));
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Todos os arquivos","*.*"));
+        var selected=chooser.showOpenDialog(root.getScene().getWindow());
+        if(selected==null){keyMessage.setText("Seleção cancelada. A chave atual foi mantida.");return;}
+        selectKey(selected.toPath());
+    }
+    /** Native chooser boundary: captures only the selected path; never reads key data on the FX thread. */
+    public void selectKey(Path path){keyAction(()->keys.locate(stamp,path));}
+    private void keyAction(Callable<br.com.wadahouse.service.BiometricKeyService.Status> work){
+        if(keyBusy||!validScreen()||!keySection.isVisible())return;
+        keyBusy=true;keyState.setText("Verificando chave…");
+        AsyncAction.run(keySection,keyMessage,work,status->{
+            keyBusy=false;if(!validScreen())return;
+            keyState.setText(switch(status.state()){
+                case AVAILABLE->"Disponível";case MISSING->"Ausente";case INVALID->"Inválida";case INSECURE_PERMISSIONS->"Permissões inadequadas";
+            });
+            keyPath.setText(status.path());keyMessage.setText(status.message());keyInitialize.setDisable(!status.canInitialize());
+        },failure->{
+            keyBusy=false;if(!validScreen())return;keyState.setText("Verificação não concluída");keyInitialize.setDisable(true);
+            String text=UserFeedback.description(failure);keyMessage.setText(text);UserFeedback.error(root,text);
+        });
     }
     private static String state(BiometricDeviceManager.DeviceSnapshot device){
         return switch(device.state()){
@@ -296,7 +339,7 @@ public final class AcademySettingsController {
     }
     public void requestLeave(String destination,Runnable after){
         if(disposed||promptOpen)return;
-        if(busy){notice("Aguarde a operação em andamento antes de sair desta página.",false);return;}
+        if(busy||keyBusy){notice("Aguarde a operação em andamento antes de sair desta página.",false);return;}
         if(!dirty()){dispose();after.run();return;}
         promptOpen=true;var save=new ButtonType("Salvar e continuar",ButtonBar.ButtonData.YES);var discard=new ButtonType("Descartar alterações",ButtonBar.ButtonData.NO);var stay=new ButtonType("Continuar editando",ButtonBar.ButtonData.CANCEL_CLOSE);
         var dialog=new Alert(Alert.AlertType.CONFIRMATION,"Há alterações nos dados ou no logotipo da academia. Destino: "+destination+".",save,discard,stay);

@@ -16,3 +16,4 @@
 # Preferência visual local da instalação
 appearance.properties
 *.key
+biometric-key-location.properties

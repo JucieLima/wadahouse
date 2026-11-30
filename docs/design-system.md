@@ -64,6 +64,14 @@ largura do próprio cartão. Os seletores `.academy-*` complementam o tema sem
 alterar outras telas. Não copiar marcadores de matriz, sincronização, certificados
 ou estados de hardware dos HTMLs de referência.
 
+O cartão **Segurança biométrica**, antes do leitor, usa a mesma hierarquia e ações
+em FlowPane para permitir quebra de linha. Exibe estado textual e caminho, nunca
+conteúdo da chave. Inicialização explícita tem confirmação e bloqueio por evidência;
+localização usa seletor nativo e validação em segundo plano. Essas ações são salvas
+separadamente dos dados institucionais e preservam seu rascunho. A seção só fica
+visível e gerenciada para quem possui as duas permissões exigidas, sem consultas
+restritas quando oculta. A navegação aguarda a operação criptográfica terminar.
+
 
 ## Interface principal e Dashboard
 

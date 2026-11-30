@@ -215,6 +215,21 @@
             <Button id="academy-testSound" text="Testar som" onAction="#testSound"/>
             <Label text="O teste usa esta prévia. Salve as configurações para aplicar as preferências ao monitoramento, mesmo com o terminal fechado." wrapText="true" styleClass="footer-note"/>
         </VBox>
+        <VBox fx:id="keySection" id="academy-key-section" spacing="10" minWidth="0" styleClass="account-card,academy-section">
+            <Label text="Segurança biométrica" styleClass="account-section-title"/>
+            <Label text="Proteção dos templates locais. Estas ações são salvas separadamente dos dados da academia e não acessam o leitor." wrapText="true" styleClass="muted"/>
+            <Label text="Estado da chave" labelFor="$keyState"/>
+            <Label fx:id="keyState" id="academy-key-state" text="Não verificado" wrapText="true"/>
+            <Label text="Arquivo utilizado" labelFor="$keyPath"/>
+            <Label fx:id="keyPath" id="academy-key-path" text="Aguardando verificação" wrapText="true" minWidth="0" maxWidth="Infinity"/>
+            <FlowPane hgap="10" vgap="10">
+                <Button id="academy-key-refresh" text="Verificar chave" onAction="#refreshKey"/>
+                <Button id="academy-key-locate" text="Localizar chave existente" onAction="#locateKey"/>
+                <Button fx:id="keyInitialize" id="academy-key-initialize" text="Inicializar chave" onAction="#initializeKey" disable="true"/>
+            </FlowPane>
+            <Label fx:id="keyMessage" id="academy-key-message" text="A chave nunca será exibida. A primeira chave só pode ser criada quando não há dados protegidos nem evidências anteriores." wrapText="true"/>
+            <Label text="Backup e recuperação: mantenha uma cópia protegida da chave separada do backup do banco. Para recuperar, use Localizar chave existente e selecione a original. Perder a chave impede ler os templates; criar outra não os recupera." wrapText="true" styleClass="footer-note"/>
+        </VBox>
         <VBox fx:id="deviceSection" id="academy-reader-section" spacing="10" minWidth="0" styleClass="account-card,academy-section">
             <Label text="Leitor biométrico" styleClass="account-section-title"/>
             <Label fx:id="deviceState" id="academy-reader-state" text="Não consultado" wrapText="true"/>
@@ -222,14 +237,14 @@
                 <columnConstraints><ColumnConstraints percentWidth="50"/></columnConstraints>
                 <columnConstraints><ColumnConstraints percentWidth="50"/></columnConstraints>
                 <Label text="Fabricante/modelo" styleClass="muted"/><Label fx:id="deviceModel" id="academy-reader-model" text="Não consultado" wrapText="true" GridPane.columnIndex="1"/>
-                <Label text="Número de série" styleClass="muted"/><Label fx:id="deviceSerial" id="academy-reader-serial" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-                <Label text="Porta serial" styleClass="muted"/><Label fx:id="devicePort" id="academy-reader-port" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-                <Label text="Firmware" styleClass="muted"/><Label fx:id="deviceFirmware" id="academy-reader-firmware" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
-                <Label text="Versão do SDK" styleClass="muted"/><Label fx:id="deviceSdk" id="academy-reader-sdk" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
-                <Label text="Timeout de captura" styleClass="muted"/><Label fx:id="deviceTimeout" id="academy-reader-timeout" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
-                <Label text="Buzzer físico" styleClass="muted"/><Label fx:id="deviceBuzzer" id="academy-reader-buzzer" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
-                <Label text="Modo de operação" styleClass="muted"/><Label fx:id="deviceMode" id="academy-reader-mode" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
-                <Label text="Digitais no equipamento" styleClass="muted"/><Label fx:id="deviceTemplates" id="academy-reader-templates" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+                <Label text="Número de série" styleClass="muted" GridPane.rowIndex="1"/><Label fx:id="deviceSerial" id="academy-reader-serial" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Porta serial" styleClass="muted" GridPane.rowIndex="2"/><Label fx:id="devicePort" id="academy-reader-port" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label text="Firmware" styleClass="muted" GridPane.rowIndex="3"/><Label fx:id="deviceFirmware" id="academy-reader-firmware" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                <Label text="Versão do SDK" styleClass="muted" GridPane.rowIndex="4"/><Label fx:id="deviceSdk" id="academy-reader-sdk" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                <Label text="Timeout de captura" styleClass="muted" GridPane.rowIndex="5"/><Label fx:id="deviceTimeout" id="academy-reader-timeout" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                <Label text="Buzzer físico" styleClass="muted" GridPane.rowIndex="6"/><Label fx:id="deviceBuzzer" id="academy-reader-buzzer" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                <Label text="Modo de operação" styleClass="muted" GridPane.rowIndex="7"/><Label fx:id="deviceMode" id="academy-reader-mode" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+                <Label text="Digitais no equipamento" styleClass="muted" GridPane.rowIndex="8"/><Label fx:id="deviceTemplates" id="academy-reader-templates" text="Não consultado" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
             </GridPane>
             <FlowPane hgap="10" vgap="10">
                 <Button fx:id="deviceTest" id="academy-reader-test" text="Testar comunicação"/>

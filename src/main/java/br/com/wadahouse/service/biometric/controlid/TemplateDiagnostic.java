@@ -23,7 +23,7 @@ public final class TemplateDiagnostic {
             var source=new SQLiteDataSource();source.setUrl("jdbc:sqlite:"+directory.resolve("wadahouse.db"));
             source.setEnforceForeignKeys(true);source.setBusyTimeout(5000);
             var jdbc=new JdbcTemplate(source);
-            var vault=new BiometricTemplateRepository(jdbc,new TemplateCipher());vault.initialize();
+            var vault=new BiometricTemplateRepository(jdbc,new TemplateCipher(new br.com.wadahouse.service.biometric.BiometricKeyFiles(directory)));vault.initialize();
             var links=new StudentBiometricRepository(jdbc,null,null);
             run(new NativeControlIdSdk(),args[1],vault,links,new BufferedReader(new InputStreamReader(System.in,java.nio.charset.StandardCharsets.UTF_8)),System.out);
         }

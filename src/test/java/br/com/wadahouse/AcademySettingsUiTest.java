@@ -34,7 +34,7 @@ class AcademySettingsUiTest {
             fx(()->{
                 // Real application shell; a directly loaded page gives the test its controller for native-file selection callbacks.
                 var loader=new FXMLLoader(MainWindow.class.getResource("/fxml/main-window.fxml"));loader.setControllerFactory(context::getBean);
-                Parent shell=loader.load();page=AcademySettingsView.create(service,context.getBean(BiometricDeviceManager.class),context.getBean(AuthorizationService.class));
+                Parent shell=loader.load();page=AcademySettingsView.create(service,context.getBean(BiometricDeviceManager.class),context.getBean(AuthorizationService.class),context.getBean(BiometricKeyService.class));
                 ((StackPane)loader.getNamespace().get("content")).getChildren().setAll(page.root());
                 ((Label)loader.getNamespace().get("pageTitle")).setText("Configurações da Academia");
                 ((Label)loader.getNamespace().get("pageSubtitle")).setText("Gerencie os dados institucionais e as informações operacionais da academia.");
@@ -42,6 +42,17 @@ class AcademySettingsUiTest {
                 ((Button)loader.getNamespace().get("settings")).pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass("current-page"),true);
                 stage=new Stage();stage.setScene(new Scene(shell,1366,768));stage.show();return null;
             });awaitLoaded();
+            await(()->"Ausente".equals(((Label)find("academy-key-state")).getText()));
+            fx(()->{assertThat(find("academy-key-section").isVisible()).isTrue();assertThat(find("academy-key-initialize").isDisabled()).isFalse();click("academy-key-initialize");choice("academy-key-initialize-dialog","Cancelar");return null;});
+            assertThat(directory.resolve("secrets/biometric.key")).doesNotExist();
+            fx(()->{click("academy-key-initialize");choice("academy-key-initialize-dialog","Inicializar chave");return null;});
+            await(()->"Disponível".equals(((Label)find("academy-key-state")).getText()));
+            byte[] originalKey=Files.readAllBytes(directory.resolve("secrets/biometric.key"));
+            fx(()->{assertThat(find("academy-key-initialize").isDisabled()).isTrue();assertThat(find("academy-save").isDisabled()).isTrue();return null;});
+            fx(()->{fill("academy-name","Rascunho preservado");page.controller().selectKey(directory.resolve("secrets/biometric.key"));return null;});
+            await(()->!find("academy-key-section").isDisabled());
+            fx(()->{assertThat(input("academy-name").getText()).isEqualTo("Rascunho preservado");assertThat(((Label)find("academy-key-message")).getText()).contains("Chave existente selecionada");fill("academy-name","");return null;});
+            assertThat(Files.readAllBytes(directory.resolve("secrets/biometric.key"))).isEqualTo(originalKey);
             fx(()->{
                 assertThat(input("academy-name").getText()).isEmpty();assertThat(find("academy-save").isDisabled()).isTrue();
                 assertThat(((TextField)find("academy-instagram")).getPromptText()).isEqualTo("@perfil");
@@ -111,6 +122,7 @@ class AcademySettingsUiTest {
                     ScrollPane scroll=outerScroll();scroll.setVvalue(0);stage.getScene().getRoot().layout();screenshot("academy-"+size[0]+"x"+size[1]+"-top");
                     scroll.setVvalue(1);stage.getScene().getRoot().layout();
                     for(String id:List.of("academy-soundEnabled","academy-soundVolume","academy-testSound",
+                            "academy-key-state","academy-key-path","academy-key-message","academy-key-refresh","academy-key-locate","academy-key-initialize",
                             "academy-reader-state","academy-reader-model","academy-reader-serial","academy-reader-port",
                             "academy-reader-firmware","academy-reader-sdk","academy-reader-timeout","academy-reader-buzzer",
                             "academy-reader-mode","academy-reader-templates","academy-reader-test","academy-reader-identify",
@@ -120,7 +132,19 @@ class AcademySettingsUiTest {
                     ((Slider)find("academy-soundVolume")).requestFocus();press(find("academy-soundVolume"),KeyCode.RIGHT,false);
                     assertThat(((Slider)find("academy-soundVolume")).getValue()).isGreaterThan(23);((Slider)find("academy-soundVolume")).setValue(23);
                     var viewport=scroll.lookup(".viewport");assertThat(viewport.localToScene(viewport.getBoundsInLocal()).contains(find("academy-save").localToScene(find("academy-save").getBoundsInLocal()))).isTrue();
-                    screenshot("academy-"+size[0]+"x"+size[1]+"-bottom");return null;
+                    screenshot("academy-"+size[0]+"x"+size[1]+"-bottom");
+                    Node keySection=find("academy-key-section");
+                    var sectionBounds=scroll.getContent().sceneToLocal(keySection.localToScene(keySection.getBoundsInLocal()));
+                    double range=scroll.getContent().getBoundsInLocal().getHeight()-scroll.getViewportBounds().getHeight();
+                    scroll.setVvalue(Math.max(0,Math.min(1,(sectionBounds.getMinY()-12)/range)));stage.getScene().getRoot().layout();
+                    var visibleBounds=scroll.lookup(".viewport").localToScene(scroll.lookup(".viewport").getBoundsInLocal());
+                    assertThat(visibleBounds.contains(find("academy-key-locate").localToScene(find("academy-key-locate").getBoundsInLocal()))).isTrue();
+                    find("academy-key-refresh").requestFocus();press(find("academy-key-refresh"),KeyCode.TAB,false);assertThat(find("academy-key-locate").isFocused()).isTrue();
+                    press(find("academy-key-locate"),KeyCode.TAB,true);assertThat(find("academy-key-refresh").isFocused()).isTrue();
+                    var readerLabels=find("academy-reader-section").lookupAll(".muted").stream().toList();
+                    for(int i=0;i<readerLabels.size();i++)for(int j=0;j<i;j++)
+                        assertThat(readerLabels.get(i).localToScene(readerLabels.get(i).getBoundsInLocal()).intersects(readerLabels.get(j).localToScene(readerLabels.get(j).getBoundsInLocal()))).isFalse();
+                    screenshot("academy-"+size[0]+"x"+size[1]+"-key-security");return null;
                 });
             }
             fx(()->{fill("academy-name","");fill("academy-email","inválido");click("academy-save");return null;});

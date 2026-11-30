@@ -32,7 +32,7 @@ class AcademyBrandingUiTest {
             service.save(service.sessionStamp(),0,AcademySettingsServiceTest.data(Map.of()),null);
             fx(()->{
                 var loader=new FXMLLoader(MainWindow.class.getResource("/fxml/main-window.fxml"));loader.setControllerFactory(context::getBean);Parent shell=loader.load();
-                page=AcademySettingsView.create(service,context.getBean(BiometricDeviceManager.class),context.getBean(AuthorizationService.class));
+                page=AcademySettingsView.create(service,context.getBean(BiometricDeviceManager.class),context.getBean(AuthorizationService.class),context.getBean(BiometricKeyService.class));
                 ((StackPane)loader.getNamespace().get("content")).getChildren().setAll(page.root());
                 stage=new Stage();stage.setScene(new Scene(shell,1366,768));stage.show();return null;
             });idle();

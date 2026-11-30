@@ -1,16 +1,19 @@
-param([string]$KeyFile = (Join-Path $env:LOCALAPPDATA 'WadaHouseSecrets/biometric.key'))
+param([string]$KeyFile = (Join-Path $env:LOCALAPPDATA 'WadaHouseSecrets/biometric.key'),
+      [string]$DataDirectory = $(if ($env:WADAHOUSE_DATA_DIR) { $env:WADAHOUSE_DATA_DIR } else { Join-Path $env:LOCALAPPDATA 'WadaHouse' }))
 $ErrorActionPreference = 'Stop'
 # Run once, as the Windows account that runs the application. Never writes the key to stdout.
+if ((Test-Path -LiteralPath (Join-Path $DataDirectory 'wadahouse.db')) -or
+    (Test-Path -LiteralPath (Join-Path $DataDirectory 'biometric-key-location.properties'))) {
+    throw 'Instalação existente: utilize Configurações > Segurança biométrica para validar o banco e localizar a chave original. Este script só pré-configura instalações novas.'
+}
+if ($env:WADAHOUSE_BIOMETRIC_KEY_FILE -or [Environment]::GetEnvironmentVariable('WADAHOUSE_BIOMETRIC_KEY_FILE', 'User')) {
+    throw 'Já há uma localização de chave configurada. Não crie outra; localize a chave original em Configurações.'
+}
 if (Test-Path -LiteralPath $KeyFile) { throw 'Chave já existe. Não substitua a chave de um banco existente.' }
 $directory = Split-Path -Parent ([IO.Path]::GetFullPath($KeyFile))
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent().User
 if (Test-Path -LiteralPath $directory) {
-    $existing = Get-Acl -LiteralPath $directory
-    foreach ($entry in $existing.Access) {
-        if ($entry.AccessControlType -eq 'Allow' -and $entry.IdentityReference.Translate([Security.Principal.SecurityIdentifier]) -ne $identity) {
-            throw 'Diretório existente permite acesso a outras contas. Escolha um diretório novo e exclusivo para a chave; nenhuma ACL existente foi alterada.'
-        }
-    }
+    throw 'O diretório de segredos já existe. Preserve essa evidência e localize a chave original; nenhuma ACL foi alterada.'
 } else { New-Item -ItemType Directory -Path $directory | Out-Null }
 $acl = New-Object Security.AccessControl.DirectorySecurity
 $acl.SetOwner($identity)

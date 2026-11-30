@@ -34,6 +34,7 @@ public class MainController {
     private javafx.animation.Timeline statusUpdates;
     private boolean statusBusy,closed;
     @org.springframework.beans.factory.annotation.Autowired private br.com.wadahouse.service.ApplicationStatusService statusService;
+    @org.springframework.beans.factory.annotation.Autowired private br.com.wadahouse.service.BiometricKeyService biometricKeys;
     @FXML private StackPane content;
     @FXML private ToggleGroup group;
     @FXML private ToggleButton dashboard, students, plans, classes, sessions;
@@ -199,7 +200,7 @@ public class MainController {
             settings.pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass("current-page"),true);
             pageTitle.setText("Configurações da Academia");
             pageSubtitle.setText("Gerencie os dados institucionais e as informações operacionais da academia.");
-            var page=AcademySettingsView.create(academySettings,biometricDeviceManager,authorization);settingsController=page.controller();replaceContent(page.root());syncSelection();
+            var page=AcademySettingsView.create(academySettings,biometricDeviceManager,authorization,biometricKeys);settingsController=page.controller();replaceContent(page.root());syncSelection();
         });
     }
     /** Abre o terminal do aluno direto do menu lateral, reutilizando a janela existente. */

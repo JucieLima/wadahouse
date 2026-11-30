@@ -15,6 +15,13 @@ import org.sqlite.SQLiteDataSource;
 
 @Configuration(proxyBeanMethods = false)
 public class DatabaseConfiguration {
+    @Bean
+    public br.com.wadahouse.service.biometric.BiometricKeyFiles biometricKeyFiles(Path dataDirectory,
+            @Value("${wadahouse.biometric.default-key-file:}") String defaultKey) {
+        return new br.com.wadahouse.service.biometric.BiometricKeyFiles(dataDirectory,
+                defaultKey.isBlank()?br.com.wadahouse.service.biometric.BiometricKeyFiles.defaultPath():Path.of(defaultKey),
+                ()->System.getProperty("wadahouse.biometric.key-file",System.getenv("WADAHOUSE_BIOMETRIC_KEY_FILE")));
+    }
     private static final Logger LOG = LoggerFactory.getLogger(DatabaseConfiguration.class);
 
     @Bean
