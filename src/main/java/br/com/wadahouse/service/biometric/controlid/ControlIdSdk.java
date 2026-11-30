@@ -20,6 +20,8 @@ interface ControlIdSdk {
     default CIDBio.Template template(long id){return new CIDBio.Template(RetCode.ERROR_UNAVAILABLE_FEATURE,"");}
     default CIDBio.MatchResult matchTemplates(String first,String second){return new CIDBio.MatchResult(RetCode.ERROR_UNAVAILABLE_FEATURE,0);}
     default CIDBio.Template captureTemplate(){return new CIDBio.Template(RetCode.ERROR_UNAVAILABLE_FEATURE,"");}
+    default RetCode saveTemplate(long id,String template){return RetCode.ERROR_UNAVAILABLE_FEATURE;}
+    default CIDBio.MatchResult matchTemplateById(long id,String template){return new CIDBio.MatchResult(RetCode.ERROR_UNAVAILABLE_FEATURE,0);}
     RetCode cancelCapture();
     default ParameterResult getBuzzer(){return new ParameterResult(RetCode.ERROR_UNAVAILABLE_FEATURE,"");}
     default ParameterResult getParameter(ConfigParam parameter){return new ParameterResult(RetCode.ERROR_UNAVAILABLE_FEATURE,"");}

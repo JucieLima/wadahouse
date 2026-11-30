@@ -160,6 +160,24 @@ public final class ControlIdBiometricReader implements BiometricReader {
         });
     }
 
+    @Override public CompletableFuture<String> exportTemplate(long id) {
+        return submit("extrair template",true,()->{
+            var first=sdk.template(id);check(first.getRetCode(),"extrair template");
+            var second=sdk.template(id);check(second.getRetCode(),"confirmar template");
+            if(first.getTemplate()==null || first.getTemplate().isBlank() || !first.getTemplate().equals(second.getTemplate()))
+                throw error(SDK_ERROR,"extrair template","UNSTABLE_TEMPLATE");
+            return first.getTemplate();
+        });
+    }
+    @Override public CompletableFuture<String> templateCompatibility() {
+        return submit("consultar formato",true,()->{
+            var format=sdk.getParameter(ConfigParam.TEMPLATE_FORMAT);check(format.getRetCode(),"consultar formato");
+            var info=sdk.information();check(info.getRetCode(),"consultar compatibilidade");
+            if(format.getValue()==null || format.getValue().isBlank())throw error(SDK_ERROR,"consultar formato","EMPTY_FORMAT");
+            return "SDK Java 1.7.0; modelo="+info.getModel()+"; firmware="+info.getVersion()+"; formato="+format.getValue();
+        });
+    }
+
     private void writeEnrollmentBuzzer(String value){
         var code=sdk.setBuzzer(value);log.info("SetParameter BUZZER_ON={} retCode={}",value,code);
         check(code,"configurar buzzer do cadastro");

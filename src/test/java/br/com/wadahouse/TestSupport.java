@@ -14,6 +14,21 @@ final class TestSupport {
     static final String PASSWORD = "Senha exclusiva dos testes!";
     static final String HASH = new PasswordService().hash(PASSWORD);
 
+    static void biometricKey(Path directory) {
+        try {
+            Path file=directory.resolve("test-only-biometric.key");
+            if(!java.nio.file.Files.exists(file)) {
+                byte[] secret=new byte[32];new java.security.SecureRandom().nextBytes(secret);
+                java.nio.file.Files.writeString(file,java.util.Base64.getEncoder().encodeToString(secret));
+                java.util.Arrays.fill(secret,(byte)0);
+                var acl=java.nio.file.Files.getFileAttributeView(file,java.nio.file.attribute.AclFileAttributeView.class);
+                if(acl!=null)acl.setAcl(java.util.List.of(java.nio.file.attribute.AclEntry.newBuilder().setType(java.nio.file.attribute.AclEntryType.ALLOW).setPrincipal(java.nio.file.Files.getOwner(file)).setPermissions(java.nio.file.attribute.AclEntryPermission.values()).build()));
+                else java.nio.file.Files.setPosixFilePermissions(file,java.nio.file.attribute.PosixFilePermissions.fromString("rw-------"));
+            }
+            System.setProperty("wadahouse.biometric.key-file",file.toString());
+        }catch(java.io.IOException e) { throw new IllegalStateException(e); }
+    }
+
     static ConfigurableApplicationContext start(Path directory) {
         return new SpringApplicationBuilder(SpringConfiguration.class).web(WebApplicationType.NONE).headless(false)
                 .run("--wadahouse.data-dir=" + directory, "--wadahouse.biometric.enabled=false", "--wadahouse.automation.enabled=false", "--wadahouse.bootstrap.username=jucie",

@@ -39,6 +39,7 @@ class BiometricDeviceManagerTest {
     final List<SoundEvent> sounds = new CopyOnWriteArrayList<>();
 
     @BeforeEach void setup() {
+        TestSupport.biometricKey(directory);
         context = TestSupport.start(directory);
         TestSupport.loginDeveloper(context);
         time = spy(context.getBean(AcademicTime.class));
@@ -72,6 +73,8 @@ class BiometricDeviceManagerTest {
         lessonId = context.getBean(TrainingSessionService.class).start(lesson.id(), lesson.revision()).id();
 
         reader = mock(BiometricReader.class);
+        when(reader.exportTemplate(anyLong())).thenAnswer(i->CompletableFuture.completedFuture("TEST-ONLY-TEMPLATE-"+i.getArgument(0)));
+        when(reader.templateCompatibility()).thenReturn(CompletableFuture.completedFuture("test-format"));
         when(reader.initialize()).thenReturn(CompletableFuture.completedFuture(null));
         when(reader.information()).thenReturn(CompletableFuture.completedFuture(
                 new BiometricReader.Information("Leitor do gestor", "1.6.4", "MANAGER-DEVICE")));

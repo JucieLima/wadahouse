@@ -34,6 +34,7 @@ class StudentBiometricServiceTest {
 
     java.util.List<br.com.wadahouse.model.SoundEvent> sounds=new java.util.concurrent.CopyOnWriteArrayList<>();
     @BeforeEach void start() {
+        TestSupport.biometricKey(directory);
         context = TestSupport.start(directory);
         TestSupport.loginDeveloper(context);
         service = context.getBean(StudentBiometricService.class);
@@ -44,6 +45,8 @@ class StudentBiometricServiceTest {
         jdbc = context.getBean(JdbcTemplate.class);
         student = context.getBean(StudentService.class).save(new Student(null, "Aluno fictício", "", "", null, Belt.BLUE, null, true));
         reader = mock(BiometricReader.class);
+        when(reader.exportTemplate(anyLong())).thenAnswer(i->CompletableFuture.completedFuture("TEST-ONLY-TEMPLATE-"+i.getArgument(0)));
+        when(reader.templateCompatibility()).thenReturn(CompletableFuture.completedFuture("test-format"));
         when(reader.initialize()).thenReturn(CompletableFuture.completedFuture(null));
         when(reader.information()).thenAnswer(i -> CompletableFuture.completedFuture(new BiometricReader.Information("simulado", "test", serial.get())));
         when(reader.templateIds()).thenAnswer(i -> CompletableFuture.completedFuture(Set.copyOf(deviceIds)));
@@ -64,6 +67,42 @@ class StudentBiometricServiceTest {
     @AfterEach void stop() { if (context != null) context.close(); }
 
     private StudentBiometric enroll() { service.connect(); return service.enroll(student.id(), "Indicador direito"); }
+
+    @Test void encryptsTemplatesAndDetectsMetadataOrCiphertextTampering() {
+        var a=enroll();var vault=context.getBean(BiometricTemplateRepository.class);
+        String value="TEST-ONLY-TEMPLATE-"+a.templateId();
+        assertThat(vault.read(a.deviceSerial(),a.templateId())).contains(value);
+        byte[] encrypted=jdbc.queryForObject("SELECT encrypted FROM biometric_template",byte[].class);
+        assertThat(new String(encrypted,java.nio.charset.StandardCharsets.UTF_8)).doesNotContain(value);
+        jdbc.update("UPDATE biometric_template SET finger_label='alterado'");
+        assertThatThrownBy(()->vault.read(a.deviceSerial(),a.templateId())).hasMessageContaining("proteção");
+    }
+
+    @Test void failedExtractionPreservesHardwareAndJournalWithoutAnnouncingSuccess() {
+        service.connect();when(reader.exportTemplate(anyLong())).thenReturn(CompletableFuture.failedFuture(new IllegalStateException("Extração indisponível")));
+        assertThatThrownBy(()->service.enroll(student.id(),"Indicador")).isInstanceOf(StudentBiometricService.EnrollmentFailure.class);
+        assertThat(deviceIds).hasSize(1);assertThat(service.pending()).hasSize(1);
+        assertThat(service.list(student.id())).isEmpty();assertThat(sounds).doesNotContain(SoundEvent.ENROLLMENT_SUCCESS);
+        assertThat(context.getBean(BiometricTemplateRepository.class).ids(serial.get())).isEmpty();
+    }
+
+    @Test void divergentImportNeverOverwritesValidOriginal() {
+        var a=enroll();var vault=context.getBean(BiometricTemplateRepository.class);
+        assertThatThrownBy(()->vault.store(a,"DIVERGENT","test-format")).hasMessageContaining("preservado");
+        assertThat(vault.read(a.deviceSerial(),a.templateId())).contains("TEST-ONLY-TEMPLATE-"+a.templateId());
+    }
+
+    @Test void coordinatedDeletionRetainsCiphertextUntilLocalTransactionCanCommit() {
+        var a=enroll();var vault=context.getBean(BiometricTemplateRepository.class);
+        jdbc.execute("CREATE TRIGGER fail_vault_delete BEFORE DELETE ON biometric_template BEGIN SELECT RAISE(ABORT,'test'); END");
+        assertThatThrownBy(()->service.deleteFromDevice(a.deviceSerial(),a.templateId(),a.id(),true)).isInstanceOf(StudentBiometricService.DeletionFailure.class);
+        assertThat(deviceIds).doesNotContain(a.templateId());assertThat(vault.ids(a.deviceSerial())).contains(a.templateId());
+        assertThat(associations.find(a.id())).contains(a);
+        jdbc.execute("DROP TRIGGER fail_vault_delete");
+        service.deleteFromDevice(a.deviceSerial(),a.templateId(),a.id(),true);
+        assertThat(vault.ids(a.deviceSerial())).isEmpty();assertThat(associations.find(a.id())).isEmpty();
+        verify(reader,times(1)).deleteTemplate(a.templateId());
+    }
 
     @Test void enrollsMultipleFingersAndPersistsIndependentReferences() {
         deviceIds.add(900001L);
@@ -170,7 +209,7 @@ class StudentBiometricServiceTest {
         assertThat(service.identify().status()).isEqualTo(INACTIVE_STUDENT);
     }
 
-    @Test void deletionRequiresExplicitLocalUnlinkAndNeverDeletesTheDeviceTemplate() {
+    @Test void localUnlinkPreservesPrimaryTemplateUntilCoordinatedDeletion() {
         var association = enroll();
         assertThatThrownBy(() -> jdbc.update("DELETE FROM student WHERE id = ?", student.id())).isInstanceOf(DataAccessException.class);
         assertThatThrownBy(() -> service.unlink(association.id(), false)).hasMessageContaining("Confirmação");
@@ -178,6 +217,8 @@ class StudentBiometricServiceTest {
         assertThat(deviceIds).contains(association.templateId());
         assertThat(service.inspect().unassociatedIds()).contains(association.templateId());
         assertThat(service.list(student.id())).isEmpty();
+        assertThatThrownBy(() -> jdbc.update("DELETE FROM student WHERE id = ?", student.id())).isInstanceOf(DataAccessException.class);
+        service.deleteFromDevice(serial.get(),association.templateId(),null,true);
         jdbc.update("DELETE FROM student WHERE id = ?", student.id());
         assertThat(jdbc.queryForObject("SELECT count(*) FROM biometric_operation WHERE student_id IS NULL", Integer.class)).isEqualTo(2);
         verify(reader, times(1)).enroll(anyLong());

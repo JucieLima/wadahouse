@@ -84,6 +84,20 @@ class ControlIdBiometricReaderTest {
         assertThat(reader.templateIds().join()).isEmpty();
     }
 
+    @Test void exportsStableTemplatesAndReadsCompatibility() {
+        initialize();
+        when(sdk.template(123)).thenReturn(new Template(RetCode.SUCCESS,"TEST-ONLY"));
+        assertThat(reader.exportTemplate(123).join()).isEqualTo("TEST-ONLY");verify(sdk,times(2)).template(123);
+        when(sdk.template(123)).thenReturn(new Template(RetCode.SUCCESS,"ONE"),new Template(RetCode.SUCCESS,"TWO"));
+        fails(reader.exportTemplate(123),SDK_ERROR);
+        when(sdk.getParameter(ConfigParam.TEMPLATE_FORMAT)).thenReturn(new ParameterResult(RetCode.SUCCESS,"ICS"));
+        when(sdk.information()).thenReturn(new DeviceInfo(RetCode.SUCCESS,"1.6.4","serial","iDBio Pro"));
+        assertThat(reader.templateCompatibility().join()).contains("1.7.0","1.6.4","iDBio Pro","ICS");
+        when(sdk.getParameter(ConfigParam.TEMPLATE_FORMAT)).thenReturn(new ParameterResult(RetCode.ERROR_UNAVAILABLE_FEATURE,""));
+        fails(reader.templateCompatibility(),UNAVAILABLE);
+        verify(sdk,never()).enroll(anyLong());verify(sdk,never()).saveTemplate(anyLong(),anyString());
+    }
+
     @Test void disconnectReleasesNativeSessionAndAllowsExplicitReinitialization() {
         initialize();reader.disconnect().join();
         fails(reader.identify(),NOT_INITIALIZED);

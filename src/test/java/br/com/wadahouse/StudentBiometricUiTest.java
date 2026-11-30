@@ -30,12 +30,15 @@ class StudentBiometricUiTest {
         var ready = new CompletableFuture<Void>();
         Platform.startup(() -> { Platform.setImplicitExit(false); ready.complete(null); });
         ready.get(20, TimeUnit.SECONDS);
+        TestSupport.biometricKey(directory);
         try (var context = TestSupport.start(directory)) {
             TestSupport.loginDeveloper(context);
             // This UI test exercises the management screen, not the 10 s automatic capture cycle.
             context.getBean(BiometricAttendanceMonitor.class).stop();
             var student = new Student(null, "Aluno fictício da biometria", "", "", null, Belt.BLUE, null, true);
             var reader = mock(BiometricReader.class);
+            when(reader.exportTemplate(anyLong())).thenAnswer(i->CompletableFuture.completedFuture("TEST-ONLY-TEMPLATE-"+i.getArgument(0)));
+            when(reader.templateCompatibility()).thenReturn(CompletableFuture.completedFuture("test-format"));
             Set<Long> ids = ConcurrentHashMap.newKeySet(); ids.add(900001L);
             when(reader.initialize()).thenReturn(CompletableFuture.completedFuture(null));
             when(reader.information()).thenReturn(CompletableFuture.completedFuture(new BiometricReader.Information("Leitor simulado para teste", "1.6.4", "UI-TEST-DEVICE")));

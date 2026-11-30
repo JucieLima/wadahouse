@@ -54,6 +54,7 @@ public class StudentBiometricService {
     }
 
     @org.springframework.beans.factory.annotation.Autowired private OperationFeedback feedback;
+    @org.springframework.beans.factory.annotation.Autowired private BiometricTemplateRepository templates;
     private void sound(br.com.wadahouse.model.SoundEvent event){if(feedback!=null)feedback.emit(event);}
     private final StudentRepository students;
     private final StudentBiometricRepository associations;
@@ -208,9 +209,12 @@ public class StudentBiometricService {
             student(studentId, true);
             String label = label(fingerLabel);
             var info = device();
+            templates.checkKey();
+            String compatibility = await(reader().templateCompatibility());
             String serial = info.serialNumber();
             var used = new HashSet<>(await(reader().templateIds()));
             used.addAll(associations.usedIds(serial));
+            used.addAll(templates.ids(serial));
             long id = allocate(used);
             String operation = UUID.randomUUID().toString();
             transactions.executeWithoutResult(tx -> {
@@ -225,10 +229,12 @@ public class StudentBiometricService {
                 checkCanceled();
                 captureAttempted = true;
                 await(reader().enroll(id));
+                String template = await(reader().exportTemplate(id));
                 var association = new StudentBiometric(UUID.randomUUID().toString(), studentId, serial, id, label, Instant.now());
                 transactions.executeWithoutResult(tx -> {
                     revalidate(actor); student(studentId, true);
                     associations.insert(association);
+                    templates.store(association, template, compatibility);
                     associations.state(operation, "LINKED", "SUCCESS");
                 });
                 sound(br.com.wadahouse.model.SoundEvent.ENROLLMENT_SUCCESS);
@@ -270,9 +276,13 @@ public class StudentBiometricService {
             if (associations.find(serial, templateId).isPresent())
                 throw new IllegalArgumentException("Esta digital já possui uma associação local. Desvincule-a explicitamente antes de alterar.");
             var association = new StudentBiometric(UUID.randomUUID().toString(), studentId, serial, templateId, label, Instant.now());
+            templates.checkKey();
+            String compatibility=await(reader().templateCompatibility());
+            String template=await(reader().exportTemplate(templateId));
             transactions.executeWithoutResult(tx -> {
                 revalidate(actor); student(studentId, true);
                 associations.insert(association);
+                templates.store(association,template,compatibility);
                 associations.operation(UUID.randomUUID().toString(), studentId, actor.id(), serial, templateId, "LINK", "COMPLETED");
                 associations.resolve(serial, templateId);
             });
@@ -311,6 +321,13 @@ public class StudentBiometricService {
             var pending = associations.pendingDeletions(expectedSerial).stream()
                     .filter(row -> row.templateId() == templateId).toList();
             if (!await(reader().templateIds()).contains(templateId)) {
+                if (pending.isEmpty() && templates.ids(expectedSerial).contains(templateId)) {
+                    String operation=UUID.randomUUID().toString();
+                    revalidate(actor);
+                    associations.requestDeletion(operation,expectedSerial,templateId,currentId,actor.id());
+                    reconcileAbsent(expectedSerial,templateId,currentId,operation);
+                    return null;
+                }
                 if (!pending.isEmpty()) {
                     reconcileAbsent(expectedSerial, templateId, currentId, pending.getFirst().operationId());
                     return null;
@@ -332,6 +349,7 @@ public class StudentBiometricService {
                     if (!Objects.equals(latestId, currentId))
                         throw new IllegalStateException("O vínculo local mudou durante a exclusão. Confira as associações.");
                     if (currentId != null) associations.delete(currentId);
+                    templates.delete(expectedSerial,templateId);
                     associations.resolve(expectedSerial, templateId);
                     associations.deletionState(operation, "COMPLETED", "SUCCESS");
                     associations.completePendingDeletions(expectedSerial, templateId, "RECONCILED_RETRY");
@@ -354,6 +372,7 @@ public class StudentBiometricService {
                 if (!Objects.equals(latestId, expectedAssociationId))
                     throw new IllegalStateException("O vínculo local mudou durante a conferência. Atualize a tabela.");
                 if (expectedAssociationId != null) associations.delete(expectedAssociationId);
+                templates.delete(serial,templateId);
                 associations.resolve(serial, templateId);
                 associations.completePendingDeletions(serial, templateId, "RECONCILED_ABSENT");
             });

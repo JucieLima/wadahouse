@@ -2,6 +2,8 @@
 
 # Fase 3 — Associação biométrica aos alunos
 
+> Persistência atual: templates de novos cadastros e vínculos são guardados com AES-256-GCM no SQLite, além dos metadados. Templates legados exigem importação explícita; o leitor é cópia operacional. Consulte [chave externa, diagnóstico e recuperação](biometric-template-persistence.md), que substitui as descrições históricas de armazenamento exclusivamente no equipamento.
+
 ## Funcionalidades
 
 A página **Alunos** possui a seção **Biometria real • Control iD**, disponível somente para administradores e desenvolvedores. O cadastro simulado foi removido. O simulador legado de acesso e seu histórico permanecem independentes da biometria real.

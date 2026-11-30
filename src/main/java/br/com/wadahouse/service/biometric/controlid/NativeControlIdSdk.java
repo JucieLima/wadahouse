@@ -24,6 +24,8 @@ final class NativeControlIdSdk implements ControlIdSdk {
     @Override public Template template(long id){return device.GetTemplate(id);}
     @Override public MatchResult matchTemplates(String first,String second){return device.MatchTemplates(first,second);}
     @Override public Template captureTemplate(){return device.CaptureImageAndTemplate().getTemplate();}
+    @Override public RetCode saveTemplate(long id,String template){return device.SaveTemplate(id,template);}
+    @Override public MatchResult matchTemplateById(long id,String template){return device.MatchTemplateByID(id,template);}
     @Override public ParameterResult getBuzzer(){return device.GetParameter(ConfigParam.BUZZER_ON);}
     @Override public ParameterResult getParameter(ConfigParam parameter){return device.GetParameter(parameter);}
     @Override public RetCode setBuzzer(String value){return device.SetParameter(ConfigParam.BUZZER_ON,value);}

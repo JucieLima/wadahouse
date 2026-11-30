@@ -353,3 +353,7 @@ O checkpoint anterior é `319a54b`, com a tag
 `checkpoint/pre-kimura-wada-20261129`. A troca para o tema original funciona pela
 interface e não exige restaurar esse commit. Consulte
 [Gerenciamento das identidades visuais](docs/visual-themes.md).
+
+## Persistência biométrica e diagnóstico
+
+Templates dos novos cadastros e vínculos explícitos são persistidos no SQLite com AES-256-GCM e SHA-256. Configure a chave externa antes de cadastrar digitais. O diagnóstico independente compara banco/equipamento e permite restauração individual com confirmação, sem sincronização automática. Veja [preparação e testes físicos](docs/biometric-template-persistence.md).
