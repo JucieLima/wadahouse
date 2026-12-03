@@ -1,5 +1,11 @@
 # Infraestrutura Control iD iDBio Pro
 
+## Interferência entre cadastros
+
+Com WadaHouse fechado, execute `./biometric-test/DiagnosticoIDBio.ps1 -Templates -SkipBuild -DataDirectory 'C:/caminho/dados-experimento' -Port COM5` e use `TESTAR_INTERFERENCIA <ID_REFERENCIA> <NOVO_ID>`. São necessários uma cópia SQLite idêntica da referência, um novo ID livre no leitor/banco e a chave existente. O cadastro só ocorre após as duas comparações iniciais com SUCCESS e a confirmação exata `CADASTRAR <NOVO_ID>`.
+
+O comando mantém uma única sessão PASSIVE: A antes do cadastro, comparações com os mesmos T/A preservados depois do cadastro, cinco novas capturas B e duas identificações com os dedos orientados explicitamente. Enter arma cada captura; retire o dedo anterior e apresente o solicitado. SAIR cancela a continuação. Relatórios e o novo template criptografado (sem vínculo acadêmico) ficam em `<diretório de dados>/diagnostic-interference/<UUID>/`. A/B nunca são gravados. Não há exclusão, restauração, recaptura ou reconexão automática, inclusive em falhas após cadastro. Preserve evidências parciais se a extração ou persistência falhar. Consulte `docs/biometric-template-persistence.md` para o protocolo completo. Nenhum teste físico foi executado nesta entrega.
+
 ## Controle experimental do bipe — 03/12/2026
 
 A aplicação e o diagnóstico habitual de cadastro agora usam PASSIVE por padrão: nenhuma escrita de BUZZER_ON. Na aplicação, selecione `--wadahouse.biometric.buzzer-mode=MANAGED` para o comportamento anterior, ou `PASSIVE` para preservar o estado físico; a variável equivalente é `WADAHOUSE_BIOMETRIC_BUZZER_MODE`. Reinicie ao trocar. `buzzer-enabled` só tem efeito em MANAGED.

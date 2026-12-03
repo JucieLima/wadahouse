@@ -12,6 +12,12 @@ final class BuzzerPolicySdk implements ControlIdSdk {
     private static final Logger log = LoggerFactory.getLogger(BuzzerPolicySdk.class);
     private final ControlIdSdk delegate;
     private final BuzzerMode mode;
+    private final java.util.concurrent.atomic.AtomicLong writeAttempts = new java.util.concurrent.atomic.AtomicLong();
+    private final java.util.concurrent.atomic.AtomicLong nativeWrites = new java.util.concurrent.atomic.AtomicLong();
+
+    long writeAttempts() { return writeAttempts.get(); }
+    long nativeWrites() { return nativeWrites.get(); }
+    BuzzerMode mode() { return mode; }
 
     BuzzerPolicySdk(ControlIdSdk delegate, BuzzerMode mode) {
         this.delegate = Objects.requireNonNull(delegate);
@@ -44,6 +50,7 @@ final class BuzzerPolicySdk implements ControlIdSdk {
         return parameter == ConfigParam.BUZZER_ON ? read(() -> delegate.getParameter(parameter)) : delegate.getParameter(parameter);
     }
     @Override public RetCode setBuzzer(String value) {
+        writeAttempts.incrementAndGet();
         var at = OffsetDateTime.now();
         String origin = origin();
         if (mode == BuzzerMode.PASSIVE) {
@@ -51,6 +58,7 @@ final class BuzzerPolicySdk implements ControlIdSdk {
             throw new IllegalStateException("Escrita de BUZZER_ON bloqueada pelo modo PASSIVE.");
         }
         try {
+            nativeWrites.incrementAndGet();
             var code = delegate.setBuzzer(value);
             log.info("BUZZER_ON escrita dataHora={} modo={} origem={} solicitado={} retCode={}", at, mode, origin, value, code);
             return code;

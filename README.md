@@ -161,6 +161,8 @@ A exclusão atua somente sobre o ID selecionado e seu vínculo, mesmo quando o a
 
 ### Diagnóstico
 
+O console de templates oferece `TESTAR_INTERFERENCIA <ID_REFERENCIA> <NOVO_ID>` para comparar T/A preservados antes/depois de um cadastro explícito, cinco novas amostras e duas identificações convencionais na mesma sessão PASSIVE. Ele grava relatório e somente o novo template criptografado em `diagnostic-interference/<UUID>`, sem vínculos acadêmicos ou recuperação automática. Execute com a aplicação fechada: `./biometric-test/DiagnosticoIDBio.ps1 -Templates -SkipBuild -DataDirectory 'C:/caminho/dados-experimento' -Port COM5`. Consulte as etapas, confirmações e limites em [Persistência e diagnóstico de templates](docs/biometric-template-persistence.md#diagnóstico-de-interferência-entre-cadastros--03122026). O instrumento foi implementado para investigação; não representa validação física ou correção da causa.
+
 Em **Configurações da Academia → Leitor biométrico**, consultar estado, modelo, serial, porta, firmware, SDK, timeout, buzzer e modo. Ações técnicas: testar comunicação, testar identificação, consultar informações e reconectar. Exigem as permissões administrativas correspondentes. A identificação diagnóstica não registra presença nem altera vínculos. Todas as operações nativas devem respeitar o gerenciamento central.
 
 ### Sinalização sonora

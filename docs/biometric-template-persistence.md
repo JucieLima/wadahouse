@@ -2,6 +2,54 @@
 
 O SQLite passa a guardar a cópia primária dos templates dos cadastros concluídos. O equipamento mantém a cópia operacional. Não há sincronização, restauração, exclusão ou importação automática de digitais antigas.
 
+## Diagnóstico de interferência entre cadastros — 03/12/2026
+
+O comando `TESTAR_INTERFERENCIA <ID_REFERENCIA> <NOVO_ID>` usa a sessão nativa já aberta pelo console de templates, obrigatoriamente PASSIVE. Não carrega a interface, monitor ou contexto Spring; não reinicializa nem reconecta o SDK entre as etapas. Somente a autorização exata do operador permite um único `CaptureAndEnroll(NOVO_ID)`. Não há correção presumida da causa do defeito.
+
+Com a aplicação fechada e banco/chave existentes disponíveis, execute:
+
+```powershell
+./biometric-test/DiagnosticoIDBio.ps1 -Templates -SkipBuild -DataDirectory 'C:/caminho/dados-experimento' -Port COM5
+```
+
+No console, substitua os argumentos por IDs positivos distintos:
+
+```text
+TESTAR_INTERFERENCIA <ID_REFERENCIA> <NOVO_ID>
+```
+
+O novo ID deve estar livre no aparelho, nas cópias SQLite, nos vínculos, nas operações de cadastro e nas exclusões pendentes do banco. Essa verificação é repetida após a espera pela autorização. O template de referência deve existir no aparelho e no SQLite com conteúdo exatamente igual. A captura A só libera o cadastro se `MatchTemplates(T,A)` e `MatchTemplateByID(ID_REFERENCIA,A)` retornarem SUCCESS. O retorno nativo, sem limiar inventado pela aplicação, decide essa pré-condição.
+
+Siga as instruções para retirar e apresentar o dedo de referência em A. Quando solicitado, autorize digitando exatamente `CADASTRAR <NOVO_ID>` com o número escolhido e apresente **outro dedo** nas três amostras do cadastro nativo. O novo ID permanece no equipamento. Antes de qualquer captura B, o instrumento verifica novamente os hashes de T/A em memória, relê T do aparelho e executa as duas comparações com os mesmos objetos T/A e as autocomparações T/T e A/A. As Strings preservadas são cópias independentes, sem normalização ou reuso de buffers nativos.
+
+Para B1 a B5, retire o dedo entre as capturas, pressione Enter para armar a próxima leitura e apresente o dedo de referência. Cada B executa T/B, A/B, comparação por ID e B/B. Captura inválida é registrada e não é repetida automaticamente; os demais ensaios continuam. Ao final há duas identificações convencionais separadas, com o dedo esperado explicitamente indicado. SAIR, outra resposta ou fim de entrada nos pontos de espera cancelam a continuação; o controle final ainda é executado.
+
+Cada execução cria `<diretório de dados>/diagnostic-interference/<UUID>/report.log` em UTF-8, com horários, IDs, hashes SHA-256, tamanhos, qualidade quando fornecida pelo SDK, retornos, scores e falhas. O controle final consulta novamente parâmetros, IDs e hashes do aparelho e cópias SQLite, compara com o estado anterior e registra os contadores de tentativas de escrita e chamadas de escrita ao SDK para BUZZER_ON. Inventários incompletos são inconclusivos; não comprovam remoção ou alteração. Os arquivos não contêm T, A, B1–B5 ou chave.
+
+Somente o **novo template extraído do aparelho**, quando disponível, é arquivado como `new-template.enc` com AES-256-GCM, usando a chave existente da instalação. `new-template.properties` contém identificação da operação, serial, ID, compatibilidade, tamanho, hash e contexto autenticado (AAD), sem conteúdo biométrico ou chave. A gravação é exclusiva, sem sobrescrever evidência anterior, e a criptografia/leitura do arquivo é conferida. Não se cria vínculo acadêmico nem registro na tabela operacional de templates. Preserve chave, relatório, metadados e arquivo criptografado juntos sob controle de acesso; a chave continua em seu local protegido existente.
+
+Uma falha nativa após o pedido de cadastro pode ter deixado o novo ID no aparelho. O instrumento tenta extrair e arquivar esse template mesmo após retorno de erro ou exceção, registra qualquer falha de persistência e continua as comparações possíveis. Nunca exclui, restaura, sobrescreve, reconecta ou cadastra novamente automaticamente. Mensagens de exceção do SDK não são registradas, pois podem conter argumentos biométricos. As amostras A/B permanecem exclusivamente em memória. `diagnostic-interference` está excluído do Git.
+
+A evidência física anterior relatada pelo operador motivou o instrumento, mas não confirma instabilidade de aquisição, extração ou comparação. Nenhum teste físico deste comando foi executado durante a implementação. Não houve mudança do fluxo operacional de produção, firmware, SDK, parâmetros ou estrutura de armazenamento operacional.
+
+### Validação e arquivos desta entrega
+
+Estado anterior registrado no commit `96465ab`; branch `codex/template-interference-diagnostic`. Arquivos de implementação: `TemplateDiagnostic.java`, `InterferenceDiagnostic.java` e `DiagnosticEvidenceStore.java`. `BuzzerPolicySdk.java` recebeu apenas contadores de auditoria e consulta do modo; as políticas existentes foram preservadas. Testes novos: `InterferenceDiagnosticTest.java` e `DiagnosticEvidenceStoreTest.java`. Documentação: este arquivo, `README.md` e `biometric-test/README.md`; `.gitignore` protege as evidências locais.
+
+Comandos automatizados executados (sem hardware, interface ou dados operacionais):
+
+```powershell
+./mvnw.cmd -B test '-Dtest=InterferenceDiagnosticTest,DiagnosticEvidenceStoreTest,TemplateDiagnosticTest,ControlIdDiagnosticTest,ControlIdBiometricReaderTest,PassiveBuzzerTest,BuzzerConsoleTest'
+./mvnw.cmd -B test '-Dtest=InterferenceDiagnosticTest,DiagnosticEvidenceStoreTest,TemplateDiagnosticTest'
+./mvnw.cmd -B -DskipTests package
+```
+
+Resultado consolidado: **101 testes distintos aprovados**, sem erros ou ignorados no estado final: interferência (25), arquivo diagnóstico (2), console de templates (20), diagnóstico legado (5), adaptador MANAGED (35), PASSIVE (9) e console de bipe (5). A primeira execução encontrou uma falha na preparação de um mock, que simulava o cadastro durante a redefinição do comportamento; ela foi corrigida e somente os componentes novos/afetados foram repetidos, com 47 testes aprovados. Os outros 54 resultados aprovados foram preservados. Logs locais: `target/interference-diagnostic-tests.log` e `target/interference-diagnostic-retry.log`.
+
+Os testes usam SDK/repositórios simulados, diretórios temporários e uma chave descartável exclusivamente em memória. Verificam ordem e identidade dos argumentos antes/depois, cópias independentes, autorização, IDs ocupados/reservados, comparação inicial negativa, aquisição inválida, regressão de comparação simulada, mudança do template relido, cancelamento do operador, retorno/exceção nativa, falha de criptografia, inventário inconclusivo, ausência de recuperação e armazenamento criptografado sem sobrescrita ou persistência das amostras A/B. Nenhum comando físico foi executado; a suíte completa e testes JavaFX não foram necessários porque o fluxo operacional e as telas não mudaram.
+
+Empacotamento concluído com BUILD SUCCESS: `target/wadahouse-0.1.0-SNAPSHOT.jar`, sem executar testes novamente nem abrir a aplicação. Log local: `target/interference-diagnostic-package.log`.
+
 ## Preparação da chave
 
 Na página **Configurações > Segurança biométrica**, administradores e desenvolvedores podem verificar a chave, inicializar a primeira chave de uma instalação inédita ou localizar uma chave já existente. A seção exige `MANAGE_ACADEMY_SETTINGS` e `MANAGE_BIOMETRICS`, também nos serviços. Não depende de conexão com o leitor.

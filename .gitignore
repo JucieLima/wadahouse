@@ -17,3 +17,5 @@
 appearance.properties
 *.key
 biometric-key-location.properties
+# Evidências locais de diagnóstico; podem conter templates criptografados e metadados.
+**/diagnostic-interference/

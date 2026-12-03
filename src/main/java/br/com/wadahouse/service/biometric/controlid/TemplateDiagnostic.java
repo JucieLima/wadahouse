@@ -23,12 +23,16 @@ public final class TemplateDiagnostic {
             var source=new SQLiteDataSource();source.setUrl("jdbc:sqlite:"+directory.resolve("wadahouse.db"));
             source.setEnforceForeignKeys(true);source.setBusyTimeout(5000);
             var jdbc=new JdbcTemplate(source);
-            var vault=new BiometricTemplateRepository(jdbc,new TemplateCipher(new br.com.wadahouse.service.biometric.BiometricKeyFiles(directory)));vault.initialize();
+            var cipher=new TemplateCipher(new br.com.wadahouse.service.biometric.BiometricKeyFiles(directory));
+            var vault=new BiometricTemplateRepository(jdbc,cipher);vault.initialize();
             var links=new StudentBiometricRepository(jdbc,null,null);
-            run(new NativeControlIdSdk(),args[1],vault,links,new BufferedReader(new InputStreamReader(System.in,java.nio.charset.StandardCharsets.UTF_8)),System.out);
+            run(new NativeControlIdSdk(),args[1],vault,links,new BufferedReader(new InputStreamReader(System.in,java.nio.charset.StandardCharsets.UTF_8)),System.out,new DiagnosticEvidenceStore(directory,cipher));
         }
     }
     static void run(ControlIdSdk delegate,String port,BiometricTemplateRepository vault,StudentBiometricRepository links,BufferedReader input,PrintStream out)throws IOException {
+        run(delegate,port,vault,links,input,out,null);
+    }
+    static void run(ControlIdSdk delegate,String port,BiometricTemplateRepository vault,StudentBiometricRepository links,BufferedReader input,PrintStream out,DiagnosticEvidenceStore evidence)throws IOException {
         var sdk=new BuzzerPolicySdk(delegate,BuzzerMode.PASSIVE);
         out.println("Diagnóstico biométrico — "+OffsetDateTime.now()+" — SDK Java 1.7.0");
         out.println("Sessão exclusiva de diagnóstico: monitor inativo. Nenhum parâmetro será alterado.");
@@ -57,6 +61,10 @@ public final class TemplateDiagnostic {
                     switch(command) {
                         case "INVENTARIO" -> inventory(sdk,serial,vault,out);
                         case "AUTOCOMPARAR" -> selfCompare(sdk,serial,id(parts),vault,out);
+                        case "TESTAR_INTERFERENCIA" -> {
+                            try { InterferenceDiagnostic.run(sdk,vault,links,evidence,input,out,serial,compatibility,parts); }
+                            catch(IOException e){out.println("Não foi possível abrir/gravar as evidências de diagnóstico. Confira o armazenamento antes de repetir. Nenhuma recuperação automática foi executada.");}
+                        }
                         case "TESTAR_CAPTURA", "TESTAR_DISTINTOS" -> {
                             if(parts.length!=1)throw new IllegalArgumentException("Use "+command+" sem argumentos.");
                             testCaptures(sdk,input,out,command.equals("TESTAR_DISTINTOS"));
@@ -107,7 +115,7 @@ public final class TemplateDiagnostic {
         } finally { out.println("Terminate: "+sdk.terminate()); }
     }
     private static void help(PrintStream out) {
-        out.println("Comandos: INVENTARIO, IMPORTAR, COMPARAR <ID>, AUTOCOMPARAR <ID>, TESTAR_CAPTURA, TESTAR_DISTINTOS, IDENTIFICAR, RESTAURAR <ID>, SAIR.");
+        out.println("Comandos: INVENTARIO, IMPORTAR, COMPARAR <ID>, AUTOCOMPARAR <ID>, TESTAR_CAPTURA, TESTAR_DISTINTOS, TESTAR_INTERFERENCIA <ID_REFERENCIA> <NOVO_ID>, IDENTIFICAR, RESTAURAR <ID>, SAIR.");
     }
 
     private static void selfCompare(ControlIdSdk sdk,String serial,long id,BiometricTemplateRepository vault,PrintStream out) {
