@@ -28,7 +28,8 @@ public final class TemplateDiagnostic {
             run(new NativeControlIdSdk(),args[1],vault,links,new BufferedReader(new InputStreamReader(System.in,java.nio.charset.StandardCharsets.UTF_8)),System.out);
         }
     }
-    static void run(ControlIdSdk sdk,String port,BiometricTemplateRepository vault,StudentBiometricRepository links,BufferedReader input,PrintStream out)throws IOException {
+    static void run(ControlIdSdk delegate,String port,BiometricTemplateRepository vault,StudentBiometricRepository links,BufferedReader input,PrintStream out)throws IOException {
+        var sdk=new BuzzerPolicySdk(delegate,BuzzerMode.PASSIVE);
         out.println("Diagnóstico biométrico — "+OffsetDateTime.now()+" — SDK Java 1.7.0");
         out.println("Sessão exclusiva de diagnóstico: monitor inativo. Nenhum parâmetro será alterado.");
         var code=sdk.setSerialPort(port);out.println("SetSerialCommPort: "+code);

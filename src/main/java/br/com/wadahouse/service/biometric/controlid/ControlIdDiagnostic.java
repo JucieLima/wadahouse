@@ -15,6 +15,11 @@ public final class ControlIdDiagnostic {
 
     public static void main(String[] args) throws IOException {
         DiagnosticConsole.configureUtf8();
+        if(args.length>0 && "--buzzer-console".equals(args[0])){
+            runBuzzerConsole(new NativeControlIdSdk(),args.length>1?args[1]:"COM5",
+                new BufferedReader(new InputStreamReader(System.in,StandardCharsets.UTF_8)),System.out);
+            return;
+        }
         if(args.length>0 && "--backup-export".equals(args[0])){
             exportBackup(new NativeControlIdSdk(),args.length>1?args[1]:"COM5",System.out);
             return;
@@ -28,6 +33,44 @@ public final class ControlIdDiagnostic {
         try (var reader = new ControlIdBiometricReader(port)) {
             run(reader, new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)), System.out);
         }
+    }
+
+    /** Independent explicit operator session. No automatic buzzer query, write or restoration. */
+    static void runBuzzerConsole(ControlIdSdk delegate,String port,BufferedReader input,PrintStream output)throws IOException {
+        var sdk=new BuzzerPolicySdk(delegate,BuzzerMode.MANAGED);
+        output.println("Console independente de bipe: MANAGED somente por comando explícito. Feche o WadaHouse e outros programas do leitor.");
+        output.println("Nenhuma consulta, alteração ou restauração automática do bipe. Use BUZZER_STATUS, BUZZER_ON, BUZZER_OFF ou SAIR.");
+        var serial=sdk.setSerialPort(port);output.println("SetSerialCommPort: "+serial);
+        if(serial!=CIDBio.RetCode.SUCCESS)return;
+        var initialized=sdk.initialize();output.println("Init: "+initialized);
+        if(initialized!=CIDBio.RetCode.SUCCESS)return;
+        try {
+            for(String command;(command=input.readLine())!=null;){
+                if(command.equals("SAIR"))break;
+                String desired=switch(command){case "BUZZER_ON" -> "1";case "BUZZER_OFF" -> "0";default -> null;};
+                if(desired==null && !command.equals("BUZZER_STATUS")){
+                    output.println("Use BUZZER_STATUS, BUZZER_ON, BUZZER_OFF ou SAIR.");continue;
+                }
+                try {
+                    CIDBio.RetCode written=null;
+                    if(desired!=null){
+                        written=sdk.setBuzzer(desired);
+                        output.printf("%s dataHora=%s solicitado=%s retCode=%s%n",command,java.time.OffsetDateTime.now(),desired,written);
+                    }
+                    var value=sdk.getBuzzer();
+                    boolean valid=value!=null && value.getRetCode()==CIDBio.RetCode.SUCCESS
+                        && ("0".equals(value.getValue()) || "1".equals(value.getValue()));
+                    output.printf("BUZZER_STATUS dataHora=%s retCode=%s valor=%s%n",java.time.OffsetDateTime.now(),
+                        value==null?null:value.getRetCode(),value==null?null:value.getValue());
+                    if(desired!=null){
+                        boolean confirmed=written==CIDBio.RetCode.SUCCESS && valid && desired.equals(value.getValue());
+                        output.println(confirmed?"Alteração confirmada por leitura.":"Alteração não confirmada. Confira a comunicação e consulte BUZZER_STATUS; não há repetição automática.");
+                    }else if(!valid)output.println("Não foi possível consultar um estado válido. Confira a comunicação com o leitor.");
+                }catch(RuntimeException | LinkageError failure){
+                    output.println("Operação de bipe não confirmada ("+failure.getClass().getSimpleName()+"). Confira a comunicação e consulte BUZZER_STATUS antes de prosseguir.");
+                }
+            }
+        }finally{output.println("Terminate: "+sdk.terminate());}
     }
 
     /** Binary pipe exclusively for BackupTemplates.ps1. Never use this mode in a console/log. */
@@ -56,7 +99,8 @@ public final class ControlIdDiagnostic {
     }
 
     /** Raw SDK comparison path: no parameter writes, enrollment, cancellation or database access. */
-    static void runReadOnly(ControlIdSdk sdk,String port,BufferedReader input,PrintStream output)throws IOException {
+    static void runReadOnly(ControlIdSdk delegate,String port,BufferedReader input,PrintStream output)throws IOException {
+        var sdk=new BuzzerPolicySdk(delegate,BuzzerMode.PASSIVE);
         output.println("Diagnóstico somente leitura. Feche outros programas que utilizam o leitor.");
         var serial=sdk.setSerialPort(port);output.println("SetSerialCommPort: "+serial);
         if(serial!=CIDBio.RetCode.SUCCESS)return;

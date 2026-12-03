@@ -1,6 +1,7 @@
 package br.com.wadahouse.config;
 
 import br.com.wadahouse.service.biometric.BiometricReader;
+import br.com.wadahouse.service.biometric.controlid.BuzzerMode;
 import br.com.wadahouse.service.biometric.controlid.ControlIdBiometricReader;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -14,9 +15,10 @@ public class BiometricConfiguration {
     private static final Logger log=LoggerFactory.getLogger(BiometricConfiguration.class);
     @Bean(destroyMethod = "close")
     @ConditionalOnProperty(name = "wadahouse.biometric.enabled", havingValue = "true")
-    BiometricReader biometricReader(@Value("${wadahouse.biometric.serial-port:COM5}") String port,@Value("${wadahouse.biometric.buzzer-enabled:false}") boolean buzzerEnabled) {
+    BiometricReader biometricReader(@Value("${wadahouse.biometric.serial-port:COM5}") String port,@Value("${wadahouse.biometric.buzzer-enabled:false}") boolean buzzerEnabled,
+            @Value("${wadahouse.biometric.buzzer-mode:PASSIVE}") BuzzerMode buzzerMode) {
         // The application coordinator connects automatically only when real biometrics is configured.
         log.info("Leitor biométrico habilitado na configuração: porta serial {}",port);
-        return new ControlIdBiometricReader(port,buzzerEnabled);
+        return new ControlIdBiometricReader(port,buzzerEnabled,buzzerMode);
     }
 }

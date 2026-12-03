@@ -17,7 +17,22 @@ class BiometricConfigurationTest {
 
     @Test void enablingBeanDoesNotConnectOrRequireHardware() {
         context.withPropertyValues("wadahouse.biometric.enabled=true", "wadahouse.biometric.serial-port=COM6")
-                .run(c -> assertThat(c).hasSingleBean(BiometricReader.class));
+                .run(c -> {
+                    assertThat(c).hasSingleBean(BiometricReader.class);
+                    assertThat(c.getBean(BiometricReader.class)).extracting("buzzerMode")
+                        .isEqualTo(br.com.wadahouse.service.biometric.controlid.BuzzerMode.PASSIVE);
+                });
+    }
+
+    @Test void managedModeIsExplicitlySelectable(){
+        context.withPropertyValues("wadahouse.biometric.enabled=true","wadahouse.biometric.buzzer-mode=MANAGED")
+            .run(c -> assertThat(c.getBean(BiometricReader.class)).extracting("buzzerMode")
+                .isEqualTo(br.com.wadahouse.service.biometric.controlid.BuzzerMode.MANAGED));
+    }
+
+    @Test void invalidModeFailsConfigurationRatherThanEnablingWrites(){
+        context.withPropertyValues("wadahouse.biometric.enabled=true","wadahouse.biometric.buzzer-mode=INVALID")
+            .run(c -> assertThat(c).hasFailed());
     }
 
     /** Regression for the phase 4.4.2 root cause: the shipped default must enable the real reader. */
@@ -29,5 +44,6 @@ class BiometricConfigurationTest {
         }
         assertThat(properties.getProperty("wadahouse.biometric.enabled")).contains("WADAHOUSE_BIOMETRIC_ENABLED:true");
         assertThat(properties.getProperty("wadahouse.biometric.serial-port")).contains("WADAHOUSE_BIOMETRIC_PORT:COM5");
+        assertThat(properties.getProperty("wadahouse.biometric.buzzer-mode")).contains("WADAHOUSE_BIOMETRIC_BUZZER_MODE:PASSIVE");
     }
 }

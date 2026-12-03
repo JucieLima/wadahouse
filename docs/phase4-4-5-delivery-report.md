@@ -346,3 +346,35 @@ Conclusão limitada ao ensaio: nenhuma reincidência observada neste leitor apó
 recadastro manual anterior realizado pelo operador. Isso não estabelece a causa
 da regressão passada nem garante outras combinações de firmware/equipamento.
 A validação foi encerrada sem novos experimentos de buzzer ou alterações da fase 4.4.6.
+
+## Controle experimental PASSIVE/MANAGED — 03/12/2026
+
+Estado anterior preservado no commit `da92cc2`. A propriedade `wadahouse.biometric.buzzer-mode` / `WADAHOUSE_BIOMETRIC_BUZZER_MODE` passa a usar PASSIVE por padrão. Nesse modo o adaptador não configura nem restaura BUZZER_ON e não exige leitura do bipe para cadastrar. A proteção `BuzzerPolicySdk`, imediatamente antes do SDK delegado, bloqueia e registra qualquer tentativa inesperada de escrita. MANAGED mantém as rotinas anteriores, inclusive as restaurações por erro de identificação e por cancelamento de cadastro. A opção `buzzer-enabled` continua válida somente em MANAGED.
+
+O console separado `DiagnosticoIDBio.ps1 -Buzzer -SkipBuild` aceita BUZZER_STATUS, BUZZER_ON e BUZZER_OFF, sem executar operações de bipe automaticamente. Usa uma sessão MANAGED explícita e confirma alterações por leitura; sair não restaura o estado. Não cadastrar nem identificar nesse console. Fechar a aplicação antes de usá-lo.
+
+Leituras/escritas registram modo, data/hora com offset, origem, valor e retorno; bloqueios têm retorno NAO_EXECUTADO. Leituras posteriores registram o valor confirmado, e CaptureAndEnroll registra início/término, ID e retorno (SEM_RETORNO se houve exceção). Não registrar conteúdo de templates ou chave. Os modos somente leitura e de diagnóstico de templates também usam a proteção PASSIVE.
+
+Não houve acesso ao leitor, mudança de parâmetros físicos, templates ou banco operacional. A estrutura de armazenamento, limiares, SDK e firmware permanecem preservados. A causalidade da falha histórica não é presumida. Não houve mudança de interface JavaFX; validação física fica pendente de autorização do operador.
+
+### Arquivos da entrega experimental
+
+- Produção: `BuzzerMode.java`, `BuzzerPolicySdk.java`, `ControlIdBiometricReader.java`, `ControlIdDiagnostic.java`, `TemplateDiagnostic.java`, `BiometricConfiguration.java` e `application.properties`.
+- Testes: `PassiveBuzzerTest.java`, `BuzzerConsoleTest.java`, `ControlIdBiometricReaderTest.java` e `BiometricConfigurationTest.java`.
+- Operação e documentação: `biometric-test/DiagnosticoIDBio.ps1`, `biometric-test/README.md`, `README.md` e este relatório.
+
+### Testes automatizados
+
+Comando direcionado:
+
+```powershell
+./mvnw.cmd -B test '-Dtest=PassiveBuzzerTest,BuzzerConsoleTest,ControlIdBiometricReaderTest,ControlIdDiagnosticTest,TemplateDiagnosticTest,BiometricConfigurationTest,StudentBiometricServiceTest,BiometricDeviceManagerTest,BiometricAttendanceMonitorTest,AttendanceAutomationTest,TrainingAttendanceServiceTest'
+```
+
+Resultado consolidado: **221 testes aprovados, sem falhas, erros ou ignorados após a repetição necessária**. A primeira execução teve 47 erros de preparação por AccessDenied ao configurar ACLs das chaves temporárias no sandbox. Somente `StudentBiometricServiceTest` e `BiometricDeviceManagerTest` foram repetidos com permissão adequada, aprovando seus 47 testes; nenhum código foi alterado para contornar essa restrição. Logs locais em `target/buzzer-policy-tests.log` e `target/buzzer-policy-service-retry.log`.
+
+Os nove casos de PASSIVE cobrem inicialização, cadastro com sucesso/erro/cancelamento/exceção, cancelamento nativo, identificação positiva/negativa/com erro/exceção, reconexão, encerramento e bloqueio defensivo. Os 35 casos existentes do adaptador são executados explicitamente em MANAGED. Os cinco casos do novo console verificam ausência de operações automáticas, consulta, ordem escrita/leitura, retorno de erro e confirmação divergente. As regressões de serviços, monitor, automação, frequência, configuração e diagnóstico passaram com mocks e SQLite temporário. O parser PowerShell validou o script sem executá-lo. Não foram executados testes gráficos nem físicos.
+
+### Empacotamento
+
+`./mvnw.cmd -B -DskipTests package` concluiu com BUILD SUCCESS e gerou `target/wadahouse-0.1.0-SNAPSHOT.jar`, sem executar novamente os testes ou abrir a aplicação. Log local: `target/buzzer-policy-package.log`. Branch de entrega: `codex/experimental-buzzer-policy`.

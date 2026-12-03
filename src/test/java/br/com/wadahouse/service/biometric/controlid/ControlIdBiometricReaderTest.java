@@ -13,7 +13,7 @@ import static org.mockito.Mockito.*;
 
 class ControlIdBiometricReaderTest {
     private final ControlIdSdk sdk = mock(ControlIdSdk.class);
-    private final ControlIdBiometricReader reader = new ControlIdBiometricReader(sdk, "COM5");
+    private final ControlIdBiometricReader reader = new ControlIdBiometricReader(sdk, "COM5", false, BuzzerMode.MANAGED);
 
     @AfterEach void close() { reader.close(); }
 

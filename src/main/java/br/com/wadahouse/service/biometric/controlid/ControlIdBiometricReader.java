@@ -33,18 +33,24 @@ public final class ControlIdBiometricReader implements BiometricReader {
     private boolean initialized, busy, capturing, closing, cancelRequested, cancelInProgress;
     private long operationSequence;
     private final boolean buzzerEnabled;
+    private final BuzzerMode buzzerMode;
     private String originalBuzzer;
     private boolean buzzerChanged;
     private String pendingEnrollmentBuzzer;
 
     public ControlIdBiometricReader(String serialPort) { this(serialPort,false); }
-    public ControlIdBiometricReader(String serialPort,boolean buzzerEnabled){this(new NativeControlIdSdk(),serialPort,buzzerEnabled);}
+    public ControlIdBiometricReader(String serialPort,boolean buzzerEnabled){this(serialPort,buzzerEnabled,BuzzerMode.PASSIVE);}
+    public ControlIdBiometricReader(String serialPort,boolean buzzerEnabled,BuzzerMode mode){this(new NativeControlIdSdk(),serialPort,buzzerEnabled,mode);}
 
     ControlIdBiometricReader(ControlIdSdk sdk, String serialPort) {this(sdk,serialPort,false);}
     ControlIdBiometricReader(ControlIdSdk sdk,String serialPort,boolean buzzerEnabled) {
+        this(sdk,serialPort,buzzerEnabled,BuzzerMode.PASSIVE);
+    }
+    ControlIdBiometricReader(ControlIdSdk sdk,String serialPort,boolean buzzerEnabled,BuzzerMode mode) {
         this.buzzerEnabled=buzzerEnabled;
+        this.buzzerMode=java.util.Objects.requireNonNull(mode);
         if (serialPort == null || serialPort.isBlank()) throw new IllegalArgumentException("Porta serial obrigatoria.");
-        this.sdk = java.util.Objects.requireNonNull(sdk);
+        this.sdk = new BuzzerPolicySdk(sdk,mode);
         this.serialPort = serialPort.trim();
     }
 
@@ -75,6 +81,7 @@ public final class ControlIdBiometricReader implements BiometricReader {
     }
 
     private void configureBuzzer(){
+        if(buzzerMode==BuzzerMode.PASSIVE)return;
         originalBuzzer=null;buzzerChanged=false;
         try {
             var original=sdk.getBuzzer();
@@ -100,6 +107,7 @@ public final class ControlIdBiometricReader implements BiometricReader {
         }
     }
     private void restoreBuzzer(){
+        if(buzzerMode==BuzzerMode.PASSIVE)return;
         if(!buzzerChanged || originalBuzzer==null)return;
         try {
             check(sdk.setBuzzer(originalBuzzer),"restaurar buzzer");
@@ -136,15 +144,20 @@ public final class ControlIdBiometricReader implements BiometricReader {
             var before=readIds();
             log.info("Cadastro template={} IDs antes={}",templateId,new java.util.TreeSet<>(before));
             if (before.contains(templateId)) throw error(ID_OCCUPIED, "cadastrar", "ID_OCCUPIED");
-            String original=readBuzzer("antes do cadastro");
-            pendingEnrollmentBuzzer=original;
+            String original=buzzerMode==BuzzerMode.MANAGED ? readBuzzer("antes do cadastro") : null;
+            if(buzzerMode==BuzzerMode.MANAGED)pendingEnrollmentBuzzer=original;
             Throwable primary=null;
             try {
-                if(original.equals("0")){
+                if(buzzerMode==BuzzerMode.MANAGED && original.equals("0")){
                     writeEnrollmentBuzzer("1");
                     if(!readBuzzer("durante cadastro").equals("1"))throw error(COMMUNICATION,"habilitar buzzer","BUZZER_NOT_CONFIRMED");
                 }
-                var code=capture(() -> sdk.enroll(templateId));
+                var code=capture(() -> {
+                    log.info("CaptureAndEnroll início dataHora={} modo={} origem=enroll template={}",java.time.OffsetDateTime.now(),buzzerMode,templateId);
+                    RetCode result=null;
+                    try { result=sdk.enroll(templateId);return result; }
+                    finally { log.info("CaptureAndEnroll término dataHora={} modo={} origem=enroll template={} retCode={}",java.time.OffsetDateTime.now(),buzzerMode,templateId,result==null?"SEM_RETORNO":result); }
+                });
                 log.info("CaptureAndEnroll template={} retCode={}",templateId,code);
                 check(code, "cadastrar");
                 log.info("Cadastro biométrico concluído no leitor: template={}", templateId);
@@ -190,6 +203,7 @@ public final class ControlIdBiometricReader implements BiometricReader {
         log.info("BUZZER_ON {}: {}",context,value.getValue());return value.getValue();
     }
     private void restoreEnrollmentBuzzer(){
+        if(buzzerMode==BuzzerMode.PASSIVE)return;
         if(pendingEnrollmentBuzzer==null)return;
         try {
             // A failed SetParameter may have reached the device; the original remains pending until readback.

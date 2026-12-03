@@ -1,5 +1,19 @@
 # Infraestrutura Control iD iDBio Pro
 
+## Controle experimental do bipe — 03/12/2026
+
+A aplicação e o diagnóstico habitual de cadastro agora usam PASSIVE por padrão: nenhuma escrita de BUZZER_ON. Na aplicação, selecione `--wadahouse.biometric.buzzer-mode=MANAGED` para o comportamento anterior, ou `PASSIVE` para preservar o estado físico; a variável equivalente é `WADAHOUSE_BIOMETRIC_BUZZER_MODE`. Reinicie ao trocar. `buzzer-enabled` só tem efeito em MANAGED.
+
+Para preparação manual de um experimento, com WadaHouse fechado, o console independente é:
+
+```powershell
+./biometric-test/DiagnosticoIDBio.ps1 -Buzzer -SkipBuild -Port COM5
+```
+
+Use `BUZZER_STATUS` para consultar, `BUZZER_ON` para escrever 1 e `BUZZER_OFF` para escrever 0. Cada escrita é seguida de leitura e só é anunciada como confirmada se escrita e leitura tiverem sucesso e o valor coincidir. `SAIR` encerra sem restaurar. Não há consulta ou alteração automática do bipe nesse console; ele usa MANAGED exclusivamente para comandos explícitos, independentemente da configuração Spring. Não combina com `-ReadOnly` ou `-Templates`. A entrada Java equivalente é `ControlIdDiagnostic --buzzer-console COM5` via PropertiesLauncher.
+
+Nenhum comando acima foi executado no equipamento nesta entrega. Os demais registros abaixo são históricos e não validam fisicamente a nova política.
+
 Esta integração adiciona somente a comunicação com o leitor. Não consulta alunos, não grava presença, não autoriza entrada e não aciona equipamentos. O simulador e suas telas permanecem com o comportamento anterior.
 
 ## Arquitetura e ciclo de vida
