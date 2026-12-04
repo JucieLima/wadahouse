@@ -39,6 +39,11 @@ class ReadOnlySdkExperimentTest {
         assertThat(run("900001\nINVENTARIO\nSAIR\n")).contains("ID existente=900002","SHA-256=").doesNotContain("REFERENCE_SECRET");
         verify(sdk,never()).template(900002);
     }
+    @Test void malformedAuthorizationIsContextualAndNeverStartsASession() {
+        assertThatThrownBy(()->run("abc\n")).isInstanceOf(IllegalArgumentException.class)
+            .hasMessageContaining("IDs numéricos positivos autorizados");
+        verifyNoInteractions(sdk);
+    }
     @Test void identificationRequiresContextAndExplicitReadiness()throws Exception {
         when(sdk.identify()).thenReturn(new IdentifyResult(SUCCESS,900001,15000,42));
         assertThat(run("900001\nIDENTIFICAR\nCONTEXTO 900001 indicador direito\nIDENTIFICAR\nSAIR\nIDENTIFICAR\n\nSAIR\n"))

@@ -99,7 +99,10 @@ final class ReadOnlySdkExperiment {
     static Set<Long> parseIds(String text) {
         Set<Long> result=new TreeSet<>();if(text.isBlank())return result;
         for(String item:text.split(",",-1)) {
-            long id=Long.parseLong(item.strip());if(id<=0)throw new IllegalArgumentException("Informe somente IDs positivos autorizados.");result.add(id);
+            long id;
+            try { id=Long.parseLong(item.strip()); }
+            catch(NumberFormatException e){throw new IllegalArgumentException("Informe IDs numéricos positivos autorizados, separados por vírgula; Enter autoriza nenhum.");}
+            if(id<=0)throw new IllegalArgumentException("Informe somente IDs positivos autorizados.");result.add(id);
         }
         return result;
     }

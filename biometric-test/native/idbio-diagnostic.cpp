@@ -133,7 +133,9 @@ static bool ready(const std::string& finger,int64_t expected) {
     std::cout<<"APRESENTE AGORA '"<<finger<<"'. Aguarde retorno ou timeout natural. Não pressione Enter durante a captura.\n"<<std::flush;return true;
 }
 static int64_t positiveId(const std::string& value) {
-    size_t end=0;auto id=std::stoll(value,&end);if(end!=value.size() || id<=0)throw std::runtime_error("Informe ID positivo válido.");return id;
+    try {
+        size_t end=0;auto id=std::stoll(value,&end);if(end!=value.size() || id<=0)throw std::invalid_argument("id");return id;
+    }catch(const std::exception&){throw std::runtime_error("Informe ID numérico positivo válido e autorizado.");}
 }
 static void inventory(Api& api,const std::set<int64_t>& allowed) {
     NativeIds ids(api);uint32_t count=0;auto code=api.GetTemplateIDs(&ids.value,&count);result("GetTemplateIDs",code);
