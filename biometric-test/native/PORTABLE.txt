@@ -18,9 +18,16 @@ Não altera os sete templates existentes nem o template 900001.
 Em uma sessão futura autorizada, abra PowerShell nesta pasta e execute UMA
 das linhas a seguir, identificando a COM real da máquina:
 
-.\DiagnosticoNativoIDBio.ps1 -Variant EXTERNAL_WIN64 -SdkDirectory C:\SDK\IDBIO_SDK -Port COM5 -Executable .\idbio-diagnostic.exe
-.\DiagnosticoNativoIDBio.ps1 -Variant EXTERNAL_WIN32_X64 -SdkDirectory C:\SDK\IDBIO_SDK -Port COM5 -Executable .\idbio-diagnostic.exe
-.\DiagnosticoNativoIDBio.ps1 -Variant EMBEDDED_X64 -SdkDirectory C:\SDK\IDBIO_SDK -Port COM5 -Executable .\idbio-diagnostic.exe
+.\DiagnosticoNativoIDBio.ps1 -Variant EXTERNAL_WIN64 -SdkDirectory C:\SDK\IDBIO_SDK -Port COM5 -LogPath .\m7-win64.log
+.\DiagnosticoNativoIDBio.ps1 -Variant EXTERNAL_WIN32_X64 -SdkDirectory C:\SDK\IDBIO_SDK -Port COM5 -LogPath .\m7-win32-x64.log
+.\DiagnosticoNativoIDBio.ps1 -Variant EMBEDDED_X64 -SdkDirectory C:\SDK\IDBIO_SDK -Port COM5 -LogPath .\m7-embedded.log
+
+O launcher procura primeiro idbio-diagnostic.exe junto ao próprio script.
+-Executable continua disponível para selecionar explicitamente outro caminho;
+sem executável local há fallback para ../target/idbio-native no desenvolvimento.
+Scripts e logs usam UTF-8; scripts têm BOM para Windows PowerShell 5.1 e PS7.
+-LogPath é opcional, grava UTF-8 com BOM e recusa sobrescrever arquivo existente.
+Use nomes diferentes por sessão; não redirecione imagens ou templates para logs.
 
 Cada comando inicia um processo independente e cria cópia privada da DLL.
 Primeiro confira variante, DLL OBSERVADA, SHA-256 e PID. Divergência interrompe
@@ -31,7 +38,8 @@ Informe só IDs cuja consulta de conteúdo biométrico foi autorizada.
 Enter sem IDs permite INVENTARIO geral, sem extrair templates não autorizados.
 
 O menu oferece IDENTIFICAR, COMPARAR, AUTOCOMPARAR, TESTAR_CAPTURA,
-TESTAR_DISTINTOS, INVENTARIO e SAIR. Não é mais necessário usar CONTEXTO.
+TESTAR_DISTINTOS, INVENTARIO e SAIR; também os seis comandos M7/M8 abaixo.
+Não é mais necessário usar CONTEXTO.
 Ao escolher uma operação, o console pede apenas o que ela utiliza:
 - Dedo: menu numerado de 1 a 10 para comandos de captura.
 - Dois dedos distintos: para TESTAR_DISTINTOS, definidos antes da bateria.
@@ -63,6 +71,48 @@ em erro não entra na média. Correspondências nativas SUCCESS incluem também
 falsas aceitações e IDs inesperados, distinguíveis do sucesso experimental.
 As durações incluem a espera pelo operador. Os dedos são declarações do operador,
 não prova do dedo efetivamente apresentado. Não há aprovação automática do leitor.
+
+M7/M8 - configuração na ordem dos prompts:
+- VERIFICAR: expectativa (1 correspondência / 2 rejeição), dedo, ID e quantidade.
+  Usa CaptureAndMatch 1:1; score/qualidade em erro não são medições efetivas.
+- TESTAR_SENSOR: cenário (1 sem dedo / 2 com dedo / 3 apresentação e retirada /
+  4 dois dedos consecutivos), dedos quando pedidos e quantidade. Mantenha o estado
+  solicitado e pressione Enter para cada CheckFingerprint imediato. Não faz polling.
+- ANALISAR_IMAGEM: prévia (1 janela temporária / 2 só métricas), dedo, quantidade.
+  A imagem original fica na RAM; feche a janela ou Esc para continuar. Não salva
+  imagem, arquivo temporário, Base64 ou conteúdo de template. Histograma, contraste,
+  saturação e contato/posição aparentes são métricas próprias, NÃO qualidade oficial.
+- TESTAR_EXTRACAO: origem (1 CaptureImage / 2 CaptureImageAndTemplate), dedo, ID,
+  quantidade de extrações da MESMA imagem. Só a primeira imagem válida é capturada.
+  Compara extrações, original pareado quando houver e cadastro; MatchTemplates nos
+  dois sentidos. Hash diferente, isoladamente, não comprova incompatibilidade.
+- TESTAR_MERGE: dedo positivo, outro dedo negativo, ID, quantidade de baterias.
+  Cada bateria captura A/B/C do mesmo dedo. AB, AC e BC devem corresponder antes
+  de MergeTemplates; falha encerra a bateria inteira, sem novas capturas.
+  M fica só na RAM. Compara treino, cadastro, nova captura positiva independente
+  e outro dedo negativo. Nunca cadastra o composto no equipamento.
+- COMPARAR_CADASTRADOS: modo (1 dois IDs autorizados / 2 todos autorizados), IDs
+  se solicitados e quantidade. Inclui controles de autocomparação, A->B e B->A,
+  e comparação por ID nos dois sentidos. Correspondência entre IDs distintos
+  exige conferir a associação original; não comprova falsa aceitação sozinha.
+
+Nos novos comandos de captura, após Enter é consultado o sensor livre antes de
+APRESENTE AGORA. Se não for confirmado livre, retire o dedo e confirme novamente.
+Não há SDK em paralelo. Scores de autocomparação, mesma imagem e amostras usadas
+no merge ficam separados dos scores de amostras independentes; veja os grupos.
+
+M9 - sondagem serial independente, sem DLL:
+.\DiagnosticoSerialIDBio.ps1 -Port COM5 -Preview -LogPath .\serial-previa.log
+O modo Preview não abre a porta. Para uma sessão física assistida futura:
+.\DiagnosticoSerialIDBio.ps1 -Port COM5 -LogPath .\serial-identificacao.log
+Feche previamente qualquer usuário da porta. A configuração é fixa: 115200, 8N1,
+sem handshake, DTR/RTS desligados, LF; um único GetDeviceIdentification.
+Resposta inválida, porta ocupada ou timeout encerra sem novas tentativas/comandos.
+O transporte TTL através da COM USB permanece uma hipótese a validar.
+Demais comandos seriais NÃO foram implementados: aguardam compatibilidade física
+confirmada e definição dos detalhes de CRC/campos não esclarecidos pelo manual.
+Mesmo uma resposta válida encerra esta versão após identificação; preserve o log.
+Não trocar baud rate, firmware, drivers, parâmetros ou buzzer para contornar falha.
 
 Não persiste imagens nem conteúdo dos templates. A saída inclui IDs, hashes e
 dedos declarados: guarde logs em local de acesso restrito, sem dados pessoais.

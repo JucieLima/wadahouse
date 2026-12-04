@@ -362,6 +362,12 @@ interface e não exige restaurar esse commit. Consulte
 
 ## Persistência biométrica e diagnóstico
 
+A ampliação independente C++ inclui M7 (verificação 1:1, sensor e imagem) e M8
+(reextração da mesma imagem, merge em memória e matriz de cadastros autorizados).
+Consulte a [entrega M7–M9 e os limites da sondagem serial](docs/biometric-m7-m9-delivery-2026-12-04.md).
+M9 oferece somente `GetDeviceIdentification`; operações posteriores aguardam
+confirmação física da compatibilidade. Nenhum teste desta entrega acessou hardware.
+
 Templates dos novos cadastros e vínculos explícitos são persistidos no SQLite com AES-256-GCM e SHA-256. Em **Configurações > Segurança biométrica**, usuários autorizados podem verificar a chave, inicializar a primeira chave de uma instalação sem evidências anteriores ou localizar a original e validar todos os templates. A variável `WADAHOUSE_BIOMETRIC_KEY_FILE` continua prioritária; sem configuração, a aplicação procura `%LOCALAPPDATA%\WadaHouseSecrets\biometric.key`. Nenhuma chave existente é modificada. O diagnóstico independente compara banco/equipamento e permite restauração individual com confirmação, sem sincronização automática. Veja [gerenciamento, backup e recuperação da chave](docs/biometric-template-persistence.md).
 
 O diagnóstico inclui `AUTOCOMPARAR <ID>`, `TESTAR_CAPTURA` e `TESTAR_DISTINTOS`, com validação Base64 sem modificar templates e saída UTF-8. Esses comandos usam templates somente em memória e não gravam digitais. Use a nova versão somente após encerrar a sessão anterior de diagnóstico.

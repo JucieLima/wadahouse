@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][int]$ProcessId, [string]$ExpectedDll, [string]$ExpectedSha256)
+﻿param([Parameter(Mandatory=$true)][int]$ProcessId, [string]$ExpectedDll, [string]$ExpectedSha256)
 $ErrorActionPreference='Stop'
 $process=Get-Process -Id $ProcessId
 $command=Get-CimInstance Win32_Process -Filter "ProcessId=$ProcessId"

@@ -16,6 +16,8 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include <memory>
+#include <cstring>
 #pragma comment(lib,"bcrypt.lib")
 namespace fs=std::filesystem;
 
@@ -57,6 +59,7 @@ struct Api {
     FN(SetSerialCommPort) FN(Init) FN(Terminate) FN(GetDeviceInfo) FN(GetParameter)
     FN(GetTemplateIDs) FN(GetTemplate) FN(CaptureImageAndTemplate) FN(MatchTemplates)
     FN(MatchTemplateByID) FN(CaptureAndIdentify) FN(FreeString) FN(FreeByteArray) FN(FreeIDArray)
+    FN(CaptureAndMatch) FN(CheckFingerprint) FN(CaptureImage) FN(ExtractTemplateFromImage) FN(MergeTemplates)
 #undef FN
     ~Api(){if(module)FreeLibrary(module);}
     template<class T> void resolve(T& pointer,const char* name) {
@@ -83,6 +86,7 @@ struct Api {
         GET(SetSerialCommPort) GET(Init) GET(Terminate) GET(GetDeviceInfo) GET(GetParameter)
         GET(GetTemplateIDs) GET(GetTemplate) GET(CaptureImageAndTemplate) GET(MatchTemplates)
         GET(MatchTemplateByID) GET(CaptureAndIdentify) GET(FreeString) GET(FreeByteArray) GET(FreeIDArray)
+        GET(CaptureAndMatch) GET(CheckFingerprint) GET(CaptureImage) GET(ExtractTemplateFromImage) GET(MergeTemplates)
 #undef GET
     }
 };
@@ -106,18 +110,22 @@ struct NativeIds {
     ~NativeIds(){if(value){auto c=api.FreeIDArray(value);if(c!=0){result("FreeIDArray",c);api.freeFailed=true;}}}
     NativeIds(const NativeIds&)=delete;
 };
+#include "utf8-log.hpp"
+#include "image-analysis.hpp"
 #include "diagnostic-batch.hpp"
 int wmain(int argc,wchar_t** argv) {
     SetConsoleOutputCP(CP_UTF8);SetConsoleCP(CP_UTF8);static_assert(sizeof(void*)==8,"Use compilador x64");
-    Api api;bool initialized=false;int exitCode=0;
+    Utf8Log log;Api api;bool initialized=false;int exitCode=0;
     try {
         std::map<std::wstring,std::wstring> options;
         if(argc==2 && std::wstring(argv[1])==L"--help") {
             std::cout<<"Use --dll <caminho absoluto> --variant <EXTERNAL_WIN64|EXTERNAL_WIN32_X64|EMBEDDED_X64> --sha256 <hash> --port <COM>. Somente leitura; não há recuperação automática.\n";return 0;
         }
-        if(argc!=9)throw std::runtime_error("Argumentos incompletos. Execute --help; nenhuma DLL será carregada.");
+        if(argc!=9 && argc!=11)throw std::runtime_error("Argumentos incompletos. Execute --help; nenhuma DLL será carregada.");
         for(int i=1;i<argc;i+=2)if(!options.emplace(argv[i],argv[i+1]).second)throw std::runtime_error("Argumento duplicado.");
         for(auto key:{L"--dll",L"--variant",L"--sha256",L"--port"})if(!options.count(key))throw std::runtime_error("Argumento obrigatório ausente.");
+        for(const auto& entry:options)if(entry.first!=L"--dll" && entry.first!=L"--variant" && entry.first!=L"--sha256" && entry.first!=L"--port" && entry.first!=L"--log")throw std::runtime_error("Argumento desconhecido.");
+        if(options.count(L"--log"))log.open(options.at(L"--log"));
         std::map<std::string,std::string> expectedHashes={
             {"EXTERNAL_WIN64","e9ddfff1f7476fe4039f08ec501bc22f8d0b0d8fbb4357a5a23dbef67a336702"},
             {"EXTERNAL_WIN32_X64","c3aa94c0552eaac441f4f815849f3f87e8de29ae7469562019abf64834b53f60"},
@@ -135,7 +143,9 @@ int wmain(int argc,wchar_t** argv) {
         std::string authorization;if(!std::getline(std::cin,authorization))return 0;
         std::set<int64_t> allowed;std::istringstream ids(authorization);std::string id;
         while(std::getline(ids,id,',')) {id.erase(0,id.find_first_not_of(' '));id.erase(id.find_last_not_of(' ')+1);allowed.insert(positiveId(id));}
+        if(diagnosticLogFailed)throw std::runtime_error("Log não confirmado; sessão não iniciada.");
         auto code=api.SetSerialCommPort(port.c_str());result("SetSerialCommPort",code);if(code!=0)throw std::runtime_error("Porta não configurada.");
+        if(diagnosticLogFailed)throw std::runtime_error("Log não confirmado; sessão não iniciada.");
         code=api.Init();result("Init",code);if(code!=0)throw std::runtime_error("Inicialização não confirmada. Sessão não adotada nem encerrada.");initialized=true;
         {
             NativeString version(api),serial(api),model(api);code=api.GetDeviceInfo(&version.value,&serial.value,&model.value);result("GetDeviceInfo",code);
@@ -143,7 +153,7 @@ int wmain(int argc,wchar_t** argv) {
             std::cout<<"modelo="<<model.copy()<<" firmware="<<version.copy()<<" série="<<serial.copy()<<"\n";
         }
         for(auto param:{CIDBIO_PARAM_MIN_VAR,CIDBIO_PARAM_SIMILARITY_THRESHOLD,CIDBIO_PARAM_BUZZER_ON,CIDBIO_PARAM_TEMPLATE_FORMAT,CIDBIO_PARAM_ROTATION,CIDBIO_PARAM_DETECT_TIMEOUT}) {
-            if(api.freeFailed)throw std::runtime_error("Liberação nativa falhou; consultas interrompidas sem recuperação automática.");
+            if(api.freeFailed || diagnosticLogFailed)throw std::runtime_error("Liberação nativa/log falhou; consultas interrompidas sem recuperação automática.");
             NativeString value(api);code=api.GetParameter(param,&value.value);result("GetParameter",code);
             std::cout<<"parâmetro="<<param;if(code==0)std::cout<<" valor="<<value.copy();std::cout<<"\n";
             if(code!=0)throw std::runtime_error("Consulta inicial não confirmada. Sem recuperação automática.");
@@ -152,5 +162,5 @@ int wmain(int argc,wchar_t** argv) {
         experiment(api,allowed);
     }catch(const std::exception& e){std::cerr<<"Diagnóstico interrompido: "<<e.what()<<" Nenhuma recuperação automática foi executada.\n";exitCode=1;}
     if(initialized){auto code=api.Terminate();result("Terminate",code);if(code!=0){std::cerr<<"Encerramento nativo não confirmado. Não inicie outra sessão sem conferir.\n";exitCode=1;}}
-    if(api.freeFailed)exitCode=1;return exitCode;
+    if(api.freeFailed || diagnosticLogFailed)exitCode=1;return exitCode;
 }

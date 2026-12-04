@@ -1,4 +1,4 @@
-param([string]$BuildDirectory=(Join-Path $PSScriptRoot '../../target/idbio-native'))
+﻿param([string]$BuildDirectory=(Join-Path $PSScriptRoot '../../target/idbio-native'))
 $ErrorActionPreference='Stop'
 $build=(Resolve-Path -LiteralPath $BuildDirectory).Path
 $exe=Join-Path $build 'idbio-diagnostic-test.exe'

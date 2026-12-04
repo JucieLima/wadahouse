@@ -1,4 +1,4 @@
-param(
+﻿param(
     [Parameter(Mandatory=$true)][ValidateSet('EXTERNAL_WIN64','EXTERNAL_WIN32_X64','EMBEDDED_X64')][string]$Variant,
     [Parameter(Mandatory=$true)][string]$SdkDirectory,
     [string]$DestinationDirectory=(Join-Path ([IO.Path]::GetTempPath()) ('wadahouse-native-'+[guid]::NewGuid()))
