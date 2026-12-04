@@ -1,5 +1,7 @@
 # WadaHouse
 
+**Investigação do SDK (04/12/2026):** a captura diagnóstica preserva agora o retorno externo de `CaptureImageAndTemplate`. Para comparar as três DLLs x64 em processos independentes, use os consoles isolados Java/C++, somente leitura, descritos em [correção e isolamento experimental](docs/biometric-sdk-isolation-delivery-2026-12-04.md). Eles não usam banco, não alteram parâmetros ou templates e exigem confirmação do módulo carregado. A execução física continua pendente e assistida; não há diagnóstico definitivo da perda de reconhecimento. Os scripts de diagnóstico anteriores mantêm seus modos legados, inclusive comandos de escrita, e não devem ser usados como substitutos desse protocolo.
+
 Sistema desktop de gestão de uma academia de Jiu-Jitsu, com cadastro de alunos, turmas, horários, frequência e identificação biométrica. O objetivo é automatizar a rotina operacional e reservar a intervenção humana para exceções.
 
 ## Estado atual — fase 4.4.5

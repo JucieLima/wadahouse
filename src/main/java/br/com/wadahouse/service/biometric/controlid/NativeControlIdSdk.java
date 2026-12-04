@@ -12,7 +12,10 @@ import CIDBio.MatchResult;
 
 /** Instantiation does not load native code. The vendor loads cidbio via JNA on the first SDK call. */
 final class NativeControlIdSdk implements ControlIdSdk {
-    private final CIDBio device = new CIDBio();
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(NativeControlIdSdk.class);
+    private final CIDBio device;
+    NativeControlIdSdk() { this(new CIDBio()); }
+    NativeControlIdSdk(CIDBio device) { this.device = java.util.Objects.requireNonNull(device); }
     @Override public RetCode setSerialPort(String port) { return CIDBio.SetSerialCommPort(port); }
     @Override public RetCode initialize() { return CIDBio.Init(); }
     @Override public RetCode terminate() { return CIDBio.Terminate(); }
@@ -23,7 +26,20 @@ final class NativeControlIdSdk implements ControlIdSdk {
     @Override public IdentifyResult identify() { return device.CaptureAndIdentify(); }
     @Override public Template template(long id){return device.GetTemplate(id);}
     @Override public MatchResult matchTemplates(String first,String second){return device.MatchTemplates(first,second);}
-    @Override public Template captureTemplate(){return device.CaptureImageAndTemplate().getTemplate();}
+    @Override public Template captureTemplate(){
+        var capture = device.CaptureImageAndTemplate();
+        if(capture == null) throw new IllegalStateException("Captura sem retorno do SDK. Confira a comunicação antes de repetir.");
+        var outer = capture.getRetCode();
+        var inner = capture.getTemplate();
+        var innerCode = inner == null ? null : inner.getRetCode();
+        if(outer != innerCode)
+            log.warn("CaptureImageAndTemplate: divergência de retorno externo={} interno={}; prevalece o externo. Nenhum conteúdo biométrico foi registrado.",outer,innerCode);
+        boolean usable = outer == RetCode.SUCCESS && inner != null
+            && inner.getTemplate() != null && !inner.getTemplate().isBlank();
+        // Never expose native output buffers as a usable sample after failure, even if the
+        // vendor's nested Template incorrectly says SUCCESS. No quality threshold is applied.
+        return new Template(outer, usable ? inner.getTemplate() : "", usable ? inner.getQuality() : -1);
+    }
     @Override public RetCode saveTemplate(long id,String template){return device.SaveTemplate(id,template);}
     @Override public MatchResult matchTemplateById(long id,String template){return device.MatchTemplateByID(id,template);}
     @Override public ParameterResult getBuzzer(){return device.GetParameter(ConfigParam.BUZZER_ON);}

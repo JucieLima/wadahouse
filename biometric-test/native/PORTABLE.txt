@@ -1,0 +1,58 @@
+WadaHouse - Diagnóstico Control iD somente leitura - Windows x64
+
+Este pacote contém somente o executável próprio, scripts e hashes. Não inclui
+SDK, JAR, DLL do fornecedor, driver, firmware ou mock. Nenhum direito de
+redistribuição desses componentes é presumido. Obtenha o SDK da Control iD
+pelos meios autorizados e conserve o pacote original intacto em outra pasta.
+
+Requisitos: Windows x64 com PowerShell, acesso à porta virtual COM do leitor e
+SDK com os hashes documentados na auditoria. Não requer Java, JNA, SQLite,
+Visual Studio ou instalação do runtime C++ (runtime próprio estático /MT).
+Os imports de sistema e a execução em outra máquina ainda devem ser verificados.
+
+Não execute enquanto WadaHouse, BioUSB ou outro programa utilizar o leitor.
+O pacote não altera nem interrompe esses programas automaticamente.
+Não há cadastro, exclusão, alteração de parâmetros, calibração ou firmware.
+Não altera os sete templates existentes nem o template 900001.
+
+Em uma sessão futura autorizada, abra PowerShell nesta pasta e execute UMA
+das linhas a seguir, identificando a COM real da máquina:
+
+.\DiagnosticoNativoIDBio.ps1 -Variant EXTERNAL_WIN64 -SdkDirectory C:\SDK\IDBIO_SDK -Port COM5 -Executable .\idbio-diagnostic.exe
+.\DiagnosticoNativoIDBio.ps1 -Variant EXTERNAL_WIN32_X64 -SdkDirectory C:\SDK\IDBIO_SDK -Port COM5 -Executable .\idbio-diagnostic.exe
+.\DiagnosticoNativoIDBio.ps1 -Variant EMBEDDED_X64 -SdkDirectory C:\SDK\IDBIO_SDK -Port COM5 -Executable .\idbio-diagnostic.exe
+
+Cada comando inicia um processo independente e cria cópia privada da DLL.
+Primeiro confira variante, DLL OBSERVADA, SHA-256 e PID. Divergência interrompe
+antes de Init. O SDK original nunca é substituído. Cópias privadas são mantidas
+para evidência; este pacote não as apaga automaticamente.
+
+Informe só IDs cuja consulta de conteúdo biométrico foi autorizada.
+Enter sem IDs permite consultas gerais, mas não captura/comparação por contexto.
+Exemplo de sequência (ID e dedo são declarações do operador):
+
+900001
+CONTEXTO 900001 indicador direito
+INVENTARIO
+AUTOCOMPARAR
+COMPARAR
+  Retire o dedo, leia a orientação, pressione Enter com o sensor livre e somente
+  então apresente o dedo após APRESENTE AGORA. Espere retorno ou timeout.
+IDENTIFICAR
+TESTAR_CAPTURA
+TESTAR_DISTINTOS
+SAIR
+
+Os dois últimos comandos orientam duas capturas; no controle negativo informe
+explicitamente o segundo dedo. SAIR no pedido de preparo cancela a operação.
+Não pressione Enter durante captura. O programa não comprova qual dedo físico
+foi apresentado. Os resultados não comprovam a solução do defeito biométrico.
+
+Não persiste imagens nem conteúdo dos templates. A saída inclui IDs, hashes e
+dedos declarados: guarde logs em local de acesso restrito, sem dados pessoais.
+Encerramento não confirmado exige conferência: não há recuperação automática.
+
+Para observar um processo já aberto sem abrir outra sessão do SDK:
+.\ObservarBibliotecasIDBio.ps1 -ProcessId 12345
+Use PowerShell x64 e o PID correto; dados de propriedades JVM efetivas não podem
+ser deduzidos apenas da linha de comando desse processo.
