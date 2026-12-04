@@ -127,33 +127,11 @@ public final class ControlIdDiagnostic {
                 }
             }
             output.println("Leitura de template não comprova integridade nem reconhecimento. Conteúdo biométrico não será exibido ou salvo.");
-            output.println("Digite IDENTIFICAR (1:N), COMPARAR (amostra em memória versus templates) ou SAIR. Não há cadastro neste modo.");
+            output.println(DiagnosticBatch.MENU);
             for(String command;(command=input.readLine())!=null;){
                 if(command.equals("SAIR"))break;
-                if(command.equals("COMPARAR")){
-                    output.println("Apresente a digital agora. A amostra será usada apenas em memória, sem cadastro.");
-                    var sample=sdk.captureTemplate();
-                    output.printf("CaptureImageAndTemplate: %s quality=%d%n",sample.getRetCode(),sample.getQuality());
-                    if(sample.getRetCode()==CIDBio.RetCode.SUCCESS && sample.getTemplate()!=null && !sample.getTemplate().isBlank()
-                            && ids.getRetCode()==CIDBio.RetCode.SUCCESS && ids.getIDs()!=null){
-                        for(long id:ids.getIDs()){
-                            var stored=sdk.template(id);
-                            if(stored.getRetCode()!=CIDBio.RetCode.SUCCESS || stored.getTemplate()==null || stored.getTemplate().isBlank()){
-                                output.printf("GetTemplate id=%d: %s; comparação não executada%n",id,stored.getRetCode());continue;
-                            }
-                            var match=sdk.matchTemplates(stored.getTemplate(),sample.getTemplate());
-                            output.printf("MatchTemplates amostra versus id=%d: %s score=%d%n",id,match.getRetCode(),match.getScore());
-                        }
-                    }
-                    output.println("GetDeviceInfo após comparação: "+sdk.information().getRetCode());
-                    continue;
-                }
-                if(!command.equals("IDENTIFICAR")){output.println("Use IDENTIFICAR ou SAIR.");continue;}
-                output.println("Apresente a digital agora. Aguarde o timeout natural se não apresentar o dedo.");
-                long start=System.nanoTime();var result=sdk.identify();
-                output.printf("CaptureAndIdentify: %s id=%d score=%d quality=%d duraçãoMs=%d%n",
-                    result.getRetCode(),result.getId(),result.getScore(),result.getQuality(),(System.nanoTime()-start)/1_000_000);
-                output.println("GetDeviceInfo após captura: "+sdk.information().getRetCode());
+                if(!DiagnosticBatch.COMMANDS.contains(command)){output.println("Escolha um comando de leitura ou SAIR.");continue;}
+                if(DiagnosticBatch.run(command,null,sdk,id->id>0,input,output,id->java.util.Optional.empty()))break;
             }
         }finally{output.println("Terminate: "+sdk.terminate());}
     }

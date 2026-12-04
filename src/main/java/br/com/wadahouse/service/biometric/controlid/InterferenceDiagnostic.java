@@ -19,6 +19,7 @@ final class InterferenceDiagnostic {
     private final DiagnosticEvidenceStore.Session report;
     private final String serial,compatibility;
     private final long reference,newId;
+    private String referenceFinger,newFinger;
 
     private InterferenceDiagnostic(BuzzerPolicySdk sdk,BiometricTemplateRepository vault,StudentBiometricRepository links,
             BufferedReader input,DiagnosticEvidenceStore.Session report,String serial,String compatibility,long reference,long newId) {
@@ -61,6 +62,11 @@ final class InterferenceDiagnostic {
         long attempts=sdk.writeAttempts(),writes=sdk.nativeWrites();
         boolean enrollmentRequested=false;
         try {
+            referenceFinger=selectFinger("Dedo de referência",null);
+            if(referenceFinger==null)return;
+            newFinger=selectFinger("Dedo do único cadastro autorizado",referenceFinger);
+            if(newFinger==null)return;
+            report.log("Dedos DECLARADOS referência=%s novo=%s. Nenhuma quantidade de repetições será solicitada; cadastro único.",referenceFinger,newFinger);
             report.log("ETAPA 1 — parâmetros e inventário anterior");
             before=snapshot("ANTES");
             if(!before.complete())throw new Refused("Inventário anterior incompleto; cadastro recusado.");
@@ -75,7 +81,7 @@ final class InterferenceDiagnostic {
             boolean equal=t.value().equals(db);
             report.log("T aparelho versus SQLite igualdadeExata=%s",equal);
             if(!equal || !t.hash().equals(before.hashes().get(reference)))throw new Refused("Referência divergente; cadastro recusado.");
-            if(!ready("Retire qualquer dedo. Prepare o DEDO DE REFERÊNCIA ID="+reference+" para A"))return;
+            if(!ready("Retire qualquer dedo. Prepare "+referenceFinger+" (DECLARADO) ID="+reference+" para A"))return;
             var initial=capture("A dedo de referência ID="+reference);
             if(initial==null){report.log("Pré-condição não atendida: A sem captura válida. Nenhum cadastro executado.");return;}
             Frozen a=Frozen.copy(initial.getTemplate());
@@ -85,14 +91,19 @@ final class InterferenceDiagnostic {
 
             report.log("ETAPA 2 — novo cadastro ID=%d; apresente OUTRO DEDO, diferente do dedo de referência ID=%d",newId,reference);
             report.log("O novo template permanecerá no leitor, sem vínculo acadêmico. Autorize digitando exatamente: CADASTRAR %d",newId);
-            if(!("CADASTRAR "+newId).equals(input.readLine())){report.log("Cadastro cancelado pelo operador; nenhuma escrita de template executada.");return;}
+            for(;;) {
+                String confirmation=input.readLine();
+                if(confirmation==null || confirmation.equals("SAIR")){report.log("Cadastro cancelado pelo operador; nenhuma escrita de template executada.");return;}
+                if(confirmation.equals("CADASTRAR "+newId))break;
+                report.log("Entrada inválida. Autorize somente com CADASTRAR %d ou digite SAIR para cancelar. Nenhuma chamada SDK foi realizada por esta entrada.",newId);
+            }
             report.log("Autorização explícita recebida: CADASTRAR %d",newId);
             // Recheck after the operator's wait. Never overwrite an ID, including a reserved database ID.
             requireFree(readIds());
             report.requireWritable();
             enrollmentRequested=true;
             RetCode enrolled=null;
-            report.log("CaptureAndEnroll INÍCIO ID=%d dedoOrientado=OUTRO_DEDO modo=PASSIVE",newId);
+            report.log("CaptureAndEnroll INÍCIO ID=%d dedoOrientado=OUTRO_DEDO dedoDeclarado=%s modo=PASSIVE",newId,newFinger);
             try { enrolled=sdk.enroll(newId); }
             catch(RuntimeException | LinkageError e){failure("CaptureAndEnroll",e);}
             finally { report.log("CaptureAndEnroll TÉRMINO ID=%d retCode=%s",newId,enrolled==null?"SEM_RETORNO":enrolled); }
@@ -118,7 +129,7 @@ final class InterferenceDiagnostic {
             report.log("ETAPA 4 — cinco capturas independentes do DEDO DE REFERÊNCIA ID=%d",reference);
             for(int i=1;i<=5;i++){
                 String label="B"+i;
-                if(!ready("Retire o dedo da captura anterior. Prepare o DEDO DE REFERÊNCIA ID="+reference+" para "+label))return;
+                if(!ready("Retire o dedo da captura anterior. Prepare "+referenceFinger+" (DECLARADO) ID="+reference+" para "+label))return;
                 var captured=capture(label+" dedo de referência ID="+reference);
                 if(captured==null){report.log("%s sem amostra válida; quatro comparações NÃO EXECUTADAS. Não haverá recaptura automática.",label);continue;}
                 Frozen b=Frozen.copy(captured.getTemplate());
@@ -127,8 +138,8 @@ final class InterferenceDiagnostic {
                 matchId(label+" versus ID_REFERENCIA",b.value());
                 match("autocomparação "+label,b.value(),b.value());
             }
-            if(!identify("DEDO DE REFERÊNCIA",reference))return;
-            if(!identify("DEDO RECÉM-CADASTRADO (OUTRO DEDO)",newId))return;
+            if(!identify(referenceFinger+" (DECLARADO; DEDO DE REFERÊNCIA)",reference))return;
+            if(!identify(newFinger+" (DECLARADO; DEDO RECÉM-CADASTRADO)",newId))return;
             report.log("Comparações concluídas; nenhuma causa presumida e nenhuma recuperação automática.");
         }catch(Refused e){report.log("Experimento interrompido: %s",e.getMessage());}
         catch(IOException | RuntimeException | LinkageError e){failure("experimento interrompido",e);}
@@ -205,9 +216,24 @@ final class InterferenceDiagnostic {
     }
     private boolean ready(String instruction)throws IOException {
         report.log("%s. Pressione Enter para armar a captura; depois apresente o dedo. SAIR ou fim da entrada cancela.",instruction);
-        String line=input.readLine();
-        if(line!=null && line.isBlank())return true;
-        report.log("Captura/identificação cancelada pelo operador.");return false;
+        for(;;) {
+            String line=input.readLine();
+            if(line==null || line.equals("SAIR")){report.log("Captura/identificação cancelada pelo operador.");return false;}
+            if(line.isEmpty()){report.log("APRESENTE AGORA o dedo declarado na orientação anterior. Aguarde o timeout natural.");return true;}
+            report.log(DiagnosticBatch.INVALID);
+        }
+    }
+    private String selectFinger(String label,String different)throws IOException {
+        report.log("%s — selecione o número; SAIR cancela:",label);
+        for(int n=0;n<DiagnosticBatch.FINGERS.size();n++)report.log("%d. %s",n+1,DiagnosticBatch.FINGERS.get(n));
+        for(;;) {
+            String line=input.readLine();if(line==null || line.equals("SAIR"))return null;
+            try {
+                int n=Integer.parseInt(line);
+                if(n>=1 && n<=10 && !DiagnosticBatch.FINGERS.get(n-1).equals(different))return DiagnosticBatch.FINGERS.get(n-1);
+            }catch(NumberFormatException ignored){ }
+            report.log("Entrada inválida. Escolha um dedo de 1 a 10, distinto do outro dedo informado; SAIR cancela.");
+        }
     }
     private Template capture(String label) {
         try {

@@ -31,12 +31,12 @@ class ReadOnlySdkExperimentTest {
     @EnumSource(value=RetCode.class,names={"ERROR_CAPTURE_TIMEOUT","ERROR_CAPTURE_CANCELED","ERROR_CAPTURE","ERROR_COMM_USB","SUCCESS"})
     void failedOrEmptyCaptureNeverTriggersDependentMatches(RetCode code)throws Exception {
         when(sdk.captureTemplate()).thenReturn(new Template(code,code==SUCCESS?"":"UNTRUSTED_SECRET",-1));
-        assertThat(run("900001\nCONTEXTO 900001 indicador direito\nCOMPARAR\n\nTESTAR_CAPTURA\n\nSAIR\n"))
+        assertThat(run("900001\nCOMPARAR\n2\n900001\n1\n\nTESTAR_CAPTURA\n2\n1\n\nSAIR\n"))
             .contains(code.name(),"comparações dependentes não executadas").doesNotContain("UNTRUSTED_SECRET");
         verify(sdk,never()).matchTemplates(anyString(),anyString());verify(sdk,never()).matchTemplateById(anyLong(),anyString());
     }
     @Test void inventoryOnlyReadsAuthorizedContentAndDoesNotExposeIt()throws Exception {
-        assertThat(run("900001\nINVENTARIO\nSAIR\n")).contains("ID existente=900002","SHA-256=").doesNotContain("REFERENCE_SECRET");
+        assertThat(run("900001\nINVENTARIO\n1\nSAIR\n")).contains("ID existente=900002","SHA-256=").doesNotContain("REFERENCE_SECRET");
         verify(sdk,never()).template(900002);
     }
     @Test void malformedAuthorizationIsContextualAndNeverStartsASession() {
@@ -46,14 +46,14 @@ class ReadOnlySdkExperimentTest {
     }
     @Test void identificationRequiresContextAndExplicitReadiness()throws Exception {
         when(sdk.identify()).thenReturn(new IdentifyResult(SUCCESS,900001,15000,42));
-        assertThat(run("900001\nIDENTIFICAR\nCONTEXTO 900001 indicador direito\nIDENTIFICAR\nSAIR\nIDENTIFICAR\n\nSAIR\n"))
-            .contains("Defina CONTEXTO","Captura cancelada","APRESENTE AGORA","correspondeIDEsperado=true","dedo DECLARADO=indicador direito");
+        assertThat(run("900001\nIDENTIFICAR\n2\n900001\n2\nSAIR\nIDENTIFICAR\n2\n900001\n1\n\nSAIR\n"))
+            .contains("ID esperado/autorizado","situação=cancelada","APRESENTE AGORA","sucessos=1","dedo DECLARADO=Indicador direito");
         verify(sdk,times(1)).identify();
     }
     @Test void sameAndDifferentFingerTestsRecordDeclaredLabelsAndDoNotPersistSamples()throws Exception {
         when(sdk.captureTemplate()).thenReturn(new Template(SUCCESS,"FIRST_SECRET",40),new Template(SUCCESS,"SECOND_SECRET",70));
-        assertThat(run("900001\nCONTEXTO 900001 indicador direito\nTESTAR_DISTINTOS\n\nindicador esquerdo\n\nSAIR\n"))
-            .contains("OUTRO dedo","indicador esquerdo","dedos DECLARADOS distintos").doesNotContain("FIRST_SECRET","SECOND_SECRET");
+        assertThat(run("900001\nTESTAR_DISTINTOS\n2\n7\n1\n\n\nSAIR\n"))
+            .contains("Segundo dedo","Indicador esquerdo","rejeiçãoEsperada=true").doesNotContain("FIRST_SECRET","SECOND_SECRET");
         verify(sdk).matchTemplates("FIRST_SECRET","SECOND_SECRET");verify(sdk,times(2)).captureTemplate();
     }
 }

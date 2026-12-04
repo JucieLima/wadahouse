@@ -60,8 +60,8 @@ class ControlIdDiagnosticTest {
         when(sdk.identify()).thenReturn(new CIDBio.IdentifyResult(CIDBio.RetCode.ERROR_NOT_IDENTIFIED,0,0,0),new CIDBio.IdentifyResult(CIDBio.RetCode.SUCCESS,900001,12000,80));
         when(sdk.terminate()).thenReturn(CIDBio.RetCode.SUCCESS);
         var output=new ByteArrayOutputStream();
-        ControlIdDiagnostic.runReadOnly(sdk,"COM5",new BufferedReader(new StringReader("IDENTIFICAR\nIDENTIFICAR\nCOMPARAR\nSAIR\n")),new PrintStream(output));
-        org.assertj.core.api.Assertions.assertThat(output.toString()).contains("ERROR_NOT_IDENTIFIED","SUCCESS id=900001","caracteres=15").doesNotContain("SECRET_TEMPLATE","LIVE_SAMPLE");
+        ControlIdDiagnostic.runReadOnly(sdk,"COM5",new BufferedReader(new StringReader("IDENTIFICAR\n2\n900001\n2\n\n\nCOMPARAR\n2\n900001\n1\n\nSAIR\n")),new PrintStream(output));
+        org.assertj.core.api.Assertions.assertThat(output.toString()).contains("ERROR_NOT_IDENTIFIED","ID=900001","caracteres=15").doesNotContain("SECRET_TEMPLATE","LIVE_SAMPLE");
         verify(sdk,never()).setBuzzer(anyString());verify(sdk,never()).enroll(anyLong());verify(sdk,never()).deleteTemplate(anyLong());verify(sdk,never()).cancelCapture();verify(sdk).terminate();
     }
 

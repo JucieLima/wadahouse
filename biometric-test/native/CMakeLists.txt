@@ -7,6 +7,9 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 set(SDK_INCLUDE "${CMAKE_CURRENT_SOURCE_DIR}/../../IDBIO_SDK/lib/C_C++/include" CACHE PATH "Headers oficiais não modificados")
+# Explicit dependency also works when an older localized MSVC /showIncludes prefix
+# is not recognized by the build generator. Both executables must rebuild this logic.
+set_property(SOURCE idbio-diagnostic.cpp APPEND PROPERTY OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/diagnostic-batch.hpp")
 add_executable(idbio-diagnostic idbio-diagnostic.cpp)
 target_include_directories(idbio-diagnostic PRIVATE "${SDK_INCLUDE}")
 target_link_libraries(idbio-diagnostic PRIVATE bcrypt)

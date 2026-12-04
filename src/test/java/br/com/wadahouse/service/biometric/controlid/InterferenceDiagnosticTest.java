@@ -50,9 +50,20 @@ class InterferenceDiagnosticTest {
         when(sdk.identify()).thenReturn(new IdentifyResult(SUCCESS,1,18000,80),new IdentifyResult(SUCCESS,2,19000,81));
     }
     private String fullInput(){return "TESTAR_INTERFERENCIA 1 2\n\nCADASTRAR 2\n"+"\n".repeat(7)+"SAIR\n";}
+    @Test void menuCommandsDuringReadinessDoNotCancelOrStartAdditionalOperations()throws Exception {
+        String commands=fullInput().replace("1 2\n\nCADASTRAR","1 2\nINVENTARIO\nCADASTRAR 99\n\nCADASTRAR");
+        assertThat(run(commands)).contains(DiagnosticBatch.INVALID,"Comparações concluídas");
+        verify(sdk,times(6)).captureTemplate();verify(sdk,times(1)).enroll(2);
+    }
+    @Test void invalidEnrollmentAuthorizationIsRepromptedWithoutRepeatingTheWrite()throws Exception {
+        assertThat(run(fullInput().replace("CADASTRAR 2\n","INVENTARIO\nSIM\nCADASTRAR 2\n")))
+            .contains("Autorize somente com CADASTRAR 2","Dedos DECLARADOS referência=Indicador direito novo=Indicador esquerdo")
+            .doesNotContain("Número de execuções");
+        verify(sdk,times(1)).enroll(2);verify(sdk,times(6)).captureTemplate();
+    }
     private String run(String commands)throws Exception{
         var bytes=new ByteArrayOutputStream();
-        TemplateDiagnostic.run(sdk,"COM5",vault,links,new BufferedReader(new StringReader(commands)),new PrintStream(bytes,true,StandardCharsets.UTF_8),store);
+        TemplateDiagnostic.run(sdk,"COM5",vault,links,new BufferedReader(new StringReader(commands.replace("TESTAR_INTERFERENCIA 1 2\n","TESTAR_INTERFERENCIA 1 2\n2\n7\n"))),new PrintStream(bytes,true,StandardCharsets.UTF_8),store);
         verify(sdk,times(1)).initialize();verify(sdk,times(1)).terminate();
         verify(sdk,never()).setBuzzer(anyString());verify(sdk,never()).deleteTemplate(anyLong());verify(sdk,never()).saveTemplate(anyLong(),anyString());
         verify(vault,never()).store(any(),anyString(),anyString());verify(vault,never()).delete(anyString(),anyLong());

@@ -58,16 +58,19 @@ public final class TemplateDiagnostic {
                 String[] parts=line.strip().split("\\s+");String command=parts[0];
                 if(command.equals("SAIR"))break;
                 try {
+                    if(DiagnosticBatch.COMMANDS.contains(command)) {
+                        Long supplied=null;
+                        if(parts.length>1) {
+                            if(!Set.of("AUTOCOMPARAR","COMPARAR","IDENTIFICAR").contains(command))throw new IllegalArgumentException("Use "+command+" sem argumentos.");
+                            supplied=id(parts);
+                        }
+                        if(DiagnosticBatch.run(command,supplied,sdk,value->value>0,input,out,value->vault.read(serial,value)))break;
+                        help(out);continue;
+                    }
                     switch(command) {
-                        case "INVENTARIO" -> inventory(sdk,serial,vault,out);
-                        case "AUTOCOMPARAR" -> selfCompare(sdk,serial,id(parts),vault,out);
                         case "TESTAR_INTERFERENCIA" -> {
                             try { InterferenceDiagnostic.run(sdk,vault,links,evidence,input,out,serial,compatibility,parts); }
                             catch(IOException e){out.println("Não foi possível abrir/gravar as evidências de diagnóstico. Confira o armazenamento antes de repetir. Nenhuma recuperação automática foi executada.");}
-                        }
-                        case "TESTAR_CAPTURA", "TESTAR_DISTINTOS" -> {
-                            if(parts.length!=1)throw new IllegalArgumentException("Use "+command+" sem argumentos.");
-                            testCaptures(sdk,input,out,command.equals("TESTAR_DISTINTOS"));
                         }
                         case "IMPORTAR" -> {
                             if(compatibility==null)throw new IllegalStateException("Formato não informado; importação recusada.");
@@ -81,23 +84,6 @@ public final class TemplateDiagnostic {
                                 } catch(RuntimeException e) { out.println("Importação ID="+a.templateId()+": "+e.getMessage()); }
                             }
                             out.println("IDs sem vínculo: use Vincular ID existente no cadastro do aluno, informando o dedo. Nenhum titular foi inferido.");
-                        }
-                        case "COMPARAR" -> {
-                            long id=id(parts);var stored=vault.read(serial,id);
-                            out.println("Apresente a digital; aguarde o timeout natural. A captura não cadastra um template.");
-                            var sample=sdk.captureTemplate();out.printf("CaptureImageAndTemplate: %s qualidade=%d%n",sample.getRetCode(),sample.getQuality());
-                            if(sample.getRetCode()==SUCCESS && sample.getTemplate()!=null && !sample.getTemplate().isBlank()) {
-                                describe("Template capturado",sample.getTemplate(),out);
-                                if(stored.isPresent()) {
-                                    describe("Template SQLite",stored.get(),out);
-                                    var db=sdk.matchTemplates(sample.getTemplate(),stored.get());out.printf("MatchTemplates banco ID=%d: %s score=%d%n",id,db.getRetCode(),db.getScore());
-                                } else out.println("Comparação com banco não executada: ID="+id+" sem cópia local.");
-                                var device=sdk.matchTemplateById(id,sample.getTemplate());out.printf("MatchTemplateByID aparelho ID=%d: %s score=%d%n",id,device.getRetCode(),device.getScore());
-                            }
-                        }
-                        case "IDENTIFICAR" -> {
-                            out.println("Apresente a digital; aguarde o timeout natural.");var result=sdk.identify();
-                            out.printf("CaptureAndIdentify: %s ID=%d score=%d qualidade=%d%n",result.getRetCode(),result.getId(),result.getScore(),result.getQuality());
                         }
                         case "RESTAURAR" -> {
                             long id=id(parts);var template=vault.read(serial,id).orElseThrow(()->new IllegalArgumentException("ID ausente no banco."));
@@ -118,71 +104,6 @@ public final class TemplateDiagnostic {
         out.println("Comandos: INVENTARIO, IMPORTAR, COMPARAR <ID>, AUTOCOMPARAR <ID>, TESTAR_CAPTURA, TESTAR_DISTINTOS, TESTAR_INTERFERENCIA <ID_REFERENCIA> <NOVO_ID>, IDENTIFICAR, RESTAURAR <ID>, SAIR.");
     }
 
-    private static void selfCompare(ControlIdSdk sdk,String serial,long id,BiometricTemplateRepository vault,PrintStream out) {
-        var extracted=sdk.template(id);
-        out.printf("AUTOCOMPARAR GetTemplate ID=%d: %s%n",id,extracted.getRetCode());
-        if(extracted.getRetCode()!=SUCCESS || !describe("Template extraído",extracted.getTemplate(),out)) {
-            out.println("Autocomparação não executada: extração indisponível. Nenhuma captura foi solicitada.");return;
-        }
-        String template=extracted.getTemplate();
-        match(sdk,template,template,"extraído versus ele mesmo ID="+id,out);
-        var device=sdk.matchTemplateById(id,template);
-        out.printf("MatchTemplateByID ID=%d versus template extraído: %s score=%d%n",id,device.getRetCode(),device.getScore());
-        var stored=vault.read(serial,id);
-        if(stored.isEmpty()) { out.println("Cópia SQLite ID="+id+": AUSENTE; comparação com banco não executada.");return; }
-        out.println("Cópia SQLite ID="+id+": recuperada; igualdade exata="+template.equals(stored.get()));
-        if(describe("Template SQLite",stored.get(),out))match(sdk,template,stored.get(),"extraído versus SQLite ID="+id,out);
-    }
-
-    private static void testCaptures(ControlIdSdk sdk,BufferedReader input,PrintStream out,boolean distinct)throws IOException {
-        String command=distinct?"TESTAR_DISTINTOS":"TESTAR_CAPTURA";
-        out.println(command+": apresente o primeiro dedo. Aguarde o timeout natural; não haverá cadastro nem persistência.");
-        var first=sdk.captureTemplate();
-        if(!captureDetails("Primeira captura",first,out))return;
-        if(!distinct)match(sdk,first.getTemplate(),first.getTemplate(),"primeira captura versus ela mesma",out);
-        out.println(distinct
-                ?"Retire o primeiro dedo. Prepare OUTRO DEDO para o controle negativo e pressione Enter; digite SAIR para cancelar."
-                :"Retire o dedo. Prepare o MESMO DEDO para a segunda captura e pressione Enter; digite SAIR para cancelar.");
-        String next=input.readLine();
-        if(next==null || !next.isBlank()) { out.println("Segunda captura cancelada; amostras descartadas da operação.");return; }
-        out.println("Apresente agora "+(distinct?"o OUTRO DEDO.":"o MESMO DEDO."));
-        var second=sdk.captureTemplate();
-        if(!captureDetails("Segunda captura",second,out))return;
-        match(sdk,first.getTemplate(),second.getTemplate(),distinct?"dedos distintos (controle negativo)":"primeira versus segunda captura",out);
-        if(!distinct)match(sdk,second.getTemplate(),second.getTemplate(),"segunda captura versus ela mesma",out);
-        out.println("Teste concluído. Templates usados somente em memória; resultados não comprovam reconhecimento convencional.");
-    }
-
-    private static boolean captureDetails(String label,CIDBio.Template template,PrintStream out) {
-        out.printf("%s CaptureImageAndTemplate: %s qualidade=%d%n",label,template.getRetCode(),template.getQuality());
-        boolean present=describe(label,template.getTemplate(),out);
-        if(template.getRetCode()==SUCCESS && present)return true;
-        out.println("Comparações restantes não executadas: captura sem template válido. Execute o comando novamente quando desejar.");return false;
-    }
-
-    /** Validation is observational: never strip, re-encode or replace the SDK string passed to matching. */
-    private static boolean describe(String label,String template,PrintStream out) {
-        if(template==null || template.isBlank()) {
-            out.printf("%s: template ausente; tamanhoCaracteres=%d tamanhoUtf8Bytes=%d Base64=INVÁLIDA%n",label,
-                    template==null?0:template.length(),template==null?0:template.getBytes(java.nio.charset.StandardCharsets.UTF_8).length);
-            return false;
-        }
-        String base64="INVÁLIDA";int decodedLength=0;
-        try {
-            byte[] decoded=Base64.getDecoder().decode(template);
-            try { decodedLength=decoded.length;base64="VÁLIDA"; }
-            finally { Arrays.fill(decoded,(byte)0); }
-        } catch(IllegalArgumentException ignored) { /* Do not print decoder exceptions or any template content. */ }
-        out.printf("%s: tamanhoCaracteres=%d tamanhoUtf8Bytes=%d Base64=%s tamanhoDecodificadoBytes=%d%n",
-                label,template.length(),template.getBytes(java.nio.charset.StandardCharsets.UTF_8).length,base64,decodedLength);
-        if(base64.equals("INVÁLIDA"))out.println("Representação Base64 inválida; as comparações usarão o conteúdo original, sem correção, para diagnóstico do SDK.");
-        return true;
-    }
-
-    private static void match(ControlIdSdk sdk,String first,String second,String label,PrintStream out) {
-        var result=sdk.matchTemplates(first,second);
-        out.printf("MatchTemplates %s: %s score=%d%n",label,result.getRetCode(),result.getScore());
-    }
     private static boolean compatible(BiometricTemplateRepository vault,String serial,long id,String compatibility) { return vault.compatibility(serial,id).equals(compatibility); }
     private static long id(String[] parts) {
         if(parts.length!=2)throw new IllegalArgumentException("Informe um único ID positivo.");
