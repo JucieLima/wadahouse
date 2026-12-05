@@ -33,6 +33,7 @@ class StudentBiometricUiTest {
         TestSupport.biometricKey(directory);
         try (var context = TestSupport.start(directory)) {
             TestSupport.loginDeveloper(context);
+        context.getBean(br.com.wadahouse.repository.AcademySettingsRepository.class).updateEnrollmentStrategy(EnrollmentStrategy.CONVENTIONAL);
             // This UI test exercises the management screen, not the 10 s automatic capture cycle.
             context.getBean(BiometricAttendanceMonitor.class).stop();
             var student = new Student(null, "Aluno fictício da biometria", "", "", null, Belt.BLUE, null, true);
@@ -169,7 +170,7 @@ class StudentBiometricUiTest {
             when(reader.enroll(anyLong())).thenReturn(CompletableFuture.failedFuture(
                     new BiometricException(BiometricException.Reason.CAPTURE, "cadastrar", "ERROR_MERGING")));
             fx(() -> {
-                assertThat(label("real-biometric-capture-guide")).contains("MESMO DEDO");
+                assertThat(label("real-biometric-capture-guide")).contains("mesmo dedo","validação final independente");
                 confirmAndClick("real-biometric-enroll"); return null;
             });
             feedback("não concluída", "combinar as três amostras");
@@ -224,6 +225,42 @@ class StudentBiometricUiTest {
             feedback("excluída com sucesso", "900001");
             idle();
             fx(() -> { assertThat(table("real-biometric-device-table").getItems()).isEmpty(); return null; });
+            // Managed enrollment uses actual progress and explicit operator steps, without hardware.
+            context.getBean(br.com.wadahouse.repository.AcademySettingsRepository.class).updateEnrollmentStrategy(EnrollmentStrategy.MANAGED);
+            var nativeContent=new java.util.concurrent.ConcurrentHashMap<Long,String>();
+            var captured=new java.util.concurrent.atomic.AtomicInteger();var rejectedB=new java.util.concurrent.atomic.AtomicBoolean();
+            when(reader.supportsManagedEnrollment()).thenReturn(true);
+            when(reader.sensorFree()).thenReturn(CompletableFuture.completedFuture(true));
+            when(reader.captureSample()).thenAnswer(i->CompletableFuture.completedFuture(new BiometricReader.Sample(List.of("QQ==","Qg==","Qg==","Qw==","RA==").get(captured.getAndIncrement()),80)));
+            when(reader.matches(anyString(),anyString())).thenAnswer(i->CompletableFuture.completedFuture(!("Qg==".equals(i.getArgument(1))&&rejectedB.compareAndSet(false,true))));
+            when(reader.merge(anyString(),anyString(),anyString())).thenReturn(CompletableFuture.completedFuture("TQ=="));
+            when(reader.saveNewTemplate(anyLong(),anyString())).thenAnswer(i->{long id=i.getArgument(0);ids.add(id);nativeContent.put(id,i.getArgument(1));return CompletableFuture.completedFuture(null);});
+            when(reader.exportTemplate(anyLong())).thenAnswer(i->CompletableFuture.completedFuture(nativeContent.get(i.getArgument(0))));
+            when(reader.matchesById(anyLong(),anyString())).thenReturn(CompletableFuture.completedFuture(true));
+            fx(()->{confirmAndClick("real-biometric-enroll");return null;});
+            await(()->!stage.getScene().lookup("#real-biometric-enrollment-continue").isDisabled());
+            for(int[] size:List.of(new int[]{1366,768},new int[]{1680,900},new int[]{1920,1080})){
+                fx(()->{stage.setWidth(size[0]-225);stage.setHeight(size[1]-140);return null;});
+                await(()->stage.getScene().getWidth()<=size[0]-225 && stage.getScene().getWidth()>size[0]-260);
+                fx(()->{
+                    stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();
+                    var panel=stage.getScene().lookup("#real-biometric-enrollment-progress");
+                    assertThat(panel.isVisible()).isTrue();assertThat(panel.getBoundsInLocal().getWidth()).isLessThanOrEqualTo(stage.getScene().getWidth());
+                    var button=stage.getScene().lookup("#real-biometric-enrollment-continue");button.requestFocus();assertThat(button.isFocused()).isTrue();
+                    snapshot(panel,"managed-enrollment-"+size[0]+"x"+size[1]+".png");
+                    return null;
+                });
+            }
+            for(int accepted:List.of(1,1,2,3)){
+                int before=captured.get();fx(()->{click("real-biometric-enrollment-continue");return null;});
+                await(()->captured.get()>before&&!stage.getScene().lookup("#real-biometric-enrollment-continue").isDisabled());
+                fx(()->{assertThat(((ProgressBar)stage.getScene().lookup("#real-biometric-enrollment-bar")).getProgress()).isEqualTo(accepted/4.0);return null;});
+            }
+            fx(()->{assertThat(label("real-biometric-enrollment-step")).contains("Validação final");click("real-biometric-enrollment-continue");return null;});
+            feedback("cadastrada com sucesso","Polegar esquerdo");idle();
+            assertThat(captured.get()).isEqualTo(5);
+            fx(()->{var row=(StudentBiometricService.Listed)table("real-biometric-table").getItems().getFirst();selectDeviceId(row.association().templateId());confirmAndClick("real-biometric-delete");return null;});
+            feedback("excluída com sucesso","");idle();
             context.getBean(StudentService.class).deactivate(savedId);
             fx(() -> { click("student-search-submit"); return null; });
             idle();

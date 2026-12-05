@@ -80,6 +80,8 @@ final class BuzzerPolicySdk implements ControlIdSdk {
     @Override public MatchResult matchTemplates(String first, String second) { return delegate.matchTemplates(first, second); }
     @Override public Template captureTemplate() { return delegate.captureTemplate(); }
     @Override public RetCode saveTemplate(long id, String template) { return delegate.saveTemplate(id, template); }
+    @Override public RetCode checkFingerprint(){return delegate.checkFingerprint();}
+    @Override public Template mergeTemplates(String a,String b,String c){return delegate.mergeTemplates(a,b,c);}
     @Override public MatchResult matchTemplateById(long id, String template) { return delegate.matchTemplateById(id, template); }
     @Override public RetCode cancelCapture() { return delegate.cancelCapture(); }
 }

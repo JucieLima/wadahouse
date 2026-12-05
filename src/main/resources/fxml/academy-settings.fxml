@@ -232,6 +232,9 @@
         </VBox>
         <VBox fx:id="deviceSection" id="academy-reader-section" spacing="10" minWidth="0" styleClass="account-card,academy-section">
             <Label text="Leitor biométrico" styleClass="account-section-title"/>
+            <Label text="Estratégia de cadastro" labelFor="$enrollmentStrategy"/>
+            <ComboBox fx:id="enrollmentStrategy" id="academy-enrollment-strategy" maxWidth="Infinity"/>
+            <Label text="O cadastro gerenciado valida três amostras e uma quarta captura independente. Salve as configurações para aplicar. A estratégia não muda durante uma operação em andamento." wrapText="true" styleClass="muted"/>
             <Label fx:id="deviceState" id="academy-reader-state" text="Não consultado" wrapText="true"/>
             <GridPane hgap="12" vgap="6" minWidth="0">
                 <columnConstraints><ColumnConstraints percentWidth="50"/></columnConstraints>

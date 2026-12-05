@@ -13,6 +13,18 @@ public interface BiometricReader extends AutoCloseable {
     CompletableFuture<Information> information();
     CompletableFuture<Set<Long>> templateIds();
     CompletableFuture<Void> enroll(long templateId);
+    /** Optional capabilities: no proprietary SDK types escape this port. Samples never contain images. */
+    default boolean supportsManagedEnrollment(){return false;}
+    record Sample(String template,int quality) {
+        @Override public String toString(){return "Sample[conteúdo protegido]";}
+    }
+    private static <T> CompletableFuture<T> unsupported(){return CompletableFuture.failedFuture(new BiometricException(BiometricException.Reason.UNAVAILABLE,"cadastro gerenciado","UNSUPPORTED_MANAGED_ENROLLMENT"));}
+    default CompletableFuture<Sample> captureSample(){return unsupported();}
+    default CompletableFuture<Boolean> sensorFree(){return unsupported();}
+    default CompletableFuture<Boolean> matches(String a,String b){return unsupported();}
+    default CompletableFuture<String> merge(String a,String b,String c){return unsupported();}
+    default CompletableFuture<Void> saveNewTemplate(long id,String template){return unsupported();}
+    default CompletableFuture<Boolean> matchesById(long id,String template){return unsupported();}
     default CompletableFuture<String> exportTemplate(long id) { return CompletableFuture.failedFuture(new IllegalStateException("Extração de template indisponível neste leitor.")); }
     default CompletableFuture<String> templateCompatibility() { return CompletableFuture.failedFuture(new IllegalStateException("Formato de template indisponível neste leitor.")); }
     CompletableFuture<Void> deleteTemplate(long templateId);

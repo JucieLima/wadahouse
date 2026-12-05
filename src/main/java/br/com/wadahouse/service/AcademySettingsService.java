@@ -62,6 +62,9 @@ public class AcademySettingsService {
         return save(stamp,revision,input,logo,tolerance,null);
     }
     public Snapshot save(long stamp,long revision,AcademyData input,byte[] logo,Integer tolerance,br.com.wadahouse.model.SoundPreferences sound){
+        return save(stamp,revision,input,logo,tolerance,sound,null);
+    }
+    public Snapshot save(long stamp,long revision,AcademyData input,byte[] logo,Integer tolerance,br.com.wadahouse.model.SoundPreferences sound,br.com.wadahouse.model.EnrollmentStrategy strategy){
         if(tolerance!=null && (tolerance<1 || tolerance>100))throw new IllegalArgumentException("Informe uma tolerância de coleta de 1 a 100%.");
         byte[] captured=logo==null?null:logo.clone();
         synchronized(session){require(stamp);}
@@ -75,6 +78,7 @@ public class AcademySettingsService {
                     throw new IllegalStateException("As configurações foram alteradas em outra tela. Seu rascunho foi mantido. Cancele as alterações para recarregar os dados atuais antes de salvar novamente.");
                 if(tolerance!=null)repository.updateTolerance(tolerance);
                 if(sound!=null)repository.updateSound(sound);
+                if(strategy!=null)repository.updateEnrollmentStrategy(strategy);
                 return repository.read();
             });
             // The transaction has committed. Drafts and failed saves never become application branding.

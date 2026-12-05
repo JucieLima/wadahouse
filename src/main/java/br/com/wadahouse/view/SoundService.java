@@ -36,6 +36,8 @@ public final class SoundService {
     private volatile SoundPreferences preferences;
     private volatile boolean closed;
     private Clip playing;
+    private volatile long captureRequested;
+    private long capturePlayed, captureStarted;
 
     @org.springframework.beans.factory.annotation.Autowired
     public SoundService(AcademySettingsRepository repository){this(repository.read().sound(),resource->{
@@ -62,11 +64,29 @@ public final class SoundService {
         if(!preferences.enabled() || preferences.volume()==0)enqueue(()->{if(playing!=null)playing.stop();});
     }
     @EventListener public void preview(SoundPreferences.Preview preview){play(SoundEvent.ATTENDANCE_SUCCESS,preview.preferences());}
+    @EventListener public void enrollmentStarted(br.com.wadahouse.service.OperationFeedback.EnrollmentStarted started){captureRequested=0;}
     @EventListener public void play(SoundEvent event){play(event,null);}
     private void play(SoundEvent event,SoundPreferences draft){
+        if(event==SoundEvent.ENROLLMENT_CAPTURE_SUCCESS)captureRequested=System.nanoTime();
+        long requested=captureRequested;
         enqueue(()->{
             var options=draft==null?preferences:draft;
             if(!options.enabled() || options.volume()==0)return;
+            // A final outcome must not erase D's accepted-capture event in the one-slot queue.
+            // Only the audio worker waits; biometric/persistence threads remain free.
+            if(event==SoundEvent.ENROLLMENT_SUCCESS && requested!=0){
+                if(capturePlayed<requested){playClip(SoundEvent.ENROLLMENT_CAPTURE_SUCCESS,options);capturePlayed=requested;captureStarted=System.nanoTime();}
+                long remaining=700-TimeUnit.NANOSECONDS.toMillis(System.nanoTime()-captureStarted);
+                if(remaining>0)try{Thread.sleep(remaining);}catch(InterruptedException interrupted){Thread.currentThread().interrupt();return;}
+                if(closed || !preferences.enabled() || preferences.volume()==0)return;
+                captureRequested=0;
+            }
+            playClip(event,options);
+            if(event==SoundEvent.ENROLLMENT_CAPTURE_SUCCESS){capturePlayed=requested;captureStarted=System.nanoTime();}
+            if(event==SoundEvent.ENROLLMENT_ERROR)captureRequested=0;
+        });
+    }
+    private void playClip(SoundEvent event,SoundPreferences options){
             var clip=cache.computeIfAbsent(event,key->{
                 try{return Optional.of(loader.load(resource(key)));}
                 catch(RuntimeException | LinkageError failure){log.warn("Efeito sonoro indisponível: {} ({})",resource(key),failure.toString());return Optional.empty();}
@@ -75,7 +95,6 @@ public final class SoundService {
             // Latest outcome replaces the previous clip; the queue never grows with repeated readings.
             if(playing!=null)playing.stop();
             playing=clip.get();playing.play(options.volume()/100.0);
-        });
     }
     private void enqueue(Runnable action){
         if(closed)return;

@@ -9,6 +9,8 @@ import org.springframework.stereotype.Component;
 public class OperationFeedback {
     private final ApplicationEventPublisher publisher;
     public OperationFeedback(ApplicationEventPublisher publisher){this.publisher=publisher;}
+    public record EnrollmentStarted(){ }
+    public void beginEnrollment(){try{publisher.publishEvent(new EnrollmentStarted());}catch(RuntimeException | LinkageError failure){org.slf4j.LoggerFactory.getLogger(getClass()).warn("Áudio indisponível; cadastro preservado.");}}
     public void emit(SoundEvent event){
         try{publisher.publishEvent(event);}
         catch(RuntimeException | LinkageError failure){org.slf4j.LoggerFactory.getLogger(getClass()).warn("Sinalização sonora indisponível; operação preservada.");}

@@ -55,6 +55,9 @@ public class StudentBiometricService {
 
     @org.springframework.beans.factory.annotation.Autowired private OperationFeedback feedback;
     @org.springframework.beans.factory.annotation.Autowired private BiometricTemplateRepository templates;
+    @org.springframework.beans.factory.annotation.Autowired private AcademySettingsRepository settings;
+    private volatile EnrollmentSession activeEnrollment;
+    private final Object enrollmentLock=new Object();
     private void sound(br.com.wadahouse.model.SoundEvent event){if(feedback!=null)feedback.emit(event);}
     private final StudentRepository students;
     private final StudentBiometricRepository associations;
@@ -203,7 +206,23 @@ public class StudentBiometricService {
     }
 
     public StudentBiometric enroll(long studentId, String fingerLabel) {
+        operator();if(!gateFree())throw new IllegalStateException("O leitor está ocupado por outra operação.");
+        if(enrollmentStrategy()==EnrollmentStrategy.MANAGED)throw new IllegalStateException("Abra o cadastro gerenciado em Alunos para acompanhar as capturas e confirmar a retirada do dedo.");
+        return enrollConventional(studentId,fingerLabel);
+    }
+
+    public EnrollmentStrategy enrollmentStrategy(){operator();return settings.enrollmentStrategy();}
+
+    public StudentBiometric enroll(long studentId,String fingerLabel,EnrollmentSession interaction){
+        // Snapshot before acquiring the service gate; a later settings save cannot switch this operation.
+        EnrollmentStrategy strategy=enrollmentStrategy();
+        if(strategy==EnrollmentStrategy.CONVENTIONAL){interaction.publish(EnrollmentSession.Stage.CONVENTIONAL,0,"Cadastro convencional: apresente o mesmo dedo três vezes, seguindo os sinais do leitor. Aguarde a confirmação.");return enrollConventional(studentId,fingerLabel);}
+        return exclusive(()->enrollManaged(studentId,fingerLabel,interaction));
+    }
+
+    private StudentBiometric enrollConventional(long studentId, String fingerLabel) {
         return exclusive(() -> {
+            if(feedback!=null)feedback.beginEnrollment();
             Operator actor = operator();
             captureOwner = actor;
             student(studentId, true);
@@ -253,6 +272,111 @@ public class StudentBiometricService {
                 throw failure;
             } finally { captureOwner = null; }
         });
+    }
+
+    private StudentBiometric enrollManaged(long studentId,String fingerLabel,EnrollmentSession flow){
+        if(feedback!=null)feedback.beginEnrollment();
+        Operator actor=operator();captureOwner=actor;activeEnrollment=flow;
+        String operation=null,serial=null;long id=0;boolean durable=false;
+        try{
+            student(studentId,true);String label=label(fingerLabel);serial=device().serialNumber();
+            if(!reader().supportsManagedEnrollment())throw new BiometricException(BiometricException.Reason.UNAVAILABLE,"cadastro gerenciado","UNSUPPORTED_MANAGED_ENROLLMENT");
+            templates.checkKey();String compatibility=await(reader().templateCompatibility());
+            String merged=null,validation=null;
+            for(;;){
+                try{
+                    String[] samples=new String[3];
+                    try{
+                        for(int n=0;n<3;n++){
+                            for(;;){
+                                var sample=managedSample(flow,actor,n,"Captura "+(n+1)+" de 3 — "+label);
+                                flow.publish(EnrollmentSession.Stage.MATCHING,n,"Validando amostras…");
+                                boolean compatible=true;
+                                for(int previous=0;previous<n;previous++){
+                                    validateEnrollment(actor,flow);
+                                    if(!await(reader().matches(samples[previous],sample.template())))compatible=false;
+                                }
+                                if(!compatible){rejected(flow,n,"Amostra diferente das anteriores. Retire o dedo e repita a captura.");continue;}
+                                samples[n]=sample.template();
+                                sound(SoundEvent.ENROLLMENT_CAPTURE_SUCCESS);
+                                flow.publish(EnrollmentSession.Stage.ACCEPTED,n+1,"Amostra "+(n+1)+" aceita. Retire o dedo.");break;
+                            }
+                        }
+                        validateEnrollment(actor,flow);flow.publish(EnrollmentSession.Stage.MERGING,3,"Preparando template biométrico…");
+                        merged=await(reader().merge(samples[0],samples[1],samples[2]));validateTemplate(merged);
+                        for(String sample:samples){validateEnrollment(actor,flow);if(!await(reader().matches(merged,sample)))throw new IllegalStateException("Não foi possível confirmar o composto com as três amostras. Reinicie o cadastro.");}
+                    }finally{Arrays.fill(samples,null);}
+                    for(;;){
+                        var sample=managedSample(flow,actor,3,"Validação final — reapresente o mesmo dedo; captura independente");
+                        validateEnrollment(actor,flow);flow.publish(EnrollmentSession.Stage.VALIDATING,3,"Validando a quarta captura independente…");
+                        if(!await(reader().matches(merged,sample.template()))){rejected(flow,3,"A validação final não correspondeu. Retire o dedo e repita ou reinicie o cadastro.");continue;}
+                        validation=sample.template();sound(SoundEvent.ENROLLMENT_CAPTURE_SUCCESS);
+                        flow.publish(EnrollmentSession.Stage.ACCEPTED,4,"Validação independente aceita.");break;
+                    }
+                    break;
+                }catch(EnrollmentSession.Restart restart){merged=null;validation=null;flow.publish(EnrollmentSession.Stage.WAITING,0,"Cadastro reiniciado. Amostras anteriores descartadas.");}
+            }
+            validateEnrollment(actor,flow);
+            var used=new HashSet<>(await(reader().templateIds()));used.addAll(associations.usedIds(serial));used.addAll(templates.ids(serial));id=allocate(used);
+            var association=new StudentBiometric(UUID.randomUUID().toString(),studentId,serial,id,label,Instant.now());
+            operation=UUID.randomUUID().toString();String op=operation,content=merged;
+            // Once critical, cancel requests leave this coordinated write to finish and report its outcome.
+            synchronized(enrollmentLock){validateEnrollment(actor,flow);flow.beginPersistence();}
+            flow.publish(EnrollmentSession.Stage.SAVING,4,"Salvando cadastro. Aguarde a conferência; esta etapa não pode ser interrompida.");
+            transactions.executeWithoutResult(tx->{
+                revalidate(actor);student(studentId,true);
+                associations.operation(op,studentId,actor.id(),association.deviceSerial(),association.templateId(),"ENROLL","RESERVED");
+                templates.store(association,content,compatibility);
+                associations.state(op,"CAPTURE_REQUESTED","MANAGED_WRITE_PREPARED");
+            });
+            durable=true;
+            revalidate(actor);student(studentId,true);device();
+            if(await(reader().templateIds()).contains(id))throw new BiometricException(BiometricException.Reason.ID_OCCUPIED,"salvar composto","ID_OCCUPIED");
+            await(reader().saveNewTemplate(id,merged));
+            String actual=await(reader().exportTemplate(id));
+            if(!TemplateCipher.hash(merged).equals(TemplateCipher.hash(actual)))throw new BiometricException(BiometricException.Reason.SDK_ERROR,"conferir template","TEMPLATE_HASH_MISMATCH");
+            if(!await(reader().matchesById(id,validation)))throw new BiometricException(BiometricException.Reason.SDK_ERROR,"conferir cadastro","SAVED_TEMPLATE_NOT_MATCHING");
+            device(); // Final identity confirmation is part of the same exclusive operation.
+            transactions.executeWithoutResult(tx->{revalidate(actor);student(studentId,true);associations.insert(association);associations.state(op,"LINKED","MANAGED_SUCCESS");});
+            sound(SoundEvent.ENROLLMENT_SUCCESS);flow.publish(EnrollmentSession.Stage.COMPLETE,4,"Cadastro concluído e associado.");return association;
+        }catch(RuntimeException failure){
+            if(failure instanceof BiometricException bio && bio.reason()==BiometricException.Reason.COMMUNICATION)connectedSerial=null;
+            boolean canceled=cancelRequested || failure instanceof BiometricException bio && bio.reason()==BiometricException.Reason.CANCELED;
+            if(!canceled)sound(SoundEvent.ENROLLMENT_ERROR);
+            flow.publish(EnrollmentSession.Stage.FAILED,0,canceled?"Cadastro cancelado. Amostras temporárias descartadas.":"Falha de cadastro. "+(durable?"Há uma pendência de conferência; não repita antes de reconciliar.":"Nenhuma digital foi gravada."));
+            if(durable){markForReview(operation,"REVIEW_REQUIRED",code(failure));throw new EnrollmentFailure(operation,serial,id,code(failure));}
+            throw failure;
+        }finally{activeEnrollment=null;captureOwner=null;}
+    }
+    private void validateEnrollment(Operator actor,EnrollmentSession flow){revalidate(actor);flow.checkCanceled();checkCanceled();}
+    private static void validateTemplate(String value){
+        if(value==null || value.isBlank() || value.length()>1024*1024)throw new IllegalStateException("Template inválido. Reinicie o cadastro.");
+        byte[] decoded=null;
+        try{decoded=Base64.getDecoder().decode(value);if(decoded.length==0)throw new IllegalArgumentException();}
+        catch(IllegalArgumentException e){throw new IllegalStateException("Template inválido. Reinicie o cadastro.");}
+        finally{if(decoded!=null)Arrays.fill(decoded,(byte)0);}
+    }
+    private void rejected(EnrollmentSession flow,int accepted,String message){sound(SoundEvent.ENROLLMENT_CAPTURE_ERROR);flow.publish(EnrollmentSession.Stage.REJECTED,accepted,message);}
+    private BiometricReader.Sample managedSample(EnrollmentSession flow,Operator actor,int accepted,String title){
+        for(;;){
+            flow.prompt(EnrollmentSession.Stage.REMOVE,accepted,title+". Retire o dedo e clique em Continuar captura.",()->validateEnrollment(actor,flow));
+            validateEnrollment(actor,flow);
+            if(!await(reader().sensorFree())){flow.publish(EnrollmentSession.Stage.REMOVE,accepted,"O sensor ainda está ocupado. Retire o dedo antes de continuar.");continue;}
+            flow.publish(EnrollmentSession.Stage.PRESENT,accepted,title+". Apresente agora o dedo selecionado.");
+            try{
+                CompletableFuture<BiometricReader.Sample> future;
+                synchronized(enrollmentLock){validateEnrollment(actor,flow);future=reader().captureSample();}
+                flow.publish(EnrollmentSession.Stage.CAPTURING,accepted,title+". Aguardando a captura do dedo…");
+                var sample=await(future);validateEnrollment(actor,flow);
+                if(sample==null)throw new IllegalStateException("Captura sem amostra utilizável. Reinicie o cadastro.");
+                validateTemplate(sample.template());
+                if(sample.quality()<0 || sample.quality()>100)throw new BiometricException(BiometricException.Reason.CAPTURE,"capturar amostra","INVALID_QUALITY");
+                return sample;
+            }catch(BiometricException failure){
+                if(failure.reason()!=BiometricException.Reason.CAPTURE && failure.reason()!=BiometricException.Reason.TIMEOUT)throw failure;
+                rejected(flow,accepted,failure.reason()==BiometricException.Reason.TIMEOUT?"Tempo esgotado. Retire o dedo e repita a captura.":"A captura não foi aceita. Retire o dedo e repita a captura.");
+            }
+        }
     }
 
     /** This explicit recovery path never captures, overwrites or deletes the existing template. */
@@ -408,8 +532,14 @@ public class StudentBiometricService {
         Operator owner = captureOwner;
         if (owner == null) return;
         if (!owner.equals(actor)) throw new SecurityException("A captura pertence a outra sessão.");
-        cancelRequested = true;
-        await(reader().cancelCapture());
+        CompletableFuture<Void> cancellation;
+        synchronized(enrollmentLock){
+            if(activeEnrollment!=null && activeEnrollment.critical())return;
+            cancelRequested = true;
+            if(activeEnrollment!=null)activeEnrollment.cancel();
+            cancellation=reader().cancelCapture();
+        }
+        await(cancellation);
     }
 
     private void beginCapture(Operator actor) {

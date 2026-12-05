@@ -38,9 +38,16 @@ final class NativeControlIdSdk implements ControlIdSdk {
             && inner.getTemplate() != null && !inner.getTemplate().isBlank();
         // Never expose native output buffers as a usable sample after failure, even if the
         // vendor's nested Template incorrectly says SUCCESS. No quality threshold is applied.
-        return new Template(outer, usable ? inner.getTemplate() : "", usable ? inner.getQuality() : -1);
+        try{return new Template(outer, usable ? inner.getTemplate() : "", usable ? inner.getQuality() : -1);}
+        finally{if(capture.getImageBuffer()!=null)java.util.Arrays.fill(capture.getImageBuffer(),(byte)0);}
     }
     @Override public RetCode saveTemplate(long id,String template){return device.SaveTemplate(id,template);}
+    @Override public RetCode checkFingerprint(){
+        var image=device.CheckFingerprint();
+        try{return image==null?null:image.getRetCode();}
+        finally{if(image!=null && image.getImageBuffer()!=null)java.util.Arrays.fill(image.getImageBuffer(),(byte)0);}
+    }
+    @Override public Template mergeTemplates(String a,String b,String c){return device.MergeTemplates(a,b,c);}
     @Override public MatchResult matchTemplateById(long id,String template){return device.MatchTemplateByID(id,template);}
     @Override public ParameterResult getBuzzer(){return device.GetParameter(ConfigParam.BUZZER_ON);}
     @Override public ParameterResult getParameter(ConfigParam parameter){return device.GetParameter(parameter);}

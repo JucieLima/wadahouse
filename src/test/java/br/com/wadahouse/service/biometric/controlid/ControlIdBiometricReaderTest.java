@@ -16,6 +16,27 @@ class ControlIdBiometricReaderTest {
     private final ControlIdBiometricReader reader = new ControlIdBiometricReader(sdk, "COM5", false, BuzzerMode.MANAGED);
 
     @AfterEach void close() { reader.close(); }
+    @Test void managedPrimitivesStaySequentialAndNeverWriteBuzzerEvenInManagedPolicy(){
+        initialize();clearInvocations(sdk);
+        when(sdk.checkFingerprint()).thenReturn(RetCode.ERROR_NO_FINGER_DETECTED,RetCode.SUCCESS);
+        when(sdk.captureTemplate()).thenReturn(new Template(RetCode.SUCCESS,"QQ==",0));
+        when(sdk.matchTemplates(anyString(),anyString())).thenReturn(new MatchResult(RetCode.SUCCESS,20000));
+        when(sdk.mergeTemplates(anyString(),anyString(),anyString())).thenReturn(new Template(RetCode.SUCCESS,"TQ=="));
+        when(sdk.templateIds()).thenReturn(new TemplateIDs(RetCode.WARNING_NO_IDS_ON_DEVICE,new long[0]));
+        when(sdk.saveTemplate(1234,"TQ==")).thenReturn(RetCode.SUCCESS);
+        when(sdk.matchTemplateById(1234,"QQ==")).thenReturn(new MatchResult(RetCode.ERROR_MATCHING,0));
+        assertThat(reader.sensorFree().join()).isTrue();assertThat(reader.sensorFree().join()).isFalse();
+        assertThat(reader.captureSample().join().quality()).isZero();assertThat(reader.matches("QQ==","QQ==").join()).isTrue();
+        assertThat(reader.merge("QQ==","QQ==","QQ==").join()).isEqualTo("TQ==");reader.saveNewTemplate(1234,"TQ==").join();
+        assertThat(reader.matchesById(1234,"QQ==").join()).isFalse();
+        verify(sdk,never()).setBuzzer(anyString());verify(sdk,never()).getBuzzer();verify(sdk,never()).getParameter(any());verify(sdk,never()).enroll(anyLong());
+        when(sdk.templateIds()).thenReturn(new TemplateIDs(RetCode.SUCCESS,new long[]{1234}));fails(reader.saveNewTemplate(1234,"TQ=="),ID_OCCUPIED);verify(sdk,times(1)).saveTemplate(anyLong(),anyString());
+    }
+    @ParameterizedTest @CsvSource({"ERROR_COMM_USB,COMMUNICATION","ERROR_UNAVAILABLE_FEATURE,UNAVAILABLE","ERROR_CAPTURE_TIMEOUT,TIMEOUT","ERROR_CAPTURE_CANCELED,CANCELED"})
+    void managedErrorsAreNotConvertedToMismatch(RetCode code,BiometricException.Reason reason){
+        initialize();when(sdk.matchTemplates(anyString(),anyString())).thenReturn(new MatchResult(code,0));fails(reader.matches("QQ==","Qg=="),reason);
+        when(sdk.captureTemplate()).thenReturn(new Template(code,"QQ==",70));fails(reader.captureSample(),reason);
+    }
 
     private void initialize() {
         when(sdk.setSerialPort("COM5")).thenReturn(RetCode.SUCCESS);

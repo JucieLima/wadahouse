@@ -38,6 +38,7 @@ class StudentBiometricServiceTest {
         context = TestSupport.start(directory);
         TestSupport.loginDeveloper(context);
         service = context.getBean(StudentBiometricService.class);
+        context.getBean(br.com.wadahouse.repository.AcademySettingsRepository.class).updateEnrollmentStrategy(EnrollmentStrategy.CONVENTIONAL);
         var feedback=mock(OperationFeedback.class);
         doAnswer(i->{sounds.add(i.getArgument(0));return null;}).when(feedback).emit(any());
         org.springframework.test.util.ReflectionTestUtils.setField(service,"feedback",feedback);

@@ -182,6 +182,44 @@ public final class ControlIdBiometricReader implements BiometricReader {
             return first.getTemplate();
         });
     }
+    @Override public boolean supportsManagedEnrollment(){return true;}
+    @Override public CompletableFuture<Sample> captureSample(){
+        return submit("capturar amostra",true,()->{
+            var sample=capture(sdk::captureTemplate);
+            log.info("CaptureImageAndTemplate cadastro: retCode={} qualidade={}",sample==null?null:sample.getRetCode(),sample==null?-1:sample.getQuality());
+            check(sample==null?null:sample.getRetCode(),"capturar amostra");
+            validateSample(sample.getTemplate());
+            if(sample.getQuality()<0 || sample.getQuality()>100)throw error(CAPTURE,"capturar amostra","INVALID_QUALITY");
+            return new Sample(sample.getTemplate(),sample.getQuality());
+        });
+    }
+    private static void validateSample(String value){
+        if(value==null || value.isBlank() || value.length()>1024*1024)throw error(SDK_ERROR,"validar template","INVALID_TEMPLATE");
+        byte[] decoded=null;
+        try{decoded=java.util.Base64.getDecoder().decode(value);if(decoded.length==0)throw new IllegalArgumentException();}
+        catch(IllegalArgumentException e){throw error(SDK_ERROR,"validar template","INVALID_TEMPLATE");}
+        finally{if(decoded!=null)Arrays.fill(decoded,(byte)0);}
+    }
+    @Override public CompletableFuture<Boolean> sensorFree(){return submit("verificar retirada",true,()->{
+        var code=sdk.checkFingerprint();if(code==RetCode.ERROR_NO_FINGER_DETECTED)return true;
+        check(code,"verificar retirada");return false;
+    });}
+    private boolean matched(CIDBio.MatchResult result){
+        log.info("Comparação de cadastro: retCode={} score={}",result==null?null:result.getRetCode(),result==null?0:result.getScore());
+        if(result!=null && result.getRetCode()==RetCode.ERROR_MATCHING)return false;
+        check(result==null?null:result.getRetCode(),"comparar amostras");return true;
+    }
+    @Override public CompletableFuture<Boolean> matches(String a,String b){return submit("comparar amostras",true,()->{validateSample(a);validateSample(b);return matched(sdk.matchTemplates(a,b));});}
+    @Override public CompletableFuture<String> merge(String a,String b,String c){return submit("mesclar amostras",true,()->{
+        validateSample(a);validateSample(b);validateSample(c);var result=sdk.mergeTemplates(a,b,c);
+        check(result==null?null:result.getRetCode(),"mesclar amostras");validateSample(result.getTemplate());return result.getTemplate();
+    });}
+    @Override public CompletableFuture<Void> saveNewTemplate(long id,String template){return submit("salvar composto",true,()->{
+        if(id<=0)throw error(INVALID_ID,"salvar composto","POSITIVE_ID_REQUIRED");validateSample(template);
+        if(readIds().contains(id))throw error(ID_OCCUPIED,"salvar composto","ID_OCCUPIED");
+        check(sdk.saveTemplate(id,template),"salvar composto");return null;
+    });}
+    @Override public CompletableFuture<Boolean> matchesById(long id,String template){return submit("conferir composto por ID",true,()->{validateSample(template);return matched(sdk.matchTemplateById(id,template));});}
     @Override public CompletableFuture<String> templateCompatibility() {
         return submit("consultar formato",true,()->{
             var format=sdk.getParameter(ConfigParam.TEMPLATE_FORMAT);check(format.getRetCode(),"consultar formato");

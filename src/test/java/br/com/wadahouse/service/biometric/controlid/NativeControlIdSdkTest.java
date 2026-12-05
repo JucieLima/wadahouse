@@ -8,6 +8,13 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class NativeControlIdSdkTest {
+    @Test void ownedImagesAreClearedWithoutDiscardingUsableTemplate(){
+        var vendor=mock(CIDBio.class);byte[] pixels={1,2,3,4};
+        when(vendor.CaptureImageAndTemplate()).thenReturn(new ImageAndTemplate(RetCode.SUCCESS,pixels,2,2,"QQ==",70));
+        assertThat(new NativeControlIdSdk(vendor).captureTemplate().getTemplate()).isEqualTo("QQ==");assertThat(pixels).containsOnly((byte)0);
+        byte[] checkPixels={3,4};when(vendor.CheckFingerprint()).thenReturn(new Image(RetCode.SUCCESS,checkPixels,2,1));
+        assertThat(new NativeControlIdSdk(vendor).checkFingerprint()).isEqualTo(RetCode.SUCCESS);assertThat(checkPixels).containsOnly((byte)0);
+    }
     @ParameterizedTest
     @EnumSource(value=RetCode.class,names={"ERROR_CAPTURE_TIMEOUT","ERROR_CAPTURE_CANCELED","ERROR_CAPTURE","ERROR_COMM_USB"})
     void outerErrorWinsOverManufacturersIncorrectInnerSuccess(RetCode code) {

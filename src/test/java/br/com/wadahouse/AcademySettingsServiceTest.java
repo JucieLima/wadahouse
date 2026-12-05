@@ -19,6 +19,22 @@ import static org.assertj.core.api.Assertions.*;
 
 class AcademySettingsServiceTest {
     @TempDir Path directory;
+    @Test void enrollmentStrategyUsesInstitutionalRevisionAndAtomicRollback(){
+        try(var context=TestSupport.start(directory)){
+            TestSupport.loginDeveloper(context);var service=context.getBean(AcademySettingsService.class);var stamp=service.sessionStamp();
+            var first=service.load(stamp);assertThat(first.enrollmentStrategy()).isEqualTo(EnrollmentStrategy.MANAGED);
+            var saved=service.save(stamp,first.revision(),data(Map.of()),null,50,SoundPreferences.DEFAULT,EnrollmentStrategy.CONVENTIONAL);
+            assertThat(saved.enrollmentStrategy()).isEqualTo(EnrollmentStrategy.CONVENTIONAL);
+            assertThatThrownBy(()->service.save(stamp,first.revision(),data(Map.of()),null,50,SoundPreferences.DEFAULT,EnrollmentStrategy.MANAGED)).hasMessageContaining("outra tela");
+            var jdbc=context.getBean(JdbcTemplate.class);jdbc.execute("CREATE TRIGGER reject_strategy BEFORE UPDATE ON biometric_enrollment_settings BEGIN SELECT RAISE(ABORT,'test'); END");
+            assertThatThrownBy(()->service.save(stamp,saved.revision(),data(Map.of()),null,50,new SoundPreferences(false,10),EnrollmentStrategy.MANAGED)).isInstanceOf(DataAccessException.class);
+            assertThat(service.load(stamp).revision()).isEqualTo(saved.revision());assertThat(service.load(stamp).sound()).isEqualTo(saved.sound());
+        }
+        try(var context=TestSupport.start(directory)){
+            TestSupport.loginDeveloper(context);var service=context.getBean(AcademySettingsService.class);assertThat(service.load(service.sessionStamp()).enrollmentStrategy()).isEqualTo(EnrollmentStrategy.CONVENTIONAL);
+            context.getBean(AuthenticationService.class).logout();assertThatThrownBy(()->service.save(service.sessionStamp(),1,data(Map.of()),null,50,SoundPreferences.DEFAULT,EnrollmentStrategy.MANAGED)).isInstanceOf(RuntimeException.class);
+        }
+    }
     static AcademyData data(Map<String,String> values){
         return new AcademyData(values.getOrDefault("name","Academia de teste"),values.getOrDefault("tradeName",""),values.getOrDefault("legalName",""),
             values.getOrDefault("cnpj",""),values.getOrDefault("foundedOn",""),values.getOrDefault("responsible",""),values.getOrDefault("postalCode",""),

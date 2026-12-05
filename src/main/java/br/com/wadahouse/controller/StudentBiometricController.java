@@ -8,6 +8,7 @@ import static br.com.wadahouse.view.ViewBindings.column;
 import br.com.wadahouse.model.*;
 import br.com.wadahouse.service.*;
 import br.com.wadahouse.service.biometric.BiometricException;
+import br.com.wadahouse.service.biometric.EnrollmentSession;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.function.Consumer;
@@ -40,6 +41,12 @@ public final class StudentBiometricController {
     @FXML private TableView<StudentBiometricService.DeviceTemplate> deviceTable;
     @FXML private ComboBox<String> finger;
     @FXML private Button refresh,enroll,link,unlink,delete,cancel;
+    @FXML private VBox enrollmentProgress;
+    @FXML private Label enrollmentStep,enrollmentNotice;
+    @FXML private ProgressBar enrollmentBar;
+    @FXML private Button enrollmentContinue,enrollmentRestart;
+    private EnrollmentSession enrollmentSession;
+    private long enrollmentSequence;
     private Consumer<Boolean> lockStudentControls=locked -> { };
     private final long sessionAtCreation;
     @FXML private TableColumn<StudentBiometricService.Listed,String> fingerColumn,readerColumn,templateColumn,verificationColumn;
@@ -132,19 +139,45 @@ public final class StudentBiometricController {
         String label = selectedFinger();
         if (label == null) return;
         long id = selected.id(); String name = selected.fullName();
-        if (!confirm("Cadastrar digital", "Gravar uma nova digital no leitor para \n" + name
-                + " (" + label + ")? \nSerão necessárias três capturas do MESMO DEDO.\n " +
-                "Retire e reapresente o dedo entre as leituras, \n"
-                + "seguindo os sinais do leitor. \nAguarde a confirmação na tela.")) return;
+        if (!confirm("Cadastrar digital", "Cadastrar uma nova digital para " + name + " (" + label + ")?\n"
+                + "No método gerenciado serão três amostras e uma quarta captura de validação.\n"
+                + "No convencional, siga as três leituras do equipamento.\nRetire o dedo entre as capturas e aguarde a confirmação na tela.")) return;
+        long sequence=++enrollmentSequence;
+        var flow=new EnrollmentSession(progress->javafx.application.Platform.runLater(()->{
+            if(!retired && currentSession() && sequence==enrollmentSequence && enrollmentSession!=null)showEnrollmentProgress(progress);
+        }));
+        enrollmentSession=flow;enrollmentProgress.setVisible(true);enrollmentProgress.setManaged(true);
+        enrollmentBar.setProgress(0);enrollmentStep.setText("Aguardando leitor");
+        enrollmentNotice.setText("Preparando leitor. A captura atual do monitor terminará naturalmente.");
+        enrollmentContinue.setDisable(true);enrollmentRestart.setDisable(true);
         runManaged(true, BiometricDeviceManager.ENROLLMENT,
                 "Preparando leitor biométrico para o cadastro. Aguarde alguns instantes.\n"
                 + "Após a liberação: apresente o MESMO DEDO três vezes, retirando e reapresentando entre as leituras.",
-                () -> service.enroll(id, label), a -> {
+                () -> service.enroll(id, label,flow), a -> {
+            enrollmentStep.setText("Cadastro concluído");enrollmentBar.setProgress(1);enrollmentNotice.setText("Digital cadastrada e associada a "+name+".");
             message.setText("Digital cadastrada e associada. ID no leitor: " + a.templateId()); refreshAfterChange();
             feedback(Alert.AlertType.INFORMATION, "Digital cadastrada com sucesso",
                     label + " cadastrado e associado a " + name + ".", null);
         });
     }
+
+    private void showEnrollmentProgress(EnrollmentSession.Progress p){
+        enrollmentBar.setProgress(p.accepted()/4.0);
+        enrollmentStep.setText(switch(p.stage()){
+            case WAITING->"Aguardando leitor";case PRESENT->"Aguardando apresentação do dedo";
+            case CONVENTIONAL->"Cadastro convencional em andamento";
+            case CAPTURING->p.accepted()<3?"Capturando — captura "+(p.accepted()+1)+" de 3":"Capturando — validação final";
+            case ACCEPTED->"Amostra aceita";case REJECTED->"Amostra rejeitada";case REMOVE->p.accepted()<3?"Captura "+(p.accepted()+1)+" de 3 — retire o dedo":"Validação final — retire o dedo";
+            case MATCHING->"Validando amostras";case MERGING->"Preparando template biométrico";
+            case VALIDATING->"Validação independente";case SAVING->"Salvando cadastro";
+            case COMPLETE->"Cadastro concluído";case FAILED->"Cadastro interrompido";
+        });
+        enrollmentNotice.setText(p.message());message.setText(p.message());
+        enrollmentContinue.setDisable(!p.decision());enrollmentRestart.setDisable(!p.decision() || p.accepted()==0);
+        cancel.setDisable(p.critical() || !busy);
+    }
+    @FXML private void continueEnrollment(){if(enrollmentSession!=null){enrollmentContinue.setDisable(true);enrollmentRestart.setDisable(true);enrollmentSession.proceed();}}
+    @FXML private void restartEnrollment(){if(enrollmentSession!=null){enrollmentContinue.setDisable(true);enrollmentRestart.setDisable(true);enrollmentSession.restart();}}
 
     @FXML private void linkAction() {
         var row = deviceTable.getSelectionModel().getSelectedItem();
@@ -203,6 +236,7 @@ public final class StudentBiometricController {
     private record Snapshot(StudentBiometricService.Inventory inventory, List<StudentBiometricService.Listed> rows) { }
 
     public void selectStudent(Student student) {
+        if(!busy && (selected==null || student==null || !selected.id().equals(student.id()))){enrollmentProgress.setVisible(false);enrollmentProgress.setManaged(false);}
         if (selected == null || student == null || !selected.id().equals(student.id()))
             finger.getSelectionModel().clearSelection();
         localQuerySequence++;
@@ -317,7 +351,9 @@ public final class StudentBiometricController {
             if (!retired && currentSession()){success.accept(task.getValue());notifyOperation("Operação concluída",message.getText());}
         });
         task.setOnFailed(e -> {
+            boolean enrollmentFailed=enrollmentSession!=null;
             finish();
+            if(enrollmentFailed){enrollmentStep.setText("Cadastro interrompido");enrollmentNotice.setText(friendlyError(task.getException()));}
             if (!retired && currentSession()) {
                 Throwable failure = task.getException();
                 if (failure instanceof BiometricDeviceManager.OperationCanceled) {
@@ -334,6 +370,7 @@ public final class StudentBiometricController {
     }
 
     private void finish() {
+        enrollmentSequence++;enrollmentSession=null;enrollmentContinue.setDisable(true);enrollmentRestart.setDisable(true);
         busy = false; prepareCanceled = false;
         if (lockStudentControls != null) lockStudentControls.accept(false);
         updateButtons(); showDeviceState();
@@ -405,6 +442,8 @@ public final class StudentBiometricController {
     }
 
     private static String friendlyError(Throwable failure) {
+        if(failure instanceof BiometricException bio && bio.reason()==BiometricException.Reason.UNAVAILABLE)
+            return "Esta função não está disponível no leitor conectado. Para cadastrar, selecione explicitamente Cadastro convencional em Configurações da Academia → Leitor biométrico e salve.";
         if (failure instanceof StudentBiometricService.DeletionFailure)
             return "Não foi possível confirmar toda a exclusão. A digital pode ter sido removida do aparelho. "
                     + "Use Conferir leitor e vínculos e confira o ID antes de tentar outra operação. Os detalhes contêm a referência para conferência.";
@@ -432,6 +471,8 @@ public final class StudentBiometricController {
     private static String failureDescription(String code) {
         if (code == null || code.isBlank()) return "A operação foi interrompida antes de registrar um resultado.";
         return switch (code) {
+            case "TEMPLATE_HASH_MISMATCH" -> "O conteúdo conferido no leitor divergiu do composto protegido no sistema. Preserve a pendência para reconciliação.";
+            case "SAVED_TEMPLATE_NOT_MATCHING" -> "A conferência biométrica após a gravação não foi confirmada. Preserve o ID e confira a pendência antes de repetir.";
             case "ERROR_MERGING" -> "O leitor não conseguiu combinar as três amostras da digital. Use o MESMO DEDO nas três capturas, "
                     + "retirando e reapresentando entre as leituras, com a parte central bem apoiada e posição semelhante. "
                     + "Siga os sinais do leitor e aguarde o resultado na tela.";

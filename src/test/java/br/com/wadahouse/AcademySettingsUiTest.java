@@ -70,6 +70,8 @@ class AcademySettingsUiTest {
                 fill("academy-name","Academia da interface");assertThat(((Label)find("academy-preview-name")).getText()).isEqualTo("Academia da interface");
                 fill("academy-email","contato@example.com");fill("academy-cnpj","12abc34501de35");fill("academy-postalCode","59000000");
                 fill("academy-city","Natal");combo("academy-state").setValue("RN");
+                assertThat(((ComboBox<?>)find("academy-enrollment-strategy")).getValue()).isEqualTo(br.com.wadahouse.model.EnrollmentStrategy.MANAGED);
+                ((ComboBox)find("academy-enrollment-strategy")).setValue(br.com.wadahouse.model.EnrollmentStrategy.CONVENTIONAL);
                 ((br.com.wadahouse.view.PhoneInput)find("phone")).setText("(84) 3333-1234");
                 fill("academy-opensAt","22:00");fill("academy-closesAt","06:00");fill("academy-attendanceTarget","88,5");
                 find("academy-monday").requestFocus();press(find("academy-monday"),KeyCode.SPACE,false);
@@ -125,7 +127,7 @@ class AcademySettingsUiTest {
                             "academy-key-state","academy-key-path","academy-key-message","academy-key-refresh","academy-key-locate","academy-key-initialize",
                             "academy-reader-state","academy-reader-model","academy-reader-serial","academy-reader-port",
                             "academy-reader-firmware","academy-reader-sdk","academy-reader-timeout","academy-reader-buzzer",
-                            "academy-reader-mode","academy-reader-templates","academy-reader-test","academy-reader-identify",
+                            "academy-reader-mode","academy-reader-templates","academy-reader-test","academy-reader-identify","academy-enrollment-strategy",
                             "academy-reader-info","academy-reader-reconnect")){
                         var bounds=root.sceneToLocal(find(id).localToScene(find(id).getBoundsInLocal()));assertThat(bounds.getMinX()).isGreaterThanOrEqualTo(0);assertThat(bounds.getMaxX()).isLessThanOrEqualTo(width+1);
                     }

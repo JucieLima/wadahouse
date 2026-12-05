@@ -19,9 +19,9 @@
     <fx:define>
     <TitledPane fx:id="maintenance" id="biometric-maintenance" text="Gerenciar digitais e conferir leitor" expanded="false" animated="false"><content><VBox spacing="14">
     <Label text="Biometria real • Control iD" styleClass="card-title"/>
-    <Label id="real-biometric-privacy" text="As digitais ficam no leitor. Informe o titular e siga a política da academia antes do cadastro. Desvincular remove apenas a associação local; a digital permanece no equipamento." wrapText="true" styleClass="muted"/>
+    <Label id="real-biometric-privacy" text="O template é protegido no banco e mantido no leitor. Informe o titular e siga a política da academia. Desvincular remove apenas a associação; a digital permanece no equipamento." wrapText="true" styleClass="muted"/>
     <Label fx:id="selection" id="real-biometric-selected-student" text="" wrapText="true"/>
-    <Label id="real-biometric-capture-guide" text="Para cadastrar: use o MESMO DEDO nas três capturas. Apoie a parte central do dedo no sensor, retire e reapresente entre as leituras, seguindo os sinais do leitor. Mantenha posição semelhante nas três vezes e aguarde a confirmação de conclusão na tela. O SDK não informa o progresso de cada leitura." wrapText="true"/>
+    <Label id="real-biometric-capture-guide" text="Use o mesmo dedo e retire-o entre as leituras. No cadastro gerenciado, confirme a retirada em Continuar captura e apresente o dedo somente quando solicitado. São três amostras e uma validação final independente. O convencional segue os sinais do equipamento, sem progresso intermediário." wrapText="true"/>
     <Label fx:id="status" id="real-biometric-status" text="Conectando ao leitor automaticamente…" wrapText="true" styleClass="muted"/>
     <FlowPane hgap="10" vgap="10">
         <Button fx:id="refresh" id="real-biometric-refresh" text="Conferir leitor e vínculos" onAction="#refreshAction"/>
@@ -46,6 +46,16 @@
         <Button fx:id="enroll" id="real-biometric-enroll" text="Cadastrar nova digital" onAction="#enrollAction"/>
         <Button fx:id="unlink" id="real-biometric-unlink" text="Desvincular selecionada" onAction="#unlinkAction"/>
     </FlowPane>
+    <VBox fx:id="enrollmentProgress" id="real-biometric-enrollment-progress" spacing="8" visible="false" managed="false">
+        <Label fx:id="enrollmentStep" id="real-biometric-enrollment-step" text="Aguardando leitor" wrapText="true" styleClass="card-title"/>
+        <ProgressBar fx:id="enrollmentBar" id="real-biometric-enrollment-bar" progress="0" maxWidth="Infinity" accessibleText="Progresso real do cadastro biométrico"/>
+        <Label fx:id="enrollmentNotice" id="real-biometric-enrollment-notice" wrapText="true"/>
+        <FlowPane hgap="10" vgap="10">
+            <Button fx:id="enrollmentContinue" id="real-biometric-enrollment-continue" text="Continuar captura" onAction="#continueEnrollment" disable="true"/>
+            <Button fx:id="enrollmentRestart" id="real-biometric-enrollment-restart" text="Reiniciar cadastro" onAction="#restartEnrollment" disable="true"/>
+            <Button id="real-biometric-enrollment-cancel" text="Cancelar captura" onAction="#cancelAction" disable="${cancel.disable}"/>
+        </FlowPane>
+    </VBox>
     <Label text="Digitais cadastradas no aparelho" styleClass="card-title"/>
     <Label id="real-biometric-device-help" text="Selecione uma digital abaixo. Para vincular uma digital sem vínculo, selecione também um aluno ativo na lista de alunos e escolha o dedo. Excluir apaga a digital do aparelho e remove seu vínculo local." wrapText="true"/>
     <TableView fx:id="deviceTable" id="real-biometric-device-table" prefHeight="230" minHeight="180">

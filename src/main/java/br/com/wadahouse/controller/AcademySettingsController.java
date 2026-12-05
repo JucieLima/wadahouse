@@ -58,6 +58,7 @@ public final class AcademySettingsController {
     @FXML private GridPane identificationGrid,addressGrid,contactGrid,operationGrid,bottomGrid,identityCard;
     @FXML private Button save,cancel,retry,removeLogo,deviceTest,deviceIdentify,deviceInfo,deviceReconnect;
     @FXML private CheckBox soundEnabled;
+    @FXML private ComboBox<br.com.wadahouse.model.EnrollmentStrategy> enrollmentStrategy;
     @FXML private Slider soundVolume;
     @FXML private Label soundVolumeText;
     @FXML private ImageView logo;
@@ -127,6 +128,8 @@ public final class AcademySettingsController {
             deviceReconnect.setOnAction(e->deviceAction(deviceReconnect,"Reconectando ao leitor…",devices::reconnect,
                     snapshot->{renderDevice(snapshot);deviceMessage.setText("Conexão restabelecida com o equipamento informado.");}));
         }
+        enrollmentStrategy.getItems().setAll(br.com.wadahouse.model.EnrollmentStrategy.values());
+        enrollmentStrategy.valueProperty().addListener((o,a,b)->changed());
         soundEnabled.selectedProperty().addListener((o,a,b)->changed());
         soundVolume.valueProperty().addListener((o,a,b)->{soundVolumeText.setText(Math.round(b.doubleValue())+"%");changed();});
         soundVolumeText.setText("50%");
@@ -163,7 +166,7 @@ public final class AcademySettingsController {
         },failure->{if(!validScreen())return;busy(false,"");visible(retry,true);failure(failure,"Não foi possível carregar as configurações. Tente novamente.");});
     }
     private void fill(Snapshot saved){
-        filling=true;baseline=saved;soundEnabled.setSelected(saved.sound().enabled());soundVolume.setValue(saved.sound().volume());collectionTolerance.setText(Integer.toString(saved.collectionTolerance()));var d=saved.data();draftLogo=saved.logo();
+        filling=true;baseline=saved;enrollmentStrategy.setValue(saved.enrollmentStrategy());soundEnabled.setSelected(saved.sound().enabled());soundVolume.setValue(saved.sound().volume());collectionTolerance.setText(Integer.toString(saved.collectionTolerance()));var d=saved.data();draftLogo=saved.logo();
         academyName.setText(d.name());tradeName.setText(d.tradeName());legalName.setText(d.legalName());cnpj.setText(d.cnpj());
         foundedOn.setValue(d.foundedOn().isEmpty()?null:LocalDate.parse(d.foundedOn()));foundedOn.getEditor().setText(foundedOn.getConverter().toString(foundedOn.getValue()));responsible.setText(d.responsible());
         postalCode.setText(d.postalCode());street.setText(d.street());houseNumber.setText(d.number());complement.setText(d.complement());
@@ -253,7 +256,7 @@ public final class AcademySettingsController {
         });
     }
     private br.com.wadahouse.model.SoundPreferences soundDraft(){return new br.com.wadahouse.model.SoundPreferences(soundEnabled.isSelected(),(int)Math.round(soundVolume.getValue()));}
-    private boolean dirty(){return baselineForm!=null&&(!baseline.sound().equals(soundDraft())||!baselineForm.equals(read())||!Arrays.equals(baseline.logo(),draftLogo)||!collectionTolerance.getText().equals(Integer.toString(baseline.collectionTolerance())));}
+    private boolean dirty(){return baselineForm!=null&&(baseline.enrollmentStrategy()!=enrollmentStrategy.getValue()||!baseline.sound().equals(soundDraft())||!baselineForm.equals(read())||!Arrays.equals(baseline.logo(),draftLogo)||!collectionTolerance.getText().equals(Integer.toString(baseline.collectionTolerance())));}
     private void changed(){
         if(filling||baseline==null)return;
         if(dirty())visible(result,false);
@@ -286,9 +289,9 @@ public final class AcademySettingsController {
         submitted=true;changed();if(!errors.isEmpty()){focusFirstError();return;}
         if(!dirty()){if(after!=null)after.run();return;}
         AcademyData data=read();byte[] image=draftLogo==null?null:draftLogo.clone();long revision=baseline.revision();int tolerance=Integer.parseInt(collectionTolerance.getText());
-        var sound=soundDraft();
+        var sound=soundDraft();var strategy=enrollmentStrategy.getValue();
         busy(true,"Salvando configurações…");
-        AsyncAction.run(form,operation,()->service.save(stamp,revision,data,image,tolerance,sound),saved->{
+        AsyncAction.run(form,operation,()->service.save(stamp,revision,data,image,tolerance,sound,strategy),saved->{
             if(!validScreen())return;fill(saved);busy(false,"");notice("Configurações da academia salvas com sucesso.",false);if(after!=null)after.run();
         },failure->{if(!validScreen())return;busy(false,"");failure(failure,"Não foi possível salvar as configurações. Seu rascunho foi mantido. Tente novamente.");});
     }

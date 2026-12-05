@@ -21,6 +21,8 @@ interface ControlIdSdk {
     default CIDBio.MatchResult matchTemplates(String first,String second){return new CIDBio.MatchResult(RetCode.ERROR_UNAVAILABLE_FEATURE,0);}
     default CIDBio.Template captureTemplate(){return new CIDBio.Template(RetCode.ERROR_UNAVAILABLE_FEATURE,"");}
     default RetCode saveTemplate(long id,String template){return RetCode.ERROR_UNAVAILABLE_FEATURE;}
+    default RetCode checkFingerprint(){return RetCode.ERROR_UNAVAILABLE_FEATURE;}
+    default CIDBio.Template mergeTemplates(String a,String b,String c){return new CIDBio.Template(RetCode.ERROR_UNAVAILABLE_FEATURE,"");}
     default CIDBio.MatchResult matchTemplateById(long id,String template){return new CIDBio.MatchResult(RetCode.ERROR_UNAVAILABLE_FEATURE,0);}
     RetCode cancelCapture();
     default ParameterResult getBuzzer(){return new ParameterResult(RetCode.ERROR_UNAVAILABLE_FEATURE,"");}

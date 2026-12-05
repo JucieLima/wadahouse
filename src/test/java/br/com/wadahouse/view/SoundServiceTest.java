@@ -7,6 +7,18 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.*;
 
 class SoundServiceTest {
+    @Test void independentAcceptanceIsAudibleBeforeImmediateEnrollmentConclusion() throws Exception {
+        var plays=new LinkedBlockingQueue<String>();
+        var sound=new SoundService(SoundPreferences.DEFAULT,r->new SoundService.Clip(){public void play(double v){plays.add(r+":"+System.nanoTime());}public void stop(){}});
+        try{
+            sound.play(SoundEvent.ENROLLMENT_CAPTURE_SUCCESS);sound.play(SoundEvent.ENROLLMENT_SUCCESS);
+            String first=plays.poll(3,TimeUnit.SECONDS),second=plays.poll(3,TimeUnit.SECONDS);
+            assertThat(first).contains("enrollment-capture-success.mp3");assertThat(second).contains("enrollment-success.mp3");
+            assertThat(Long.parseLong(second.substring(second.lastIndexOf(':')+1))-Long.parseLong(first.substring(first.lastIndexOf(':')+1))).isGreaterThanOrEqualTo(TimeUnit.MILLISECONDS.toNanos(650));
+            sound.enrollmentStarted(new br.com.wadahouse.service.OperationFeedback.EnrollmentStarted());
+            sound.play(SoundEvent.ENROLLMENT_SUCCESS);assertThat(plays.poll(3,TimeUnit.SECONDS)).contains("enrollment-success.mp3");
+        }finally{sound.close();}
+    }
     @Test void adaptsSpringBootClasspathUrlsWithoutExtractingOrChangingBytes(){
         assertThat(SoundService.mediaSource("jar:nested:/C:/Wada%20House/app.jar/!BOOT-INF/classes/!/sounds/attendance-success.wav"))
             .isEqualTo("jar:file:/C:/Wada%20House/app.jar!/BOOT-INF/classes/sounds/attendance-success.wav");
