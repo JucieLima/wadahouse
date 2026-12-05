@@ -48,6 +48,16 @@ Nas próximas telas, revisar hierarquia, contexto das ações, convenções de d
 estados completos, proteção de edições e resolução disponível antes da entrega.
 
 
+## Gestão de alunos e biometria
+
+Listagem e cabeçalho de contexto ficam fora do conteúdo rolável das abas. Nome
+completo tem destaque; faixa/situação são secundárias. Alternar abas conserva o
+formulário e seu rascunho. O inventário e as notificações são explicitamente globais.
+Ações de vínculos/templates ficam nas linhas, com ícone e texto. A captura usa
+modal FXML: quatro indicadores com cor e texto derivados dos eventos reais,
+distinguindo capturas validadas de persistência confirmada. Estilos em `base.css`
+usam tokens compartilhados dos temas. Consulte o relatório de refatoração de 05/12/2026.
+
 ## Configurações da Academia
 
 `academy-settings.fxml` reutiliza cartões, máscaras, telefone, tipografia e cores

@@ -141,7 +141,7 @@ public class MainController {
     }
     private void disposeDashboard(){operationsController=null;if(dashboardController!=null){dashboardController.dispose();dashboardController=null;}}
     private void disposeMonitor(){if(monitorController!=null){monitorController.dispose();monitorController=null;}}
-    private void replaceContent(javafx.scene.Node node){studentController=null;disposeDashboard();disposeMonitor();monitorCalendar=null;content.getChildren().setAll(node);pageScroll.setVvalue(0);}
+    private void replaceContent(javafx.scene.Node node){pageScroll.setFitToHeight("students-root".equals(node.getId()));studentController=null;disposeDashboard();disposeMonitor();monitorCalendar=null;content.getChildren().setAll(node);pageScroll.setVvalue(0);}
     private void showMonitor(){
         authorization.require(Permission.MANAGE_BIOMETRICS);authorization.require(Permission.RECORD_ATTENDANCE);
         if(monitorController!=null)return;

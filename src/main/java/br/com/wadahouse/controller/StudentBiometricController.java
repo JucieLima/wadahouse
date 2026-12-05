@@ -34,22 +34,27 @@ public final class StudentBiometricController {
     @FXML private TableColumn<br.com.wadahouse.repository.BiometricNotificationRepository.Notification,br.com.wadahouse.repository.BiometricNotificationRepository.Notification> notificationActions;
     @FXML private Label notificationMessage;
     @FXML private VBox root;
-    @FXML private TitledPane maintenance;
-    public TitledPane maintenance(){return maintenance;}
+    @FXML private VBox notificationPane;
+    public VBox notificationsPane(){return notificationPane;}
+    @FXML private ComboBox<BiometricNotificationService.Category> notificationFilter;
+    private List<br.com.wadahouse.repository.BiometricNotificationRepository.Notification> allNotifications=List.of();
+    @FXML private TableColumn<StudentBiometricService.Listed,StudentBiometricService.Listed> associationActions;
+    @FXML private TableColumn<StudentBiometricService.DeviceTemplate,StudentBiometricService.DeviceTemplate> deviceActions;
+    @FXML private Label readerInfo,inventoryStamp;
+    private java.time.Instant inventoryAt;
+    private boolean inspected;
+    private boolean communicationFailed;
+    private EnrollmentDialogController enrollmentDialog;
     @FXML private Label status,selection,message,result,associationPlaceholder,devicePlaceholder;
     @FXML private TableView<StudentBiometricService.Listed> table;
     @FXML private TableView<StudentBiometricService.DeviceTemplate> deviceTable;
     @FXML private ComboBox<String> finger;
-    @FXML private Button refresh,enroll,link,unlink,delete,cancel;
-    @FXML private VBox enrollmentProgress;
-    @FXML private Label enrollmentStep,enrollmentNotice;
-    @FXML private ProgressBar enrollmentBar;
-    @FXML private Button enrollmentContinue,enrollmentRestart;
+    @FXML private Button refresh,enroll;
     private EnrollmentSession enrollmentSession;
     private long enrollmentSequence;
     private Consumer<Boolean> lockStudentControls=locked -> { };
     private final long sessionAtCreation;
-    @FXML private TableColumn<StudentBiometricService.Listed,String> fingerColumn,readerColumn,templateColumn,verificationColumn;
+    @FXML private TableColumn<StudentBiometricService.Listed,String> fingerColumn,templateColumn,verificationColumn;
     @FXML private TableColumn<StudentBiometricService.DeviceTemplate,String> deviceIdColumn,deviceStudentColumn,deviceFingerColumn,deviceStatusColumn;
     private Student selected;
     private boolean busy, retired, prepareCanceled;
@@ -62,9 +67,42 @@ public final class StudentBiometricController {
         sessionAtCreation=session.generation();
     }
     public void setLockStudentControls(Consumer<Boolean> callback){lockStudentControls=callback;}
+    private static String categoryText(br.com.wadahouse.repository.BiometricNotificationRepository.Notification n){
+        return BiometricNotificationService.category(n)==BiometricNotificationService.Category.CANCELED?"Cancelamento":n.type();
+    }
+    private void filterNotifications(){
+        var category=notificationFilter.getValue();
+        notifications.getItems().setAll(allNotifications.stream().filter(n->category==null||category==BiometricNotificationService.Category.ALL||category==BiometricNotificationService.category(n)).toList());
+    }
+    private Button rowButton(String text,String icon,String id,Runnable work){
+        var button=new Button(text,new org.kordamp.ikonli.javafx.FontIcon(icon));button.setId(id);button.setTooltip(new Tooltip(text));button.setOnAction(e->work.run());return button;
+    }
+    private void configureRowActions(){
+        associationActions.setCellValueFactory(c->new javafx.beans.property.ReadOnlyObjectWrapper<>(c.getValue()));
+        associationActions.setCellFactory(c->new TableCell<>(){
+            @Override protected void updateItem(StudentBiometricService.Listed row,boolean empty){super.updateItem(row,empty);setText(null);setGraphic(null);if(empty||row==null)return;
+                var button=rowButton("Desvincular","mdi2l-link-off","biometric-unlink-"+row.association().templateId(),()->unlinkAction(row));
+                button.disableProperty().bind(table.disabledProperty());setGraphic(button);
+            }
+        });
+        deviceActions.setCellValueFactory(c->new javafx.beans.property.ReadOnlyObjectWrapper<>(c.getValue()));
+        deviceActions.setCellFactory(c->new TableCell<>(){
+            @Override protected void updateItem(StudentBiometricService.DeviceTemplate row,boolean empty){super.updateItem(row,empty);setText(null);setGraphic(null);if(empty||row==null)return;
+                var link=rowButton("Vincular","mdi2l-link-variant","biometric-link-"+row.templateId(),()->linkAction(row));
+                link.disableProperty().bind(enroll.disabledProperty());link.setVisible(row.association()==null);link.setManaged(link.isVisible());
+                var delete=rowButton("Excluir","mdi2d-delete-outline","biometric-delete-"+row.templateId(),()->deleteAction(row));
+                delete.getStyleClass().add("destructive-button");delete.disableProperty().bind(deviceTable.disabledProperty());setGraphic(new HBox(6,link,delete));
+            }
+        });
+    }
     @FXML private void initialize(){
         column(notificationDate,n->java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(java.time.ZoneId.systemDefault()).format(n.at()));
-        column(notificationType,br.com.wadahouse.repository.BiometricNotificationRepository.Notification::type);
+        column(notificationType,n->categoryText(n));
+        notificationType.setCellFactory(c->new TableCell<>(){
+            @Override protected void updateItem(String text,boolean empty){super.updateItem(text,empty);setText(empty?null:text);setGraphic(empty?null:new org.kordamp.ikonli.javafx.FontIcon(text.startsWith("Falha")?"mdi2a-alert-circle-outline":text.startsWith("Cancelamento")?"mdi2c-cancel":"mdi2i-information-outline"));}
+        });
+        notificationFilter.getItems().setAll(BiometricNotificationService.Category.values());notificationFilter.getSelectionModel().selectFirst();
+        notificationFilter.valueProperty().addListener((o,a,b)->filterNotifications());
         column(notificationDescription,br.com.wadahouse.repository.BiometricNotificationRepository.Notification::description);
         notificationActions.setCellValueFactory(c->new javafx.beans.property.ReadOnlyObjectWrapper<>(c.getValue()));
         notificationActions.setCellFactory(c->new TableCell<>(){
@@ -72,19 +110,19 @@ public final class StudentBiometricController {
                 Button details=new Button("Ver detalhes",new org.kordamp.ikonli.javafx.FontIcon("mdi2i-information-outline"));
                 Button remove=new Button("Excluir",new org.kordamp.ikonli.javafx.FontIcon("mdi2d-delete-outline"));
                 remove.getStyleClass().add("destructive-button");
-                details.setOnAction(e->{var alert=new Alert(Alert.AlertType.INFORMATION);alert.setTitle("Detalhes da notificação");alert.setHeaderText(row.type()+" • "+row.at());alert.initOwner(root.getScene().getWindow());TextArea text=FxmlViews.load("/fxml/components/diagnostic-details.fxml",null);text.setText(row.details());text.setEditable(false);alert.getDialogPane().setContent(text);alert.showAndWait();});
+                details.setOnAction(e->{var alert=new Alert(Alert.AlertType.INFORMATION);alert.setTitle("Detalhes da notificação");alert.setHeaderText(categoryText(row)+" • "+row.at());alert.initOwner(root.getScene().getWindow());TextArea text=FxmlViews.load("/fxml/components/diagnostic-details.fxml",null);text.setText("Tipo registrado: "+row.type()+"\n\n"+row.details());text.setEditable(false);alert.getDialogPane().setContent(text);alert.showAndWait();});
                 remove.setOnAction(e->notificationWork(()->{notificationService.dismiss(row.id());return notificationService.list();},"Notificação excluída."));
                 setGraphic(new HBox(8,details,remove));
             }
         });
-        if(authorization.can(Permission.MANAGE_BIOMETRICS))refreshNotifications();
         finger.getItems().setAll(FINGERS);
+        configureRowActions();
         column(fingerColumn,row -> row.association().fingerLabel());
-        column(readerColumn,row -> row.association().deviceSerial());
+
         column(templateColumn,row -> Long.toString(row.association().templateId()));
         column(verificationColumn,row -> switch (row.presence()) {
-                case PRESENT -> "Presente no leitor";
-                case MISSING -> "Ausente no leitor";
+                case PRESENT -> "Última conferência: presente";
+                case MISSING -> "Última conferência: ausente";
                 case NOT_CHECKED -> "Não conferido";
             });
         column(deviceIdColumn,row -> Long.toString(row.templateId()));
@@ -99,28 +137,30 @@ public final class StudentBiometricController {
         root.sceneProperty().addListener((o, old, scene) -> {
             if (old != null && scene == null) {
                 prepareCanceled = true;
-                manager.cancelRequest();
-                if (busy) requestCancel();
+                if (busy){manager.cancelRequest();requestCancel();}
                 retired = true;
                 if (statusUpdates != null) statusUpdates.stop();
+                if(enrollmentDialog!=null)enrollmentDialog.retire();
                 table.getItems().clear(); deviceTable.getItems().clear(); result.setText("");
             }
         });
-        statusUpdates=new javafx.animation.Timeline(new javafx.animation.KeyFrame(javafx.util.Duration.millis(500),e->showDeviceState()));
-        statusUpdates.setCycleCount(javafx.animation.Animation.INDEFINITE);statusUpdates.play();
-        showDeviceState();
+        if(authorization.can(Permission.MANAGE_BIOMETRICS)){
+            statusUpdates=new javafx.animation.Timeline(new javafx.animation.KeyFrame(javafx.util.Duration.millis(500),e->showDeviceState()));
+            statusUpdates.setCycleCount(javafx.animation.Animation.INDEFINITE);statusUpdates.play();showDeviceState();
+        }
         updateButtons();
-        if (service.enabled() && authorization.can(Permission.MANAGE_BIOMETRICS)) loadDevice();
     }
+    public void activate(){if(!inspected && service.enabled() && authorization.can(Permission.MANAGE_BIOMETRICS)){inspected=true;loadDevice();}}
+    public void activateNotifications(){if(authorization.can(Permission.MANAGE_BIOMETRICS))refreshNotifications();}
 
     @FXML private void refreshNotifications(){notificationWork(notificationService::list,"Notificações atualizadas.");}
     @FXML private void clearNotifications(){
-        if(notifications.getItems().isEmpty()){notificationMessage.setText("Não há notificações para limpar.");return;}
-        long through=notifications.getItems().stream().mapToLong(br.com.wadahouse.repository.BiometricNotificationRepository.Notification::id).max().orElse(0);
-        if(confirm("Limpar notificações","Excluir todas as notificações exibidas? Digitais, alunos, frequências e auditoria serão preservados."))notificationWork(()->{notificationService.clear(through);return notificationService.list();},"Notificações limpas.");
+        if(allNotifications.isEmpty()){notificationMessage.setText("Não há notificações para limpar.");return;}
+        long through=allNotifications.stream().mapToLong(br.com.wadahouse.repository.BiometricNotificationRepository.Notification::id).max().orElse(0);
+        if(confirm("Limpar notificações","Excluir todas as notificações do histórico global, inclusive de outras categorias? Digitais, alunos, frequências e auditoria serão preservados."))notificationWork(()->{notificationService.clear(through);return notificationService.list();},"Notificações limpas.");
     }
     private void notificationWork(Callable<List<br.com.wadahouse.repository.BiometricNotificationRepository.Notification>> work,String result){
-        AsyncAction.run(notifications,notificationMessage,work,rows->{if(!retired&&currentSession()){notifications.getItems().setAll(rows);notificationMessage.setText(result);}},failure->{if(!retired&&currentSession()){notificationMessage.setText(UserFeedback.description(failure));UserFeedback.error(root,UserFeedback.description(failure));}});
+        AsyncAction.run(notifications,notificationMessage,work,rows->{if(!retired&&currentSession()){allNotifications=List.copyOf(rows);filterNotifications();notificationMessage.setText(result);}},failure->{if(!retired&&currentSession()){notificationMessage.setText(UserFeedback.description(failure));UserFeedback.error(root,UserFeedback.description(failure));}});
     }
     private void notifyOperation(String type,String text){notificationWork(()->{notificationService.add(type,text);return notificationService.list();},"Notificação registrada.");}
     @FXML private void refreshAction() { loadDevice(); }
@@ -129,58 +169,39 @@ public final class StudentBiometricController {
         Long id = selected == null ? null : selected.id();
         runManaged(false, BiometricDeviceManager.MAINTENANCE, "Conferindo digitais…", () -> new Snapshot(manager.inspect(),
                 id == null ? List.of() : service.listChecked(id)), snapshot -> {
-            showInventory(snapshot.inventory()); table.getItems().setAll(snapshot.rows());
+            showInventory(snapshot.inventory()); table.getItems().setAll(snapshot.rows());updateButtons();
             message.setText("Conferência concluída. Ausência no leitor não apaga o vínculo local.");
-        });
+        },false);
     }
 
     @FXML private void enrollAction() {
-        if (selected == null) return;
+        if (selected == null){showError(new IllegalArgumentException("Selecione um aluno salvo para cadastrar sua digital."));return;}
         String label = selectedFinger();
         if (label == null) return;
         long id = selected.id(); String name = selected.fullName();
         if (!confirm("Cadastrar digital", "Cadastrar uma nova digital para " + name + " (" + label + ")?\n"
-                + "No método gerenciado serão três amostras e uma quarta captura de validação.\n"
-                + "No convencional, siga as três leituras do equipamento.\nRetire o dedo entre as capturas e aguarde a confirmação na tela.")) return;
+                + "No cadastro gerenciado são quatro capturas do mesmo dedo: três para compor o registro e a quarta para validar.\n"
+                + "Retire completamente o dedo entre as capturas e apresente-o apenas quando solicitado.\nNo convencional, siga os sinais do equipamento.")) return;
         long sequence=++enrollmentSequence;
         var flow=new EnrollmentSession(progress->javafx.application.Platform.runLater(()->{
-            if(!retired && currentSession() && sequence==enrollmentSequence && enrollmentSession!=null)showEnrollmentProgress(progress);
+            if(!retired && currentSession() && sequence==enrollmentSequence && enrollmentSession!=null && enrollmentDialog!=null)enrollmentDialog.render(progress);
         }));
-        enrollmentSession=flow;enrollmentProgress.setVisible(true);enrollmentProgress.setManaged(true);
-        enrollmentBar.setProgress(0);enrollmentStep.setText("Aguardando leitor");
-        enrollmentNotice.setText("Preparando leitor. A captura atual do monitor terminará naturalmente.");
-        enrollmentContinue.setDisable(true);enrollmentRestart.setDisable(true);
+        enrollmentSession=flow;
+        enrollmentDialog=new EnrollmentDialogController(this::continueEnrollment,this::restartEnrollment,this::cancelAction);
+        enrollmentDialog.show(root.getScene().getWindow(),name,label);
         runManaged(true, BiometricDeviceManager.ENROLLMENT,
-                "Preparando leitor biométrico para o cadastro. Aguarde alguns instantes.\n"
-                + "Após a liberação: apresente o MESMO DEDO três vezes, retirando e reapresentando entre as leituras.",
+                "Aguardando liberação do leitor biométrico. Não coloque o dedo no sensor até que seja solicitado.",
                 () -> service.enroll(id, label,flow), a -> {
-            enrollmentStep.setText("Cadastro concluído");enrollmentBar.setProgress(1);enrollmentNotice.setText("Digital cadastrada e associada a "+name+".");
+            enrollmentDialog.completed();
             message.setText("Digital cadastrada e associada. ID no leitor: " + a.templateId()); refreshAfterChange();
-            feedback(Alert.AlertType.INFORMATION, "Digital cadastrada com sucesso",
-                    label + " cadastrado e associado a " + name + ".", null);
+
         });
     }
 
-    private void showEnrollmentProgress(EnrollmentSession.Progress p){
-        enrollmentBar.setProgress(p.accepted()/4.0);
-        enrollmentStep.setText(switch(p.stage()){
-            case WAITING->"Aguardando leitor";case PRESENT->"Aguardando apresentação do dedo";
-            case CONVENTIONAL->"Cadastro convencional em andamento";
-            case CAPTURING->p.accepted()<3?"Capturando — captura "+(p.accepted()+1)+" de 3":"Capturando — validação final";
-            case ACCEPTED->"Amostra aceita";case REJECTED->"Amostra rejeitada";case REMOVE->p.accepted()<3?"Captura "+(p.accepted()+1)+" de 3 — retire o dedo":"Validação final — retire o dedo";
-            case MATCHING->"Validando amostras";case MERGING->"Preparando template biométrico";
-            case VALIDATING->"Validação independente";case SAVING->"Salvando cadastro";
-            case COMPLETE->"Cadastro concluído";case FAILED->"Cadastro interrompido";
-        });
-        enrollmentNotice.setText(p.message());message.setText(p.message());
-        enrollmentContinue.setDisable(!p.decision());enrollmentRestart.setDisable(!p.decision() || p.accepted()==0);
-        cancel.setDisable(p.critical() || !busy);
-    }
-    @FXML private void continueEnrollment(){if(enrollmentSession!=null){enrollmentContinue.setDisable(true);enrollmentRestart.setDisable(true);enrollmentSession.proceed();}}
-    @FXML private void restartEnrollment(){if(enrollmentSession!=null){enrollmentContinue.setDisable(true);enrollmentRestart.setDisable(true);enrollmentSession.restart();}}
+    private void continueEnrollment(){if(enrollmentSession!=null)enrollmentSession.proceed();}
+    private void restartEnrollment(){if(enrollmentSession!=null)enrollmentSession.restart();}
 
-    @FXML private void linkAction() {
-        var row = deviceTable.getSelectionModel().getSelectedItem();
+    private void linkAction(StudentBiometricService.DeviceTemplate row) {
         if (selected == null || row == null || row.association() != null) return;
         String label = selectedFinger();
         if (label == null) return;
@@ -195,24 +216,24 @@ public final class StudentBiometricController {
         });
     }
 
-    @FXML private void unlinkAction() {
-        var row = table.getSelectionModel().getSelectedItem();
+    private void unlinkAction(StudentBiometricService.Listed row) {
+        if(row==null||selected==null||row.association().studentId()!=selected.id())return;
+        String owner=selected.fullName(),digit=row.association().fingerLabel();
         if (row == null || !confirm("Desvincular digital", "Remover apenas o vínculo local do ID "
-                + row.association().templateId() + "? \nA digital permanecerá no leitor e poderá ser reconhecida sem aluno associado.")) return;
+                + row.association().templateId() + " de "+selected.fullName()+" ("+row.association().fingerLabel()+")? \nA digital permanecerá no leitor e poderá ser reconhecida sem aluno associado.")) return;
         run(false, "Desvinculando…", () -> { service.unlink(row.association().id(), true); return true; }, ignored -> {
             message.setText("Associação local removida; digital preservada no leitor."); refreshAfterChange();
             feedback(Alert.AlertType.INFORMATION, "Vínculo removido com sucesso",
-                    "A associação local foi removida. A digital permanece no leitor.", null);
+                    owner+" • "+digit+". A associação local foi removida. A digital permanece no leitor.", null);
         });
     }
 
-    @FXML private void deleteAction() {
-        var row = deviceTable.getSelectionModel().getSelectedItem();
+    private void deleteAction(StudentBiometricService.DeviceTemplate row) {
         if (row == null) return;
         String owner = row.student() == null ? "Sem vínculo local" : "Aluno: " + row.student().fullName();
         if (!confirm("Excluir digital do aparelho", "Excluir PERMANENTEMENTE a digital de ID " + row.templateId()
                 + " do leitor " + row.serial() + "?\n" + owner
-                + "\nA digital será apagada do aparelho e o vínculo local, se existir, será removido. "
+                + "\nDedo: "+(row.association()==null?"Não informado":row.association().fingerLabel())+ "\nA digital será apagada do aparelho e o vínculo local, se existir, será removido. "
                 + "Essa ação não pode ser desfeita; será necessário cadastrar a digital novamente.")) return;
         String associationId = row.association() == null ? null : row.association().id();
         runManaged(false, BiometricDeviceManager.MAINTENANCE, "Excluindo a digital selecionada.", () -> {
@@ -220,7 +241,7 @@ public final class StudentBiometricController {
         }, ignored -> {
             message.setText("Digital excluída do aparelho. ID: " + row.templateId()); refreshAfterChange();
             feedback(Alert.AlertType.INFORMATION, "Digital excluída com sucesso",
-                    "A digital de ID " + row.templateId() + " foi removida do aparelho e seu vínculo local foi removido.", null);
+                    owner+" • "+(row.association()==null?"Dedo não informado":row.association().fingerLabel())+". A digital de ID " + row.templateId() + " foi removida do aparelho e seu vínculo local foi removido.", null);
         });
     }
 
@@ -230,13 +251,12 @@ public final class StudentBiometricController {
         prepareCanceled = true;
         manager.cancelRequest();
         requestCancel();
-        cancel.setDisable(true);
         message.setText("Cancelamento solicitado. A captura em andamento, se houver, não foi interrompida.");
     }
     private record Snapshot(StudentBiometricService.Inventory inventory, List<StudentBiometricService.Listed> rows) { }
 
     public void selectStudent(Student student) {
-        if(!busy && (selected==null || student==null || !selected.id().equals(student.id()))){enrollmentProgress.setVisible(false);enrollmentProgress.setManaged(false);}
+        if(busy && (selected==null || student==null || !selected.id().equals(student.id())))return;
         if (selected == null || student == null || !selected.id().equals(student.id()))
             finger.getSelectionModel().clearSelection();
         localQuerySequence++;
@@ -258,7 +278,7 @@ public final class StudentBiometricController {
         };
         task.setOnSucceeded(e -> {
             if (retired || busy || query != localQuerySequence || !currentSession()) return;
-            table.getItems().setAll(task.getValue());
+            table.getItems().setAll(task.getValue());updateButtons();
             if (message.getText().startsWith("Consultando"))
                 message.setText(task.getValue().size() + " associação(ões) local(is). Use Conferir leitor e vínculos para verificar o equipamento.");
         });
@@ -271,13 +291,13 @@ public final class StudentBiometricController {
     private void refreshAfterChange() {
         deviceTable.getItems().clear();
         runManaged(false, BiometricDeviceManager.MAINTENANCE, message.getText(), manager::inspect,
-                inventory -> { showInventory(inventory); loadLocal(); });
+                inventory -> { showInventory(inventory); loadLocal(); },false);
     }
 
     private void showInventory(StudentBiometricService.Inventory inventory) {
-        var device = inventory.device();
-        status.setText(device.model() + " • firmware " + device.firmware() + " • leitor "
-                + device.serialNumber() + " • " + stateText(manager.snapshot().state()));
+        var device = inventory.device();inventoryAt=java.time.Instant.now();communicationFailed=false;
+        readerInfo.setText("Fabricante não informado • Modelo "+device.model()+" • Firmware "+device.firmware()+" • Identificação "+device.serialNumber());
+        inventoryStamp.setText("Última conferência: "+java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss").withZone(java.time.ZoneId.systemDefault()).format(inventoryAt)+". Inventário global do leitor "+device.serialNumber()+".");
         deviceTable.getItems().setAll(inventory.templates());
         devicePlaceholder.setText("Nenhuma digital cadastrada no aparelho.");
         updateButtons();
@@ -285,16 +305,21 @@ public final class StudentBiometricController {
 
     private void showDeviceState() {
         if (retired) return;
-        var current = manager.snapshot();
-        if (!service.enabled())
-            status.setText("Biometria real desabilitada. Os vínculos locais continuam consultáveis.");
-        else if (current.serial() != null && !current.serial().isBlank())
-            status.setText(deviceLine(current));
-        else status.setText(current.message() == null ? stateText(current.state()) : current.message());
+        var current=manager.snapshot();var state=current.state();
+        status.getStyleClass().removeAll("reader-connected","reader-disconnected","reader-reconnecting","reader-occupied");
+        boolean disconnected=communicationFailed || !service.enabled() || state==BiometricAttendanceMonitor.State.DISCONNECTED || state==BiometricAttendanceMonitor.State.ERROR || current.serial()==null;
+        boolean reconnecting=state==BiometricAttendanceMonitor.State.STARTING || state==BiometricAttendanceMonitor.State.RESUMING;
+        boolean occupied=state==BiometricAttendanceMonitor.State.PREPARING_EXCLUSIVE || state==BiometricAttendanceMonitor.State.EXCLUSIVE_OPERATION;
+        status.getStyleClass().add(occupied?"reader-occupied":reconnecting?"reader-reconnecting":disconnected?"reader-disconnected":"reader-connected");
+        status.setText(!service.enabled()?"Leitor indisponível. Os vínculos locais continuam consultáveis.":(occupied?"Temporariamente ocupado — ":reconnecting?"Reconectando — ":disconnected?"Desconectado / não conferido — ":"Conectado — ")+stateText(state));
+        if(current.serial()!=null)readerInfo.setText(deviceLine(current)+(disconnected?" • Últimas informações conhecidas; conexão atual não confirmada.":""));
+        if(inventoryAt!=null && disconnected && !inventoryStamp.getText().contains("não confirmado"))inventoryStamp.setText(inventoryStamp.getText()+" Estado atual não confirmado; dados da última conferência.");
+        boolean unavailable=disconnected||reconnecting||occupied;
+        enroll.setDisable(busy||unavailable||selected==null||!selected.active());deviceTable.setDisable(busy||unavailable);
     }
 
     private static String deviceLine(BiometricDeviceManager.DeviceSnapshot device) {
-        return device.model() + " • firmware " + device.firmware() + " • leitor " + device.serial()
+        return "Fabricante não informado • Modelo "+device.model() + " • firmware " + device.firmware() + " • leitor " + device.serial()
                 + " • " + stateText(device.state());
     }
 
@@ -315,18 +340,18 @@ public final class StudentBiometricController {
     private void updateButtons() {
         boolean enabled = service.enabled();
         selection.setText(selected == null
-                ? "Nenhum aluno selecionado. Selecione uma linha na lista de alunos acima ou salve um novo cadastro."
-                : "Aluno selecionado: " + selected.fullName() + " • " + (selected.active() ? "Ativo" : "Inativo — ative e salve o cadastro para vincular digitais."));
-        associationPlaceholder.setText(selected == null ? "Selecione um aluno para consultar suas digitais." : "Nenhuma associação local para " + selected.fullName() + ".");
+                ? "Nenhum aluno selecionado. Selecione um aluno para acessar seus dados e realizar operações biométricas."
+                : selected.fullName()+" • "+(selected.active()?"Ativo":"Inativo — ative o cadastro antes de cadastrar digitais")+" • "+table.getItems().size()+" digital(is) vinculada(s)");
+        associationPlaceholder.setText(selected == null ? "Selecione um aluno para consultar suas digitais." : "Nenhuma digital vinculada a este aluno. Cadastre uma digital ou vincule um ID existente.");
         refresh.setDisable(busy || !enabled);
         enroll.setDisable(busy || !enabled || selected == null || !selected.active());
         var deviceRow = deviceTable.getSelectionModel().getSelectedItem();
-        link.setDisable(enroll.isDisabled() || deviceRow == null || deviceRow.association() != null);
-        delete.setDisable(busy || !enabled || deviceRow == null);
-        unlink.setDisable(busy || table.getSelectionModel().getSelectedItem() == null);
+
         finger.setDisable(busy || selected == null || !selected.active());
         deviceTable.setDisable(busy); table.setDisable(busy);
-        if (!busy) cancel.setDisable(true);
+        table.setPrefHeight(Math.max(86,Math.min(5,table.getItems().size())*40+34));
+        deviceTable.setPrefHeight(Math.max(86,Math.min(5,deviceTable.getItems().size())*42+34));
+
     }
 
     private boolean currentSession() {
@@ -334,53 +359,58 @@ public final class StudentBiometricController {
         catch (IllegalStateException e) { return false; }
     }
 
-    private <T> void runManaged(boolean capture, String purpose, String notice, Callable<T> work, Consumer<T> success) {
+    private <T> void runManaged(boolean capture, String purpose, String notice, Callable<T> work, Consumer<T> success) {runManaged(capture,purpose,notice,work,success,true);}
+    private <T> void runManaged(boolean capture,String purpose,String notice,Callable<T> work,Consumer<T> success,boolean recordOutcome){
         if (busy || retired) return;
         prepareCanceled = false;
-        run(capture, notice, () -> manager.exclusive(purpose, work, () -> prepareCanceled), success);
+        run(capture, notice, () -> manager.exclusive(purpose, work, () -> prepareCanceled), success,recordOutcome);
     }
 
-    private <T> void run(boolean capture, String notice, Callable<T> work, Consumer<T> success) {
+    private <T> void run(boolean capture, String notice, Callable<T> work, Consumer<T> success){run(capture,notice,work,success,true);}
+    private <T> void run(boolean capture,String notice,Callable<T> work,Consumer<T> success,boolean recordOutcome){
         if (busy || retired) return;
         busy = true;
         if (lockStudentControls != null) lockStudentControls.accept(true);
-        updateButtons(); cancel.setDisable(!capture); message.setText(notice);
+        updateButtons(); message.setText(notice);
         Task<T> task = new Task<>() { @Override protected T call() throws Exception { return work.call(); } };
         task.setOnSucceeded(e -> {
             finish();
-            if (!retired && currentSession()){success.accept(task.getValue());notifyOperation("Operação concluída",message.getText());}
+            if (!retired && currentSession()){success.accept(task.getValue());if(recordOutcome)notifyOperation("Operação concluída",message.getText());}
         });
         task.setOnFailed(e -> {
             boolean enrollmentFailed=enrollmentSession!=null;
             finish();
-            if(enrollmentFailed){enrollmentStep.setText("Cadastro interrompido");enrollmentNotice.setText(friendlyError(task.getException()));}
+            if(enrollmentFailed && enrollmentDialog!=null)enrollmentDialog.failed(friendlyError(task.getException()));
             if (!retired && currentSession()) {
                 Throwable failure = task.getException();
-                if (failure instanceof BiometricDeviceManager.OperationCanceled) {
-                    message.setText("Solicitação cancelada. Nenhuma operação no leitor foi iniciada.");
-                    return;
+                for(Throwable reason=failure;reason!=null;reason=reason.getCause()){
+                    if(reason instanceof BiometricException bio && bio.reason()==BiometricException.Reason.COMMUNICATION)communicationFailed=true;
+                    if(reason instanceof StudentBiometricService.EnrollmentFailure ef && java.util.Set.of("ERROR_COMM_USB","ERROR_NO_DEVICE","ERROR_IO_ON_HOST").contains(ef.detailCode()))communicationFailed=true;
+                }
+                if (canceled(failure)) {
+                    message.setText("Captura cancelada. "+friendlyError(failure));
+                    if(recordOutcome)notifyOperation("Cancelamento",errorMessage(failure));return;
                 }
                 if (failure instanceof StudentBiometricService.DeletionFailure) deviceTable.getItems().clear();
                 updateButtons();
                 showDeviceState();
-                showError(failure);notifyOperation("Falha na operação",errorMessage(failure));
+                if(!enrollmentFailed)showError(failure);else message.setText(errorMessage(failure));if(recordOutcome)notifyOperation("Falha na operação",errorMessage(failure));
             }
         });
         start(task, "student-biometric-operation");
     }
 
     private void finish() {
-        enrollmentSequence++;enrollmentSession=null;enrollmentContinue.setDisable(true);enrollmentRestart.setDisable(true);
+        enrollmentSequence++;enrollmentSession=null;
         busy = false; prepareCanceled = false;
         if (lockStudentControls != null) lockStudentControls.accept(false);
         updateButtons(); showDeviceState();
     }
 
     private void requestCancel() {
-        cancel.setDisable(true);
         Task<Void> task = new Task<>() { @Override protected Void call() { service.cancelCapture(); return null; } };
         task.setOnSucceeded(e -> { if (!retired && busy) message.setText("Cancelamento solicitado. Aguarde o retorno do leitor."); });
-        task.setOnFailed(e -> { if (!retired && busy && currentSession()) { showError(task.getException()); cancel.setDisable(false); } });
+        task.setOnFailed(e -> { if (!retired && busy && currentSession()) { showError(task.getException()); } });
         start(task, "student-biometric-cancel");
     }
 
@@ -420,6 +450,11 @@ public final class StudentBiometricController {
     }
 
     private static void start(Task<?> task, String name) { var thread = new Thread(task, name); thread.setDaemon(true); thread.start(); }
+    private static boolean canceled(Throwable failure){
+        return failure instanceof BiometricDeviceManager.OperationCanceled
+                || failure instanceof BiometricException bio && bio.reason()==BiometricException.Reason.CANCELED
+                || failure instanceof StudentBiometricService.EnrollmentFailure ef && java.util.Set.of("ERROR_CAPTURE_CANCELED","CANCEL_REQUESTED").contains(ef.detailCode());
+    }
 
     private static String errorMessage(Throwable failure) {
         if (failure instanceof StudentBiometricService.EnrollmentFailure enrollment)
@@ -452,7 +487,7 @@ public final class StudentBiometricController {
                     + " O vínculo com o aluno não foi criado. Use Conferir leitor e vínculos antes de tentar novamente.";
         if (failure instanceof BiometricException bio) return switch (bio.reason()) {
             case CAPTURE -> failureDescription(bio.sdkCode());
-            case CANCELED -> "Captura cancelada. A identificação automática será retomada; tente novamente quando o leitor estiver livre.";
+            case CANCELED -> "Captura cancelada. Aguarde a liberação segura do leitor antes de iniciar outra operação.";
             case TIMEOUT -> "O tempo de espera terminou. Prepare o dedo e tente novamente após conferir o leitor.";
             case COMMUNICATION -> "A comunicação com o leitor foi interrompida. Confira o cabo USB; a conexão é automática.";
             case BUSY -> "O leitor está ocupado. Aguarde a operação atual terminar.";

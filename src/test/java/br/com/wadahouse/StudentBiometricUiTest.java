@@ -1,365 +1,222 @@
 package br.com.wadahouse;
 
 import br.com.wadahouse.model.*;
+import br.com.wadahouse.repository.*;
 import br.com.wadahouse.service.*;
 import br.com.wadahouse.service.biometric.*;
-import br.com.wadahouse.view.StudentView;
+import br.com.wadahouse.view.*;
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.*;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.atomic.*;
 import java.util.function.BooleanSupplier;
 import javafx.application.Platform;
-import javafx.scene.Scene;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.*;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.io.TempDir;
+import org.springframework.jdbc.core.JdbcTemplate;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-/** Run in its own Maven invocation: JavaFX cannot restart after Platform.exit(). */
-@EnabledIfSystemProperty(named = "wadahouse.biometricUiTest", matches = "true")
+/** Own JVM, fake reader and isolated SQLite/key; no native SDK or physical equipment. */
+@EnabledIfSystemProperty(named="wadahouse.biometricUiTest",matches="true")
 class StudentBiometricUiTest {
     @TempDir Path directory;
     private Stage stage;
-
-    @Test void linksIdentifiesUnlinksAndCancelsWithoutHardware() throws Exception {
-        var ready = new CompletableFuture<Void>();
-        Platform.startup(() -> { Platform.setImplicitExit(false); ready.complete(null); });
-        ready.get(20, TimeUnit.SECONDS);
+    private br.com.wadahouse.controller.MainController mainController;
+    private final Path images=Path.of("target/student-biometric-ui");
+    private final BlockingQueue<CompletableFuture<BiometricReader.Sample>> captures=new LinkedBlockingQueue<>();
+    private final AtomicReference<CompletableFuture<BiometricReader.Sample>> pending=new AtomicReference<>();
+    private final AtomicReference<CompletableFuture<Void>> saveGate=new AtomicReference<>(new CompletableFuture<>());
+    private final AtomicReference<CompletableFuture<Void>> conventional=new AtomicReference<>();
+    private final AtomicBoolean rejectB=new AtomicBoolean(true);
+    private final Map<Long,String> device=new ConcurrentHashMap<>(Map.of(900001L,"QQ=="));
+    @Test void contextTabsRowActionsModalStatesAndNotificationSemantics() throws Exception {
+        var ready=new CompletableFuture<Void>();Platform.startup(()->{Platform.setImplicitExit(false);ready.complete(null);});ready.get(20,TimeUnit.SECONDS);
         TestSupport.biometricKey(directory);
-        try (var context = TestSupport.start(directory)) {
+        try(var context=TestSupport.start(directory)){
+            context.getBean(JdbcTemplate.class).update("UPDATE app_user SET name='Operador de teste' WHERE username='jucie'");
             TestSupport.loginDeveloper(context);
-        context.getBean(br.com.wadahouse.repository.AcademySettingsRepository.class).updateEnrollmentStrategy(EnrollmentStrategy.CONVENTIONAL);
-            // This UI test exercises the management screen, not the 10 s automatic capture cycle.
-            context.getBean(BiometricAttendanceMonitor.class).stop();
-            var student = new Student(null, "Aluno fictício da biometria", "", "", null, Belt.BLUE, null, true);
-            var reader = mock(BiometricReader.class);
-            when(reader.exportTemplate(anyLong())).thenAnswer(i->CompletableFuture.completedFuture("TEST-ONLY-TEMPLATE-"+i.getArgument(0)));
-            when(reader.templateCompatibility()).thenReturn(CompletableFuture.completedFuture("test-format"));
-            Set<Long> ids = ConcurrentHashMap.newKeySet(); ids.add(900001L);
+            context.getBean(BiometricAttendanceMonitor.class).stop().get(5,TimeUnit.SECONDS);
+            context.getBean(SoundService.class).saved(new SoundPreferences.Saved(new SoundPreferences(false,50)));
+            var students=context.getBean(StudentService.class);
+            var luisa=students.save(new Student(null,"Luísa Oliveira — teste","","",null,Belt.BLUE,null,true));
+            var marcos=students.save(new Student(null,"Marcos Gomes — teste","","",null,Belt.PURPLE,null,true));
+            var reader=mock(BiometricReader.class);
             when(reader.initialize()).thenReturn(CompletableFuture.completedFuture(null));
-            when(reader.information()).thenReturn(CompletableFuture.completedFuture(new BiometricReader.Information("Leitor simulado para teste", "1.6.4", "UI-TEST-DEVICE")));
-            when(reader.templateIds()).thenAnswer(i -> CompletableFuture.completedFuture(Set.copyOf(ids)));
-            when(reader.identify()).thenReturn(CompletableFuture.completedFuture(OptionalLong.of(900001)));
-            when(reader.cancelCapture()).thenReturn(CompletableFuture.completedFuture(null));
-            when(reader.deleteTemplate(anyLong())).thenAnswer(i -> {
-                ids.remove(i.getArgument(0)); return CompletableFuture.completedFuture(null);
-            });
-            context.getBeanFactory().registerSingleton("testUiBiometricReader", reader);
-            context.getBean(BiometricNotificationService.class).add("Teste da caixa","Ocorrência de teste com detalhes completos");
-            long seedId=context.getBean(BiometricNotificationService.class).list().getFirst().id();
-            fx(() -> {
-                stage = new Stage();
-                var scroll = new ScrollPane(context.getBean(StudentView.class).create()); scroll.setFitToWidth(true);
-                var scene = new Scene(scroll, 1050, 800);
-                scene.getStylesheets().add(getClass().getResource("/css/theme.css").toExternalForm());
-                stage.setScene(scene); stage.show(); ((TitledPane)scene.lookup("#biometric-maintenance")).setExpanded(true); return null;
-            });
-            idle();
-            fx(()->{
-                var form=(VBox)stage.getScene().lookup("#studentForm");var slot=stage.getScene().lookup("#biometricManagementSlot");
-                assertThat(slot.getParent()).isSameAs(form);assertThat(form.getChildren().getLast()).isSameAs(slot);
-                assertThat(stage.getScene().lookup("#biometric-maintenance").getParent()).isSameAs(slot);
-                assertThat(stage.getScene().lookup("#real-biometric-reconciliation")).isNull();assertThat(stage.getScene().lookup("#real-biometric-deletion-pending")).isNull();
-                return null;
-            });
-            await(()->!table("biometric-notifications").isDisabled()&&!table("biometric-notifications").getItems().isEmpty());
-            for(int[] size:List.of(new int[]{1366,768},new int[]{1680,900},new int[]{1920,1080})){
-                fx(()->{stage.setWidth(size[0]-225);stage.setHeight(size[1]-140);return null;});Thread.sleep(200);
-                fx(()->{var table=table("biometric-notifications");stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();assertThat(table.getColumns()).hasSize(4);assertThat(table.getWidth()).isLessThanOrEqualTo(stage.getScene().getWidth());assertThat(table.lookupAll(".scroll-bar").stream().filter(n->n instanceof ScrollBar b&&b.getOrientation()==javafx.geometry.Orientation.HORIZONTAL).map(n->(ScrollBar)n)).allMatch(b->!b.isVisible());return null;});
-            }
-            fx(()->{var table=table("biometric-notifications");table.applyCss();table.layout();Platform.runLater(notificationAction(seedId,"Ver detalhes")::fire);return null;});
-            await(()->Window.getWindows().stream().anyMatch(w->w!=stage&&w.isShowing()&&w.getScene().getRoot() instanceof DialogPane p&&p.getContent() instanceof TextArea));
-            fx(()->{var pane=(DialogPane)Window.getWindows().stream().filter(w->w!=stage&&w.isShowing()&&w.getScene().getRoot() instanceof DialogPane p&&p.getContent() instanceof TextArea).findFirst().orElseThrow().getScene().getRoot();assertThat(((TextArea)pane.getContent()).getText()).contains("detalhes completos");((Button)pane.lookupButton(ButtonType.OK)).fire();notificationAction(seedId,"Excluir").fire();return null;});
-            await(()->!table("biometric-notifications").isDisabled()&&table("biometric-notifications").getItems().stream().noneMatch(n->((br.com.wadahouse.repository.BiometricNotificationRepository.Notification)n).id()==seedId));
-            context.getBean(BiometricNotificationService.class).add("Teste","Notificação para limpeza");
-            fx(()->{stage.getScene().getRoot().lookupAll(".button").stream().filter(n->n instanceof Button b&&b.getText().equals("Atualizar notificações")).map(n->(Button)n).findFirst().orElseThrow().fire();return null;});
-            await(()->!table("biometric-notifications").isDisabled()&&table("biometric-notifications").getItems().stream().anyMatch(n->((br.com.wadahouse.repository.BiometricNotificationRepository.Notification)n).description().equals("Notificação para limpeza")));
-            fx(()->{confirmAndClick("biometric-clear-notifications");return null;});
-            await(()->!table("biometric-notifications").isDisabled()&&table("biometric-notifications").getItems().isEmpty());
-            assertThat(ids).containsExactly(900001L);verify(reader,never()).deleteTemplate(anyLong());
-            fx(() -> {
-                assertThat(label("real-biometric-selected-student")).contains("Nenhum aluno selecionado");
-                ((TextField) stage.getScene().lookup("#student-name")).setText(student.fullName());
-                @SuppressWarnings("unchecked") var belt = (ComboBox<Belt>) stage.getScene().lookup("#student-belt");
-                belt.setValue(Belt.BLUE);
-                click("student-save"); return null;
-            });
-            idle();
-            fx(() -> {
-                assertThat(table("student-table").getSelectionModel().getSelectedItem()).isNotNull();
-                assertThat(stage.getScene().lookup("#student-biometric-enroll")).isNull();
-                assertThat(table("student-table").getColumns()).noneMatch(column -> column.getText().contains("simulada"));
-                assertThat(label("real-biometric-selected-student")).contains(student.fullName(), "Ativo");
-                return null;
-            });
-            fx(() -> { click("real-biometric-enroll"); return null; });
-            feedback("não concluída", "Selecione o dedo");
-            verify(reader, never()).enroll(anyLong());
-            fx(() -> {
-                assertThat(label("real-biometric-status")).contains("Monitor parado").doesNotContain("Conecte o leitor");
-                assertThat(finger().getItems()).hasSize(10).contains("Polegar direito", "Mínimo esquerdo");
-                assertThat(finger().isEditable()).isFalse();
-                finger().setValue("Indicador direito");
-                assertThat(table("real-biometric-device-table").getItems()).hasSize(1);
-                selectDeviceId(900001L);
-                confirmAndClick("real-biometric-link"); return null;
-            });
-            feedback("vinculada com sucesso", "Indicador direito");
-            idle();
-            await(() -> table("real-biometric-table").getItems().size() == 1);
-            fx(() -> {
-                assertThat(table("real-biometric-table").getItems()).hasSize(1);
-                assertThat(label("real-biometric-status")).contains("UI-TEST-DEVICE");
-                var association = ((StudentBiometricService.Listed) table("real-biometric-table").getItems().getFirst()).association();
-                assertThat(association.fingerLabel()).isEqualTo("Indicador direito");
-                selectDeviceId(900001L);
-                assertThat(stage.getScene().lookup("#real-biometric-link").isDisabled()).isTrue();
-                return null;
-            });
-            var diagnostic = context.getBean(BiometricDeviceManager.class).testIdentification();
-            assertThat(diagnostic.status()).isEqualTo(StudentBiometricService.IdentificationStatus.IDENTIFIED);
-            assertThat(diagnostic.student().fullName()).isEqualTo(student.fullName());
-            fx(() -> {
-                snapshot();
-                table("real-biometric-table").getSelectionModel().selectFirst();
-                confirmAndClick("real-biometric-unlink"); return null;
-            });
-            feedback("removido com sucesso", "permanece no leitor");
-            idle();
-            await(() -> table("real-biometric-table").getItems().isEmpty());
-            var unlinked = context.getBean(BiometricDeviceManager.class).testIdentification();
-            assertThat(unlinked.status()).isEqualTo(StudentBiometricService.IdentificationStatus.UNASSOCIATED);
-            var entered = new CountDownLatch(1);
-            var capture = new CompletableFuture<Void>();
-            when(reader.enroll(anyLong())).thenAnswer(i -> { entered.countDown(); return capture; });
-            when(reader.cancelCapture()).thenAnswer(i -> {
-                capture.completeExceptionally(new BiometricException(BiometricException.Reason.CANCELED, "capturar", "ERROR_CAPTURE_CANCELED"));
-                return CompletableFuture.completedFuture(null);
-            });
-            fx(() -> { confirmAndClick("real-biometric-enroll"); return null; });
-            assertThat(entered.await(5, TimeUnit.SECONDS)).isTrue();
-            fx(() -> {
-                assertThat(stage.getScene().lookup("#student-table").isDisabled()).isTrue();
-                assertThat(stage.getScene().lookup("#real-biometric-cancel").isDisabled()).isFalse();
-                click("real-biometric-cancel"); return null;
-            });
-            feedback("não concluída", "cancelada");
-            idle();
-            fx(() -> { assertThat(label("real-biometric-message")).contains("ERROR_CAPTURE_CANCELED"); return null; });
-            fx(() -> { click("real-biometric-refresh"); return null; });
-            idle();
-            fx(() -> {
-                assertThat(stage.getScene().lookup("#real-biometric-reconciliation")).isNull();
-                assertThat(table("biometric-notifications").getItems()).anyMatch(n->((br.com.wadahouse.repository.BiometricNotificationRepository.Notification)n).details().contains("cancelada"));
-                // Saving an existing student must preserve its selection as well.
-                click("student-save"); return null;
-            });
-            idle();
-            Long savedId = fx(() -> {
-                assertThat(label("real-biometric-selected-student")).contains(student.fullName());
-                assertThat(stage.getScene().lookup("#real-biometric-enroll").isDisabled()).isFalse();
-                finger().setValue("Polegar esquerdo");
-                return ((Student) table("student-table").getSelectionModel().getSelectedItem()).id();
-            });
-            // Complete a new enrollment through the same UI action used with the real reader.
-            when(reader.enroll(anyLong())).thenReturn(CompletableFuture.failedFuture(
-                    new BiometricException(BiometricException.Reason.CAPTURE, "cadastrar", "ERROR_MERGING")));
-            fx(() -> {
-                assertThat(label("real-biometric-capture-guide")).contains("mesmo dedo","validação final independente");
-                confirmAndClick("real-biometric-enroll"); return null;
-            });
-            feedback("não concluída", "combinar as três amostras");
-            idle();
-            fx(() -> {
-                assertThat(label("real-biometric-message")).contains("combinar", "MESMO DEDO", "ERROR_MERGING");
-                assertThat(table("real-biometric-table").getItems()).isEmpty();
-                assertThat(stage.getScene().lookup("#real-biometric-enroll").isDisabled()).isFalse();
-                click("real-biometric-refresh"); return null;
-            });
-            idle();
-            fx(() -> {
-                assertThat(table("biometric-notifications").getItems()).anyMatch(n->((br.com.wadahouse.repository.BiometricNotificationRepository.Notification)n).details().contains("combinar"));
-                return null;
-            });
-            var enrolledId = new AtomicReference<Long>();
-            when(reader.enroll(anyLong())).thenAnswer(i -> {
-                long id = i.getArgument(0);
-                ids.add(id); enrolledId.set(id);
-                return CompletableFuture.completedFuture(null);
-            });
-            fx(() -> {
-                assertThat(stage.getScene().lookup("#real-biometric-enroll").isDisabled()).isFalse();
-                confirmAndClick("real-biometric-enroll"); return null;
-            });
-            feedback("cadastrada com sucesso", "Polegar esquerdo");
-            idle();
-            await(() -> table("real-biometric-table").getItems().size() == 1);
-            fx(() -> {
-                assertThat(label("real-biometric-message")).contains("Digital cadastrada e associada");
-                var row = (StudentBiometricService.Listed) table("real-biometric-table").getItems().getFirst();
-                assertThat(row.association().studentId()).isEqualTo(savedId);
-                assertThat(row.association().templateId()).isEqualTo(enrolledId.get());
-                assertThat(row.association().fingerLabel()).isEqualTo("Polegar esquerdo");
-                return null;
-            });
-            verify(reader).enroll(enrolledId.get());
-            fx(() -> {
-                selectDeviceId(enrolledId.get());
-                answerAndClick("real-biometric-delete", ButtonType.CANCEL); return null;
-            });
-            verify(reader, never()).deleteTemplate(anyLong());
-            fx(() -> { confirmAndClick("real-biometric-delete"); return null; });
-            feedback("excluída com sucesso", Long.toString(enrolledId.get()));
-            idle();
-            await(() -> table("real-biometric-table").getItems().isEmpty());
-            fx(() -> {
-                assertThat(table("real-biometric-device-table").getItems()).hasSize(1);
-                selectDeviceId(900001L);
-                confirmAndClick("real-biometric-delete"); return null;
-            });
-            feedback("excluída com sucesso", "900001");
-            idle();
-            fx(() -> { assertThat(table("real-biometric-device-table").getItems()).isEmpty(); return null; });
-            // Managed enrollment uses actual progress and explicit operator steps, without hardware.
-            context.getBean(br.com.wadahouse.repository.AcademySettingsRepository.class).updateEnrollmentStrategy(EnrollmentStrategy.MANAGED);
-            var nativeContent=new java.util.concurrent.ConcurrentHashMap<Long,String>();
-            var captured=new java.util.concurrent.atomic.AtomicInteger();var rejectedB=new java.util.concurrent.atomic.AtomicBoolean();
+            when(reader.information()).thenReturn(CompletableFuture.completedFuture(new BiometricReader.Information("Leitor de teste","teste","TESTE-UI")));
+            when(reader.templateIds()).thenAnswer(i->CompletableFuture.completedFuture(Set.copyOf(device.keySet())));
+            when(reader.diagnostics()).thenReturn(Map.of("Porta serial","COM_TEST","SDK","Simulado"));
+            when(reader.templateCompatibility()).thenReturn(CompletableFuture.completedFuture("TEST"));
+            when(reader.exportTemplate(anyLong())).thenAnswer(i->CompletableFuture.completedFuture(device.get(i.getArgument(0))));
             when(reader.supportsManagedEnrollment()).thenReturn(true);
             when(reader.sensorFree()).thenReturn(CompletableFuture.completedFuture(true));
-            when(reader.captureSample()).thenAnswer(i->CompletableFuture.completedFuture(new BiometricReader.Sample(List.of("QQ==","Qg==","Qg==","Qw==","RA==").get(captured.getAndIncrement()),80)));
-            when(reader.matches(anyString(),anyString())).thenAnswer(i->CompletableFuture.completedFuture(!("Qg==".equals(i.getArgument(1))&&rejectedB.compareAndSet(false,true))));
+            when(reader.captureSample()).thenAnswer(i->{var f=new CompletableFuture<BiometricReader.Sample>();pending.set(f);captures.add(f);return f;});
+            when(reader.matches(anyString(),anyString())).thenAnswer(i->CompletableFuture.completedFuture(!("Qg==".equals(i.getArgument(1))&&rejectB.compareAndSet(true,false))));
             when(reader.merge(anyString(),anyString(),anyString())).thenReturn(CompletableFuture.completedFuture("TQ=="));
-            when(reader.saveNewTemplate(anyLong(),anyString())).thenAnswer(i->{long id=i.getArgument(0);ids.add(id);nativeContent.put(id,i.getArgument(1));return CompletableFuture.completedFuture(null);});
-            when(reader.exportTemplate(anyLong())).thenAnswer(i->CompletableFuture.completedFuture(nativeContent.get(i.getArgument(0))));
+            when(reader.saveNewTemplate(anyLong(),anyString())).thenAnswer(i->{device.put(i.getArgument(0),i.getArgument(1));return saveGate.get();});
             when(reader.matchesById(anyLong(),anyString())).thenReturn(CompletableFuture.completedFuture(true));
-            fx(()->{confirmAndClick("real-biometric-enroll");return null;});
-            await(()->!stage.getScene().lookup("#real-biometric-enrollment-continue").isDisabled());
-            for(int[] size:List.of(new int[]{1366,768},new int[]{1680,900},new int[]{1920,1080})){
-                fx(()->{stage.setWidth(size[0]-225);stage.setHeight(size[1]-140);return null;});
-                await(()->stage.getScene().getWidth()<=size[0]-225 && stage.getScene().getWidth()>size[0]-260);
-                fx(()->{
-                    stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();
-                    var panel=stage.getScene().lookup("#real-biometric-enrollment-progress");
-                    assertThat(panel.isVisible()).isTrue();assertThat(panel.getBoundsInLocal().getWidth()).isLessThanOrEqualTo(stage.getScene().getWidth());
-                    var button=stage.getScene().lookup("#real-biometric-enrollment-continue");button.requestFocus();assertThat(button.isFocused()).isTrue();
-                    snapshot(panel,"managed-enrollment-"+size[0]+"x"+size[1]+".png");
-                    return null;
-                });
-            }
-            for(int accepted:List.of(1,1,2,3)){
-                int before=captured.get();fx(()->{click("real-biometric-enrollment-continue");return null;});
-                await(()->captured.get()>before&&!stage.getScene().lookup("#real-biometric-enrollment-continue").isDisabled());
-                fx(()->{assertThat(((ProgressBar)stage.getScene().lookup("#real-biometric-enrollment-bar")).getProgress()).isEqualTo(accepted/4.0);return null;});
-            }
-            fx(()->{assertThat(label("real-biometric-enrollment-step")).contains("Validação final");click("real-biometric-enrollment-continue");return null;});
-            feedback("cadastrada com sucesso","Polegar esquerdo");idle();
-            assertThat(captured.get()).isEqualTo(5);
-            fx(()->{var row=(StudentBiometricService.Listed)table("real-biometric-table").getItems().getFirst();selectDeviceId(row.association().templateId());confirmAndClick("real-biometric-delete");return null;});
-            feedback("excluída com sucesso","");idle();
-            context.getBean(StudentService.class).deactivate(savedId);
-            fx(() -> { click("student-search-submit"); return null; });
-            idle();
-            fx(() -> {
-                assertThat(label("real-biometric-selected-student")).contains("Inativo", "ative e salve");
-                assertThat(stage.getScene().lookup("#real-biometric-link").isDisabled()).isTrue();
-                click("student-new");
-                assertThat(finger().getValue()).isNull();
-                assertThat(label("real-biometric-selected-student")).contains("Nenhum aluno selecionado");
-                return null;
+            when(reader.enroll(anyLong())).thenAnswer(i->{var f=new CompletableFuture<Void>();conventional.set(f);return f;});
+            when(reader.cancelCapture()).thenAnswer(i->{
+                var f=pending.get();if(f!=null&&!f.isDone())f.completeExceptionally(new BiometricException(BiometricException.Reason.CANCELED,"capture","ERROR_CAPTURE_CANCELED"));
+                var old=conventional.get();if(old!=null&&!old.isDone())old.completeExceptionally(new BiometricException(BiometricException.Reason.CANCELED,"capture","ERROR_CAPTURE_CANCELED"));
+                return CompletableFuture.completedFuture(null);
             });
-            assertThat(context.getBean(org.springframework.jdbc.core.JdbcTemplate.class)
-                    .queryForObject("SELECT count(*) FROM sqlite_master WHERE type='table' AND name='access_attempt'", Integer.class)).isZero();
-            assertThat(ids).isEmpty();
-        } finally {
-            fx(() -> { if (stage != null) stage.close(); return null; });
-            Platform.exit();
-        }
-    }
-
-    private void snapshot() throws Exception {
-        snapshot(stage.getScene().lookup("#real-biometric-panel"), "phase3-biometric-ui.png");
-    }
-
-    private void snapshot(javafx.scene.Node panel, String filename) throws Exception {
-        var image = panel.snapshot(null, null);
-        int width = (int) image.getWidth(), height = (int) image.getHeight();
-        var buffered = new java.awt.image.BufferedImage(width, height, java.awt.image.BufferedImage.TYPE_INT_ARGB);
-        for (int y = 0; y < height; y++) for (int x = 0; x < width; x++) buffered.setRGB(x, y, image.getPixelReader().getArgb(x, y));
-        javax.imageio.ImageIO.write(buffered, "png", Path.of("target", filename).toFile());
-    }
-
-    private Button notificationAction(long id,String text){
-        return table("biometric-notifications").lookupAll(".button").stream().filter(n->{
-            if(!(n instanceof Button b)||!b.getText().equals(text))return false;
-            for(var parent=n.getParent();parent!=null;parent=parent.getParent())if(parent instanceof TableRow<?> row)return row.getItem() instanceof br.com.wadahouse.repository.BiometricNotificationRepository.Notification item && item.id()==id;
-            return false;
-        }).map(n->(Button)n).findFirst().orElseThrow();
-    }
-    private TableView<?> table(String id) { return (TableView<?>) stage.getScene().lookup("#" + id); }
-    private void selectDeviceId(long id) {
-        var table = table("real-biometric-device-table");
-        for (int index = 0; index < table.getItems().size(); index++)
-            if (((StudentBiometricService.DeviceTemplate) table.getItems().get(index)).templateId() == id) {
-                table.getSelectionModel().select(index); return;
+            when(reader.deleteTemplate(anyLong())).thenAnswer(i->{device.remove(i.getArgument(0));return CompletableFuture.completedFuture(null);});
+            context.getBeanFactory().registerSingleton("studentUiFakeReader",reader);
+            var notifications=context.getBean(BiometricNotificationService.class);
+            notifications.add("Falha na operação","Captura cancelada. ERROR_CAPTURE_CANCELED");
+            notifications.add("Falha na operação","Houve uma falha de comunicação. ERROR_COMM_USB");
+            fx(()->{
+                var loader=new FXMLLoader(getClass().getResource("/fxml/main-window.fxml"));loader.setControllerFactory(context::getBean);
+                stage=new Stage();stage.setScene(new Scene(loader.load(),1366,768));mainController=loader.getController();ThemeManager.current().watch(stage.getScene());stage.show();
+                ((ToggleButton)node("nav-students")).fire();return null;
+            });idle();
+            fx(()->{assertThat(text("student-context-name")).contains("Nenhum aluno");select(luisa.id());return null;});
+            // Switching tabs preserves the form instance and draft, and the fixed header never moves.
+            fx(()->{((TextField)node("student-phone")).setText("rascunho preservado");tab("Cadastro Biométrico");return null;});idle();
+            fx(()->{assertThat(text("student-context-name")).isEqualTo(luisa.fullName());tab("Dados do aluno");assertThat(((TextField)node("student-phone")).getText()).isEqualTo("rascunho preservado");return null;});
+            fx(()->{select(marcos.id());return null;});
+            await(()->Window.getWindows().stream().anyMatch(w->w.getScene().getRoot() instanceof DialogPane p&&"Cadastro não salvo".equals(((Stage)w).getTitle())));
+            fx(()->{answer("Continuar editando");assertThat(text("student-context-name")).isEqualTo(luisa.fullName());return null;});
+            await(()->((Student)table("student-table").getSelectionModel().getSelectedItem()).id().equals(luisa.id()));
+            fx(()->{select(marcos.id());return null;});await(()->Window.getWindows().stream().anyMatch(w->w.getScene().getRoot() instanceof DialogPane));
+            fx(()->{answer("Descartar");return null;});
+            await(()->text("student-context-name").equals(marcos.fullName()));
+            fx(()->{assertThat(((TextField)node("student-phone")).getText()).isEmpty();select(luisa.id());tab("Cadastro Biométrico");return null;});idle();
+            for(var theme:VisualTheme.values()){
+                fx(()->{ThemeManager.current().apply(theme);return null;});
+                for(int[] size:List.of(new int[]{1366,768},new int[]{1680,900},new int[]{1920,1080})){
+                    fx(()->{stage.setWidth(size[0]);stage.setHeight(size[1]);return null;});
+                    await(()->stage.getScene().getWidth()<=size[0]&&stage.getScene().getWidth()>size[0]-35);
+                    fx(()->{
+                        stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();
+                        double y=node("student-context-name").localToScene(0,0).getY();
+                        for(String title:List.of("Dados do aluno","Cadastro Biométrico","Notificações biométricas")){
+                            tab(title);stage.getScene().getRoot().layout();
+                            assertThat(text("student-context-name")).isEqualTo(luisa.fullName());assertThat(node("student-context-name").localToScene(0,0).getY()).isEqualTo(y);
+                            assertThat(node("student-context-name").localToScene(0,0).getY()).isBetween(0.0,stage.getScene().getHeight());
+                        }
+                        tab("Cadastro Biométrico");
+                        if(theme==VisualTheme.KIMURA_WADA&&size[0]==1366){tab("Dados do aluno");stage.getScene().getRoot().layout();screenshot(stage.getScene().getRoot(),"students-data");tab("Cadastro Biométrico");stage.getScene().getRoot().layout();}
+                        assertThat(node("real-biometric-panel").getBoundsInLocal().getWidth()).isLessThanOrEqualTo(stage.getScene().getWidth());
+                        screenshot(stage.getScene().getRoot(),"students-"+theme.name()+"-"+size[0]+"x"+size[1]);return null;
+                    });
+                }
             }
-        throw new AssertionError("ID não encontrado no inventário: " + id);
+            fx(()->{ThemeManager.current().apply(VisualTheme.KIMURA_WADA);stage.setWidth(1366);stage.setHeight(768);tab("Cadastro Biométrico");((ComboBox<String>)node("real-biometric-finger")).setValue("Indicador direito");((TitledPane)node("biometric-global-inventory")).setExpanded(true);return null;});
+            fx(()->{scrollBio(1);screenshot(stage.getScene().getRoot(),"students-biometric-row-actions");return null;});
+            long before=notifications.list().size();
+            fx(()->{confirmAndClick("biometric-link-900001");return null;});feedback("Digital vinculada");idle();
+            await(()->notifications.list().size()==before+1);
+            // Explicit confer/automatic post-mutation refresh must not produce duplicate outcomes.
+            fx(()->{click("real-biometric-refresh");return null;});idle();assertThat(notifications.list()).hasSize((int)before+1);
+            fx(()->{assertThat(table("real-biometric-table").getItems()).hasSize(1);select(marcos.id());return null;});
+            await(()->table("real-biometric-table").getItems().isEmpty());
+            fx(()->{assertThat(text("real-biometric-selected-student")).contains(marcos.fullName());select(luisa.id());return null;});
+            await(()->table("real-biometric-table").getItems().size()==1);
+            var studentController=org.springframework.test.util.ReflectionTestUtils.getField(mainController,"studentController");
+            var bioController=org.springframework.test.util.ReflectionTestUtils.getField(studentController,"biometricSectionController");
+            var realService=context.getBean(StudentBiometricService.class);var delayedService=spy(realService);
+            var delay=new AtomicBoolean(true);var entered=new CountDownLatch(1);var release=new CompletableFuture<Void>();
+            doAnswer(i->{if((long)i.getArgument(0)==luisa.id()&&delay.compareAndSet(true,false)){entered.countDown();release.get(5,TimeUnit.SECONDS);}return i.callRealMethod();}).when(delayedService).list(anyLong());
+            org.springframework.test.util.ReflectionTestUtils.setField(bioController,"service",delayedService);
+            fx(()->{select(marcos.id());return null;});await(()->table("real-biometric-table").getItems().isEmpty());
+            fx(()->{select(luisa.id());return null;});assertThat(entered.await(5,TimeUnit.SECONDS)).isTrue();
+            fx(()->{select(marcos.id());return null;});release.complete(null);Thread.sleep(200);
+            fx(()->{assertThat(table("real-biometric-table").getItems()).isEmpty();assertThat(text("student-context-name")).isEqualTo(marcos.fullName());select(luisa.id());return null;});
+            await(()->table("real-biometric-table").getItems().size()==1);
+            org.springframework.test.util.ReflectionTestUtils.setField(bioController,"service",realService);
+            fx(()->{confirmAndClick("biometric-unlink-900001");return null;});feedback("Vínculo removido");idle();assertThat(device).containsKey(900001L);
+            // Managed dialog: actual mocked operation events, rejection, restart and protected save.
+            fx(()->{((ComboBox<String>)node("real-biometric-finger")).setValue("Indicador direito");confirmAndClick("real-biometric-enroll");return null;});awaitDecision();
+            fx(()->{
+                assertThat(text("enrollment-student-name")).isEqualTo(luisa.fullName());assertThat(text("enrollment-finger-name")).contains("Indicador direito");assertThat(node("student-table").isDisabled()).isTrue();
+                var button=node("real-biometric-enrollment-continue");button.requestFocus();assertThat(button.isFocused()).isTrue();
+                javafx.event.Event.fireEvent(button,new javafx.scene.input.KeyEvent(javafx.scene.input.KeyEvent.KEY_PRESSED,"","",javafx.scene.input.KeyCode.TAB,false,false,false,false));
+                assertThat(node("real-biometric-cancel").isFocused()).isTrue();
+                javafx.event.Event.fireEvent(node("real-biometric-cancel"),new javafx.scene.input.KeyEvent(javafx.scene.input.KeyEvent.KEY_PRESSED,"","",javafx.scene.input.KeyCode.TAB,true,false,false,false));
+                assertThat(button.isFocused()).isTrue();indicator(0);snapshotDialog("capture-0");return null;
+            });
+            capture("QQ==");awaitDecision();fx(()->{indicator(1);snapshotDialog("capture-1");click("real-biometric-enrollment-restart");return null;});await(()->text("enrollment-capture-count").startsWith("0 de 4"));
+            fx(()->{indicator(0);snapshotDialog("capture-restarted");return null;});
+            capture("QQ==");awaitDecision();capture("Qg==");awaitDecision();
+            fx(()->{indicator(1);assertThat(text("real-biometric-enrollment-notice")).contains("Amostra diferente");snapshotDialog("capture-rejected");return null;});
+            capture("Qg==");awaitDecision();fx(()->{indicator(2);snapshotDialog("capture-2");return null;});
+            capture("Qw==");awaitDecision();fx(()->{indicator(3);assertThat(text("real-biometric-enrollment-step")).contains("Validação final");snapshotDialog("capture-3");return null;});
+            capture("RA==");await(()->node("real-biometric-cancel").isDisabled());
+            fx(()->{indicator(4);assertThat(text("real-biometric-enrollment-step")).contains("Gravando");var w=dialogWindow();w.fireEvent(new WindowEvent(w,WindowEvent.WINDOW_CLOSE_REQUEST));assertThat(w.isShowing()).isTrue();snapshotDialog("capture-4-saving");return null;});
+            saveGate.get().complete(null);await(()->text("real-biometric-enrollment-step").equals("Cadastro concluído"));
+            fx(()->{snapshotDialog("capture-completed");click("enrollment-close");return null;});idle();
+            long enrolled=context.getBean(StudentBiometricService.class).list(luisa.id()).getFirst().association().templateId();
+            // Row action owns its record; a refresh may follow but emits only one deletion notification.
+            int count=notifications.list().size();fx(()->{((TitledPane)node("biometric-global-inventory")).setExpanded(true);confirmAndClick("biometric-delete-"+enrolled);return null;});feedback("Digital excluída");idle();
+            await(()->notifications.list().size()==count+1);assertThat(device).doesNotContainKey(enrolled).containsKey(900001L);
+            // Conventional progress is unavailable, and a voluntary window close is a cancellation.
+            context.getBean(AcademySettingsRepository.class).updateEnrollmentStrategy(EnrollmentStrategy.CONVENTIONAL);
+            fx(()->{confirmAndClick("real-biometric-enroll");return null;});await(()->conventional.get()!=null);
+            fx(()->{assertThat(node("enrollment-capture-indicators").isVisible()).isFalse();snapshotDialog("capture-conventional");var w=dialogWindow();w.fireEvent(new WindowEvent(w,WindowEvent.WINDOW_CLOSE_REQUEST));return null;});
+            await(()->!node("enrollment-close").isDisabled()&&node("enrollment-close").isVisible());fx(()->{click("enrollment-close");return null;});idle();
+            await(()->notifications.list().stream().anyMatch(n->n.type().equals("Cancelamento")));
+            fx(()->{tab("Notificações biométricas");return null;});
+            await(()->table("biometric-notifications").getItems().size()>=3);
+            fx(()->{((ComboBox<BiometricNotificationService.Category>)node("biometric-notification-filter")).setValue(BiometricNotificationService.Category.CANCELED);return null;});
+            fx(()->{assertThat(table("biometric-notifications").getItems()).allMatch(n->BiometricNotificationService.category((BiometricNotificationRepository.Notification)n)==BiometricNotificationService.Category.CANCELED);screenshot(stage.getScene().getRoot(),"notifications-cancellations");return null;});
+            assertThat(notifications.list()).anyMatch(n->n.type().equals("Falha na operação")&&n.details().contains("ERROR_CAPTURE_CANCELED"));
+            fx(()->{Platform.runLater(()->notificationButton("Ver detalhes").fire());return null;});
+            await(()->Window.getWindows().stream().anyMatch(w->w.getScene().getRoot() instanceof DialogPane p&&p.getContent() instanceof TextArea));
+            fx(()->{var p=(DialogPane)Window.getWindows().stream().filter(w->w.getScene().getRoot() instanceof DialogPane d&&d.getContent() instanceof TextArea).findFirst().orElseThrow().getScene().getRoot();assertThat(((TextArea)p.getContent()).getText()).contains("Tipo registrado:","CAPTURE_CANCELED");answer("OK");notificationButton("Excluir").fire();return null;});
+            await(()->!table("biometric-notifications").isDisabled());
+            // Pending write: four green captures are not a declaration of final success.
+            int pendingBefore=context.getBean(StudentBiometricService.class).pending().size();
+            context.getBean(AcademySettingsRepository.class).updateEnrollmentStrategy(EnrollmentStrategy.MANAGED);saveGate.set(new CompletableFuture<>());
+            fx(()->{tab("Cadastro Biométrico");confirmAndClick("real-biometric-enroll");return null;});awaitDecision();
+            for(String value:List.of("QQ==","Qg==","Qw==")){capture(value);awaitDecision();}capture("RA==");
+            await(()->node("real-biometric-cancel").isDisabled());saveGate.get().completeExceptionally(new BiometricException(BiometricException.Reason.COMMUNICATION,"save","ERROR_COMM_USB"));
+            await(()->text("real-biometric-enrollment-step").equals("Cadastro não concluído"));
+            fx(()->{indicator(4);assertThat(text("real-biometric-enrollment-notice")).contains("vínculo");snapshotDialog("capture-pending");click("enrollment-close");return null;});idle();
+            assertThat(context.getBean(StudentBiometricService.class).pending()).hasSize(pendingBefore+1);
+            fx(()->{tab("Notificações biométricas");((ComboBox<BiometricNotificationService.Category>)node("biometric-notification-filter")).setValue(BiometricNotificationService.Category.ALL);return null;});
+            await(()->!table("biometric-notifications").isDisabled()&&table("biometric-notifications").getItems().size()==notifications.list().size());
+            fx(()->{screenshot(stage.getScene().getRoot(),"notifications-all");confirmAndClick("biometric-clear-notifications");return null;});await(()->table("biometric-notifications").getItems().isEmpty());
+            assertThat(context.getBean(StudentBiometricService.class).pending()).hasSize(pendingBefore+1);
+            fx(()->{tab("Dados do aluno");((TextField)node("student-phone")).setText("rascunho antes de inativar");click("student-deactivate");return null;});
+            await(()->Window.getWindows().stream().anyMatch(w->w.getScene().getRoot() instanceof DialogPane));
+            fx(()->{answer("Continuar editando");assertThat(((TextField)node("student-phone")).getText()).isEqualTo("rascunho antes de inativar");return null;});
+            assertThat(students.search("Luísa",true)).hasSize(1);
+            verify(reader,never()).identify();
+        }finally{fx(()->{for(var w:List.copyOf(Window.getWindows()))w.hide();return null;});Platform.exit();}
     }
-    @SuppressWarnings("unchecked")
-    private ComboBox<String> finger() { return (ComboBox<String>) stage.getScene().lookup("#real-biometric-finger"); }
-
-    private void feedback(String title, String text) throws Exception {
-        await(() -> Window.getWindows().stream().anyMatch(w -> w.isShowing()
-                && w.getScene().getRoot() instanceof DialogPane pane && "real-biometric-feedback".equals(pane.getId())));
-        fx(() -> {
-            Window window = Window.getWindows().stream().filter(w -> w.isShowing()
-                    && w.getScene().getRoot() instanceof DialogPane pane && "real-biometric-feedback".equals(pane.getId()))
-                    .findFirst().orElseThrow();
-            var pane = (DialogPane) window.getScene().getRoot();
-            assertThat(((Stage) window).getOwner()).isEqualTo(stage);
-            assertThat(((Stage) window).getModality()).isEqualTo(Modality.WINDOW_MODAL);
-            assertThat(pane.getHeaderText()).contains(title);
-            assertThat(pane.getContentText()).contains(text).doesNotContain("ERROR_MERGING", "operationId", "Exception");
-            snapshot(pane, title.contains("não concluída") ? "biometric-feedback-error.png" : "biometric-feedback-success.png");
-            ((Button) pane.lookupButton(ButtonType.OK)).fire();
-            return null;
-        });
+    private void indicator(int accepted){
+        assertThat(((ProgressBar)node("real-biometric-enrollment-bar")).getProgress()).isEqualTo(accepted/4.0);
+        for(int i=1;i<=4;i++)assertThat(node("enrollment-sample-"+i).getStyleClass().contains("capture-accepted")).isEqualTo(i<=accepted);
     }
-    private String label(String id) { return ((Label) stage.getScene().lookup("#" + id)).getText(); }
-    private void click(String id) { ((Button) stage.getScene().lookup("#" + id)).fire(); }
-
-    private void confirmAndClick(String id) {
-        answerAndClick(id, ButtonType.OK);
+    private void capture(String template) throws Exception {fx(()->{click("real-biometric-enrollment-continue");return null;});var f=captures.poll(5,TimeUnit.SECONDS);assertThat(f).isNotNull();f.complete(new BiometricReader.Sample(template,80));}
+    private void awaitDecision() throws Exception {await(()->!node("real-biometric-enrollment-continue").isDisabled());}
+    private void idle() throws Exception {await(()->!node("students-root").isDisabled()&&!node("student-table").isDisabled());}
+    private void tab(String title){var pane=(TabPane)node("student-tabs");pane.getSelectionModel().select(pane.getTabs().stream().filter(t->t.getText().equals(title)).findFirst().orElseThrow());}
+    @SuppressWarnings("unchecked") private void select(long id){var table=(TableView<Student>)node("student-table");table.getSelectionModel().select(table.getItems().stream().filter(s->s.id()==id).findFirst().orElseThrow());}
+    private TableView<?> table(String id){return (TableView<?>)node(id);}
+    private Node node(String id){for(var w:Window.getWindows()){if(w.getScene()!=null){var n=w.getScene().lookup("#"+id);if(n!=null)return n;}}throw new AssertionError("Controle ausente: "+id);}
+    private String text(String id){return ((Label)node(id)).getText();}
+    private void click(String id){stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();((Button)node(id)).fire();}
+    private Button notificationButton(String title){return table("biometric-notifications").lookupAll(".button").stream().filter(n->n instanceof Button b&&b.getText().equals(title)).map(n->(Button)n).findFirst().orElseThrow();}
+    private void scrollBio(double value){for(Node n=node("real-biometric-panel");n!=null;n=n.getParent())if(n instanceof ScrollPane p){p.applyCss();p.layout();var content=p.getContent();double range=content.getLayoutBounds().getHeight()-p.getViewportBounds().getHeight();double y=content.sceneToLocal(node("biometric-global-inventory").localToScene(0,0)).getY();p.setVvalue(range<=0?0:Math.max(0,Math.min(1,y/range)));p.layout();break;}}
+    private void confirmAndClick(String id){Platform.runLater(()->answer("OK"));click(id);}
+    private void answer(String title){for(var w:List.copyOf(Window.getWindows()))if(w.getScene().getRoot() instanceof DialogPane p){var type=p.getButtonTypes().stream().filter(b->b.getText().equals(title)).findFirst();if(type.isPresent()){((Button)p.lookupButton(type.get())).fire();return;}}throw new AssertionError("Resposta ausente: "+title);}
+    private void feedback(String title) throws Exception {await(()->Window.getWindows().stream().anyMatch(w->w.getScene().getRoot() instanceof DialogPane p&&p.getHeaderText()!=null&&p.getHeaderText().contains(title)));fx(()->{answer("OK");return null;});}
+    private Stage dialogWindow(){return (Stage)node("biometric-enrollment-dialog").getScene().getWindow();}
+    private void snapshotDialog(String name) throws Exception {screenshot(dialogWindow().getScene().getRoot(),name);}
+    private void screenshot(Node node,String name) throws Exception {
+        Files.createDirectories(images);var img=node.snapshot(null,null);var out=new java.awt.image.BufferedImage((int)img.getWidth(),(int)img.getHeight(),java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        for(int y=0;y<out.getHeight();y++)for(int x=0;x<out.getWidth();x++)out.setRGB(x,y,img.getPixelReader().getArgb(x,y));
+        javax.imageio.ImageIO.write(out,"png",images.resolve(name+".png").toFile());
     }
-
-    private void answerAndClick(String id, ButtonType answer) {
-        Platform.runLater(() -> {
-            for (Window window : List.copyOf(Window.getWindows())) {
-                if (window != stage && window.isShowing() && window.getScene().getRoot() instanceof DialogPane pane)
-                    ((Button) pane.lookupButton(answer)).fire();
-            }
-        });
-        click(id);
-    }
-
-    private void idle() throws Exception {
-        await(() -> !stage.getScene().lookup("#students-root").isDisabled()
-                && !stage.getScene().lookup("#student-table").isDisabled() && !table("biometric-notifications").isDisabled());
-    }
-
-    private void await(BooleanSupplier condition) throws Exception {
-        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(15);
-        while (!fx(condition::getAsBoolean)) {
-            if (System.nanoTime() > deadline) throw new AssertionError("Operação da interface não concluiu.");
-            Thread.sleep(40);
-        }
-    }
-
-    private <T> T fx(Callable<T> action) throws Exception {
-        var future = new FutureTask<T>(action); Platform.runLater(future); return future.get(30, TimeUnit.SECONDS);
-    }
+    private void await(BooleanSupplier condition) throws Exception {long limit=System.nanoTime()+TimeUnit.SECONDS.toNanos(20);while(!fx(condition::getAsBoolean)){if(System.nanoTime()>limit)throw new AssertionError("Estado esperado não chegou");Thread.sleep(40);}}
+    private <T>T fx(Callable<T> action) throws Exception {var task=new FutureTask<T>(action);Platform.runLater(task);return task.get(30,TimeUnit.SECONDS);}
 }

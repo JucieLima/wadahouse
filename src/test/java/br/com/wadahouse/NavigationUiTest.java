@@ -188,14 +188,12 @@ class NavigationUiTest {
                 assertThat(stage.getScene().lookup("#studentForm").isVisible()).isFalse();
                 assertThat(stage.getScene().lookup("#student-demo")).isNull();
                 assertThat(table().getItems()).hasSize(1);
-                assertThat(stage.getScene().lookup("#biometricSlot").isVisible()).isFalse();
+                assertThat(((TabPane)stage.getScene().lookup("#student-tabs")).getTabs()).allMatch(t->t.getText().equals("Dados do aluno"));
                 assertThat(stage.getScene().lookup("#nav-terminal").isVisible()).isFalse();
-                assertThat(stage.getScene().lookup("#biometricManagementSlot").isVisible()).isFalse();
-                assertThat(((javafx.scene.layout.VBox)stage.getScene().lookup("#biometricManagementSlot")).getChildren()).isEmpty();
                 table().getSelectionModel().selectFirst();
                 // A seção incluída não deve consultar biometria para perfis sem permissão.
-                assertThat(stage.getScene().lookup("#biometric-maintenance")).isNull();
-                assertThat(((TableView<?>)stage.getScene().lookup("#biometric-notifications")).getItems()).isEmpty();
+                assertThat(stage.getScene().lookup("#real-biometric-panel")).isNull();
+                assertThat(stage.getScene().lookup("#biometric-notifications")).isNull();
                 click("logout");
                 return null;
             });

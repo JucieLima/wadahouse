@@ -1,4 +1,26 @@
 @import "themes/original.css";
+/* Gestão de alunos: contexto persistente, áreas separadas e progresso factual. */
+.student-context { -fx-padding: 10 16; -fx-background-color: -w-brand-surface; -fx-background-radius: 8; -fx-border-color: -w-brand-border; -fx-border-radius: 8; }
+.student-context-name { -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: -w-brand-neutral-core; }
+.student-section-title { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -w-brand-neutral-core; }
+.student-tabs .tab { -fx-padding: 8 16; }
+.student-tabs .tab:selected { -fx-font-weight: bold; }
+.student-tabs .tab-content-area { -fx-padding: 8 0 0 0; }
+.student-tabs .notification-pane { -fx-padding: 16; }
+.student-tabs #real-biometric-panel { -fx-padding: 16; -fx-spacing: 10; }
+.student-tabs #real-biometric-panel > .card-title, .student-tabs .notification-pane > .card-title { -fx-font-size: 18px; }
+.enrollment-dialog { -fx-padding: 24; -fx-background-color: -w-brand-surface; }
+.enrollment-dialog .capture-step { -fx-padding: 12 8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: transparent; }
+.enrollment-dialog .capture-step .ikonli-font-icon { -fx-icon-size: 34; -fx-icon-color: #64748b; }
+.enrollment-dialog .capture-current { -fx-border-color: -w-brand-primary; }
+.enrollment-dialog .capture-accepted { -fx-background-color: rgba(22,163,74,0.10); }
+.enrollment-dialog .capture-accepted .ikonli-font-icon { -fx-icon-color: #15803d; }
+.capture-step-state { -fx-font-size: 12px; }
+.capture-complete { -fx-font-weight: bold; }
+.reader-state { -fx-font-weight: bold; }
+.reader-connected { -fx-text-fill: #15803d; }
+.reader-disconnected { -fx-text-fill: -w-brand-text-secondary; }
+.reader-reconnecting, .reader-occupied { -fx-text-fill: #9a5b00; }
 /* Identity adapted in Scene Builder: navy, teal, compact white cards. */
 .sidebar { -fx-background-color: -w-brand-neutral-core; -fx-padding: 0 0 10 0; }
 .shell-brand { -fx-background-color: -w-brand-tone-0f1a2b; -fx-padding: 18 14; }

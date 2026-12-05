@@ -362,6 +362,11 @@ interface e não exige restaurar esse commit. Consulte
 
 ## Persistência biométrica e diagnóstico
 
+A página Alunos organiza dados, Cadastro Biométrico e notificações em abas, com
+nome, faixa e situação do aluno sempre visíveis. O cadastro tem acompanhamento
+modal com quatro indicadores reais; inventário e notificações mantêm escopo global.
+Veja a [entrega da interface de gestão de alunos e biometria](docs/student-management-biometric-ui-refactoring-delivery-2026-12-05.md).
+
 A ampliação independente C++ inclui M7 (verificação 1:1, sensor e imagem) e M8
 (reextração da mesma imagem, merge em memória e matriz de cadastros autorizados).
 Consulte a [entrega M7–M9 e os limites da sondagem serial](docs/biometric-m7-m9-delivery-2026-12-04.md).

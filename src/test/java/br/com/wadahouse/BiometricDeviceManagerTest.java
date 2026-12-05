@@ -192,6 +192,16 @@ class BiometricDeviceManagerTest {
         assertThat(sounds).doesNotContain(SoundEvent.READER_DISCONNECTED, SoundEvent.READER_RECONNECTED);
         assertThat(sessions.attendance(lessonId)).isEmpty();
     }
+    @Test void fingerFinishingIdentificationDuringHandoffDoesNotRecordAttendanceOrEmitItsResult(){
+        var operation=enrollWithMonitor();
+        await(()->monitor.snapshot().state()==BiometricAttendanceMonitor.State.PREPARING_EXCLUSIVE);
+        pending.get().complete(OptionalLong.of(900001L));
+        await(()->enrollment.get()!=null);
+        assertThat(sessions.attendance(lessonId)).isEmpty();assertThat(sounds).isEmpty();
+        enrollment.get().complete(null);join(operation);
+        assertThat(sounds).containsExactly(SoundEvent.ENROLLMENT_SUCCESS);
+        assertThat(sessions.attendance(lessonId)).isEmpty();verify(reader,never()).cancelCapture();
+    }
 
     @Test void cancelWhileWaitingForHandoffDoesNotStartCaptureAndKeepsMonitor() {
         var operation = enrollWithMonitor();

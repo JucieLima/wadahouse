@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.EnrollmentDialogController" fx:id="root" id="biometric-enrollment-dialog" spacing="16" prefWidth="720" styleClass="enrollment-dialog" stylesheets="@../css/base.css">
+    <VBox spacing="4">
+        <Label text="Cadastro Biométrico" styleClass="card-title"/>
+        <Label fx:id="studentName" id="enrollment-student-name" wrapText="true" minHeight="-Infinity" styleClass="student-context-name"/>
+        <Label fx:id="fingerName" id="enrollment-finger-name" wrapText="true" minHeight="-Infinity"/>
+    </VBox>
+    <Label fx:id="intro" text="No cadastro gerenciado são quatro capturas do mesmo dedo: três para compor o registro e uma para validar. Retire completamente o dedo entre as capturas e apresente-o apenas quando solicitado." wrapText="true" minHeight="-Infinity" styleClass="muted"/>
+    <VBox fx:id="captureIndicators" id="enrollment-capture-indicators" spacing="14" visible="false" managed="false">
+        <HBox spacing="10" alignment="CENTER">
+            <VBox fx:id="sample1" id="enrollment-sample-1" spacing="7" alignment="CENTER" minWidth="0" HBox.hgrow="ALWAYS" styleClass="capture-step"><FontIcon iconLiteral="mdi2f-fingerprint"/><Label text="Amostra 1"/><Label fx:id="state1" text="Aguardando" styleClass="capture-step-state"/></VBox>
+            <VBox fx:id="sample2" id="enrollment-sample-2" spacing="7" alignment="CENTER" minWidth="0" HBox.hgrow="ALWAYS" styleClass="capture-step"><FontIcon iconLiteral="mdi2f-fingerprint"/><Label text="Amostra 2"/><Label fx:id="state2" text="Aguardando" styleClass="capture-step-state"/></VBox>
+            <VBox fx:id="sample3" id="enrollment-sample-3" spacing="7" alignment="CENTER" minWidth="0" HBox.hgrow="ALWAYS" styleClass="capture-step"><FontIcon iconLiteral="mdi2f-fingerprint"/><Label text="Amostra 3"/><Label fx:id="state3" text="Aguardando" styleClass="capture-step-state"/></VBox>
+            <VBox fx:id="sample4" id="enrollment-sample-4" spacing="7" alignment="CENTER" minWidth="0" HBox.hgrow="ALWAYS" styleClass="capture-step"><FontIcon iconLiteral="mdi2f-fingerprint"/><Label text="Validação final"/><Label fx:id="state4" text="Aguardando" styleClass="capture-step-state"/></VBox>
+        </HBox>
+        <Label fx:id="captureCount" id="enrollment-capture-count" text="0 de 4 capturas validadas — 0%"/>
+        <ProgressBar fx:id="progress" id="real-biometric-enrollment-bar" progress="0" maxWidth="Infinity" accessibleText="Progresso das quatro capturas; a gravação é conferida depois"/>
+    </VBox>
+    <Separator/>
+    <Label fx:id="step" id="real-biometric-enrollment-step" text="Aguardando liberação do leitor" wrapText="true" styleClass="student-section-title"/>
+    <Label fx:id="notice" id="real-biometric-enrollment-notice" text="Aguardando liberação do leitor biométrico. Não coloque o dedo no sensor até que seja solicitado." wrapText="true" minHeight="60"/>
+    <Label fx:id="captureComplete" text="Todas as capturas foram validadas. Aguarde a gravação e a conferência do cadastro biométrico." wrapText="true" visible="false" managed="false" styleClass="capture-complete"/>
+    <FlowPane hgap="10" vgap="10">
+        <Button fx:id="continueButton" id="real-biometric-enrollment-continue" text="Continuar captura" onAction="#proceed" disable="true" styleClass="primary-button"/>
+        <Button fx:id="restartButton" id="real-biometric-enrollment-restart" text="Reiniciar cadastro" onAction="#restart" disable="true"/>
+        <Button fx:id="cancelButton" id="real-biometric-cancel" text="Cancelar captura" onAction="#cancel"/>
+        <Button fx:id="closeButton" id="enrollment-close" text="Fechar" onAction="#close" visible="false" managed="false"/>
+    </FlowPane>
+</VBox>

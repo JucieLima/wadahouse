@@ -9,6 +9,14 @@ import org.junit.jupiter.api.io.TempDir;
 import org.springframework.jdbc.core.JdbcTemplate;
 import static org.assertj.core.api.Assertions.*;
 class BiometricNotificationServiceTest {
+    @Test void presentationClassifiesKnownCancellationWithoutRewritingHistoricalFailure(){
+        var old=new BiometricNotificationRepository.Notification(1,Instant.now(),"Falha na operação","Captura cancelada","Captura cancelada. ERROR_CAPTURE_CANCELED");
+        assertThat(BiometricNotificationService.category(old)).isEqualTo(BiometricNotificationService.Category.CANCELED);
+        assertThat(old.type()).isEqualTo("Falha na operação");
+        assertThat(BiometricNotificationService.category(new BiometricNotificationRepository.Notification(2,Instant.now(),"Falha na operação","Erro de comunicação","ERROR_COMM_USB"))).isEqualTo(BiometricNotificationService.Category.FAILED);
+        assertThat(BiometricNotificationService.category(new BiometricNotificationRepository.Notification(3,Instant.now(),"Cadastro pendente","Conferir ID","REVIEW_REQUIRED"))).isEqualTo(BiometricNotificationService.Category.PENDING);
+        assertThat(BiometricNotificationService.category(new BiometricNotificationRepository.Notification(4,Instant.now(),"Cadastro pendente","Conferir ID","REVIEW_REQUIRED ERROR_CAPTURE_CANCELED"))).isEqualTo(BiometricNotificationService.Category.PENDING);
+    }
     @TempDir Path directory;
     @Test void clearsOnlyInboxAndKeepsRecoveryAuditAssociationsAndNewOccurrences(){
         try(var context=TestSupport.start(directory)){

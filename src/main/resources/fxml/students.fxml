@@ -2,14 +2,14 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.StudentController" fx:id="studentsRoot" id="students-root" spacing="18" styleClass="students-view" stylesheets="@../css/base.css">
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.StudentController" fx:id="studentsRoot" id="students-root" spacing="10" minHeight="0" styleClass="students-view" stylesheets="@../css/base.css">
     <FlowPane hgap="10" vgap="10">
         <TextField fx:id="search" id="student-search" promptText="Pesquisar nome, telefone ou e-mail" prefWidth="280" onAction="#refresh"/>
         <ComboBox fx:id="statusFilter" id="student-filter" prefWidth="110"/>
         <Button text="Pesquisar" id="student-search-submit" onAction="#refresh"/>
 </FlowPane>
     <Label fx:id="message" id="student-message" wrapText="true" styleClass="student-message"/>
-    <TableView fx:id="studentTable" id="student-table" prefHeight="280" minHeight="240">
+    <TableView fx:id="studentTable" id="student-table" prefHeight="150" minHeight="120" maxHeight="170">
         <columns>
             <TableColumn fx:id="studentNameColumn" text="Nome completo" prefWidth="200"/>
             <TableColumn fx:id="phoneColumn" text="Telefone" prefWidth="145"/>
@@ -23,6 +23,15 @@
             <Label text="Nenhum aluno encontrado."/>
         </placeholder>
     </TableView>
+    <VBox id="student-context" styleClass="student-context" spacing="3">
+        <Label text="Aluno selecionado" styleClass="muted"/>
+        <Label fx:id="contextName" id="student-context-name" text="Nenhum aluno selecionado" wrapText="true" styleClass="student-context-name"/>
+        <Label fx:id="contextDetails" id="student-context-details" text="Selecione um aluno para acessar seus dados e realizar operações biométricas." wrapText="true"/>
+    </VBox>
+    <TabPane fx:id="studentTabs" id="student-tabs" tabClosingPolicy="UNAVAILABLE" minHeight="0" VBox.vgrow="ALWAYS" styleClass="student-tabs">
+        <tabs>
+            <Tab fx:id="dataTab" id="student-data-tab" text="Dados do aluno"><content>
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll"><content>
     <VBox fx:id="studentForm" spacing="16" styleClass="student-form">
         <Label fx:id="formTitle" styleClass="card-title" wrapText="true"/>
         <Label text="Selecione uma linha para editar ou clique em Novo aluno. * Campo obrigatório." wrapText="true" styleClass="muted"/>
@@ -69,9 +78,17 @@
             <Button text="Novo aluno / Cancelar edição" id="student-new" onAction="#newStudent"/>
             <Button styleClass="destructive-button" fx:id="deactivate" text="Inativar selecionado" id="student-deactivate" onAction="#deactivateSelected"/>
         </FlowPane>
-        <VBox fx:id="biometricManagementSlot" spacing="14"/>
     </VBox>
-    <VBox fx:id="biometricSlot" spacing="14">
-        <fx:include fx:id="biometricSection" source="student-biometrics.fxml"/>
-    </VBox>
+                </content></ScrollPane>
+            </content></Tab>
+            <Tab fx:id="biometricTab" id="student-biometric-tab" text="Cadastro Biométrico"><content>
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll"><content>
+                    <fx:include fx:id="biometricSection" source="student-biometrics.fxml"/>
+                </content></ScrollPane>
+            </content></Tab>
+            <Tab fx:id="notificationsTab" id="student-notifications-tab" text="Notificações biométricas"><content>
+                <VBox fx:id="notificationsSlot" minHeight="0"/>
+            </content></Tab>
+        </tabs>
+    </TabPane>
 </VBox>
