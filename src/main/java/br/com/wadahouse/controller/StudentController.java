@@ -52,6 +52,7 @@ public class StudentController {
     }
     @FXML
     private void initialize() {
+        br.com.wadahouse.view.BrazilianDates.chronological(birthColumn);br.com.wadahouse.view.BrazilianDates.chronological(enrollmentDateColumn);
         authorization.require(Permission.READ_STUDENTS);
         studentsRoot.sceneProperty().addListener((o,a,b)->{if(a!=null&&b==null)retired=true;});
         studentForm.setVisible(authorization.can(Permission.WRITE_STUDENTS));
@@ -122,7 +123,9 @@ public class StudentController {
     private void save(Runnable after) {
         try {
             // Converte o texto digitado antes de enviar os dados ao serviço.
+            br.com.wadahouse.view.BrazilianDates.value(birthDate);
             birthDate.commitValue();
+            br.com.wadahouse.view.BrazilianDates.value(enrollmentDate);
             enrollmentDate.commitValue();
         } catch (RuntimeException exception) {
             message.setText("Data inválida. Use dd/MM/aaaa ou deixe o campo vazio.");
@@ -179,7 +182,7 @@ public class StudentController {
         var save=new ButtonType("Salvar e continuar",ButtonBar.ButtonData.YES);
         var discard=new ButtonType("Descartar",ButtonBar.ButtonData.NO);
         var stay=new ButtonType("Continuar editando",ButtonBar.ButtonData.CANCEL_CLOSE);
-        var dialog=new Alert(Alert.AlertType.CONFIRMATION,"Há alterações no cadastro do aluno ainda não salvas. Destino: "+destination+".",save,discard,stay);
+        var dialog=new br.com.wadahouse.view.AppDialog(Alert.AlertType.CONFIRMATION,"Há alterações no cadastro do aluno ainda não salvas. Destino: "+destination+".",save,discard,stay);
         dialog.setTitle("Cadastro não salvo");dialog.setHeaderText("Alterações do aluno");dialog.initOwner(studentsRoot.getScene().getWindow());
         dialog.setOnHidden(event->{promptOpen=false;if(dialog.getResult()==discard){if(selectedStudent==null)clearForm();else edit(selectedStudent);after.run();}else if(dialog.getResult()==save)save(after);});dialog.show();
     }
@@ -188,15 +191,7 @@ public class StudentController {
         contextName.setText(selectedStudent==null?"Nenhum aluno selecionado":selectedStudent.fullName());
         contextDetails.setText(selectedStudent==null?"Selecione um aluno para acessar seus dados e realizar operações biométricas.":"Faixa: "+(selectedStudent.belt()==null?"Não informada":selectedStudent.belt())+" • "+(selectedStudent.active()?"Ativo":"Inativo"));
     }
-    private void configureDate(DatePicker picker) {
-        picker.setConverter(new StringConverter<>() {
-            @Override public String toString(LocalDate value) { return format(value); }
-            @Override public LocalDate fromString(String value) {
-                return value == null || value.isBlank() ? null : LocalDate.parse(value.strip(), DATE);
-            }
-        });
-        picker.setPromptText("dd/MM/aaaa");
-    }
+    private void configureDate(DatePicker picker) { br.com.wadahouse.view.BrazilianDates.configure(picker); }
     private static String format(LocalDate date) { return date == null ? "" : DATE.format(date); }
     private <T> void run(Callable<T> work, Consumer<T> success) {
         studentsRoot.setDisable(true);

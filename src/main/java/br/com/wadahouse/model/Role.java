@@ -18,6 +18,8 @@ public enum Role {
     }
 
     /** Código auxiliar; a persistência existente utiliza name(), não este número. */
+    public boolean canActAsTeacher(){return this==ADMIN||this==TEACHER;}
+
     public int getValue() {
         return value;
     }

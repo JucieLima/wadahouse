@@ -24,6 +24,7 @@ import javafx.stage.FileChooser;
 import javafx.util.StringConverter;
 
 public final class AcademySettingsController {
+    @FXML private Label systemInfo;
     private final AcademySettingsService service;
     private final BiometricDeviceManager devices;
     private final AuthorizationService authorization;
@@ -70,6 +71,7 @@ public final class AcademySettingsController {
         this.service=service;this.devices=devices;this.authorization=authorization;this.keys=keys;stamp=service.sessionStamp();
     }
     @FXML private void initialize(){
+        systemInfo.setText("WadaHouse • "+service.applicationVersion()+"\nJava "+System.getProperty("java.version")+" • Windows / JavaFX 21");
         settingTheme=true;visualTheme.getItems().setAll(VisualTheme.values());visualTheme.setValue(ThemeManager.current().theme());settingTheme=false;
         themeResult.setText(ThemeManager.current().warning());
         editors.put("name",academyName);editors.put("tradeName",tradeName);editors.put("legalName",legalName);editors.put("cnpj",cnpj);
@@ -78,17 +80,7 @@ public final class AcademySettingsController {
         editors.put("phone",phone);editors.put("whatsapp",whatsapp);editors.put("email",email);editors.put("website",website);editors.put("instagram",instagram);
         editors.put("opensAt",opensAt);editors.put("closesAt",closesAt);editors.put("attendanceTarget",attendanceTarget);editors.put("collectionTolerance",collectionTolerance);
         state.getItems().setAll("","AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO");
-        foundedOn.setConverter(new StringConverter<>(){
-            public String toString(LocalDate value){return value==null?"":dateFormat.format(value);}
-            public LocalDate fromString(String text){
-                try{return text==null||text.isBlank()?null:LocalDate.parse(text,dateFormat);}
-                catch(DateTimeException ex){
-                    LocalDate previous=foundedOn.getValue();
-                    Platform.runLater(()->{if(Objects.equals(previous,foundedOn.getValue())&&foundedOn.getEditor().getText().equals(toString(previous)))foundedOn.getEditor().setText(text);});
-                    return previous;
-                }
-            }
-        });
+        BrazilianDates.configure(foundedOn);
         for(var entry:editors.entrySet()){
             String key=entry.getKey();Node editor=entry.getValue();var box=(VBox)editor.getParent();
             Label label=(Label)box.getChildren().getFirst();label.setLabelFor(editor);editor.setAccessibleText(label.getText());
@@ -140,7 +132,7 @@ public final class AcademySettingsController {
         var selected=visualTheme.getValue();
         AsyncAction.run(visualTheme,themeResult,()->{authorization.require(Permission.MANAGE_ACADEMY_SETTINGS);ThemeManager.current().persist(selected);return selected;},saved->{
             ThemeManager.current().apply(saved);themeResult.setText("Identidade visual aplicada e salva: "+saved+".");
-        },failure->{settingTheme=true;visualTheme.setValue(ThemeManager.current().theme());settingTheme=false;themeResult.setText(UserFeedback.description(failure));UserFeedback.error(root,UserFeedback.description(failure));});
+        },failure->{settingTheme=true;visualTheme.setValue(ThemeManager.current().theme());settingTheme=false;themeResult.setText(UserFeedback.description(failure));});
     }
     private String editorSection(Node editor){
         if(editor==attendanceTarget || editor==collectionTolerance)return "preferences";
@@ -205,7 +197,7 @@ public final class AcademySettingsController {
         if(keyBusy||!validScreen())return;
         var create=new ButtonType("Inicializar chave",ButtonBar.ButtonData.OK_DONE);
         var dismiss=new ButtonType("Cancelar",ButtonBar.ButtonData.CANCEL_CLOSE);
-        var dialog=new Alert(Alert.AlertType.CONFIRMATION,"Criar a primeira chave desta instalação? Guarde uma cópia de segurança protegida e separada do banco. A aplicação verificará novamente se há dados ou evidências anteriores antes de criar o arquivo.",create,dismiss);
+        var dialog=new br.com.wadahouse.view.AppDialog(Alert.AlertType.CONFIRMATION,"Criar a primeira chave desta instalação? Guarde uma cópia de segurança protegida e separada do banco. A aplicação verificará novamente se há dados ou evidências anteriores antes de criar o arquivo.",create,dismiss);
         dialog.setTitle("Inicializar chave biométrica");dialog.setHeaderText("Primeira chave da instalação");dialog.initOwner(root.getScene().getWindow());dialog.getDialogPane().setId("academy-key-initialize-dialog");
         promptOpen=true;
         dialog.setOnHidden(e->{promptOpen=false;if(dialog.getResult()==create)keyAction(()->keys.initialize(stamp));else keyMessage.setText("Inicialização cancelada. Nenhuma chave foi criada.");});dialog.show();
@@ -298,7 +290,7 @@ public final class AcademySettingsController {
     @FXML private void cancel(){
         if(busy||!dirty()||promptOpen)return;
         promptOpen=true;var discard=new ButtonType("Descartar alterações",ButtonBar.ButtonData.OK_DONE);
-        var dialog=new Alert(Alert.AlertType.CONFIRMATION,"Descartar as alterações dos dados e do logotipo da academia e recarregar o cadastro salvo?",discard,ButtonType.CANCEL);
+        var dialog=new br.com.wadahouse.view.AppDialog(Alert.AlertType.CONFIRMATION,"Descartar as alterações dos dados e do logotipo da academia e recarregar o cadastro salvo?",discard,ButtonType.CANCEL);
         dialog.setTitle("Cancelar alterações");dialog.setHeaderText("Configurações da academia");dialog.initOwner(root.getScene().getWindow());dialog.getDialogPane().setId("academy-cancel-dialog");
         dialog.setOnHidden(e->{promptOpen=false;if(dialog.getResult()==discard)load("Alterações descartadas. As configurações salvas foram recarregadas.");});dialog.show();
     }
@@ -318,7 +310,7 @@ public final class AcademySettingsController {
     }
     @FXML private void removeLogo(){if(busy)return;draftLogo=null;showLogo();changed();notice("Logotipo removido da prévia. Salve para confirmar ou cancele as alterações para restaurar.",false);}
     private void showLogo(){logo.setImage(draftLogo==null?null:new Image(new ByteArrayInputStream(draftLogo)));visible(logo,draftLogo!=null);visible(defaultLogo,draftLogo==null);refreshButtons();}
-    private void failure(Throwable failure,String fallback){String text=failure instanceof org.springframework.dao.DataAccessException?fallback:UserFeedback.description(failure);notice(text,true);UserFeedback.error(root,text);}
+    private void failure(Throwable failure,String fallback){String text=failure instanceof org.springframework.dao.DataAccessException?fallback:UserFeedback.description(failure);notice(text,true);}
     private void notice(String text,boolean error){result.setText(text);result.pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass("failure"),error);visible(result,true);}
     @FXML private void focusFirstError(){
         if(errors.isEmpty())return;Node editor=editors.get(errors.keySet().iterator().next());
@@ -345,7 +337,7 @@ public final class AcademySettingsController {
         if(busy||keyBusy){notice("Aguarde a operação em andamento antes de sair desta página.",false);return;}
         if(!dirty()){dispose();after.run();return;}
         promptOpen=true;var save=new ButtonType("Salvar e continuar",ButtonBar.ButtonData.YES);var discard=new ButtonType("Descartar alterações",ButtonBar.ButtonData.NO);var stay=new ButtonType("Continuar editando",ButtonBar.ButtonData.CANCEL_CLOSE);
-        var dialog=new Alert(Alert.AlertType.CONFIRMATION,"Há alterações nos dados ou no logotipo da academia. Destino: "+destination+".",save,discard,stay);
+        var dialog=new br.com.wadahouse.view.AppDialog(Alert.AlertType.CONFIRMATION,"Há alterações nos dados ou no logotipo da academia. Destino: "+destination+".",save,discard,stay);
         dialog.setTitle("Alterações não salvas");dialog.setHeaderText("Configurações da academia");dialog.initOwner(root.getScene().getWindow());dialog.getDialogPane().setId("academy-unsaved-dialog");
         ((Button)dialog.getDialogPane().lookupButton(stay)).setDefaultButton(true);
         dialog.setOnHidden(e->{promptOpen=false;if(dialog.getResult()==discard){dispose();after.run();}else if(dialog.getResult()==save)save(()->{dispose();after.run();});});dialog.show();

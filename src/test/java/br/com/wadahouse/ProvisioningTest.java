@@ -92,9 +92,9 @@ class ProvisioningTest {
         try (var context = withoutBootstrap()) {
             var auth = context.getBean(AuthenticationService.class);
             assertThat(auth.login("jucie", TestSupport.PASSWORD).role()).isEqualTo(Role.STUDENT);
-            auth.changePassword(TestSupport.PASSWORD, "123456", "123456");
+            auth.changePassword(TestSupport.PASSWORD, "Outra frase de teste 73!", "Outra frase de teste 73!");
             auth.logout();
-            assertThat(auth.login("jucie", "123456").passwordChangeRequired()).isFalse();
+            assertThat(auth.login("jucie", "Outra frase de teste 73!").passwordChangeRequired()).isFalse();
             assertThat(context.getBean(AuthorizationService.class).can(br.com.wadahouse.model.Permission.WRITE_STUDENTS)).isFalse();
             assertThat(context.getBean(UserRepository.class).isDeveloperProvisioned()).isFalse();
         }

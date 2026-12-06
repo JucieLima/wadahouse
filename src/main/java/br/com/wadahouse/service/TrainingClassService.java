@@ -15,6 +15,8 @@ import static br.com.wadahouse.model.Permission.*;
 /** Academic rules only. Timetables and enrollments do not create lessons or attendance. */
 @Service
 public class TrainingClassService {
+    @org.springframework.beans.factory.annotation.Autowired private AcademicTime presentationTime;
+    public java.time.ZoneId academyZone(){return presentationTime.zone();}
     public record Filter(String name,String modality,Long teacherId,Boolean active) { }
     public record Summary(TrainingClass trainingClass,String responsible,int enrolled) {
         public Integer vacancies() { return trainingClass.capacity()==null?null:trainingClass.capacity()-enrolled; }
@@ -96,7 +98,7 @@ public class TrainingClassService {
     }
     public List<User> teacherOptions() {
         Actor actor=actor(MANAGE_CLASSES);
-        var result=users.list().stream().filter(u -> u.active() && u.role()==Role.TEACHER).toList();
+        var result=users.list().stream().filter(u -> u.active() && u.role().canActAsTeacher()).toList();
         check(actor,MANAGE_CLASSES); return result;
     }
     public List<Student> studentOptions() {
@@ -286,7 +288,7 @@ public class TrainingClassService {
     }
     private void eligibleTeacher(long id) {
         var user=users.findById(id).orElseThrow(() -> new IllegalArgumentException("Professor não encontrado."));
-        if(!user.active() || user.role()!=Role.TEACHER) throw new IllegalArgumentException("Selecione uma conta ativa com perfil de professor.");
+        if(!user.active() || !user.role().canActAsTeacher()) throw new IllegalArgumentException("Selecione uma conta ativa com perfil de professor.");
     }
     private Summary summary(TrainingClass c) {
         String name=classes.teachers(c.id()).stream().filter(t -> t.active() && t.responsible())

@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class UserManagementService {
     private final UserRepository users;
+    @org.springframework.beans.factory.annotation.Autowired private org.springframework.jdbc.core.JdbcTemplate jdbc;
     private final StudentRepository students;
     private final AuthorizationService authorization;
     private final PasswordService passwords;
@@ -24,12 +25,17 @@ public class UserManagementService {
         return users.list().stream().filter(user -> user.role() != Role.DEVELOPER).toList();
     }
 
+    public List<Student> studentOptions(){authorization.require(Permission.MANAGE_USERS);return students.search("",true);}
+    public Student linkedStudent(long id){authorization.require(Permission.MANAGE_USERS);return students.find(id).orElseThrow(()->new IllegalArgumentException("O aluno vinculado não foi encontrado. Atualize a listagem."));}
+
     @Transactional
     public User save(Long id, String username, String name, Role role, boolean active, Long studentId, String initialPassword) {
         authorization.requireManageRole(role);
         if (id != null) {
             var existing = users.findById(id).orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado."));
             authorization.requireManageRole(existing.role());
+            if(existing.role().canActAsTeacher()&&!role.canActAsTeacher()&&jdbc.queryForObject("SELECT count(*) FROM class_teacher WHERE user_id=? AND ended_at IS NULL",Integer.class,id)>0)
+                throw new IllegalArgumentException("Esta conta possui vínculos docentes ativos. Encerre ou transfira os vínculos em Turmas e Horários antes de alterar para Aluno. O histórico será preservado.");
 
             if(existing.active() && existing.role()==Role.ADMIN && (!active||role!=Role.ADMIN)
                     && users.list().stream().filter(u->u.active()&&u.role()==Role.ADMIN).count()<=1)
@@ -46,8 +52,8 @@ public class UserManagementService {
         if (duplicate.isPresent() && (id == null || duplicate.get().id() != id))
             throw new IllegalArgumentException("Nome de usuário já utilizado.");
         if (studentId != null && (role != Role.STUDENT || students.find(studentId).isEmpty()))
-            throw new IllegalArgumentException("Vínculo deve apontar para um aluno existente e perfil STUDENT.");
-        if(id==null&&role==Role.ADMIN)passwords.validateAdministrative(initialPassword);
+            throw new IllegalArgumentException("Vínculo deve apontar para um aluno existente e papel Aluno.");
+        if(id==null)passwords.validateNew(initialPassword,username);
         if (id == null) id = users.insert(username, name, passwords.hash(initialPassword), role, active, studentId);
         else users.update(id, username, name, role, active, studentId);
         return users.findById(id).orElseThrow();

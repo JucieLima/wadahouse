@@ -102,13 +102,13 @@ substituta. Falhas criptográficas da configuração são auditadas sem conteúd
 
 ## Credenciais e recuperação offline
 
-Novas credenciais ADMIN e credenciais definidas pela recuperação usam no mínimo
-15 caracteres. BCrypt custo 12 e limite de 72 bytes UTF-8 permanecem explícitos;
-frases-senha, espaços, caracteres especiais e colagem são aceitos. Não há truncamento
-silencioso, regras artificiais de composição ou invalidação de hashes antigos.
-Login continua compatível com senhas preexistentes. Outros fluxos legados preservam
-sua política de 6 caracteres; mudanças futuras podem unificar essa política sem
-alterar os hashes existentes.
+A consolidação de 06/12/2026 substituiu as políticas anteriores por uma política
+única para novas senhas: mínimo de 12 caracteres, maiúscula, minúscula, algarismo
+e caractere especial, com bloqueio offline de valores previsíveis. Espaços não
+contam como especiais. BCrypt mantém custo 12 e limite de 72 bytes UTF-8 sem
+truncamento. Senhas anteriores continuam válidas no login. A decisão é de produto;
+não é apresentada como adesão integral ao NIST para fator único. Consulte
+[a entrega consolidada](pre-distribution-consolidation.md).
 
 `AccessRecoveryService` gera 32 símbolos Base32 sem caracteres ambíguos, agrupados
 em blocos de quatro, com SecureRandom e 160 bits de entropia. A normalização aceita

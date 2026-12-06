@@ -64,7 +64,7 @@ public final class OperationalDashboardController {
         if(reason.getText().isBlank()){after.run();return;}
         if(promptOpen)return;promptOpen=true;
         var save=new ButtonType("Salvar e continuar",ButtonBar.ButtonData.YES);var discard=new ButtonType("Descartar",ButtonBar.ButtonData.NO);var stay=new ButtonType("Continuar editando",ButtonBar.ButtonData.CANCEL_CLOSE);
-        var dialog=new Alert(Alert.AlertType.CONFIRMATION,"Há uma atribuição de presença ainda não salva. Destino: "+destination+".",save,discard,stay);
+        var dialog=new br.com.wadahouse.view.AppDialog(Alert.AlertType.CONFIRMATION,"Há uma atribuição de presença ainda não salva. Destino: "+destination+".",save,discard,stay);
         dialog.setTitle("Atribuição não salva");dialog.setHeaderText("Identificação pendente");dialog.initOwner(root.getScene().getWindow());
         dialog.setOnHidden(e->{promptOpen=false;if(dialog.getResult()==discard)after.run();else if(dialog.getResult()==save)resolve(after);});dialog.show();
     }

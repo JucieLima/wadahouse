@@ -7,9 +7,17 @@ import org.springframework.stereotype.Service;
 @Service
 public class PasswordService {
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(12);
+    public PasswordService(){PasswordPolicy.prepare();}
 
     public String hash(String password) {
         validateNew(password);
+        return hashRecoverySecret(password);
+    }
+
+    /** Internal random tokens/dummy comparisons have their own entropy, never the password policy. */
+    String hashRecoverySecret(String password) {
+        if(password==null||password.isEmpty()||password.getBytes(StandardCharsets.UTF_8).length>72)
+            throw new IllegalArgumentException("A credencial deve ter de 1 a 72 bytes UTF-8.");
         return encoder.encode(password);
     }
 
@@ -19,18 +27,15 @@ public class PasswordService {
     }
 
     public void validateNew(String password) {
-        if (password == null || password.isBlank() || password.codePointCount(0, password.length()) < 6
-                || password.getBytes(StandardCharsets.UTF_8).length > 72) {
-            throw new IllegalArgumentException("Use uma senha com pelo menos 6 caracteres e no máximo 72 bytes UTF-8.");
-        }
+        PasswordPolicy.validate(password,null);
     }
 
     /** New administrative/recovery credentials; old BCrypt hashes and login policy stay compatible. */
     public void validateAdministrative(String password) {
-        if(password==null||password.isBlank()||password.codePointCount(0,password.length())<15
-                ||password.getBytes(StandardCharsets.UTF_8).length>72)
-            throw new IllegalArgumentException("Use uma frase-senha com pelo menos 15 caracteres e no máximo 72 bytes UTF-8.");
+        validateNew(password);
     }
+
+    public void validateNew(String password,String username){PasswordPolicy.validate(password,username);}
 
     public void validateBootstrapHash(String hash) {
         if (hash == null || !hash.matches("\\$2[aby]\\$(12|13|14|15|16)\\$[./A-Za-z0-9]{53}")) {

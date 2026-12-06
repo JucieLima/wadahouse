@@ -11,6 +11,8 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 @Service
 public class AccountProfileService {
+    @org.springframework.beans.factory.annotation.Autowired private AcademicTime presentationTime;
+    public java.time.ZoneId academyZone(){return presentationTime.zone();}
     public record Snapshot(User user,AccountData data,long revision,long generation,String updatedAt,String graduation,AccountProfileRepository.Photo photo) { }
     private final SessionService session;
     private final AccountProfileRepository profiles;

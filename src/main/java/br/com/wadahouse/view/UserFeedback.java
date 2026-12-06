@@ -12,7 +12,7 @@ public final class UserFeedback {
     public static void information(Node owner,String text) { show(owner,Alert.AlertType.INFORMATION,"Atenção",text); }
     private static void show(Node owner,Alert.AlertType type,String title,String text) {
         if(owner==null || owner.getScene()==null || owner.getScene().getWindow()==null || !owner.getScene().getWindow().isShowing()) return;
-        Alert alert=new Alert(type,text,ButtonType.OK); alert.setTitle(title);alert.setHeaderText(title);
+        br.com.wadahouse.view.AppDialog alert=new br.com.wadahouse.view.AppDialog(type,text,ButtonType.OK); alert.setTitle(title);alert.setHeaderText(title);
         alert.initOwner(owner.getScene().getWindow());alert.initModality(Modality.WINDOW_MODAL);
         alert.getDialogPane().setId("user-feedback");alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);alert.show();
     }

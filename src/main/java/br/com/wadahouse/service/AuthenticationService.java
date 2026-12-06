@@ -19,7 +19,7 @@ public class AuthenticationService {
     public AuthenticationService(UserRepository users, PasswordService passwords,
                                  SessionService session, AuthorizationService authorization, org.springframework.beans.factory.ObjectProvider<AccessRecoveryService> recovery) {
         this.users = users; this.passwords = passwords; this.session = session; this.authorization = authorization;
-        dummyHash = passwords.hash(UUID.randomUUID().toString());
+        dummyHash = passwords.hashRecoverySecret(UUID.randomUUID().toString());
         this.recovery=recovery;
     }
 
@@ -58,7 +58,7 @@ public class AuthenticationService {
             users.recordFailure(user.id(), now);
             throw new IllegalArgumentException("A senha atual não confere.");
         }
-        if(user.role()==br.com.wadahouse.model.Role.ADMIN)passwords.validateAdministrative(replacement);else passwords.validateNew(replacement);
+        passwords.validateNew(replacement,user.username());
         if (!replacement.equals(confirmation)) throw new IllegalArgumentException("A confirmação da nova senha não confere.");
         if (passwords.matches(replacement, users.passwordHash(user.id()))) {
             throw new IllegalArgumentException("A nova senha deve ser diferente da atual.");

@@ -253,3 +253,35 @@ As capturas atuais dos dashboards dos dois temas, da galeria de componentes e
 do perfil Kimura em 1366×768 foram revisadas visualmente. A revisão não abrange
 manualmente todas as telas ou escalas DPI do Windows. Não foram usados dados
 operacionais nem hardware real. Logs: `target/visual-finish-*.log`.
+
+
+## Consolidação pré-distribuição — 06/12/2026
+
+Os protótipos anexados constituem especificação de estrutura, medidas e hierarquia,
+com a mesma geometria nos dois temas. A diretriz visual mais recente prevalece.
+O assistente usa cartão central de 770 px máximos, cabeçalho institucional escuro,
+progresso em três etapas, resumo em duas colunas e navegação no fluxo da rolagem.
+As ações do assistente têm 54 px; as três ações de código, 60 px, conforme a referência.
+São exceções locais à medida global de 40 px. Não se usam fundos com screenshots.
+
+`PasswordInput`, `PasswordRequirements` e `RecoveryCodePane` centralizam senha,
+checklist e apresentação/exportação do código. `AppDialog` usa um único FXML para
+informação, sucesso, aviso, erro e confirmação, com fechamento seguro, foco e
+identidade real da instalação. Os componentes nativos de arquivo/impressão continuam
+responsáveis pela integração com o sistema. Confirmações mantêm a alternativa segura
+como padrão; X e Esc nunca aprovam uma operação sensível.
+
+`controls.css` centraliza superfícies editáveis e estados, incluindo as regiões
+internas de TextArea. Inputs vazios têm borda e superfície visíveis sem hover.
+O foco usa a identidade; erros e sucessos usam vermelho/verde semânticos nos dois
+temas. Somente leitura e desabilitado preservam texto legível. Não padronizar TextArea
+multilinha com a altura de TextField. `BrazilianDates` concentra conversão estrita
+pt-BR; a localização não altera datas civis, ISO ou UTC persistidos.
+
+Usuários separa Nova conta de Editar conta, preserva rascunhos, mostra o contexto
+da conta e usa seleção pesquisável por ID estável. O papel Aluno revela o cartão
+acadêmico. Campos se reorganizam em uma coluna em áreas estreitas. Os diálogos
+seguem o protótipo de 620 px, adaptados à área útil e ao DPI. As medidas referem-se
+a pixels lógicos; arredondamentos de um pixel físico são esperados em DPI fracionário.
+
+Veja [resultados, imagens e limitações](pre-distribution-consolidation.md).

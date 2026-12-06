@@ -49,13 +49,13 @@ class NavigationUiTest {
                 assertThat(stage.getScene().lookup("#appbar-profile-photo").isVisible()).isFalse();
                 assertThat(stage.getScene().lookup("#nav-dashboard").isDisabled()).isTrue();
                 fill("current-password", TestSupport.PASSWORD);
-                fill("new-password", "abc123");
-                fill("confirm-password", "abc123");
+                fill("new-password", "Nova frase de teste 42!");
+                fill("confirm-password", "Nova frase de teste 42!");
                 click("password-submit"); return null;
             });
             await(() -> !stage.getScene().lookup("#nav-dashboard").isDisabled());
-            await(()->((Label)stage.getScene().lookup("#status-database")).getText().contains("SQLite disponível"));
-            fx(()->{assertThat(((Label)stage.getScene().lookup("#status-version")).getText()).contains("0.1.0-SNAPSHOT");return null;});
+            await(()->((Label)stage.getScene().lookup("#status-database")).getText().contains("Sistema disponível"));
+            fx(()->{assertThat(((Label)stage.getScene().lookup("#status-version")).getText()).isEqualTo("WadaHouse");return null;});
             verifySessionLayouts();
             verifyTerminalMenuAccess();
             fx(() -> {
@@ -151,7 +151,7 @@ class NavigationUiTest {
                 assertThat(stage.getScene().lookup("#nav-dashboard")).isNull();
                 context.getBean(org.springframework.jdbc.core.JdbcTemplate.class)
                         .update("UPDATE app_user SET role = 'STUDENT' WHERE username = 'jucie'");
-                fill("login-username", "jucie"); fill("login-password", "abc123"); click("login-submit");
+                fill("login-username", "jucie"); fill("login-password", "Nova frase de teste 42!"); click("login-submit");
                 return null;
             });
             await(() -> stage.getScene().lookup("#nav-dashboard") != null);
@@ -168,9 +168,9 @@ class NavigationUiTest {
                 return null;
             });
             fx(()->{
-                fill("current-password", "abc123");
-                fill("new-password", "Outra senha do tatame!");
-                fill("confirm-password", "Outra senha do tatame!");
+                fill("current-password", "Nova frase de teste 42!");
+                fill("new-password", "Outra senha do tatame 91!");
+                fill("confirm-password", "Outra senha do tatame 91!");
                 click("password-submit");
                 return null;
             });
@@ -181,7 +181,7 @@ class NavigationUiTest {
                 click("logout");
                 context.getBean(org.springframework.jdbc.core.JdbcTemplate.class)
                         .update("UPDATE app_user SET role = 'TEACHER' WHERE username = 'jucie'");
-                fill("login-username", "jucie"); fill("login-password", "Outra senha do tatame!"); click("login-submit");
+                fill("login-username", "jucie"); fill("login-password", "Outra senha do tatame 91!"); click("login-submit");
                 return null;
             });
             await(() -> stage.getScene().lookup("#nav-dashboard") != null);

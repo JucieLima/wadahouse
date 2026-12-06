@@ -22,7 +22,7 @@ class ApplicationStatusServiceTest {
     @Test void restrictedUserGetsNoDeviceTelemetry() {
         when(jdbc.queryForObject("SELECT 1",Integer.class)).thenReturn(1);
         var status=service.load();
-        assertThat(status.database()).contains("SQLite disponível");
+        assertThat(status.database()).contains("Sistema disponível");
         assertThat(status.reader()).contains("acesso restrito");
         assertThat(status.monitor()).contains("acesso restrito");
         verifyNoInteractions(monitor);
@@ -39,7 +39,7 @@ class ApplicationStatusServiceTest {
         var status=service.load();
         assertThat(status.reader()).contains("aguardando digital");
         assertThat(status.monitor()).contains("identificação ativa");
-        assertThat(status.version()).contains("1.2.3-test");
+        assertThat(status.version()).isEqualTo("WadaHouse");assertThat(service.version()).isEqualTo("1.2.3-test");
         verify(monitor).enabled();verify(monitor).snapshot();verifyNoMoreInteractions(monitor);
     }
     @Test void databaseFailureDoesNotExposeSqlOrReportAvailability() {

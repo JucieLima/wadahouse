@@ -21,6 +21,7 @@ public class MainWindow {
     }
 
     public void show(Stage stage) throws IOException {
+        java.util.Locale.setDefault(BrazilianDates.LOCALE);
         auth.logout();
         // Existing development/test entry points retain the synchronous login view contract.
         if(!context.getEnvironment().matchesProfiles("production")){showLogin(stage);return;}
@@ -42,7 +43,7 @@ public class MainWindow {
                 if(state==br.com.wadahouse.service.InitialSetupService.State.NEW){
                     var controller=new br.com.wadahouse.controller.InitialSetupController(setup,auth.recovery(),()->{try{show(stage);}catch(IOException e){UserFeedback.error(root,"Não foi possível voltar ao login. Reinicie o aplicativo.");}});
                     var page=FxmlViews.<javafx.scene.Parent>load("/fxml/initial-setup.fxml",controller);
-                    var scene=new Scene(page,1180,760);context.getBean(ThemeManager.class).watch(scene);stage.setScene(scene);stage.setTitle("WadaHouse | Configuração inicial");stage.setOnCloseRequest(e->{if(!controller.requestClose())e.consume();});
+                    var scene=new Scene(page,1000,750);context.getBean(ThemeManager.class).watch(scene);stage.setScene(scene);stage.setMinWidth(700);stage.setMinHeight(500);stage.setWidth(1000);stage.setHeight(750);WindowPlacement.center(stage,null);stage.setTitle("WadaHouse | Configuração inicial");stage.setOnCloseRequest(e->{if(!controller.requestClose())e.consume();});
                 }else if(state==br.com.wadahouse.service.InitialSetupService.State.RECOVERY_REQUIRED){status.setText("A instalação existente não possui administrador válido. Preserve o banco e a chave biométrica e solicite recuperação autorizada ao suporte. A configuração inicial está bloqueada.");}
                 else showLogin(stage);
             }catch(IOException e){UserFeedback.error(root,"Não foi possível abrir a tela de acesso. Reinicie o aplicativo.");}
@@ -59,7 +60,7 @@ public class MainWindow {
         stage.setScene(scene);
         stage.setOnCloseRequest(null);
         stage.setOnHidden(event -> auth.logout());
-        stage.show();
+        stage.setMaximized(false);stage.setWidth(1000);stage.setHeight(750);stage.show();WindowPlacement.center(stage,null);
     }
 
     private void openPanel(Stage stage) {
@@ -67,7 +68,7 @@ public class MainWindow {
             showPanel(stage);
         } catch (IOException exception) {
             auth.logout();
-            new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.ERROR,
+            new br.com.wadahouse.view.AppDialog(javafx.scene.control.Alert.AlertType.ERROR,
                     "Não foi possível abrir o painel. Reinicie a aplicação.").showAndWait();
         }
     }

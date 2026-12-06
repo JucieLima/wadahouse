@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import br.com.wadahouse.view.BrandMark?>
+<DialogPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:id="pane" styleClass="app-dialog">
+ <header><HBox alignment="CENTER_LEFT" spacing="12" styleClass="app-dialog-bar"><BrandMark originalExtent="30" themeExtent="30"/><Label text="WadaHouse"/><Region HBox.hgrow="ALWAYS"/><Button text="×" accessibleText="Fechar diálogo" onAction="#dismiss" styleClass="dialog-close"/></HBox></header>
+ <content><ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="430" styleClass="content-scroll"><content>
+  <HBox spacing="18" styleClass="app-dialog-body"><StackPane fx:id="symbol" styleClass="dialog-symbol" minWidth="64" prefWidth="64" minHeight="64" maxHeight="64"/>
+   <VBox spacing="12" HBox.hgrow="ALWAYS"><Label fx:id="heading" styleClass="dialog-heading" wrapText="true" maxWidth="480"/><Label fx:id="message" styleClass="dialog-message" wrapText="true" maxWidth="480"/></VBox>
+  </HBox>
+ </content></ScrollPane></content>
+</DialogPane>

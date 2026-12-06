@@ -22,13 +22,13 @@ class UserManagementTest {
             var admin = service.save(null, "admin", "Admin", Role.ADMIN, true, null, TestSupport.PASSWORD);
             auth.login("admin", TestSupport.PASSWORD);
             assertThatThrownBy(service::list).isInstanceOf(SecurityException.class);
-            auth.changePassword(TestSupport.PASSWORD, "Nova senha admin", "Nova senha admin");
+            auth.changePassword(TestSupport.PASSWORD, "Nova senha admin 42!", "Nova senha admin 42!");
             for (Role role : new Role[]{Role.ADMIN, Role.TEACHER, Role.STUDENT}) {
                 var user = service.save(null, "account-" + role.name().toLowerCase(), "Conta", role, true, null, TestSupport.PASSWORD);
                 assertThat(user.passwordChangeRequired()).isTrue();
                 assertThat(service.save(user.id(), user.username(), "Editada", role, false, null, null).active()).isFalse();
                 assertThatThrownBy(() -> auth.login(user.username(), TestSupport.PASSWORD)).isInstanceOf(IllegalArgumentException.class);
-                auth.login("admin", "Nova senha admin");
+                auth.login("admin", "Nova senha admin 42!");
                 assertThat(service.save(user.id(), user.username(), "Editada", role, true, null, null).active()).isTrue();
             }
             assertThat(service.list()).noneMatch(u -> u.role() == Role.DEVELOPER);

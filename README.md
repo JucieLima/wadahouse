@@ -89,7 +89,9 @@ O provisionamento aceita apenas hash BCrypt, ocorre uma única vez e exige troca
 Remove-Item Env:WADAHOUSE_BOOTSTRAP_USERNAME, Env:WADAHOUSE_BOOTSTRAP_NAME, Env:WADAHOUSE_BOOTSTRAP_PASSWORD_HASH
 ```
 
-Senhas de 6 caracteres a 72 bytes UTF-8, BCrypt custo 12; cinco tentativas inválidas bloqueiam a conta por um minuto. Recomenda-se senha forte. A recuperação offline usa código pessoal de uso único; novas credenciais administrativas e de recuperação exigem pelo menos 15 caracteres, respeitando o limite de 72 bytes UTF-8.
+Novas senhas usam uma política única: 12 caracteres, maiúscula, minúscula, número e caractere especial, até 72 bytes UTF-8; espaços são permitidos, mas não contam como especiais. Uma lista local MIT bloqueia senhas previsíveis. BCrypt mantém custo 12 e o login continua compatível com hashes antigos. Cinco tentativas inválidas bloqueiam a conta por um minuto. A recuperação offline continua com código pessoal de uso único.
+
+A [consolidação pré-distribuição](docs/pre-distribution-consolidation.md) documenta os protótipos implementados, JasperReports 7.1.1, licenças, comandos e validações. Administradores ativos podem atuar como professores; isso não amplia permissões de professores ou desenvolvedores.
 
 ## Perfis e permissões
 

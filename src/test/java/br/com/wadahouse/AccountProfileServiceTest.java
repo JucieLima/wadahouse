@@ -168,13 +168,13 @@ class AccountProfileServiceTest {
             var auth=context.getBean(AuthenticationService.class);auth.login("jucie",TestSupport.PASSWORD);
             var service=context.getBean(AccountProfileService.class);var first=service.load();
             assertThatThrownBy(()->service.save(first.generation(),first.revision(),complete())).hasMessageContaining("senha pessoal");
-            auth.changePassword(first.generation(),TestSupport.PASSWORD,"abc123","abc123");
+            auth.changePassword(first.generation(),TestSupport.PASSWORD,"Nova frase de teste 42!","Nova frase de teste 42!");
             assertThat(service.load().revision()).isEqualTo(first.revision());
-            assertThatThrownBy(()->auth.changePassword(first.generation(),"errada","def456","def456")).hasMessageContaining("não confere");
-            assertThatThrownBy(()->auth.changePassword(first.generation(),"abc123","def456","diferente")).hasMessageContaining("confirmação");
+            assertThatThrownBy(()->auth.changePassword(first.generation(),"errada","Outra frase válida 77!","Outra frase válida 77!")).hasMessageContaining("não confere");
+            assertThatThrownBy(()->auth.changePassword(first.generation(),"Nova frase de teste 42!","Outra frase válida 77!","diferente")).hasMessageContaining("confirmação");
             service.save(first.generation(),first.revision(),complete());
-            auth.logout();auth.login("jucie","abc123");
-            assertThatThrownBy(()->auth.changePassword(first.generation(),"abc123","def456","def456")).isInstanceOf(SecurityException.class);
+            auth.logout();auth.login("jucie","Nova frase de teste 42!");
+            assertThatThrownBy(()->auth.changePassword(first.generation(),"Nova frase de teste 42!","Outra frase válida 77!","Outra frase válida 77!")).isInstanceOf(SecurityException.class);
         }
     }
 }

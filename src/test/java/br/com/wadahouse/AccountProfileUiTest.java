@@ -83,10 +83,10 @@ class AccountProfileUiTest {
                 fill("current-password",TestSupport.PASSWORD);click("current-password-visibility");
                 assertThat(find("current-password-visible").isVisible()).isTrue();
                 assertThat(input("current-password-visible").getText()).isEqualTo(TestSupport.PASSWORD);
-                fill("new-password","abc123");fill("confirm-password","diferente");click("password-submit");return null;
+                fill("new-password","Nova frase de teste 42!");fill("confirm-password","diferente");click("password-submit");return null;
             });closeFeedback();
-            fx(()->{assertThat(input("current-password").getText()).isEmpty();assertThat(input("new-password").getText()).isEmpty();
-                fill("current-password",TestSupport.PASSWORD);fill("new-password","abc123");fill("confirm-password","abc123");click("password-submit");return null;
+            fx(()->{assertThat(input("current-password").getText()).isEqualTo(TestSupport.PASSWORD);assertThat(input("new-password").getText()).isEqualTo("Nova frase de teste 42!");
+                fill("current-password",TestSupport.PASSWORD);fill("new-password","Nova frase de teste 42!");fill("confirm-password","Nova frase de teste 42!");click("password-submit");return null;
             });awaitLoaded();
             fx(()->{assertThat(((Label)find("password-message")).getText()).contains("sucesso");assertThat(input("current-password-visible").getText()).isEmpty();
                 ((TabPane)find("account-tabs")).getSelectionModel().select(0);return null;

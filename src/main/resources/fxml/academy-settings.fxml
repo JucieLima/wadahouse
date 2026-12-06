@@ -257,6 +257,7 @@
             </FlowPane>
             <Label fx:id="deviceMessage" id="academy-reader-message" text="As informações são lidas do equipamento. O teste de identificação não registra presença, altera vínculos nem exclui digitais." wrapText="true"/>
         </VBox>
+        <VBox spacing="10" styleClass="account-card"><Label text="Sobre o WadaHouse" styleClass="account-section-title"/><Label fx:id="systemInfo" id="academy-system-info" wrapText="true"/></VBox>
         <FlowPane alignment="CENTER_RIGHT" hgap="12" vgap="12" styleClass="account-card">
             <Button fx:id="cancel" id="academy-cancel" text="Cancelar alterações" onAction="#cancel"/>
             <Button fx:id="save" id="academy-save" text="Salvar configurações" onAction="#save" styleClass="primary-button" graphicTextGap="8"><graphic><FontIcon iconLiteral="mdi2c-content-save" iconSize="18"/></graphic></Button>

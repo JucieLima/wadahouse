@@ -36,7 +36,7 @@
             <TableColumn fx:id="classLevelColumn" prefWidth="110" text="Nível" />
             <TableColumn fx:id="classTeacherColumn" prefWidth="180" text="Responsável" />
             <TableColumn fx:id="classEnrolledColumn" prefWidth="75" text="Alunos" />
-            <TableColumn fx:id="classCapacityColumn" prefWidth="100" text="Capacidade" />
+            <TableColumn fx:id="classCapacityColumn" minWidth="115" prefWidth="120" text="Capacidade" />
             <TableColumn fx:id="classVacanciesColumn" prefWidth="85" text="Vagas" />
             <TableColumn fx:id="classStatusColumn" prefWidth="85" text="Situação" />
         </columns>
@@ -119,7 +119,7 @@
                                 <Label text="Nenhum registro." />
                             </placeholder>
                             <columns>
-                                <TableColumn id="class-schedule-check" fx:id="scheduleMarkColumn" prefWidth="90" sortable="false" text="Selecionar" />
+                                <TableColumn id="class-schedule-check" fx:id="scheduleMarkColumn" minWidth="105" prefWidth="110" sortable="false" text="Selecionar" />
                                 <TableColumn fx:id="scheduleDayColumn" prefWidth="150" text="Dia" />
                                 <TableColumn fx:id="scheduleStartColumn" prefWidth="90" text="Início" />
                                 <TableColumn fx:id="scheduleEndColumn" prefWidth="90" text="Fim" />

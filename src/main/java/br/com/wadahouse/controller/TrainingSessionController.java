@@ -64,7 +64,7 @@ public final class TrainingSessionController {
         if(saving){UserFeedback.information(root,"Aguarde a operação em andamento antes de sair.");return;}
         if(!dirty()){after.run();return;}
         var save=new ButtonType("Salvar e sair");var discard=new ButtonType("Descartar");var stay=new ButtonType("Permanecer",ButtonBar.ButtonData.CANCEL_CLOSE);
-        var alert=new Alert(Alert.AlertType.CONFIRMATION,"Há alterações não salvas na aula. Como deseja continuar?",save,discard,stay);alert.initOwner(root.getScene().getWindow());alert.setTitle(destination);
+        var alert=new br.com.wadahouse.view.AppDialog(Alert.AlertType.CONFIRMATION,"Há alterações não salvas na aula. Como deseja continuar?",save,discard,stay);alert.initOwner(root.getScene().getWindow());alert.setTitle(destination);
         var answer=alert.showAndWait().orElse(stay);
         if(answer==discard){clearDraft();after.run();}else if(answer==save){if(selected!=null)saveManagement(false,after);else if(replacementId!=null)createReplacement(after);else createNew(after);}
     }
@@ -99,8 +99,10 @@ public final class TrainingSessionController {
         this.sessions=sessions;this.attendance=attendance;this.auth=auth;this.identity=identity;generation=identity.generation();
     }
     @FXML private void initialize() {
+        br.com.wadahouse.view.BrazilianDates.chronological(dateColumn);br.com.wadahouse.view.BrazilianDates.chronological(historyDateColumn);br.com.wadahouse.view.BrazilianDates.chronological(eventDateColumn);
         auth.require(VIEW_SESSIONS);root.getProperties().put(TrainingSessionController.class,this);
         visible(biometricMonitor,auth.can(MANAGE_BIOMETRICS) && auth.can(RECORD_ATTENDANCE));
+        for(var picker:java.util.List.of(from,to,date,replacementDate))BrazilianDates.configure(picker);
         from.setValue(sessions.today());to.setValue(sessions.today().plusDays(30));date.setValue(sessions.today());
         combo(classFilter,c -> c==null?"Todas as turmas":c.name());combo(classChoice,c -> c==null?"Selecione a turma":c.name());
         combo(teacherFilter,t -> t==null?"Todos os professores":t.name());combo(teacherChoice,t -> t==null?"Selecione o professor":t.name());
@@ -183,7 +185,7 @@ public final class TrainingSessionController {
             });
         }catch(RuntimeException e){error(UserFeedback.description(e));}
     }
-    private TrainingSessionService.Filter filter(){return new TrainingSessionService.Filter(from.getValue(),to.getValue(),classFilter.getValue()==null?null:classFilter.getValue().id(),teacherFilter.getValue()==null?null:teacherFilter.getValue().id(),sessionStatus.getValue());}
+    private TrainingSessionService.Filter filter(){return new TrainingSessionService.Filter(BrazilianDates.value(from),BrazilianDates.value(to),classFilter.getValue()==null?null:classFilter.getValue().id(),teacherFilter.getValue()==null?null:teacherFilter.getValue().id(),sessionStatus.getValue());}
     private long eventQuery;
     private void loadEvents(TrainingSessionService.Listed row){
         long request=++eventQuery;events.getItems().clear();if(row==null)return;
@@ -217,13 +219,13 @@ public final class TrainingSessionController {
     @FXML private void createReplacement(){createReplacement(()->{});}
     private void createReplacement(Runnable after){try{
         if(replacementTeacher.getValue()==null)throw new IllegalArgumentException("Selecione o professor da reposição.");
-        var d=new TrainingSessionService.Draft(replacementClassId,replacementDate.getValue(),parseTime(replacementStart.getText()),parseTime(replacementEnd.getText()),replacementTeacher.getValue().id(),TrainingSession.Type.REPLACEMENT,replacementId,replacementReason.getText(),replacementAdditional.isSelected());
+        var d=new TrainingSessionService.Draft(replacementClassId,BrazilianDates.value(replacementDate),parseTime(replacementStart.getText()),parseTime(replacementEnd.getText()),replacementTeacher.getValue().id(),TrainingSession.Type.REPLACEMENT,replacementId,replacementReason.getText(),replacementAdditional.isSelected());
         createDraft(d,after);
     }catch(RuntimeException e){error(UserFeedback.description(e));}}
     private static LocalTime parseTime(String value){try{return LocalTime.parse(value,java.time.format.DateTimeFormatter.ofPattern("HH:mm").withResolverStyle(java.time.format.ResolverStyle.STRICT));}catch(RuntimeException e){throw new IllegalArgumentException("Informe horários completos e válidos no formato HH:mm.");}}
     private void createDraft(TrainingSessionService.Draft d,Runnable after){conflicts(approved->sessions.create(d,approved),Set.of(),after);}
     @FXML private void generate() {
-        var f=filter();if(!confirm("Gerar aulas","Gerar aulas de "+f.from()+" a "+f.to()+" para "+(classFilter.getValue()==null?"todas as turmas ativas":classFilter.getValue().name())+"? Aulas já geradas serão preservadas."))return;
+        var f=filter();if(!confirm("Gerar aulas","Gerar aulas de "+BrazilianDates.date(f.from())+" a "+BrazilianDates.date(f.to())+" para "+(classFilter.getValue()==null?"todas as turmas ativas":classFilter.getValue().name())+"? Aulas já geradas serão preservadas."))return;
         write(() -> sessions.generate(f.from(),f.to(),f.classId()),r -> {
             String detail="Geração concluída: "+r.created()+" criada(s), "+r.ignored()+" ignorada(s), "+r.conflicts()+" conflito(s)."+(r.details().isEmpty()?"":"\n"+String.join("\n",r.details()));
             load(detail,selected==null?null:selected.session().id());message.setText(detail);UserFeedback.information(root,detail);
@@ -231,7 +233,7 @@ public final class TrainingSessionController {
     }
     private TrainingSessionService.Draft draft() {
         if(classChoice.getValue()==null || selected==null && teacherChoice.getValue()==null)throw new IllegalArgumentException("Selecione a turma e um professor ativo.");
-        try{return new TrainingSessionService.Draft(classChoice.getValue().id(),date.getValue(),LocalTime.parse(start.getText(),java.time.format.DateTimeFormatter.ofPattern("HH:mm").withResolverStyle(java.time.format.ResolverStyle.STRICT)),LocalTime.parse(end.getText(),java.time.format.DateTimeFormatter.ofPattern("HH:mm").withResolverStyle(java.time.format.ResolverStyle.STRICT)),(selected==null?teacherChoice.getValue().id():ministerChoice.getValue()==null?selected.session().teacherId():ministerChoice.getValue().id()),selected==null?TrainingSession.Type.EXTRAORDINARY:selected.session().type(),null,sessionReason.getText(),false);}
+        try{return new TrainingSessionService.Draft(classChoice.getValue().id(),BrazilianDates.value(date),LocalTime.parse(start.getText(),java.time.format.DateTimeFormatter.ofPattern("HH:mm").withResolverStyle(java.time.format.ResolverStyle.STRICT)),LocalTime.parse(end.getText(),java.time.format.DateTimeFormatter.ofPattern("HH:mm").withResolverStyle(java.time.format.ResolverStyle.STRICT)),(selected==null?teacherChoice.getValue().id():ministerChoice.getValue()==null?selected.session().teacherId():ministerChoice.getValue().id()),selected==null?TrainingSession.Type.EXTRAORDINARY:selected.session().type(),null,sessionReason.getText(),false);}
         catch(java.time.format.DateTimeParseException e){throw new IllegalArgumentException("Informe horários completos e válidos no formato HH:mm.");}
     }
     @FXML private void create(){createNew(()->{});}
@@ -291,7 +293,7 @@ public final class TrainingSessionController {
     }
     private <T>void run(Callable<T> work,Consumer<T> success){AsyncAction.run(root,message,work,value -> {if(current())success.accept(value);},failure -> {if(current())error(UserFeedback.description(failure));});}
     private void error(String text){message.setText(text);UserFeedback.error(root,text);}
-    private boolean confirm(String title,String text){Alert alert=new Alert(Alert.AlertType.CONFIRMATION,text,ButtonType.CANCEL,ButtonType.OK);alert.setTitle(title);alert.setHeaderText(title);alert.getDialogPane().setId("session-confirmation");if(root.getScene()!=null)alert.initOwner(root.getScene().getWindow());boolean ok=alert.showAndWait().orElse(ButtonType.CANCEL)==ButtonType.OK;if(!ok)message.setText("Operação cancelada. Nenhuma alteração realizada.");return ok;}
+    private boolean confirm(String title,String text){br.com.wadahouse.view.AppDialog alert=new br.com.wadahouse.view.AppDialog(Alert.AlertType.CONFIRMATION,text,ButtonType.CANCEL,ButtonType.OK);alert.setTitle(title);alert.setHeaderText(title);alert.getDialogPane().setId("session-confirmation");if(root.getScene()!=null)alert.initOwner(root.getScene().getWindow());boolean ok=alert.showAndWait().orElse(ButtonType.CANCEL)==ButtonType.OK;if(!ok)message.setText("Operação cancelada. Nenhuma alteração realizada.");return ok;}
     private static <T>void options(ComboBox<T> combo,List<T> values,boolean all){T selected=combo.getValue();combo.getItems().clear();if(all)combo.getItems().add(null);combo.getItems().addAll(values);if(values.contains(selected))combo.setValue(selected);else combo.getSelectionModel().clearSelection();}
     private static void visible(javafx.scene.Node node,boolean value){node.setVisible(value);node.setManaged(value);}
     private static String formatDate(LocalDate date){return java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy").format(date);}

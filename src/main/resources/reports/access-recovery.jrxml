@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<jasperReport name="AccessRecovery" language="java" pageWidth="595" pageHeight="842" columnWidth="499" leftMargin="48" rightMargin="48" topMargin="48" bottomMargin="48" uuid="0f415cf2-1601-49b7-980b-f3a26954c264">
+  <property name="net.sf.jasperreports.export.pdf.metadata.title" value="WadaHouse — Código de recuperação" />
+  <parameter name="ACADEMY" class="java.lang.String" />
+  <parameter name="ACCOUNT" class="java.lang.String" />
+  <parameter name="CODE" class="java.lang.String" />
+  <parameter name="ISSUED" class="java.lang.String" />
+  <title height="700" splitType="Prevent">
+    <element kind="staticText" uuid="f5a6a3aa-8431-4009-a305-00445a663bd1" x="0" y="0" width="499" height="35" fontName="DejaVu Sans" fontSize="24" bold="true">
+      <text>WadaHouse</text>
+    </element>
+    <element kind="staticText" uuid="cdb3971b-5b4b-4c78-a71a-9b8d2d74165b" x="0" y="48" width="499" height="35" fontName="DejaVu Sans" fontSize="18" bold="true">
+      <text>Código de recuperação de acesso</text>
+    </element>
+    <element kind="staticText" uuid="653de42d-6431-470e-b73c-e53e102f1bb0" x="0" y="105" width="499" height="35" fontName="DejaVu Sans" fontSize="10" bold="false">
+      <text>Academia</text>
+    </element>
+    <element kind="textField" uuid="b4b9ee01-8218-4649-9bd2-61b87b7551a1" x="0" y="122" width="499" height="50" fontName="DejaVu Sans" fontSize="12" textAdjust="StretchHeight">
+      <expression>$P{ACADEMY}</expression>
+    </element>
+    <element kind="staticText" uuid="7f08f925-c9ff-423d-b8b5-3e643f483caa" x="0" y="184" width="499" height="35" fontName="DejaVu Sans" fontSize="10" bold="false">
+      <text>Conta</text>
+    </element>
+    <element kind="textField" uuid="9c1c5fc8-2cab-484a-a4de-7d9c14229f26" x="0" y="201" width="499" height="72" fontName="DejaVu Sans" fontSize="10" textAdjust="StretchHeight">
+      <expression>$P{ACCOUNT}</expression>
+    </element>
+    <element kind="staticText" uuid="ecb13c2e-03fc-463f-9ec5-4a8627357a1c" x="0" y="284" width="499" height="35" fontName="DejaVu Sans" fontSize="10" bold="false">
+      <text>Emissão</text>
+    </element>
+    <element kind="textField" uuid="1526894d-4c0f-42af-87a7-1904ab5f0849" x="0" y="302" width="499" height="38" fontName="DejaVu Sans" fontSize="12" textAdjust="StretchHeight">
+      <expression>$P{ISSUED}</expression>
+    </element>
+    <element kind="staticText" uuid="767c63d4-1866-43d5-b291-45f3601cc33d" x="0" y="362" width="499" height="35" fontName="DejaVu Sans" fontSize="11" bold="true">
+      <text>CÓDIGO DE USO ÚNICO</text>
+    </element>
+    <element kind="textField" uuid="ed86b1b6-d8ab-46db-8b69-0ce504d742c1" x="0" y="392" width="499" height="45" fontName="DejaVu Sans Mono" fontSize="16">
+      <expression>$P{CODE}</expression>
+    </element>
+    <element kind="staticText" uuid="bc4a17d3-6fe7-43ab-a84d-751db0b99544" x="0" y="464" width="499" height="35" fontName="DejaVu Sans" fontSize="14" bold="true">
+      <text>Para recuperar seu acesso</text>
+    </element>
+    <element kind="staticText" uuid="916c7ab1-2d3e-42b1-9614-57a55ec73883" x="0" y="499" width="499" height="70" fontName="DejaVu Sans" fontSize="12" bold="false">
+      <text>Na tela de login do WadaHouse, escolha Recuperar acesso. Informe o nome de usuário e este código. Defina uma nova senha e guarde o novo código gerado.</text>
+    </element>
+    <element kind="staticText" uuid="07bf4290-50af-4c87-9837-c4fc64fb02a6" x="0" y="589" width="499" height="90" fontName="DejaVu Sans" fontSize="10" bold="false">
+      <text>CONFIDENCIAL — Qualquer pessoa com este código poderá redefinir a senha desta conta. Não compartilhe. Guarde em local seguro, preferencialmente fora deste computador. O código anterior deixa de valer após a confirmação de sua substituição.</text>
+    </element>
+  </title>
+</jasperReport>

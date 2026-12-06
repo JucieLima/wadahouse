@@ -11,7 +11,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 /** Credenciais exclusivamente de testes; não compõem o artefato de produção. */
 final class TestSupport {
-    static final String PASSWORD = "Senha exclusiva dos testes!";
+    static final String PASSWORD = "Senha exclusiva dos testes 42!";
     static final String HASH = new PasswordService().hash(PASSWORD);
 
     static void biometricKey(Path directory) {

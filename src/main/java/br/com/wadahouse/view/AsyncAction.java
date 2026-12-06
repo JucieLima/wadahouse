@@ -12,7 +12,7 @@ public final class AsyncAction {
     private AsyncAction() { }
 
     public static <T> Task<T> run(javafx.scene.Node button, Label message, Callable<T> work, Consumer<T> success) {
-        return run(button,message,work,success,failure -> UserFeedback.error(button,UserFeedback.description(failure)));
+        return run(button,message,work,success,failure -> {if(!(failure instanceof IllegalArgumentException)){UserFeedback.error(button,UserFeedback.description(failure));message.setText("");}});
     }
     public static <T> Task<T> run(javafx.scene.Node button, Label message, Callable<T> work, Consumer<T> success,Consumer<Throwable> failed) {
         return execute(button,message,work,success,failed,true);

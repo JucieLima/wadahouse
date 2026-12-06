@@ -20,6 +20,8 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 @Service
 public class AcademySettingsService {
+    @org.springframework.beans.factory.annotation.Autowired private org.springframework.beans.factory.ObjectProvider<org.springframework.boot.info.BuildProperties> buildProperties;
+    public String applicationVersion(){authorization.require(Permission.MANAGE_ACADEMY_SETTINGS);var value=buildProperties.getIfAvailable();return value==null?"Versão não informada":value.getVersion();}
     private final SessionService session;
     private final AuthorizationService authorization;
     private final AcademySettingsRepository repository;

@@ -29,6 +29,9 @@
         </repository>
     </repositories>
     <dependencies>
+        <dependency><groupId>net.sf.jasperreports</groupId><artifactId>jasperreports</artifactId><version>7.1.1</version><exclusions><exclusion><groupId>commons-logging</groupId><artifactId>commons-logging</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>net.sf.jasperreports</groupId><artifactId>jasperreports-pdf</artifactId><version>7.1.1</version><exclusions><exclusion><groupId>commons-logging</groupId><artifactId>commons-logging</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>net.sf.jasperreports</groupId><artifactId>jasperreports-fonts</artifactId><version>7.1.1</version></dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-media</artifactId>
@@ -86,6 +89,7 @@
     </dependencies>
     <build>
         <plugins>
+            <plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.6.3</version><executions><execution><id>compile-report-template</id><phase>process-classes</phase><goals><goal>exec</goal></goals><configuration><executable>${java.home}/bin/java</executable><arguments><argument>-classpath</argument><classpath/><argument>br.com.wadahouse.service.ReportService</argument><argument>${project.basedir}/src/main/resources/reports/access-recovery.jrxml</argument><argument>${project.build.outputDirectory}/reports/access-recovery.jasper</argument></arguments></configuration></execution></executions></plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
@@ -146,14 +150,14 @@
             <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId>
             <configuration><includes>
                 <include>**/config/*Test.java</include><include>**/view/*Test.java</include>
-                <include>**/service/**/*Test.java</include><include>**/PasswordPolicyTest.java</include>
+                <include>**/service/**/*Test.java</include><include>**/PasswordPolicyTest.java</include><include>**/BrazilianDatesTest.java</include>
                 <include>**/BiometricKeyServiceTest.java</include><include>**/BiometricTemplateSecurityTest.java</include>
             </includes></configuration>
         </plugin></plugins></build></profile>
         <profile><id>integration</id><build><plugins><plugin>
             <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId>
             <configuration><includes><include>**/br/com/wadahouse/*Test.java</include></includes><excludes>
-                <exclude>**/*UiTest.java</exclude><exclude>**/PasswordPolicyTest.java</exclude>
+                <exclude>**/*UiTest.java</exclude><exclude>**/PasswordPolicyTest.java</exclude><exclude>**/BrazilianDatesTest.java</exclude>
                 <exclude>**/BiometricKeyServiceTest.java</exclude><exclude>**/BiometricTemplateSecurityTest.java</exclude>
             </excludes></configuration>
         </plugin></plugins></build></profile>

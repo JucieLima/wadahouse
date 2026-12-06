@@ -94,3 +94,107 @@
 .root .nav-button:disabled, .root .nav-button:disabled:hover { -fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: -w-brand-tone-ecf1f7; }
 .root .dashboard-enroll { -fx-min-height: 40; -fx-pref-height: 40; -fx-max-height: 40; }
 .root .dashboard-refresh { -fx-min-height: 32; -fx-pref-height: 32; -fx-max-height: 32; -fx-min-width: 32; -fx-pref-width: 32; -fx-max-width: 32; -fx-padding: 0; }
+
+/* Pre-distribution: one geometry, both approved palettes. */
+.root .text-field, .root .password-field, .root .text-area, .root .combo-box-base, .root .spinner { -fx-background-color: #f5f5f5; -fx-border-color: #c8ccd2; -fx-text-fill: -brand-text; -fx-prompt-text-fill: #66707c; }
+.root .text-area { -fx-background-radius: 7; -fx-border-radius: 7; -fx-padding: 1; }
+.root .text-area .scroll-pane, .root .text-area .scroll-pane .viewport, .root .text-area .content { -fx-background-color: #f5f5f5; -fx-background-radius: 7; }
+.root .text-area .content { -fx-padding: 10 12; }
+.root .text-input:focused, .root .combo-box-base:focused, .root .spinner:focused { -fx-border-color: -brand-action; -fx-effect: null; }
+.root .text-area:focused .content { -fx-background-color: #f5f5f5; }
+.root .text-input:readonly { -fx-background-color: #f7f7f7; -fx-border-color: #dadada; -fx-text-fill: #555b65; }
+.root .text-input:disabled, .root .combo-box-base:disabled { -fx-opacity: 1; -fx-background-color: #fafafa; -fx-text-fill: #8a8f97; -fx-prompt-text-fill: #8a8f97; -fx-border-color: #e2e2e2; }
+.root .text-input:invalid, .root .text-input.error, .root .text-input:invalid:focused { -fx-border-color: #c91425; -fx-background-color: #fff7f8; }
+.root .tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: transparent; -fx-effect: null; }
+.root .tab-pane .tab { -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 0; }
+.root .combo-box-base > .arrow-button, .root .date-picker > .arrow-button { -fx-background-color: transparent; -fx-background-insets: 0; -fx-border-width: 0; }
+.root .date-picker > .text-field { -fx-background-color: transparent; -fx-border-width: 0; -fx-border-color: transparent; }
+.root .check-box > .box { -fx-background-color: white; -fx-border-color: #c8ccd2; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 5; }
+.root .check-box:selected > .box { -fx-background-color: -brand-action; -fx-border-color: -brand-action; }
+.root .check-box:selected > .box > .mark { -fx-background-color: white; }
+.root .check-box:focused > .box { -fx-effect: dropshadow(gaussian, #64748b, 3, 0.5, 0, 0); }
+.root .check-box:disabled { -fx-opacity: .55; }
+.root .slider .track { -fx-background-color: #d5d8dc; -fx-background-radius: 4; -fx-pref-height: 5; }
+.root .slider .thumb { -fx-background-color: -brand-action; -fx-background-insets: 0; -fx-effect: null; }
+.root .slider:focused .thumb { -fx-border-color: #64748b; -fx-border-radius: 20; }
+.root .password-input { -fx-background-color: #f5f5f5; -fx-border-color: #c8ccd2; -fx-border-radius: 7; -fx-background-radius: 7; -fx-spacing: 0; }
+.root .password-input .text-field { -fx-border-color: transparent; -fx-background-color: transparent; }
+.root .password-input .toggle-button { -fx-background-color: transparent; -fx-border-color: transparent; -fx-background-insets: 0; -fx-padding: 0 10; }
+.root .password-input .toggle-button .ikonli-font-icon { -fx-icon-color: #666666; -fx-icon-size: 18; }
+.root .password-input .toggle-button:focused { -fx-border-color: -brand-action; }
+.requirement-met { -fx-text-fill: #167344; }
+.requirement-pending { -fx-text-fill: #626873; }
+.password-requirements .label { -fx-font-size: 12; }
+.setup-shell { -fx-background-color: -w-brand-canvas; }
+.setup-header { -fx-background-color: -w-brand-neutral-core; -fx-padding: 18 24; }
+.setup-brand-title { -fx-font-size: 25; -fx-font-weight: bold; -fx-text-fill: white; }
+.setup-brand-subtitle { -fx-font-size: 14; -fx-text-fill: white; }
+.setup-content { -fx-padding: 22 24; }
+.setup-card { -fx-background-color: white; -fx-border-color: #dedede; -fx-border-radius: 16; -fx-background-radius: 16; -fx-padding: 24; }
+.setup-review-title { -fx-font-size: 25; -fx-font-weight: bold; }
+.review-label { -fx-font-size: 17; -fx-font-weight: bold; }
+.review-value { -fx-font-size: 17; -fx-text-fill: -brand-text-muted; -fx-alignment: CENTER_RIGHT; }
+.setup-progress .label { -fx-text-fill: -brand-action; }
+.step-circle { -fx-background-color: #d7dade; -fx-background-radius: 30; -fx-min-width: 40; -fx-min-height: 40; -fx-alignment: CENTER; -fx-font-size: 20; }
+.step-circle:active { -fx-background-color: -brand-action; -fx-text-fill: white; }
+.recovery-heading { -fx-font-size: 22; -fx-font-weight: bold; }
+.recovery-code-box { -fx-background-color: #f5f5f5; -fx-border-color: #d8d8d8; -fx-background-radius: 11; -fx-border-radius: 11; -fx-padding: 20 12; }
+.root .recovery-secret, .root .recovery-secret:readonly { -fx-font-family: 'DejaVu Sans Mono', 'Consolas', monospace; -fx-font-size: 19; -fx-text-fill: -brand-text; -fx-border-color: transparent; -fx-background-color: transparent; -fx-alignment: CENTER; -fx-padding: 0; }
+.root .recovery-action { -fx-min-height: 60; -fx-pref-height: 60; -fx-max-height: 60; -fx-pref-width: 200; -fx-min-width: 90; -fx-background-color: white; -fx-font-size: 18; }
+.root.app-dialog { -fx-background-color: white; -fx-background-radius: 16; -fx-border-color: #dedede; -fx-border-radius: 16; -fx-padding: 0; -fx-pref-width: 620; }
+.app-dialog-bar { -fx-background-color: #f7f7f7; -fx-background-radius: 16 16 0 0; -fx-padding: 14 18; }
+
+.dialog-heading { -fx-font-size: 23; -fx-font-weight: bold; }
+.dialog-message { -fx-font-size: 17; -fx-text-fill: #626262; -fx-line-spacing: 4; }
+.dialog-symbol { -fx-background-color: #eff6ff; -fx-background-radius: 40; }
+.dialog-symbol .ikonli-font-icon { -fx-icon-color: #2563a5; -fx-icon-size: 28; }
+.dialog-confirmation .dialog-symbol, .dialog-error .dialog-symbol { -fx-background-color: #fceef0; }
+.dialog-confirmation .dialog-symbol .ikonli-font-icon { -fx-icon-color: -brand-action; }
+.dialog-error .dialog-symbol .ikonli-font-icon { -fx-icon-color: #c91425; }
+.dialog-warning .dialog-symbol { -fx-background-color: #fff7e6; }
+.dialog-warning .dialog-symbol .ikonli-font-icon { -fx-icon-color: #986100; }
+.dialog-success .dialog-symbol { -fx-background-color: #eaf8ef; }
+.dialog-success .dialog-symbol .ikonli-font-icon { -fx-icon-color: #167344; }
+.root .app-dialog-bar .dialog-close { -fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 23; -fx-min-width: 32; -fx-pref-width: 32; -fx-max-width: 32; }
+.app-dialog > .button-bar { -fx-padding: 22 28 28 28; -fx-border-color: #dedede transparent transparent transparent; -fx-border-insets: 0 28; }
+.root.app-dialog .button-bar .button { -fx-min-height: 52; -fx-pref-height: 52; -fx-max-height: 52; -fx-font-size: 16; -fx-padding: 0 18; }
+.user-form-card { -fx-background-color: white; -fx-padding: 22; -fx-border-radius: 14; -fx-background-radius: 14; -fx-border-color: #dedede; }
+.user-link-card { -fx-background-color: #f7f7f7; -fx-border-color: #d8d8d8; -fx-border-radius: 9; -fx-background-radius: 9; -fx-padding: 12; }
+
+.root .password-input { -fx-min-height: 40; -fx-pref-height: 40; -fx-max-height: 40; }
+.root .password-input .text-field, .root .password-input > .toggle-button { -fx-min-height: 38; -fx-pref-height: 38; -fx-max-height: 38; }
+
+.root .setup-progress .step-circle:active { -fx-text-fill: white; }
+.setup-progress .label { -fx-font-size: 16; }
+.setup-progress .separator .line { -fx-border-color: -brand-action; -fx-border-width: 1 0 0 0; }
+.setup-shell .muted { -fx-font-size: 17; }
+.setup-shell .check-box { -fx-font-size: 17; }
+.root .setup-actions .button { -fx-min-height: 54; -fx-pref-height: 54; -fx-max-height: 54; -fx-font-size: 18; }
+.recovery-code-box { -fx-min-height: 155; }
+
+.recovery-heading .ikonli-font-icon, .user-form-card .card-title .ikonli-font-icon { -fx-icon-color: -brand-action; -fx-icon-size: 22; }
+#warning .ikonli-font-icon { -fx-icon-color: #b35c00; -fx-icon-size: 18; }
+.root .user-mode-tabs .toggle-button { -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 24; -fx-border-color: transparent; -fx-border-radius: 24; -fx-font-size: 14; -fx-font-weight: bold; -fx-padding: 8 18; }
+.root .user-mode-tabs .toggle-button:selected { -fx-background-color: #f1f1f1; -fx-text-fill: -brand-text; }
+.root .user-mode-tabs .toggle-button:focused { -fx-border-color: -brand-action; }
+.root .user-form-card .text-field, .root .user-form-card .combo-box-base { -fx-background-radius: 22; -fx-border-radius: 22; }
+.root .user-form-card .password-input .text-field { -fx-background-radius: 7; -fx-border-radius: 7; }
+.root .password-input:invalid { -fx-border-color: #c91425; }
+
+.root .security-success { -fx-text-fill: #167344; }
+
+.user-form-card .label { -fx-font-size: 14; }
+.user-form-card > .card-title { -fx-font-size: 18; }
+.user-form-card .account-section-title { -fx-font-size: 17; }
+.user-form-card .password-requirements .label { -fx-font-size: 12; }
+
+
+
+.root.app-dialog .app-dialog-bar .dialog-close { -fx-text-fill: #626262; -fx-padding: 0; -fx-min-height: 32; -fx-pref-height: 32; -fx-max-height: 32; }
+.app-dialog-body { -fx-padding: 28 28 44 28; }
+.root.app-dialog .button-bar > .container { -fx-padding: 32 28 32 28; }
+
+.root.app-dialog .button-bar .neutral-button { -fx-background-color: white; -fx-border-color: #d8d8d8; }
+
+.root .recovery-code-panel .recovery-secret { -fx-font-size: 24; }
+.root .recovery-code-panel:compact .recovery-secret { -fx-font-size: 19; }

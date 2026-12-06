@@ -70,6 +70,7 @@ public final class TrainingClassController {
     @FXML private TableColumn<EnrollmentDetails,String> enrollmentStudentColumn,enrollmentStatusColumn,enrollmentStartColumn,enrollmentEndColumn,enrollmentNotesColumn;
     @FXML private TableColumn<WeeklySlot,String> weekDayColumn,weekStartColumn,weekEndColumn,weekClassColumn,weekTeachersColumn;
     @FXML private void initialize(){
+        br.com.wadahouse.view.BrazilianDates.chronological(teacherAssignedColumn);br.com.wadahouse.view.BrazilianDates.chronological(teacherEndedColumn);br.com.wadahouse.view.BrazilianDates.chronological(enrollmentStartColumn);br.com.wadahouse.view.BrazilianDates.chronological(enrollmentEndColumn);
         authorization.require(VIEW_CLASSES);
         activeFilter.getItems().setAll("Todas","Ativas","Inativas");activeFilter.getSelectionModel().selectFirst();
         combo(teacherFilter,u -> u==null?"Todos os professores":u.name());
@@ -294,7 +295,7 @@ public final class TrainingClassController {
     private void error(String text){message.setText(text);UserFeedback.error(root,text);}
     private void information(String text){message.setText(text);UserFeedback.information(root,text);}
     private boolean confirm(String title,String text){
-        Alert alert=new Alert(Alert.AlertType.CONFIRMATION,text,ButtonType.CANCEL,ButtonType.OK);alert.setTitle(title);alert.setHeaderText(title);
+        br.com.wadahouse.view.AppDialog alert=new br.com.wadahouse.view.AppDialog(Alert.AlertType.CONFIRMATION,text,ButtonType.CANCEL,ButtonType.OK);alert.setTitle(title);alert.setHeaderText(title);
         alert.getDialogPane().setId("class-confirmation");alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
         if(root.getScene()!=null)alert.initOwner(root.getScene().getWindow());
         boolean accepted=alert.showAndWait().orElse(ButtonType.CANCEL)==ButtonType.OK;
@@ -303,7 +304,7 @@ public final class TrainingClassController {
 
     private static <T> void options(ComboBox<T> combo,List<T> values) { T selected=combo.getValue();combo.getItems().setAll(values);if(values.contains(selected))combo.setValue(selected);else combo.getSelectionModel().clearSelection(); }
     private static LocalTime parseTime(String value) { return LocalTime.parse(value.strip(),DateTimeFormatter.ofPattern("HH:mm").withResolverStyle(ResolverStyle.STRICT)); }
-    private static String instant(Instant value) { return value==null?"—":DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(ZoneId.systemDefault()).format(value); }
+    private String instant(Instant value) { return value==null?"—":br.com.wadahouse.view.BrazilianDates.instant(value,service.academyZone()); }
     private static String dayName(DayOfWeek day) { return day.getDisplayName(TextStyle.FULL,Locale.forLanguageTag("pt-BR")); }
     private static void visible(javafx.scene.Node node,boolean value){node.setVisible(value);node.setManaged(value);}
 }

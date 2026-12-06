@@ -2,6 +2,7 @@
 
 <?import br.com.wadahouse.view.MaskedTextField?>
 <?import br.com.wadahouse.view.PasswordInput?>
+<?import br.com.wadahouse.view.PasswordRequirements?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
@@ -204,11 +205,11 @@
                         <PasswordInput fx:id="existing" inputId="current-password" promptText="Senha atual" />
                         <Label text="Nova senha *" />
                         <PasswordInput fx:id="replacement" inputId="new-password" promptText="Nova senha" />
-                        <Label styleClass="account-legacy" text="Política de senha: pelo menos 6 caracteres, até 72 bytes UTF-8 e diferente da senha atual. Não é obrigatório misturar tipos de caracteres." wrapText="true" />
-                        <Label styleClass="muted" text="Para novas senhas de contas Administrador, use pelo menos 15 caracteres. Senhas antigas continuam válidas até serem alteradas." wrapText="true"/>
+                        <Label styleClass="account-legacy" text="Use pelo menos 12 caracteres, incluindo maiúscula, minúscula, número e caractere especial. A nova senha deve ser diferente da atual." wrapText="true" />
+                        <Label styleClass="muted" text="Até 72 bytes UTF-8. Espaços, acentos, colagem e gerenciadores de senha são permitidos. Senhas antigas continuam válidas até serem alteradas." wrapText="true"/>
                         <Label text="Confirmar nova senha *" />
                         <PasswordInput fx:id="confirm" inputId="confirm-password" promptText="Confirme a nova senha" />
-                        <Label id="password-validation" fx:id="passwordHint" styleClass="account-field-error" wrapText="true" />
+                        <PasswordRequirements fx:id="requirements"/><Label id="password-validation" fx:id="passwordHint" styleClass="account-field-error" wrapText="true" />
                         <Label id="password-message" fx:id="message" styleClass="form-message" wrapText="true" />
                         <Label styleClass="muted" text="O salvamento dos dados pessoais e a alteração de senha são operações independentes." wrapText="true" />
                         <FlowPane alignment="CENTER_RIGHT" hgap="12" vgap="12">

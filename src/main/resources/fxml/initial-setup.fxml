@@ -1,31 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import br.com.wadahouse.view.PasswordInput?>
-<?import br.com.wadahouse.view.RecoveryCodePane?>
-<?import br.com.wadahouse.view.BrandMark?>
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.InitialSetupController" fx:id="root" id="initial-setup-root" styleClass="workspace" spacing="12">
-    <Label text="Bem-vindo ao WadaHouse" styleClass="page-title"><graphic><BrandMark originalExtent="38" themeExtent="38"/></graphic></Label>
-    <Label fx:id="heading" styleClass="card-title"/>
-    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="content-scroll"><content>
-        <VBox spacing="16" maxWidth="780" styleClass="account-card">
-            <VBox fx:id="academyPage" spacing="12"><Label text="Configure o essencial para começar. Os demais dados poderão ser preenchidos depois em Configurações." styleClass="muted" wrapText="true"/>
-                <Label text="Nome da academia *"/><TextField fx:id="academy" id="setup-academy" promptText="Nome da academia"/><Label fx:id="academyError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
-                <Label text="Cidade (opcional)"/><TextField fx:id="city" id="setup-city"/><Label fx:id="cityError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
-                <Label text="Estado (opcional)"/><ComboBox fx:id="state" id="setup-state" maxWidth="Infinity"/><Label fx:id="stateError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
-                <Label text="Identidade visual *"/><ComboBox fx:id="theme" id="setup-theme" maxWidth="Infinity"/><Label fx:id="themeError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
+<?import javafx.scene.control.*?><?import javafx.scene.layout.*?><?import br.com.wadahouse.view.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.InitialSetupController" fx:id="root" id="initial-setup-root" styleClass="setup-shell">
+ <HBox alignment="CENTER_LEFT" spacing="14" styleClass="setup-header"><BrandMark originalExtent="52" themeExtent="52"/><VBox HBox.hgrow="ALWAYS"><Label text="WadaHouse" styleClass="setup-brand-title"/><Label text="JIU-JITSU · GESTÃO" styleClass="setup-brand-subtitle"/></VBox><Label text="Configuração inicial" styleClass="setup-brand-subtitle"/></HBox>
+ <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="content-scroll"><content><VBox alignment="TOP_CENTER" spacing="18" styleClass="setup-content">
+  <GridPane alignment="CENTER" maxWidth="770" styleClass="setup-progress"><columnConstraints><ColumnConstraints percentWidth="25"/><ColumnConstraints percentWidth="12.5"/><ColumnConstraints percentWidth="25"/><ColumnConstraints percentWidth="12.5"/><ColumnConstraints percentWidth="25"/></columnConstraints>
+   <VBox alignment="CENTER" spacing="8"><Label fx:id="stepOne" text="1" styleClass="step-circle"/><Label text="Sua academia"/></VBox><Separator GridPane.columnIndex="1" maxWidth="76"/>
+   <VBox alignment="CENTER" spacing="8" GridPane.columnIndex="2"><Label fx:id="stepTwo" text="2" styleClass="step-circle"/><Label text="Administrador"/></VBox><Separator GridPane.columnIndex="3" maxWidth="76"/>
+   <VBox alignment="CENTER" spacing="8" GridPane.columnIndex="4"><Label fx:id="stepThree" text="3" styleClass="step-circle"/><Label text="Conclusão"/></VBox>
+  </GridPane>
+  <VBox spacing="20" maxWidth="770" styleClass="setup-card"><Label fx:id="heading" styleClass="card-title"/>
+            <VBox fx:id="academyPage" spacing="14"><Label text="Configure o essencial para começar. Os demais dados poderão ser preenchidos depois em Configurações." styleClass="muted" wrapText="true"/>
+             <GridPane hgap="16" vgap="12"><columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
+              <VBox spacing="5" GridPane.columnSpan="2"><Label text="Nome da academia *"/><TextField fx:id="academy" id="setup-academy" promptText="Nome da academia"/><Label fx:id="academyError" styleClass="setup-field-error,account-field-error" wrapText="true"/></VBox>
+              <VBox spacing="5" GridPane.rowIndex="1"><Label text="Cidade (opcional)"/><TextField fx:id="city" id="setup-city"/><Label fx:id="cityError" styleClass="setup-field-error,account-field-error" wrapText="true"/></VBox>
+              <VBox spacing="5" GridPane.rowIndex="1" GridPane.columnIndex="1"><Label text="Estado (opcional)"/><ComboBox fx:id="state" id="setup-state" maxWidth="Infinity"/><Label fx:id="stateError" styleClass="setup-field-error,account-field-error" wrapText="true"/></VBox>
+              <VBox spacing="5" GridPane.rowIndex="2" GridPane.columnSpan="2"><Label text="Identidade visual *"/><ComboBox fx:id="theme" id="setup-theme" maxWidth="Infinity"/><Label fx:id="themeError" styleClass="setup-field-error,account-field-error" wrapText="true"/></VBox>
+             </GridPane>
             </VBox>
             <VBox fx:id="adminPage" spacing="10"><Label text="Crie sua conta administrativa. Não há usuário ou senha padrão nesta instalação." styleClass="muted" wrapText="true"/>
                 <Label text="Nome completo *"/><TextField fx:id="name" id="setup-name"/><Label fx:id="nameError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
                 <Label text="Nome de usuário *"/><TextField fx:id="username" id="setup-username" promptText="3 a 64 caracteres: letras, números, ponto, hífen ou sublinhado"/><Label fx:id="usernameError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
                 <Label text="E-mail (opcional)"/><TextField fx:id="email" id="setup-email"/><Label fx:id="emailError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
-                <Label text="Senha *"/><PasswordInput fx:id="password" inputId="setup-password" promptText="Frase-senha com pelo menos 15 caracteres"/><Label fx:id="passwordError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
-                <Label text="Use pelo menos 15 caracteres e no máximo 72 bytes UTF-8. Espaços e caracteres especiais são permitidos. Senhas não serão exibidas no resumo." styleClass="muted" wrapText="true"/>
+                <Label text="Senha *"/><PasswordInput fx:id="password" inputId="setup-password" promptText="Defina sua senha"/><Label fx:id="passwordError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
+                <PasswordRequirements fx:id="requirements"/>
                 <Label text="Confirmação da senha *"/><PasswordInput fx:id="confirmation" inputId="setup-confirmation" promptText="Repita a senha"/><Label fx:id="confirmationError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
             </VBox>
-            <VBox fx:id="codePage" spacing="16"><Label fx:id="summary" styleClass="muted" wrapText="true"/><RecoveryCodePane fx:id="code"/></VBox>
-        </VBox>
-    </content></ScrollPane>
-    <Label fx:id="message" id="setup-message" styleClass="form-message" wrapText="true"/>
-    <FlowPane alignment="CENTER_RIGHT" hgap="12" vgap="10"><Button fx:id="previous" text="Voltar" onAction="#previous"/><Button fx:id="next" id="setup-next" text="Continuar" onAction="#next" styleClass="primary-button"/><Button fx:id="finish" id="setup-finish" text="Concluir configuração" onAction="#finish" styleClass="primary-button"/></FlowPane>
+            <VBox fx:id="codePage" spacing="22"><Label text="Revise suas informações" styleClass="setup-review-title"/>
+                <GridPane hgap="24" vgap="18"><columnConstraints><ColumnConstraints percentWidth="38"/><ColumnConstraints percentWidth="62"/></columnConstraints>
+                 <Label text="Academia" styleClass="review-label"/><Label fx:id="academyValue" wrapText="true" styleClass="review-value" GridPane.columnIndex="1" maxWidth="Infinity"/>
+                 <Label text="Localização" styleClass="review-label" GridPane.rowIndex="1"/><Label fx:id="locationValue" styleClass="review-value" GridPane.columnIndex="1" GridPane.rowIndex="1" maxWidth="Infinity"/>
+                 <Label text="Administrador" styleClass="review-label" GridPane.rowIndex="2"/><Label fx:id="adminValue" wrapText="true" styleClass="review-value" GridPane.columnIndex="1" GridPane.rowIndex="2" maxWidth="Infinity"/>
+                 <Label text="Identidade visual" styleClass="review-label" GridPane.rowIndex="3"/><Label fx:id="themeValue" styleClass="review-value" GridPane.columnIndex="1" GridPane.rowIndex="3" maxWidth="Infinity"/>
+                </GridPane><Separator/><RecoveryCodePane fx:id="code"/>
+            </VBox>
+   <Label fx:id="message" id="setup-message" styleClass="form-message" wrapText="true"/><Separator/>
+   <HBox alignment="CENTER_LEFT" spacing="12" styleClass="setup-actions"><Button fx:id="previous" text="←  Voltar" onAction="#previous"/><Region HBox.hgrow="ALWAYS"/><Button fx:id="next" id="setup-next" text="Continuar  →" onAction="#next" styleClass="primary-button"/><Button fx:id="finish" id="setup-finish" text="Concluir configuração  ✓" onAction="#finish" styleClass="primary-button"/></HBox>
+  </VBox><Label text="WadaHouse · Configuração inicial" styleClass="muted"/>
+ </VBox></content></ScrollPane>
 </VBox>

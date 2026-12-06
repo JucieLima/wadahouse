@@ -15,9 +15,18 @@ import static org.assertj.core.api.Assertions.*;
 class AuthenticationTest {
     @TempDir Path directory;
 
+    @Test void legacyShortPasswordStillLogsInWithoutRetroactivePolicy(){
+        try(var context=TestSupport.start(directory)){
+            var users=context.getBean(br.com.wadahouse.repository.UserRepository.class);
+            long id=users.insert("legacy.short","Conta legada",new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder(12).encode("abc123"),br.com.wadahouse.model.Role.STUDENT,true,null);
+            context.getBean(org.springframework.jdbc.core.JdbcTemplate.class).update("UPDATE app_user SET must_change_password=0 WHERE id=?",id);
+            var user=context.getBean(br.com.wadahouse.service.AuthenticationService.class).login("legacy.short","abc123");
+            assertThat(user.id()).isEqualTo(id);assertThat(user.passwordChangeRequired()).isFalse();
+        }
+    }
     @Test
     void protectsPasswordRequiresChangeAndPreservesItAfterRestart() {
-        String replacement = "abc123";
+        String replacement = "Nova frase de teste 42!";
         String hash;
         try (var context = start()) {
             var auth = context.getBean(AuthenticationService.class);

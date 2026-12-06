@@ -27,12 +27,12 @@ class InitialSetupUiTest {
                 fx(()->{stage.setWidth(size[0]);stage.setHeight(size[1]);combo("setup-theme").setValue(theme);css();
                     assertThat(node("setup-academy").getBoundsInParent().getWidth()).isGreaterThan(400);
                     var button=node("setup-next");var bounds=button.localToScene(button.getBoundsInLocal());assertThat(bounds.getMaxY()).isLessThanOrEqualTo(stage.getScene().getHeight());
-                    assertThat(((javafx.scene.layout.Region)button).getHeight()).isEqualTo(40);button.requestFocus();assertThat(button.isFocused()).isTrue();return null;});
+                    assertThat(((javafx.scene.layout.Region)button).getHeight()).isCloseTo(54,within(1.0));button.requestFocus();assertThat(button.isFocused()).isTrue();return null;});
                 if(size[0]==1366)fx(()->{snapshot("setup-"+theme.name());return null;});
             }
             fx(()->{stage.setWidth(1366);stage.setHeight(768);fill("setup-academy","Academia do teste de primeiro uso");combo("setup-theme").setValue(VisualTheme.ORIGINAL);click("setup-next");return null;});
             for(var theme:VisualTheme.values())for(int[] size:List.of(new int[]{1366,768},new int[]{1680,900},new int[]{1920,1080}))fx(()->{
-                ThemeManager.current().apply(theme);stage.setWidth(size[0]);stage.setHeight(size[1]);css();
+                combo("setup-theme").setValue(theme);stage.setWidth(size[0]);stage.setHeight(size[1]);css();
                 var scroll=(ScrollPane)stage.getScene().lookup(".scroll-pane");scroll.setVvalue(1);css();
                 var viewport=scroll.lookup(".viewport").localToScene(scroll.lookup(".viewport").getBoundsInLocal());
                 var last=node("setup-confirmation").localToScene(node("setup-confirmation").getBoundsInLocal());assertThat(viewport.contains(last)).isTrue();
@@ -41,6 +41,14 @@ class InitialSetupUiTest {
             fx(()->{ThemeManager.current().apply(VisualTheme.ORIGINAL);stage.setWidth(1366);stage.setHeight(768);fill("setup-name","Administrador de teste");fill("setup-username","admin.local");fill("setup-password",ProductionSetupRecoveryTest.PASSWORD);fill("setup-confirmation",ProductionSetupRecoveryTest.PASSWORD);click("setup-next");return null;});
             await(()->node("recovery-issued-code")!=null&&!((TextField)node("recovery-issued-code")).getText().isBlank());
             String code=fx(()->((TextField)node("recovery-issued-code")).getText());
+            fx(()->{((Button)node("previous")).fire();click("setup-next");return null;});
+            await(()->node("recovery-issued-code")!=null&&node("codePage").isVisible());
+            fx(()->{assertThat(((TextField)node("recovery-issued-code")).getText()).isEqualTo(code);assertThat(node("setup-finish").isDisabled()).isTrue();return null;});
+            for(var theme:VisualTheme.values())for(int[] size:List.of(new int[]{1366,768},new int[]{1680,900},new int[]{1920,1080}))fx(()->{
+                combo("setup-theme").setValue(theme);stage.setWidth(size[0]);stage.setHeight(size[1]);css();var scroll=(ScrollPane)stage.getScene().lookup(".scroll-pane");scroll.setVvalue(0);css();
+                if(size[0]==1366)snapshot("setup-review-top-"+theme.name());scroll.setVvalue(1);css();if(size[0]==1366)snapshot("setup-review-bottom-"+theme.name());
+                node("recovery-code-stored").requestFocus();assertThat(node("recovery-code-stored").isFocused()).isTrue();return null;
+            });
             fx(()->{((CheckBox)node("recovery-code-stored")).setSelected(true);click("setup-finish");return null;});
             await(()->Window.getWindows().stream().anyMatch(w->w.getScene()!=null&&w.getScene().getRoot() instanceof DialogPane));
             fx(()->{for(var w:List.copyOf(Window.getWindows()))if(w.getScene()!=null&&w.getScene().getRoot() instanceof DialogPane d)((Button)d.lookupButton(ButtonType.OK)).fire();return null;});

@@ -18,11 +18,12 @@ public final class ApplicationStatusService {
             AuthorizationService authorization, ObjectProvider<BuildProperties> build) {
         this.jdbc=jdbc; this.monitor=monitor; this.authorization=authorization; this.build=build;
     }
+    public String version(){var properties=build.getIfAvailable();return properties==null?"Versão não informada":properties.getVersion();}
     public Status load() {
         String database;
         try { database = Integer.valueOf(1).equals(jdbc.queryForObject("SELECT 1", Integer.class))
-                ? "Banco: SQLite disponível" : "Banco: resposta indisponível"; }
-        catch (org.springframework.dao.DataAccessException failure) { database="Banco: indisponível — tente novamente"; }
+                ? "Sistema disponível" : "Sistema: resposta indisponível"; }
+        catch (org.springframework.dao.DataAccessException failure) { database="Sistema indisponível — tente novamente"; }
         String reader="Leitor: acesso restrito", state="Monitor: acesso restrito";
         if (authorization.can(Permission.MANAGE_BIOMETRICS) && authorization.can(Permission.RECORD_ATTENDANCE)) {
             var snapshot=monitor.snapshot();
@@ -42,6 +43,6 @@ public final class ApplicationStatusService {
             };
         }
         var properties=build.getIfAvailable();
-        return new Status(database,reader,state,properties==null?"Versão: não informada":"WadaHouse • "+properties.getVersion());
+        return new Status(database,reader,state,"WadaHouse");
     }
 }

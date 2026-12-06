@@ -96,7 +96,8 @@ public final class StudentBiometricController {
         });
     }
     @FXML private void initialize(){
-        column(notificationDate,n->java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(java.time.ZoneId.systemDefault()).format(n.at()));
+        br.com.wadahouse.view.BrazilianDates.chronological(notificationDate);
+        column(notificationDate,n->br.com.wadahouse.view.BrazilianDates.instant(n.at(),service.academyZone()));
         column(notificationType,n->categoryText(n));
         notificationType.setCellFactory(c->new TableCell<>(){
             @Override protected void updateItem(String text,boolean empty){super.updateItem(text,empty);setText(empty?null:text);setGraphic(empty?null:new org.kordamp.ikonli.javafx.FontIcon(text.startsWith("Falha")?"mdi2a-alert-circle-outline":text.startsWith("Cancelamento")?"mdi2c-cancel":"mdi2i-information-outline"));}
@@ -110,7 +111,7 @@ public final class StudentBiometricController {
                 Button details=new Button("Ver detalhes",new org.kordamp.ikonli.javafx.FontIcon("mdi2i-information-outline"));
                 Button remove=new Button("Excluir",new org.kordamp.ikonli.javafx.FontIcon("mdi2d-delete-outline"));
                 details.getStyleClass().add("compact-button");remove.getStyleClass().addAll("compact-button","destructive-button");
-                details.setOnAction(e->{var alert=new Alert(Alert.AlertType.INFORMATION);alert.setTitle("Detalhes da notificação");alert.setHeaderText(categoryText(row)+" • "+row.at());alert.initOwner(root.getScene().getWindow());TextArea text=FxmlViews.load("/fxml/components/diagnostic-details.fxml",null);text.setText("Tipo registrado: "+row.type()+"\n\n"+row.details());text.setEditable(false);alert.getDialogPane().setContent(text);alert.showAndWait();});
+                details.setOnAction(e->{var alert=new br.com.wadahouse.view.AppDialog(Alert.AlertType.INFORMATION);alert.setTitle("Detalhes da notificação");alert.setHeaderText(categoryText(row)+" • "+br.com.wadahouse.view.BrazilianDates.instant(row.at(),service.academyZone()));alert.initOwner(root.getScene().getWindow());TextArea text=FxmlViews.load("/fxml/components/diagnostic-details.fxml",null);text.setText("Tipo registrado: "+row.type()+"\n\n"+row.details());text.setEditable(false);alert.getDialogPane().setContent(text);alert.showAndWait();});
                 remove.setOnAction(e->notificationWork(()->{notificationService.dismiss(row.id());return notificationService.list();},"Notificação excluída."));
                 setGraphic(new HBox(8,details,remove));
             }
@@ -413,7 +414,7 @@ public final class StudentBiometricController {
     }
 
     private boolean confirm(String title, String text) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, text, ButtonType.CANCEL, ButtonType.OK);
+        br.com.wadahouse.view.AppDialog alert= new br.com.wadahouse.view.AppDialog(Alert.AlertType.CONFIRMATION, text, ButtonType.CANCEL, ButtonType.OK);
         alert.setTitle(title); alert.setHeaderText(title);
         if (root.getScene() != null) alert.initOwner(root.getScene().getWindow());
         return alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK;
@@ -432,7 +433,7 @@ public final class StudentBiometricController {
 
     private void feedback(Alert.AlertType type, String title, String text, String details) {
         if (retired || !currentSession() || root.getScene() == null || root.getScene().getWindow() == null) return;
-        Alert alert = new Alert(type, text, ButtonType.OK);
+        br.com.wadahouse.view.AppDialog alert= new br.com.wadahouse.view.AppDialog(type, text, ButtonType.OK);
         alert.setTitle(title); alert.setHeaderText(title);
         alert.initOwner(root.getScene().getWindow());
         alert.initModality(javafx.stage.Modality.WINDOW_MODAL);

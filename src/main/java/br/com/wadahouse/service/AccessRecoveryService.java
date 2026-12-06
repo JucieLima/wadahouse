@@ -20,6 +20,7 @@ public final class AccessRecoveryService {
         private Code(String text,String hash){this.text=text;this.hash=hash;}
         public String text(){if(text==null)throw new IllegalStateException("Gere um novo código.");return text;}
         String hash(){if(text==null||System.currentTimeMillis()>expires)throw new IllegalStateException("O código expirou. Gere outro antes de continuar.");return hash;}
+        public boolean available(){return text!=null&&System.currentTimeMillis()<=expires;}
         public void clear(){text=null;}
         @Override public String toString(){return "[código de recuperação protegido]";}
     }
@@ -42,14 +43,17 @@ public final class AccessRecoveryService {
     public AccessRecoveryService(JdbcTemplate jdbc,UserRepository users,PasswordService passwords,SessionService session,
             AuthorizationService auth,AccessSecurityRepository audit,PlatformTransactionManager manager){
         this.jdbc=jdbc;this.users=users;this.passwords=passwords;this.session=session;this.auth=auth;this.audit=audit;tx=new TransactionTemplate(manager);
-        dummy=passwords.hash(UUID.randomUUID().toString());
+        dummy=passwords.hashRecoverySecret(UUID.randomUUID().toString());
     }
     public Code prepareCode(){
         String alphabet="23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // 32 symbols, 160 random bits.
         var random=new SecureRandom();var value=new StringBuilder();
         for(int i=0;i<32;i++){if(i>0&&i%4==0)value.append('-');value.append(alphabet.charAt(random.nextInt(32)));}
-        String text=value.toString();return new Code(text,passwords.hash(normalize(text)));
+        String text=value.toString();return new Code(text,passwords.hashRecoverySecret(normalize(text)));
     }
+    @org.springframework.beans.factory.annotation.Autowired private AcademicTime academicTime;
+    public java.time.ZoneId academyZone(){return academicTime.zone();}
+    public String academyName(){return jdbc.queryForObject("SELECT name FROM academy_settings WHERE id=1",String.class);}
     public long sessionStamp(){return session.currentGeneration();}
     private static String normalize(String value){return value==null?"":value.toUpperCase(Locale.ROOT).replaceAll("[\\s-]","");}
     public boolean hasCode(long stamp){synchronized(session){require(stamp);return hasCodeFor(session.requireUser().id());}}
@@ -97,7 +101,7 @@ public final class AccessRecoveryService {
     public void recover(Permit permit,String replacement,String confirmation,Code next,boolean stored){
         if(permit==null||permit.cancelled||permit.expires<System.currentTimeMillis())throw invalid();
         if(!stored)throw new IllegalArgumentException("Guarde o novo código e confirme o armazenamento antes de redefinir a senha.");
-        passwords.validateAdministrative(replacement);if(!Objects.equals(replacement,confirmation))throw new IllegalArgumentException("A confirmação da nova senha não confere.");
+        passwords.validateNew(replacement,users.findById(permit.userId).orElseThrow(AccessRecoveryService::invalid).username());if(!Objects.equals(replacement,confirmation))throw new IllegalArgumentException("A confirmação da nova senha não confere.");
         String hash=passwords.hash(replacement),nextHash=next.hash();
         tx.executeWithoutResult(s->{
             int changed=jdbc.update("UPDATE access_recovery SET hash=?,revision=revision+1 WHERE user_id=? AND revision=? AND hash=? AND EXISTS(SELECT 1 FROM app_user WHERE id=? AND active=1)",nextHash,permit.userId,permit.revision,permit.hash,permit.userId);
@@ -112,6 +116,7 @@ public final class AccessRecoveryService {
         synchronized(session){User actor=confirm(stamp,current);auth.require(Permission.MANAGE_USERS);
             User affected=users.findById(target).orElseThrow(AccessRecoveryService::invalid);
             if(target==actor.id()||affected.role()==Role.DEVELOPER)throw new SecurityException("Use Minha conta para sua senha. Contas de desenvolvedor não podem ser redefinidas por esta operação.");
+            passwords.validateNew(temporary,affected.username());
             String hash=passwords.hash(temporary);
             tx.executeWithoutResult(s->{users.changePassword(target,hash);users.clearFailures(target);jdbc.update("UPDATE app_user SET must_change_password=1 WHERE id=?",target);
                 jdbc.update("DELETE FROM access_recovery WHERE user_id=?",target);audit.audit("ADMIN_PASSWORD_RESET",target,actor.id(),"SUCCESS");});

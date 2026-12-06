@@ -37,7 +37,7 @@ public class TrainingSessionService {
     public LocalDate today(){return time.today();}
     public LocalDate generationFloor(){return time.date(program.knownSince());}
     public List<TrainingClass> classOptions(){return ops.read(VIEW_SESSIONS,() -> classes.classes().stream().filter(c -> ops.allowedSessionClass(c.id())).toList());}
-    public List<User> teacherOptions(){return ops.read(VIEW_SESSIONS,() -> users.list().stream().filter(u -> u.active() && u.role()==Role.TEACHER).toList());}
+    public List<User> teacherOptions(){return ops.read(VIEW_SESSIONS,() -> users.list().stream().filter(u -> u.active() && u.role().canActAsTeacher()).toList());}
     public List<Listed> list(Filter filter) {return ops.read(VIEW_SESSIONS,() -> {
         validatePeriod(filter.from(),filter.to());if(filter.classId()!=null)ops.requireSessionClass(filter.classId());
         return lessons.sessions(filter.from(),filter.to()).stream().filter(ops::allowedSession)
@@ -59,7 +59,7 @@ public class TrainingSessionService {
                 if(!program.activeAt("CLASS",c.id(),occurs) || !program.activeAt("SCHEDULE",schedule.id(),occurs)){ignored++;continue;}
                 long lineage=lineage(schedule);
                 if(lessons.generated(lineage,day) || lessons.sessions(day,day).stream().anyMatch(existing -> existing.classId()==c.id() && existing.start().equals(schedule.start()) && existing.end().equals(schedule.end()))){ignored++;continue;}
-                var teacher=classes.teachers(c.id()).stream().filter(t -> !t.assignedAt().isAfter(occurs) && (t.endedAt()==null || t.endedAt().isAfter(occurs))).sorted(Comparator.comparing(ClassTeacher::responsible).reversed()).map(t -> users.findById(t.userId()).orElseThrow()).filter(u -> u.active() && u.role()==Role.TEACHER).findFirst();
+                var teacher=classes.teachers(c.id()).stream().filter(t -> !t.assignedAt().isAfter(occurs) && (t.endedAt()==null || t.endedAt().isAfter(occurs))).sorted(Comparator.comparing(ClassTeacher::responsible).reversed()).map(t -> users.findById(t.userId()).orElseThrow()).filter(u -> u.active() && u.role().canActAsTeacher()).findFirst();
                 var overlaps=overlaps(c.id(),day,schedule.start(),schedule.end(),null);
                 if(teacher.isEmpty() || !overlaps.isEmpty()) {conflicts++;details.add(c.name()+" em "+day+" "+schedule.start()+": "+(teacher.isEmpty()?"defina um professor vigente":"aula concreta sobreposta"));continue;}
                 long id=lessons.insert(c.id(),schedule.id(),lineage,day,day,schedule.start(),schedule.end(),TrainingSession.Type.REGULAR,teacher.get().id(),null,"Gerada a partir do horário #"+schedule.id(),ops.operator());
@@ -118,7 +118,7 @@ public class TrainingSessionService {
     public record Management(TrainingSession session,String changes,User minister) { }
     public record AttendanceEdit(long studentId,Long attendanceId,long revision,ClassAttendance.Status status,String justification) { }
     public Management management(long id){return ops.read(VIEW_SESSIONS,()->new Management(required(id),lessons.changes(id),users.findById(required(id).teacherId()).orElseThrow()));}
-    public Long defaultTeacher(long classId){return ops.read(VIEW_SESSIONS,()->{ops.requireClass(classId);return classes.teachers(classId).stream().filter(t->t.endedAt()==null).sorted(Comparator.comparing(ClassTeacher::responsible).reversed()).map(ClassTeacher::userId).filter(id->users.findById(id).map(u->u.active()&&u.role()==Role.TEACHER).orElse(false)).findFirst().orElse(null);});}
+    public Long defaultTeacher(long classId){return ops.read(VIEW_SESSIONS,()->{ops.requireClass(classId);return classes.teachers(classId).stream().filter(t->t.endedAt()==null).sorted(Comparator.comparing(ClassTeacher::responsible).reversed()).map(ClassTeacher::userId).filter(id->users.findById(id).map(u->u.active()&&u.role().canActAsTeacher()).orElse(false)).findFirst().orElse(null);});}
     /** One transaction protects the draft against reader writes and rolls back the entire save on conflict. */
     public TrainingSession saveManagement(long id,long revision,long teacher,String notes,String changes,List<AttendanceEdit> edits,boolean close) {
         return saveManagement(id,revision,teacher,notes,changes,edits,close,null);
@@ -129,7 +129,7 @@ public class TrainingSessionService {
             if(schedule!=null){reschedule(id,revision,schedule,Set.of());old=required(id);}
             if(old.status()!=TrainingSession.Status.IN_PROGRESS && old.status()!=TrainingSession.Status.SCHEDULED)throw new IllegalArgumentException("Aula encerrada ou cancelada: os registros estão disponíveis somente para consulta.");
             var instructor=users.findById(teacher).orElseThrow(()->new IllegalArgumentException("Selecione o professor ministrante."));
-            if(teacher!=old.teacherId() && (!instructor.active() || instructor.role()!=Role.TEACHER))throw new IllegalArgumentException("Selecione um professor ativo.");
+            if(teacher!=old.teacherId() && (!instructor.active() || !instructor.role().canActAsTeacher()))throw new IllegalArgumentException("Selecione um professor ativo.");
             String observations=notes==null?"":notes.strip(), alterations=changes==null?"":changes.strip();
             if(observations.length()>2000 || alterations.length()>2000)throw new IllegalArgumentException("Observações e alterações devem ter até 2000 caracteres cada.");
             for(var edit:edits)attendance.applyManagementEdit(old,edit);
@@ -148,7 +148,7 @@ public class TrainingSessionService {
         if(!ops.requireClass(draft.classId()).active())throw new IllegalArgumentException("Selecione uma turma ativa.");
         validateTime(draft.date(),draft.start(),draft.end());
         var user=users.findById(draft.teacherId()).orElseThrow(() -> new IllegalArgumentException("Selecione um professor."));
-        if(!user.active() || user.role()!=Role.TEACHER)throw new IllegalArgumentException("O professor deve ser uma conta de professor ativa.");
+        if(!user.active() || !user.role().canActAsTeacher())throw new IllegalArgumentException("O professor deve ser uma conta de professor ativa.");
     }
     private List<TrainingSession> overlaps(long classId,LocalDate date,LocalTime start,LocalTime end,Long except) {
         return lessons.sessions(date,date).stream().filter(s -> (except==null || s.id()!=except) && s.status()!=TrainingSession.Status.CANCELLED && start.isBefore(s.end()) && s.start().isBefore(end)).toList();

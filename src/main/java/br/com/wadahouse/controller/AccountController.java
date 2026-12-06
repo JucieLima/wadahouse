@@ -44,6 +44,7 @@ public final class AccountController {
     @FXML private TabPane tabs;
     @FXML private Tab personalTab,securityTab;
     @FXML private PasswordInput existing,replacement,confirm;
+    @FXML private PasswordRequirements requirements;
     @FXML private Label recoveryStatus;
     @FXML private Button recoveryButton;
     @FXML private Button saveProfile,cancelProfile,save,clearPassword,retry,focusError;
@@ -51,24 +52,13 @@ public final class AccountController {
 
     public AccountController(AuthenticationService auth,AccountProfileService profiles,Consumer<User> onUpdated){this.auth=auth;this.profiles=profiles;this.onUpdated=onUpdated;stamp=profiles.sessionStamp();}
     @FXML private void initialize(){
+        requirements.observe(replacement,()->snapshot==null?"":snapshot.user().username());
         editors.put("name",fullName);editors.put("email",email);editors.put("phone",phone);editors.put("birthDate",birthDate);
         editors.put("postalCode",postalCode);editors.put("street",street);editors.put("number",number);editors.put("complement",complement);
         editors.put("neighborhood",neighborhood);editors.put("city",city);editors.put("state",state);editors.put("weight",weight);
         editors.put("emergencyName",emergencyName);editors.put("emergencyPhone",emergencyPhone);
         state.getItems().setAll("","AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO");
-        birthDate.setConverter(new StringConverter<>() {
-            public String toString(LocalDate d){return d==null?"":dateFormat.format(d);}
-            public LocalDate fromString(String text){
-                try{return text==null||text.isBlank()?null:LocalDate.parse(text,dateFormat);}
-                catch(DateTimeException ex){
-                    LocalDate previous=birthDate.getValue();
-                    javafx.application.Platform.runLater(()->{
-                        if(Objects.equals(previous,birthDate.getValue())&&birthDate.getEditor().getText().equals(toString(previous)))birthDate.getEditor().setText(text);
-                    });
-                    return previous;
-                }
-            }
-        });
+        BrazilianDates.configure(birthDate);
         for(var editor:editors.values()){
             if(editor instanceof TextInputControl field)field.textProperty().addListener((o,a,b)->changed());
             else if(editor instanceof PhoneInput field)field.textProperty().addListener((o,a,b)->changed());
@@ -113,7 +103,7 @@ public final class AccountController {
         updateIdentity(loaded.user());showPhoto(loaded.photo());
         profileLocation.setText(d.city()+(d.state().isBlank()?"":" • "+d.state()));visible(profileLocation,!d.city().isBlank());
         graduation.setText("Graduação acadêmica: "+loaded.graduation());
-        updatedAt.setText(loaded.updatedAt()==null?"Ainda não há uma data registrada de atualização deste perfil.":"Última atualização dos dados pessoais: "+DateTimeFormatter.ofPattern("dd/MM/yyyy 'às' HH:mm").withZone(ZoneId.systemDefault()).format(Instant.parse(loaded.updatedAt())));
+        updatedAt.setText(loaded.updatedAt()==null?"Ainda não há uma data registrada de atualização deste perfil.":"Última atualização dos dados pessoais: "+DateTimeFormatter.ofPattern("dd/MM/yyyy 'às' HH:mm").withZone(profiles.academyZone()).format(Instant.parse(loaded.updatedAt())));
         boolean mandatory=loaded.user().passwordChangeRequired();personalTab.setDisable(mandatory);
         instruction.setText(mandatory?"Troca obrigatória: defina sua senha pessoal para liberar os módulos.":"Confirme a senha atual para definir uma nova senha.");
         if(mandatory)tabs.getSelectionModel().select(securityTab);
@@ -181,7 +171,7 @@ public final class AccountController {
     @FXML private void saveProfile(){saveProfile(null);}
     private void saveProfile(Runnable after){
         if(busy||snapshot==null)return;
-        changed();if(!errors.isEmpty()){focusFirstError();UserFeedback.error(root,"Revise os campos indicados antes de salvar.");return;}
+        changed();if(!errors.isEmpty()){focusFirstError();return;}
         if(!dirty()){if(after!=null)after.run();return;}
         AccountData input=read();long revision=snapshot.revision();busy(true,"Salvando dados pessoais…");
         AsyncAction.run(tabs,operation,()->profiles.save(stamp,revision,input),loaded->{
@@ -194,7 +184,7 @@ public final class AccountController {
     private String passwordError(){
         if(!passwordDraft())return "";
         if(existing.getText().isEmpty())return "Informe a senha atual.";
-        try{var policy=new PasswordService();if(snapshot!=null&&snapshot.user().role()==br.com.wadahouse.model.Role.ADMIN)policy.validateAdministrative(replacement.getText());else policy.validateNew(replacement.getText());}catch(IllegalArgumentException ex){return ex.getMessage();}
+        try{new PasswordService().validateNew(replacement.getText(),snapshot==null?null:snapshot.user().username());}catch(IllegalArgumentException ex){return ex.getMessage();}
         if(!replacement.getText().equals(confirm.getText()))return "A confirmação da nova senha não confere.";
         if(existing.getText().equals(replacement.getText()))return "A nova senha deve ser diferente da atual.";
         return "";
@@ -203,14 +193,14 @@ public final class AccountController {
     @FXML private void savePassword(){
         if(busy||snapshot==null)return;
         String error=passwordDraft()?passwordError():"Preencha a senha atual, a nova senha e a confirmação.";
-        if(!error.isEmpty()){clearSecrets();message.setText(error);UserFeedback.error(root,error);return;}
+        if(!error.isEmpty()){message.setText(error);return;}
         String old=existing.getText(),next=replacement.getText(),confirmation=confirm.getText();
         clearSecrets();busy(true,"Atualizando a senha…");
         AsyncAction.run(tabs,message,()->{auth.changePassword(stamp,old,next,confirmation);return auth.requireUser();},user->{
             if(!validScreen())return;busy(false,"");clearSecrets();personalTab.setDisable(false);refreshButtons();instruction.setText("Confirme a senha atual para definir uma nova senha.");onUpdated.accept(user);success("Senha atualizada com sucesso.");message.setText("Senha atualizada com sucesso.");
-        },failure->{if(!validScreen())return;busy(false,"");clearSecrets();UserFeedback.error(root,UserFeedback.description(failure));});
+        },failure->{if(!validScreen())return;busy(false,"");clearSecrets();message.setText(UserFeedback.description(failure));});
     }
-    private void showFailure(Throwable failure){summaryText.setText(UserFeedback.description(failure));visible(focusError,!errors.isEmpty());visible(errorSummary,true);UserFeedback.error(root,UserFeedback.description(failure));}
+    private void showFailure(Throwable failure){summaryText.setText(UserFeedback.description(failure));visible(focusError,!errors.isEmpty());visible(errorSummary,true);}
     private void success(String text){successText.setText(text);visible(successBanner,true);}
     @FXML private void dismissSuccess(){visible(successBanner,false);}
     private void reflow(double width){
@@ -229,7 +219,7 @@ public final class AccountController {
         var discard=new ButtonType("Descartar alterações",ButtonBar.ButtonData.NO);
         var stay=new ButtonType("Continuar editando",ButtonBar.ButtonData.CANCEL_CLOSE);
         var saveExit=new ButtonType("Salvar e sair",ButtonBar.ButtonData.YES);
-        Alert dialog=new Alert(Alert.AlertType.CONFIRMATION,"",discard,stay,saveExit);
+        br.com.wadahouse.view.AppDialog dialog=new br.com.wadahouse.view.AppDialog(Alert.AlertType.CONFIRMATION,"",discard,stay,saveExit);
         dialog.initOwner(root.getScene().getWindow());dialog.setTitle("Alterações não salvas");dialog.setHeaderText("Você possui alterações ainda não salvas.");
         dialog.getDialogPane().setId("account-unsaved-dialog");
         dialog.setContentText("Destino: "+destination+".\n"+(dirty()?"Campos alterados: "+changedFields()+".\n":"")+(passwordDraft()?"Há campos de senha preenchidos. A senha só pode ser atualizada pela ação Atualizar senha. Para usar Salvar e sair, conclua ou limpe esses campos primeiro.\n":"")+"Descartar alterações remove apenas as modificações desta página.");

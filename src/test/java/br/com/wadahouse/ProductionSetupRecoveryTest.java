@@ -19,7 +19,7 @@ import static org.assertj.core.api.Assertions.*;
 
 class ProductionSetupRecoveryTest {
     @TempDir Path directory;
-    static final String PASSWORD="Minha frase segura inicial!", NEXT="Outra frase segura e pessoal!";
+    static final String PASSWORD="Minha frase segura inicial 42!", NEXT="Outra frase segura e pessoal 73!";
     String previous;
     @BeforeEach void isolate(){previous=System.getProperty("wadahouse.biometric.key-file");System.setProperty("wadahouse.biometric.key-file","");}
     @AfterEach void restore(){if(previous==null)System.clearProperty("wadahouse.biometric.key-file");else System.setProperty("wadahouse.biometric.key-file",previous);}
@@ -166,8 +166,8 @@ class ProductionSetupRecoveryTest {
             security.resetByAdministrator(stamp,teacher.id(),PASSWORD,NEXT,NEXT);
             auth.logout();assertThat(auth.login("teacher",NEXT).passwordChangeRequired()).isTrue();
             assertThatThrownBy(()->security.prepareForAccount(c.getBean(SessionService.class).generation(),NEXT)).isInstanceOf(SecurityException.class);
-            auth.changePassword(NEXT,"Minha senha pessoal nova!","Minha senha pessoal nova!");
-            assertThatThrownBy(()->security.resetByAdministrator(c.getBean(SessionService.class).generation(),admin.id(),"Minha senha pessoal nova!",NEXT,NEXT)).isInstanceOf(SecurityException.class);
+            auth.changePassword(NEXT,"Minha senha pessoal nova 82!","Minha senha pessoal nova 82!");
+            assertThatThrownBy(()->security.resetByAdministrator(c.getBean(SessionService.class).generation(),admin.id(),"Minha senha pessoal nova 82!",NEXT,NEXT)).isInstanceOf(SecurityException.class);
         }
     }
     @Test void simultaneousUseHasExactlyOneWinner() throws Exception {

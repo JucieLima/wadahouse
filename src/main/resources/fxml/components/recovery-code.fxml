@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<fx:root type="VBox" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" spacing="12">
-    <Label text="Guarde seu código de recuperação" styleClass="account-section-title" wrapText="true"/>
-    <Label text="Este código permite redefinir sua senha uma única vez. Guarde-o em local seguro, preferencialmente fora deste computador. Não será possível consultá-lo novamente. Um novo código substituirá o anterior ao confirmar a operação." styleClass="muted" wrapText="true"/>
-    <TextField fx:id="code" id="recovery-issued-code" editable="false" accessibleText="Código de recuperação, confidencial"/>
-    <FlowPane hgap="10" vgap="10"><Button text="Copiar código" onAction="#copy"/><Button text="Salvar em arquivo" onAction="#save"/><Button text="Imprimir código" onAction="#print"/></FlowPane>
-    <CheckBox fx:id="stored" id="recovery-code-stored" text="Guardei este código em um local seguro" wrapText="true"/>
-    <Label fx:id="result" styleClass="form-message" wrapText="true"/>
+<?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
+<fx:root type="VBox" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" spacing="16" styleClass="recovery-code-panel">
+ <Label fx:id="heading" text="Guarde seu código de recuperação" styleClass="recovery-heading" wrapText="true"/>
+ <Label text="Caso esqueça sua senha, utilize este código para recuperar o acesso à sua conta." styleClass="muted" wrapText="true"/>
+ <VBox alignment="CENTER" spacing="12" styleClass="recovery-code-box"><Label text="CÓDIGO DE RECUPERAÇÃO" styleClass="muted"/><TextField fx:id="code" id="recovery-issued-code" editable="false" styleClass="recovery-secret" accessibleText="Código de recuperação, confidencial"/><Label text="Código de uso único" styleClass="muted"/></VBox>
+ <HBox spacing="12"><Button fx:id="copyButton" text="Copiar" onAction="#copy" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="recovery-action"/><Button fx:id="saveButton" text="Salvar" onAction="#save" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="recovery-action"/><Button fx:id="printButton" text="Imprimir" onAction="#print" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="recovery-action"/></HBox>
+ <Hyperlink text="Exportar documento em PDF" onAction="#exportPdf"/>
+ <Label fx:id="warning" text="Guarde este código em um local seguro, preferencialmente fora deste computador. Ele não poderá ser consultado novamente. Qualquer pessoa com o código poderá redefinir sua senha." styleClass="muted" wrapText="true"/>
+ <CheckBox fx:id="stored" id="recovery-code-stored" text="Confirmo que guardei meu código em um local seguro." wrapText="true"/>
+ <Label fx:id="result" styleClass="form-message" wrapText="true"/>
 </fx:root>

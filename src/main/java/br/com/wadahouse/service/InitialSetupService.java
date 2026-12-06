@@ -78,7 +78,7 @@ public final class InitialSetupService {
         if(!username.matches("[a-z0-9][a-z0-9._-]{2,63}"))throw new Validation("username","Usuário deve ter de 3 a 64 caracteres: letras, números, ponto, hífen ou sublinhado.");
         if(!email.isEmpty()&&(email.length()>254||!email.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+")))throw new Validation("email","Confira o e-mail informado ou deixe o campo vazio.");
         if(r.theme==null||!Set.of("KIMURA_WADA","ORIGINAL").contains(r.theme))throw new Validation("theme","Selecione uma identidade visual.");
-        try{passwords.validateAdministrative(r.password);}catch(IllegalArgumentException e){throw new Validation("password",e.getMessage());}
+        try{passwords.validateNew(r.password,username);}catch(IllegalArgumentException e){throw new Validation("password",e.getMessage());}
         if(!Objects.equals(r.password,r.confirmation))throw new Validation("confirmation","A confirmação da senha não confere.");
     }
     public synchronized void finish(Request r,AccessRecoveryService.Code code,boolean stored){

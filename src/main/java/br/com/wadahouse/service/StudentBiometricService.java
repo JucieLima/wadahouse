@@ -19,6 +19,8 @@ import org.springframework.transaction.support.TransactionTemplate;
  */
 @Service
 public class StudentBiometricService {
+    @org.springframework.beans.factory.annotation.Autowired private AcademicTime presentationTime;
+    public java.time.ZoneId academyZone(){return presentationTime.zone();}
     public record DeviceTemplate(String serial, long templateId, StudentBiometric association, Student student) { }
     public record Inventory(BiometricReader.Information device, Set<Long> deviceIds, Set<Long> unassociatedIds,
                             List<DeviceTemplate> templates, List<StudentBiometricRepository.DeletionPending> pendingDeletions) { }

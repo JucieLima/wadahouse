@@ -2,6 +2,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import br.com.wadahouse.view.PasswordInput?>
+<?import br.com.wadahouse.view.PasswordRequirements?>
 <?import br.com.wadahouse.view.RecoveryCodePane?>
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.AccessRecoveryController" fx:id="root" id="access-recovery-root" styleClass="workspace" spacing="12">
     <Label fx:id="title" styleClass="page-title" wrapText="true"/>
@@ -10,10 +11,10 @@
             <Label fx:id="help" styleClass="muted" wrapText="true"/>
             <VBox fx:id="credentials" spacing="8"><Label text="Nome de usuário"/><TextField fx:id="username" id="recovery-username" promptText="Nome de usuário" accessibleText="Nome de usuário"/><Label text="Código de recuperação"/><TextField fx:id="recovery" id="recovery-input" promptText="Código guardado anteriormente" accessibleText="Código de recuperação"/></VBox>
             <PasswordInput fx:id="current" inputId="recovery-current-password" promptText="Confirme sua senha atual"/>
-            <VBox fx:id="passwords" spacing="8"><Label text="Nova senha / senha temporária"/><PasswordInput fx:id="replacement" inputId="recovery-new-password" promptText="Frase-senha com pelo menos 15 caracteres"/><Label text="Confirmação da nova senha"/><PasswordInput fx:id="confirmation" inputId="recovery-confirm-password" promptText="Repita a nova senha"/><Label text="Use pelo menos 15 caracteres e no máximo 72 bytes UTF-8. Espaços, colagem e caracteres especiais são permitidos." styleClass="muted" wrapText="true"/></VBox>
+            <VBox fx:id="passwords" spacing="8"><Label fx:id="passwordLabel" text="Nova senha"/><PasswordInput fx:id="replacement" inputId="recovery-new-password" promptText="Defina sua nova senha"/><Label text="Confirmação da nova senha"/><PasswordInput fx:id="confirmation" inputId="recovery-confirm-password" promptText="Repita a nova senha"/><PasswordRequirements fx:id="requirements"/></VBox>
             <RecoveryCodePane fx:id="issued"/>
             <Label fx:id="message" id="recovery-message" wrapText="true" styleClass="form-message"/>
         </VBox>
     </content></ScrollPane>
-    <FlowPane hgap="10" vgap="10" alignment="CENTER_RIGHT"><Button id="recovery-cancel" text="Fechar / Cancelar" onAction="#cancel"/><Button fx:id="next" id="recovery-next" text="Continuar" onAction="#next" styleClass="primary-button"/><Button fx:id="finish" id="recovery-finish" text="Confirmar e salvar" onAction="#finish" styleClass="primary-button"/></FlowPane>
+    <FlowPane hgap="10" vgap="10" alignment="CENTER_RIGHT"><Button fx:id="cancel" id="recovery-cancel" text="Cancelar" onAction="#cancel"/><Button fx:id="next" id="recovery-next" text="Continuar" onAction="#next" styleClass="primary-button"/><Button fx:id="finish" id="recovery-finish" text="Confirmar e salvar" onAction="#finish" styleClass="primary-button"/></FlowPane>
 </VBox>
