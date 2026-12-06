@@ -53,6 +53,28 @@ semelhança com o protótipo. O fuso acadêmico existente é somente leitura nes
 página. Executar `AcademySettingsServiceTest` e, separadamente,
 `AcademySettingsUiTest` com `-Dwadahouse.settingsUiTest=true` nas regressões.
 
+## Contexto visual persistente e continuidade operacional
+
+A organização da interface deve priorizar a clareza, a continuidade operacional e a prevenção de erros humanos.
+
+A utilização de abas, janelas modais e outras formas de navegação é permitida e incentivada quando contribuir para a organização das funcionalidades e reduzir a complexidade visual, desde que preserve o contexto da operação.
+
+### Princípios obrigatórios
+
+- **Contexto visual persistente:** sempre que uma operação estiver relacionada a uma entidade selecionada, sua identificação deve permanecer claramente visível durante a navegação.
+- **Continuidade da seleção:** a transição entre abas não deve exigir seleções redundantes nem alterar silenciosamente o contexto atual.
+- **Integridade operacional:** toda operação deve permanecer vinculada à entidade para a qual foi iniciada, independentemente de mudanças na interface ou do processamento assíncrono.
+- **Distinção de escopo:** funcionalidades individuais e globais devem ser claramente diferenciadas.
+- **Preservação do estado:** mudanças de navegação não devem provocar perda silenciosa de informações ou alterações não salvas.
+- **Identificação nas janelas modais:** operações contextuais devem apresentar claramente a entidade afetada e a ação que está sendo executada.
+- **Simplicidade visual:** utilizar cabeçalhos persistentes, títulos contextualizados e outros recursos discretos, sem duplicação desnecessária de informações.
+
+Esses princípios devem ser aplicados transversalmente ao sistema, considerando alunos, professores, turmas, aulas, planos, mensalidades, registros de frequência e demais entidades.
+
+O operador nunca deve precisar retornar à tela anterior para descobrir sobre quem ou sobre o que está realizando uma operação.
+
+A preservação do contexto não deve resultar em complexidade arquitetural desnecessária. Reaproveitar componentes e mecanismos de gerenciamento de estado sempre que possível.
+
 ## Contexto e arquitetura
 
 Sistema desktop de gestão de academia de Jiu-Jitsu. Usar Java 21, JavaFX,

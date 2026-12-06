@@ -75,6 +75,12 @@ class NavigationUiTest {
                 assertThat(stage.getScene().lookup("#breadcrumb").getAccessibleText()).isEqualTo("Sistema → Usuários");
                 assertThat(stage.getScene().lookup("#user-table")).isNotNull();
                 assertThat(((ComboBox<?>) stage.getScene().lookup("#user-role")).getItems().contains(br.com.wadahouse.model.Role.DEVELOPER)).isFalse();
+                assertThat(((ComboBox<?>) stage.getScene().lookup("#user-role")).getItems().stream().map(String::valueOf).toList())
+                        .containsExactly("Administrador", "Professor", "Aluno");
+                @SuppressWarnings("unchecked") var roleColumn=(TableColumn<br.com.wadahouse.model.User,String>)
+                        ((TableView<?>)stage.getScene().lookup("#user-table")).getColumns().get(2);
+                assertThat(roleColumn.getCellObservableValue(context.getBean(br.com.wadahouse.service.AuthorizationService.class).currentUser()).getValue())
+                        .isEqualTo("Desenvolvedor");
                 ((ToggleButton) stage.getScene().lookup("#nav-students")).fire();
                 return null;
             });

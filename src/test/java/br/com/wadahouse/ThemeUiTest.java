@@ -49,12 +49,18 @@ class ThemeUiTest {
                 for(int[] size:List.of(new int[]{1366,768},new int[]{1680,900},new int[]{1920,1080})){
                     fx(()->{stage.setWidth(size[0]);stage.setHeight(size[1]);return null;});Thread.sleep(150);
                     fx(()->{css();assertBackground(".sidebar",identity==VisualTheme.ORIGINAL?"#142238":"#0D0D0D");
-                        assertBelts();var content=node("dashboard-root");assertThat(content.getBoundsInLocal().getWidth()).isLessThanOrEqualTo(stage.getScene().getWidth()-225);
+                        assertBelts();assertDashboardFinish();var content=node("dashboard-root");assertThat(content.getBoundsInLocal().getWidth()).isLessThanOrEqualTo(stage.getScene().getWidth()-225);
                         if(size[0]==1366)snapshot("theme-"+identity.name().toLowerCase()+"-dashboard.png");return null;});
                 }
                 for(String navigation:List.of("nav-students","nav-classes","nav-sessions","nav-account","nav-users","nav-settings")){
                     fx(()->{click(navigation);return null;});Thread.sleep(150);
-                    await(()->!busy());fx(()->{css();assertSharedDimensions();assertThat(stage.getScene().getRoot().getStyleClass()).contains(identity==VisualTheme.KIMURA_WADA?"theme-kimura":"theme-original");if(navigation.equals("nav-students"))assertSelection(identity);return null;});
+                    await(()->!busy());fx(()->{css();assertSharedDimensions();assertThat(stage.getScene().getRoot().getStyleClass()).contains(identity==VisualTheme.KIMURA_WADA?"theme-kimura":"theme-original");if(navigation.equals("nav-students"))assertSelection(identity);
+                        if(navigation.equals("nav-account")){
+                            var icon=(org.kordamp.ikonli.javafx.FontIcon)stage.getScene().lookup(".account-cover-icon");
+                            assertThat(icon.getIconColor()).isEqualTo(Color.web(identity==VisualTheme.KIMURA_WADA?"#FFFFFF":"#47918c"));
+                        }
+                        if(navigation.equals("nav-settings"))assertPopupContrast(identity);
+                        return null;});
                 }
                 fx(()->{click("appbar-profile");return null;});
                 await(()->Window.getWindows().stream().anyMatch(w->w instanceof ContextMenu&&w.isShowing()));
@@ -74,6 +80,40 @@ class ThemeUiTest {
             assertThat(restored.getBean(ThemeManager.class).theme()).isEqualTo(VisualTheme.ORIGINAL);
             fx(()->{stage=new Stage();restored.getBean(MainWindow.class).show(stage);css();assertLogo("login-brand-mark",false);stage.close();return null;});
         }finally{Platform.exit();}
+    }
+    void assertDashboardFinish(){
+        for(var n:stage.getScene().getRoot().lookupAll(".dashboard-kpi-link")){
+            var button=(Button)n;var graphic=(BorderPane)button.getGraphic();
+            var caption=(Label)graphic.getLeft();var arrow=graphic.getRight();
+            var bounds=button.getBoundsInParent();var cardBounds=button.getParent().getBoundsInParent();
+            for(String state:List.of("hover","focused")){
+                button.pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass(state),true);css();
+                assertThat(button.getBorder().getStrokes().getFirst().getTopStroke()).isEqualTo(Color.TRANSPARENT);
+                assertThat(button.getBoundsInParent()).isEqualTo(bounds);
+                assertThat(button.getParent().getBoundsInParent()).isEqualTo(cardBounds);
+                assertThat(caption.isUnderline()).isTrue();
+                var a=caption.localToScene(caption.getLayoutBounds());var b=arrow.localToScene(arrow.getLayoutBounds());
+                assertThat(a.getCenterY()).isCloseTo(b.getCenterY(),within(1.0));
+                assertThat(graphic.getPadding().getLeft()).isEqualTo(state.equals("hover")?5:0);
+                button.pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass(state),false);css();
+            }
+        }
+    }
+    void assertPopupContrast(VisualTheme theme){
+        var combo=(ComboBox<?>)node("academy-theme");combo.show();css();
+        try{
+            var popup=Window.getWindows().stream().filter(w->w instanceof PopupWindow && w.isShowing() && w.getScene().lookup(".list-view")!=null).findFirst().orElseThrow();
+            var root=popup.getScene().getRoot();root.applyCss();root.layout();
+            var cells=root.lookupAll(".list-cell").stream().filter(n->n instanceof ListCell<?> c&&!c.isEmpty()).map(n->(ListCell<?>)n).toList();
+            assertThat(cells).isNotEmpty();
+            if(theme==VisualTheme.KIMURA_WADA)for(var cell:cells)for(String state:List.of("hover","selected","focused")){
+                var pseudo=javafx.css.PseudoClass.getPseudoClass(state);cell.pseudoClassStateChanged(pseudo,true);root.applyCss();
+                assertThat(cell.getTextFill()).isEqualTo(Color.WHITE);
+                assertThat(cell.getBackground().getFills().getFirst().getFill()).isEqualTo(Color.web("#A60311"));
+                cell.pseudoClassStateChanged(pseudo,false);root.applyCss();
+            }
+            assertThat(((ListCell<?>)combo.lookup(".list-cell")).getTextFill()).isNotEqualTo(Color.WHITE);
+        }finally{combo.hide();}
     }
     void assertSharedDimensions(){
         for(var node:stage.getScene().getRoot().lookupAll(".button"))if(node instanceof Button button && button.getHeight()>0){
@@ -98,6 +138,10 @@ class ThemeUiTest {
     }
     void assertSelection(VisualTheme theme){
         var table=(TableView<?>)node("student-table");assertThat(table.getItems()).hasSize(11);table.getSelectionModel().selectFirst();table.requestFocus();css();node("student-search").requestFocus();css();
+        for(var n:table.lookupAll(".table-cell"))if(n instanceof TableCell<?,?> cell&&!cell.isEmpty()){
+            assertThat(cell.getPadding().getLeft()).isEqualTo(10);
+            assertThat(cell.getPadding().getRight()).isEqualTo(10);
+        }
         var cell=table.lookupAll(".table-cell").stream().filter(n->n instanceof TableCell<?,?> c&&c.getTableRow()!=null&&c.getTableRow().isSelected()&&c.getText()!=null&&!c.getText().isBlank()).map(n->(TableCell<?,?>)n).findFirst().orElseThrow();
         assertThat(cell.getTextFill()).isEqualTo(theme==VisualTheme.ORIGINAL?Color.WHITE:Color.web("#0D0D0D"));
     }

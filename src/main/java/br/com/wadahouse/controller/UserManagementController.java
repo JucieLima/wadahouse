@@ -20,7 +20,7 @@ public final class UserManagementController {
     @FXML private Label message;
     public UserManagementController(UserManagementService service){this.service=service;}
     @FXML private void initialize(){
-        column(nameColumn,User::name);column(usernameColumn,User::username);column(roleColumn,u -> u.role().name());column(statusColumn,u -> u.active()?"Ativo":"Inativo");
+        column(nameColumn,User::name);column(usernameColumn,User::username);column(roleColumn,u -> u.role().getDisplayName());column(statusColumn,u -> u.active()?"Ativo":"Inativo");
         role.getItems().setAll(Role.ADMIN,Role.TEACHER,Role.STUDENT);role.setValue(Role.TEACHER);
         table.getSelectionModel().selectedItemProperty().addListener((o,a,user) -> {
             if(user==null)return;

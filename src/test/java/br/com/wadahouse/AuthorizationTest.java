@@ -23,6 +23,12 @@ class AuthorizationTest {
             var repository = context.getBean(UserRepository.class);
             long id = repository.insert("role-test", "Pessoa de teste", TestSupport.HASH, role, true, null);
             var jdbc = context.getBean(JdbcTemplate.class);
+            // toString() is a translated label; storage and round trips must keep enum codes.
+            assertThat(jdbc.queryForObject("SELECT role FROM app_user WHERE id = ?", String.class, id)).isEqualTo(role.name());
+            assertThat(repository.findById(id).orElseThrow().role()).isEqualTo(role);
+            repository.update(id, "role-test", "Nome atualizado", role, true, null);
+            assertThat(jdbc.queryForObject("SELECT role FROM app_user WHERE id = ?", String.class, id)).isEqualTo(role.name());
+            assertThat(repository.find("role-test").orElseThrow().role()).isEqualTo(role);
             jdbc.update("UPDATE app_user SET must_change_password = 0 WHERE id = ?", id);
             var auth = context.getBean(AuthenticationService.class);
             var authorization = context.getBean(AuthorizationService.class);

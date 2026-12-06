@@ -93,6 +93,12 @@ Senhas de 6 caracteres a 72 bytes UTF-8, BCrypt custo 12; cinco tentativas invá
 
 ## Perfis e permissões
 
+As telas exibem Desenvolvedor, Administrador, Professor e Aluno, definidos em
+`Role.getDisplayName()`/`toString()`. O banco continua armazenando os códigos
+`DEVELOPER`, `ADMIN`, `TEACHER` e `STUDENT` por `name()`; os números de `getValue()`
+não são usados na persistência. Alterar um rótulo não altera permissões nem exige
+migração dos registros existentes.
+
 - DEVELOPER e ADMIN: administração de alunos, usuários, turmas, matrículas, configurações e biometria, conforme permissões.
 - TEACHER: consulta de alunos e turmas atribuídas, gestão dos respectivos horários e operações acadêmicas autorizadas. A frequência manual é comportamento previsto, mas atualmente requer correção.
 - STUDENT: dashboard, conta própria e consulta do cadastro vinculado.
@@ -368,6 +374,9 @@ modal com quatro indicadores reais; inventário e notificações mantêm escopo 
 Os controles compartilham alturas de 40 px, com ações de tabela de 32 px. As tabelas
 ajustam a altura até cinco linhas; em Alunos, a área de trabalho rola sob o cabeçalho
 fixo. Consulte a [padronização visual e suas verificações](docs/ui-design-system-standardization-delivery.md).
+O acabamento compartilhado inclui links dos indicadores sem borda, tabelas com
+10 px de padding horizontal e contraste dos seletores e do ícone de perfil no
+Kimura; veja [componentes e medidas compartilhadas](docs/design-system.md).
 Veja a [entrega da interface de gestão de alunos e biometria](docs/student-management-biometric-ui-refactoring-delivery-2026-12-05.md).
 
 A ampliação independente C++ inclui M7 (verificação 1:1, sensor e imagem) e M8

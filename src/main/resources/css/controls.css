@@ -52,6 +52,13 @@
 .root .breadcrumb-item { -fx-min-height: 24; -fx-pref-height: 24; -fx-max-height: 24; -fx-padding: 0; -fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 13px; }
 .root .dashboard-shortcut { -fx-min-height: 66; -fx-pref-height: 66; -fx-max-height: 66; -fx-padding: 12; -fx-alignment: CENTER_LEFT; }
 .root .dashboard-kpi-link { -fx-min-height: 28; -fx-pref-height: 28; -fx-max-height: 28; -fx-padding: 0; -fx-alignment: CENTER_LEFT; }
+/* Keep the hit area and insets stable, including keyboard focus. */
+.root .dashboard-kpi-link, .root .dashboard-kpi-link:hover,
+.root .dashboard-kpi-link:focused, .root .dashboard-kpi-link:disabled {
+    -fx-border-color: transparent; -fx-effect: null;
+}
+.root .dashboard-kpi-link:focused .dashboard-link-caption { -fx-underline: true; }
+.root .dashboard-kpi-link:hover > .dashboard-link-content { -fx-padding: 0 5; }
 .root .shell-profile-button { -fx-min-height: 38; -fx-pref-height: 38; -fx-max-height: 38; -fx-padding: 0; -fx-background-color: transparent; -fx-border-color: transparent; }
 .root .dashboard-warning-close { -fx-min-height: 32; -fx-pref-height: 32; -fx-max-height: 32; -fx-padding: 0 7; }
 .root .tab-pane .tab { -fx-padding: 9 16; -fx-border-width: 0 0 2 0; -fx-border-color: transparent; }
@@ -63,6 +70,8 @@
 .root .table-view { -fx-fixed-cell-size: 42; }
 .root .table-view .column-header, .root .table-view .filler { -fx-size: 40; }
 .root .table-view .column-header .label { -fx-padding: 0 10; }
+/* Only horizontal insets change; row height and column-specific alignment stay intact. */
+.root .table-view .table-cell { -fx-padding: 0.166667em 10; }
 .enrollment-dialog .progress-bar > .track { -fx-background-color: -brand-border; -fx-background-radius: 6; -fx-border-width: 0; -fx-background-insets: 0; }
 .enrollment-dialog .progress-bar > .bar { -fx-background-color: #15803d; -fx-background-radius: 6; -fx-background-insets: 0; -fx-padding: 5; }
 .root .enrollment-confirmed { -fx-text-fill: #15803d; }

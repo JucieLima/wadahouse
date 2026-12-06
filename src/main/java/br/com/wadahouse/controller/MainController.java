@@ -282,7 +282,7 @@ public class MainController {
 
     private void setUser(br.com.wadahouse.model.User user) {
         userName.setText(user.name());
-        userRole.setText(switch(user.role()){case DEVELOPER->"Desenvolvedor";case ADMIN->"Administrador";case TEACHER->"Professor";case STUDENT->"Aluno";});
+        userRole.setText(user.role().getDisplayName());
         refreshPhoto();
     }
 

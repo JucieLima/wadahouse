@@ -167,3 +167,18 @@
 .theme-kimura .dashboard-link, .theme-kimura .dashboard-link-caption,
 .theme-kimura .account-tabs .tab:selected .tab-label,
 .theme-kimura .eyebrow, .theme-kimura .badge { -fx-text-fill: -brand-secondary; }
+
+/* Scope to popup rows: the closed ComboBox retains its normal text and surface. */
+.theme-kimura .combo-box-popup .list-view .list-cell:filled:hover,
+.theme-kimura .combo-box-popup .list-view .list-cell:filled:selected,
+.theme-kimura .combo-box-popup .list-view .list-cell:filled:focused {
+    -fx-background-color: -brand-secondary;
+    -fx-text-fill: -brand-inverse;
+    -fx-text-background-color: -brand-inverse;
+}
+.theme-kimura .combo-box-popup .list-view .list-cell:filled:hover .label,
+.theme-kimura .combo-box-popup .list-view .list-cell:filled:selected .label,
+.theme-kimura .combo-box-popup .list-view .list-cell:filled:focused .label {
+    -fx-text-fill: -brand-inverse;
+}
+.theme-kimura .account-cover-icon { -fx-icon-color: -brand-inverse; -fx-opacity: 0.65; }

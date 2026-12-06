@@ -208,6 +208,16 @@ ações comuns, `.destructive-button` para exclusões. Cada variante distingue h
 pressionado, foco e desabilitado. Hover desabilitado preserva a aparência inativa.
 O foco tem borda cinza estável; abas usam fundo discreto e título sublinhado quando
 recebem foco, além do marcador da aba selecionada. Não remover foco de teclado.
+Links dos indicadores do painel usam sublinhado para foco, sem borda. O hover
+preserva o fundo e o sublinhado existentes e recua somente o conteúdo em 5 px,
+sem alterar as dimensões do botão ou do cartão. Rótulo e seta ficam centralizados
+verticalmente, nas extremidades opostas da área clicável.
+
+Células de tabela compartilham 10 px de padding horizontal com os títulos;
+o padding vertical e os alinhamentos específicos permanecem preservados. No
+Kimura, itens preenchidos dos popups de ComboBox usam fundo vermelho escuro e
+texto branco em hover, seleção e foco, sem afetar o ComboBox fechado. O ícone
+decorativo do perfil usa branco com opacidade 0,65 somente nessa identidade.
 
 As tabelas FXML usam `.content-table`. `ContentSizing` mede o cabeçalho, os insets,
 a escala e a barra horizontal real, reservando de uma a cinco linhas; excedentes
@@ -219,3 +229,27 @@ No cadastro, 100% significa quatro capturas aceitas. A barra e os indicadores s�
 verdes mesmo se a gravação falhar; somente `completed()` apresenta o ícone de
 sucesso e transforma Fechar em ação primária. Continuar e Reiniciar ficam inativos.
 Consulte [a entrega e as evidências](ui-design-system-standardization-delivery.md).
+
+### Refinamento de acabamento visual e consistência dos componentes — 06/12/2026
+
+12 testes aprovados: `AccountProfileServiceTest` (9), `ThemeUiTest` (1),
+`ControlStyleUiTest` (1) e `AccountProfileUiTest` (1). Cada teste JavaFX foi
+executado em invocação própria, com o respectivo opt-in:
+
+```powershell
+.\mvnw.cmd -B '-Dtest=AccountProfileServiceTest' test
+.\mvnw.cmd -B '-Dtest=ThemeUiTest' '-Dwadahouse.themeUiTest=true' test
+.\mvnw.cmd -B '-Dtest=ControlStyleUiTest' '-Dwadahouse.controlsUiTest=true' test
+.\mvnw.cmd -B '-Dtest=AccountProfileUiTest' '-Dwadahouse.accountUiTest=true' test
+.\mvnw.cmd -B -DskipTests package
+```
+
+Os dois temas e as medidas dos componentes foram verificados em 1366×768,
+1680×900 e 1920×1080. Foram conferidos hover/foco sem borda ou deslocamento nos
+indicadores, contraste dos itens do popup, cor do ícone do perfil, padding e
+seleção das tabelas, alturas e cinco linhas completas. O teste de perfil também
+verificou rolagem, foco e proteção de alterações não salvas nessas resoluções.
+As capturas atuais dos dashboards dos dois temas, da galeria de componentes e
+do perfil Kimura em 1366×768 foram revisadas visualmente. A revisão não abrange
+manualmente todas as telas ou escalas DPI do Windows. Não foram usados dados
+operacionais nem hardware real. Logs: `target/visual-finish-*.log`.
