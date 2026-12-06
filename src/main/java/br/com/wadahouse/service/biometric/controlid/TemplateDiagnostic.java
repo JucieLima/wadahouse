@@ -18,15 +18,18 @@ public final class TemplateDiagnostic {
         DiagnosticConsole.configureUtf8();
         if(args.length!=2)throw new IllegalArgumentException("Informe o diretório de dados existente e a porta, por exemplo: C:\\dados COM5.");
         Path directory=Path.of(args[0]).toAbsolutePath().normalize();
-        if(!Files.isRegularFile(directory.resolve("wadahouse.db")))throw new IllegalArgumentException("Banco existente não encontrado. Confira o diretório; nenhum banco foi criado.");
-        try(var lock=new InstallationLock(directory)) {
-            var source=new SQLiteDataSource();source.setUrl("jdbc:sqlite:"+directory.resolve("wadahouse.db"));
+        boolean production=Files.exists(directory.resolve("config/installation.properties"))||Files.exists(directory.resolve("database/wadahouse.db"));
+        if(!Files.isRegularFile(production?directory.resolve("database/wadahouse.db"):directory.resolve("wadahouse.db")))throw new IllegalArgumentException("Banco existente não encontrado. Confira o diretório; nenhum banco foi criado.");
+        var environment=new org.springframework.core.env.StandardEnvironment();environment.setActiveProfiles(production?"production":"development");
+        environment.getPropertySources().addFirst(new org.springframework.core.env.MapPropertySource("diagnostic-storage",Map.of("wadahouse.data-dir",directory.toString())));
+        try(var paths=new br.com.wadahouse.config.StoragePaths(environment);var lock=new InstallationLock(paths.config())) {
+            var source=new SQLiteDataSource();source.setUrl("jdbc:sqlite:"+paths.database());
             source.setEnforceForeignKeys(true);source.setBusyTimeout(5000);
             var jdbc=new JdbcTemplate(source);
-            var cipher=new TemplateCipher(new br.com.wadahouse.service.biometric.BiometricKeyFiles(directory));
+            var cipher=new TemplateCipher(new br.com.wadahouse.service.biometric.BiometricKeyFiles(paths.config(),production?paths.key():br.com.wadahouse.service.biometric.BiometricKeyFiles.defaultPath(),()->System.getProperty("wadahouse.biometric.key-file",System.getenv("WADAHOUSE_BIOMETRIC_KEY_FILE"))));
             var vault=new BiometricTemplateRepository(jdbc,cipher);vault.initialize();
             var links=new StudentBiometricRepository(jdbc,null,null);
-            run(new NativeControlIdSdk(),args[1],vault,links,new BufferedReader(new InputStreamReader(System.in,java.nio.charset.StandardCharsets.UTF_8)),System.out,new DiagnosticEvidenceStore(directory,cipher));
+            run(new NativeControlIdSdk(),args[1],vault,links,new BufferedReader(new InputStreamReader(System.in,java.nio.charset.StandardCharsets.UTF_8)),System.out,new DiagnosticEvidenceStore(paths.config(),cipher));
         }
     }
     static void run(ControlIdSdk delegate,String port,BiometricTemplateRepository vault,StudentBiometricRepository links,BufferedReader input,PrintStream out)throws IOException {

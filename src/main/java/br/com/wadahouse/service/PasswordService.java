@@ -25,6 +25,13 @@ public class PasswordService {
         }
     }
 
+    /** New administrative/recovery credentials; old BCrypt hashes and login policy stay compatible. */
+    public void validateAdministrative(String password) {
+        if(password==null||password.isBlank()||password.codePointCount(0,password.length())<15
+                ||password.getBytes(StandardCharsets.UTF_8).length>72)
+            throw new IllegalArgumentException("Use uma frase-senha com pelo menos 15 caracteres e no máximo 72 bytes UTF-8.");
+    }
+
     public void validateBootstrapHash(String hash) {
         if (hash == null || !hash.matches("\\$2[aby]\\$(12|13|14|15|16)\\$[./A-Za-z0-9]{53}")) {
             throw new IllegalArgumentException("Configure WADAHOUSE_BOOTSTRAP_PASSWORD_HASH com um hash BCrypt de custo 12 a 16.");

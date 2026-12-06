@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 public class SessionService {
     private final UserRepository users;
     private Long userId;
+    private String credential;
     private long generation;
 
     public SessionService(UserRepository users) { this.users = users; }
@@ -21,12 +22,13 @@ public class SessionService {
     synchronized void start(User user, long attempt) {
         if (attempt != generation) throw new IllegalStateException("A tentativa de login foi cancelada.");
         userId = user.id();
+        credential=users.passwordHash(user.id());
     }
 
     public synchronized User requireUser() {
         if (userId == null) throw new IllegalStateException("Entre na sua conta para continuar.");
         User user = users.findById(userId).orElse(null);
-        if (user == null || !user.active()) {
+        if (user == null || !user.active() || !java.util.Objects.equals(credential,users.passwordHash(user.id()))) {
             userId = null;
             throw new IllegalStateException("Sua sessão foi encerrada. Entre novamente.");
         }
@@ -35,6 +37,7 @@ public class SessionService {
     }
 
     public synchronized void logout() { userId = null; generation++; }
+    synchronized void refreshCredential(long id){if(userId!=null&&userId==id)credential=users.passwordHash(id);}
 
     /** Identifies the authenticated session across asynchronous hardware operations. */
     public synchronized long generation() { requireUser(); return generation; }

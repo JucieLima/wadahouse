@@ -16,28 +16,28 @@ import org.sqlite.SQLiteDataSource;
 @Configuration(proxyBeanMethods = false)
 public class DatabaseConfiguration {
     @Bean
-    public br.com.wadahouse.service.biometric.BiometricKeyFiles biometricKeyFiles(Path dataDirectory,
+    public br.com.wadahouse.service.biometric.BiometricKeyFiles biometricKeyFiles(Path dataDirectory, StoragePaths paths,
             @Value("${wadahouse.biometric.default-key-file:}") String defaultKey) {
         return new br.com.wadahouse.service.biometric.BiometricKeyFiles(dataDirectory,
-                defaultKey.isBlank()?br.com.wadahouse.service.biometric.BiometricKeyFiles.defaultPath():Path.of(defaultKey),
+                defaultKey.isBlank()?(paths.production()?paths.key():br.com.wadahouse.service.biometric.BiometricKeyFiles.defaultPath()):Path.of(defaultKey),
                 ()->System.getProperty("wadahouse.biometric.key-file",System.getenv("WADAHOUSE_BIOMETRIC_KEY_FILE")));
     }
     private static final Logger LOG = LoggerFactory.getLogger(DatabaseConfiguration.class);
 
     @Bean
-    public Path dataDirectory(@Value("${wadahouse.data-dir:}") String configuredDirectory) throws IOException {
-        Path directory = DataDirectory.resolve(configuredDirectory);
+    public Path dataDirectory(StoragePaths paths) throws IOException {
+        Path directory = paths.config();
         Files.createDirectories(directory);
         return directory;
     }
 
     @Bean
-    public DataSource dataSource(Path dataDirectory) throws SQLException {
+    public DataSource dataSource(StoragePaths paths) throws SQLException {
         SQLiteConfig config = new SQLiteConfig();
         config.enforceForeignKeys(true);
         config.setBusyTimeout(5000);
         SQLiteDataSource source = new SQLiteDataSource(config);
-        Path database = dataDirectory.resolve("wadahouse.db");
+        Path database = paths.database();
         source.setUrl("jdbc:sqlite:" + database);
         // Abre/cria o arquivo e valida o armazenamento durante a inicialização.
         try (var connection = source.getConnection(); var statement = connection.createStatement()) {

@@ -44,6 +44,8 @@ public final class AccountController {
     @FXML private TabPane tabs;
     @FXML private Tab personalTab,securityTab;
     @FXML private PasswordInput existing,replacement,confirm;
+    @FXML private Label recoveryStatus;
+    @FXML private Button recoveryButton;
     @FXML private Button saveProfile,cancelProfile,save,clearPassword,retry,focusError;
     private final DateTimeFormatter dateFormat=DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
@@ -115,7 +117,15 @@ public final class AccountController {
         boolean mandatory=loaded.user().passwordChangeRequired();personalTab.setDisable(mandatory);
         instruction.setText(mandatory?"Troca obrigatória: defina sua senha pessoal para liberar os módulos.":"Confirme a senha atual para definir uma nova senha.");
         if(mandatory)tabs.getSelectionModel().select(securityTab);
-        baseline=read();filling=false;changed();reflow(root.getWidth());
+        baseline=read();filling=false;changed();reflow(root.getWidth());refreshRecovery();
+    }
+    private void refreshRecovery(){
+        AsyncAction.query(recoveryButton,recoveryStatus,()->auth.recovery().hasCode(stamp),active->{if(disposed)return;recoveryStatus.setText(active?"Há um código ativo. O código original não pode ser consultado.":"Você ainda não possui um código ativo.");recoveryButton.setText(active?"Gerar novo código":"Gerar código de recuperação");},failure->{if(!disposed)recoveryStatus.setText(UserFeedback.description(failure));});
+    }
+    @FXML private void manageRecovery(){
+        if(!validScreen())return;
+        var dialog=AccessRecoveryController.show(root.getScene().getWindow(),auth.recovery(),AccessRecoveryController.Mode.OWN_CODE,stamp,0,snapshot.user().name()+" (@"+snapshot.user().username()+")");
+        dialog.addEventHandler(javafx.stage.WindowEvent.WINDOW_HIDDEN,event->{if(!disposed)refreshRecovery();});
     }
     private void updateIdentity(User user){
         name.setText(user.name());var words=user.name().strip().split("\\s+");
@@ -184,7 +194,7 @@ public final class AccountController {
     private String passwordError(){
         if(!passwordDraft())return "";
         if(existing.getText().isEmpty())return "Informe a senha atual.";
-        try{new PasswordService().validateNew(replacement.getText());}catch(IllegalArgumentException ex){return ex.getMessage();}
+        try{var policy=new PasswordService();if(snapshot!=null&&snapshot.user().role()==br.com.wadahouse.model.Role.ADMIN)policy.validateAdministrative(replacement.getText());else policy.validateNew(replacement.getText());}catch(IllegalArgumentException ex){return ex.getMessage();}
         if(!replacement.getText().equals(confirm.getText()))return "A confirmação da nova senha não confere.";
         if(existing.getText().equals(replacement.getText()))return "A nova senha deve ser diferente da atual.";
         return "";

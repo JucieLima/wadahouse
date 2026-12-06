@@ -20,6 +20,7 @@
                 <FontIcon iconLiteral="mdi2l-login" iconSize="20"/>
             </graphic>
         </Button>
+        <Hyperlink text="Esqueci minha senha" id="login-recovery" onAction="#recover"/>
         <Label fx:id="message" id="login-message" wrapText="true" styleClass="form-message"/>
     </VBox>
 </VBox>

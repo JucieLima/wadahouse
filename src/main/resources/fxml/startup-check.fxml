@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" alignment="CENTER" spacing="16" styleClass="workspace" stylesheets="@../css/base.css">
+    <Label text="WadaHouse" styleClass="page-title"/>
+    <Label id="startup-status" text="Verificando os dados da instalação…" maxWidth="680" wrapText="true" styleClass="form-message"/>
+</VBox>

@@ -10,6 +10,7 @@ import static br.com.wadahouse.view.ViewBindings.column;
 
 public final class UserManagementController {
     private final UserManagementService service;
+    private final br.com.wadahouse.service.AccessRecoveryService recovery;
     @FXML private VBox root;
     @FXML private TableView<User> table;
     @FXML private TableColumn<User,String> nameColumn,usernameColumn,roleColumn,statusColumn;
@@ -18,7 +19,12 @@ public final class UserManagementController {
     @FXML private CheckBox active;
     @FXML private PasswordField password;
     @FXML private Label message;
-    public UserManagementController(UserManagementService service){this.service=service;}
+    public UserManagementController(UserManagementService service,br.com.wadahouse.service.AccessRecoveryService recovery){this.service=service;this.recovery=recovery;}
+    @FXML private void resetPassword(){
+        User affected=table.getSelectionModel().getSelectedItem();
+        if(affected==null){UserFeedback.error(root,"Selecione a conta cuja senha deseja redefinir.");return;}
+        AccessRecoveryController.show(root.getScene().getWindow(),recovery,AccessRecoveryController.Mode.ADMIN_RESET,recovery.sessionStamp(),affected.id(),affected.name()+" (@"+affected.username()+")");
+    }
     @FXML private void initialize(){
         column(nameColumn,User::name);column(usernameColumn,User::username);column(roleColumn,u -> u.role().getDisplayName());column(statusColumn,u -> u.active()?"Ativo":"Inativo");
         role.getItems().setAll(Role.ADMIN,Role.TEACHER,Role.STUDENT);role.setValue(Role.TEACHER);

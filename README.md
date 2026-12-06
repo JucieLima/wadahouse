@@ -89,9 +89,14 @@ O provisionamento aceita apenas hash BCrypt, ocorre uma única vez e exige troca
 Remove-Item Env:WADAHOUSE_BOOTSTRAP_USERNAME, Env:WADAHOUSE_BOOTSTRAP_NAME, Env:WADAHOUSE_BOOTSTRAP_PASSWORD_HASH
 ```
 
-Senhas de 6 caracteres a 72 bytes UTF-8, BCrypt custo 12; cinco tentativas inválidas bloqueiam a conta por um minuto. Recomenda-se senha forte. Não há recuperação de senha implementada.
+Senhas de 6 caracteres a 72 bytes UTF-8, BCrypt custo 12; cinco tentativas inválidas bloqueiam a conta por um minuto. Recomenda-se senha forte. A recuperação offline usa código pessoal de uso único; novas credenciais administrativas e de recuperação exigem pelo menos 15 caracteres, respeitando o limite de 72 bytes UTF-8.
 
 ## Perfis e permissões
+
+Instalações novas de produção usam o assistente de primeiro uso e recuperação
+offline, sem conta ou senha padrão. Execute uma homologação isolada com
+`.\verification\Start-ProductionSandbox.ps1`. Consulte [configuração inicial,
+segurança de acesso e diretórios de produção](docs/production-setup-and-access-security.md).
 
 As telas exibem Desenvolvedor, Administrador, Professor e Aluno, definidos em
 `Role.getDisplayName()`/`toString()`. O banco continua armazenando os códigos

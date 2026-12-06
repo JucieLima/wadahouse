@@ -205,6 +205,7 @@
                         <Label text="Nova senha *" />
                         <PasswordInput fx:id="replacement" inputId="new-password" promptText="Nova senha" />
                         <Label styleClass="account-legacy" text="Política de senha: pelo menos 6 caracteres, até 72 bytes UTF-8 e diferente da senha atual. Não é obrigatório misturar tipos de caracteres." wrapText="true" />
+                        <Label styleClass="muted" text="Para novas senhas de contas Administrador, use pelo menos 15 caracteres. Senhas antigas continuam válidas até serem alteradas." wrapText="true"/>
                         <Label text="Confirmar nova senha *" />
                         <PasswordInput fx:id="confirm" inputId="confirm-password" promptText="Confirme a nova senha" />
                         <Label id="password-validation" fx:id="passwordHint" styleClass="account-field-error" wrapText="true" />
@@ -214,6 +215,12 @@
                             <Button id="password-clear" fx:id="clearPassword" onAction="#clearPassword" text="Limpar campos" />
                             <Button id="password-submit" fx:id="save" onAction="#savePassword" styleClass="primary-button" text="Atualizar senha" />
                         </FlowPane>
+                    </VBox>
+                    <VBox spacing="12" styleClass="account-card">
+                        <Label text="Recuperação de acesso" styleClass="account-section-title"/>
+                        <Label text="Um código pessoal permite redefinir sua senha sem internet. Guarde-o em segurança fora deste computador. Um novo código invalida o anterior; sua senha atual será solicitada." styleClass="muted" wrapText="true"/>
+                        <Label fx:id="recoveryStatus" id="account-recovery-status" styleClass="muted" wrapText="true"/>
+                        <Button fx:id="recoveryButton" id="account-recovery-code" text="Gerar código de recuperação" onAction="#manageRecovery"/>
                     </VBox>
                 </VBox>
             </Tab>

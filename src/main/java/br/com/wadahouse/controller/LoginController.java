@@ -13,6 +13,7 @@ public final class LoginController {
     @FXML private Button submit;
     @FXML private Label message;
     public LoginController(AuthenticationService auth,Runnable onLogin){this.auth=auth;this.onLogin=onLogin;}
+    @FXML private void recover(){AccessRecoveryController.show(submit.getScene().getWindow(),auth.recovery(),AccessRecoveryController.Mode.RECOVER,0,0,"");}
     @FXML private void login(){
         String name=username.getText(),secret=password.getText();password.clear();
         AsyncAction.run(submit,message,() -> auth.login(name,secret),user -> {

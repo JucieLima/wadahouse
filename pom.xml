@@ -102,9 +102,12 @@
                                 <include>img/themes/*</include>
                                 <include>br/com/wadahouse/view/MaskedTextField*.class</include>
                                 <include>br/com/wadahouse/view/PasswordInput*.class</include>
+                                <include>br/com/wadahouse/view/RecoveryCodePane*.class</include>
+                                <include>br/com/wadahouse/view/AsyncAction*.class</include>
                                 <include>br/com/wadahouse/view/PhoneInput*.class</include>
                                 <include>br/com/wadahouse/view/UserFeedback.class</include>
                                 <include>fxml/components/password-input.fxml</include>
+                                <include>fxml/components/recovery-code.fxml</include>
                                 <include>fxml/components/phone-input.fxml</include>
                             </includes>
                         </configuration>

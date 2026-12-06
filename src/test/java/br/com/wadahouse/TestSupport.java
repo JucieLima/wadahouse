@@ -33,7 +33,7 @@ final class TestSupport {
         // Tests must never read a production key inherited from the developer's environment.
         if(System.getProperty("wadahouse.biometric.key-file")==null)System.setProperty("wadahouse.biometric.key-file","");
         return new SpringApplicationBuilder(SpringConfiguration.class).web(WebApplicationType.NONE).headless(false)
-                .run("--wadahouse.data-dir=" + directory, "--wadahouse.biometric.default-key-file="+directory.resolve("secrets/biometric.key"), "--wadahouse.biometric.enabled=false", "--wadahouse.automation.enabled=false", "--wadahouse.bootstrap.username=jucie",
+                .run("--spring.profiles.active=test", "--wadahouse.data-dir=" + directory, "--wadahouse.biometric.default-key-file="+directory.resolve("secrets/biometric.key"), "--wadahouse.biometric.enabled=false", "--wadahouse.automation.enabled=false", "--wadahouse.bootstrap.username=jucie",
                         "--wadahouse.bootstrap.name=Juciê Lima", "--wadahouse.bootstrap.password-hash=" + HASH);
     }
 

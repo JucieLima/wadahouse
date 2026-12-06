@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class UserManagementView {
     private final UserManagementService service;
-    public UserManagementView(UserManagementService service){this.service=service;}
-    public VBox create(){return FxmlViews.load("/fxml/users.fxml",new UserManagementController(service));}
+    private final br.com.wadahouse.service.AccessRecoveryService recovery;
+    public UserManagementView(UserManagementService service,br.com.wadahouse.service.AccessRecoveryService recovery){this.service=service;this.recovery=recovery;}
+    public VBox create(){return FxmlViews.load("/fxml/users.fxml",new UserManagementController(service,recovery));}
 }

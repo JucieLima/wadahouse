@@ -14,11 +14,13 @@ public class AuthenticationService {
     private final SessionService session;
     private final AuthorizationService authorization;
     private final String dummyHash;
+    private final AccessRecoveryService recovery;
 
     public AuthenticationService(UserRepository users, PasswordService passwords,
-                                 SessionService session, AuthorizationService authorization) {
+                                 SessionService session, AuthorizationService authorization, AccessRecoveryService recovery) {
         this.users = users; this.passwords = passwords; this.session = session; this.authorization = authorization;
         dummyHash = passwords.hash(UUID.randomUUID().toString());
+        this.recovery=recovery;
     }
 
     public synchronized User login(String username, String password) {
@@ -40,6 +42,7 @@ public class AuthenticationService {
     public User requireUser() { return session.requireUser(); }
     public void requireDashboardAccess() { authorization.require(Permission.VIEW_DASHBOARD); }
     public void logout() { session.logout(); }
+    public AccessRecoveryService recovery(){return recovery;}
 
     public synchronized void changePassword(String existing, String replacement, String confirmation) {
         changePassword(session.currentGeneration(),existing,replacement,confirmation);
@@ -55,12 +58,13 @@ public class AuthenticationService {
             users.recordFailure(user.id(), now);
             throw new IllegalArgumentException("A senha atual não confere.");
         }
-        passwords.validateNew(replacement);
+        if(user.role()==br.com.wadahouse.model.Role.ADMIN)passwords.validateAdministrative(replacement);else passwords.validateNew(replacement);
         if (!replacement.equals(confirmation)) throw new IllegalArgumentException("A confirmação da nova senha não confere.");
         if (passwords.matches(replacement, users.passwordHash(user.id()))) {
             throw new IllegalArgumentException("A nova senha deve ser diferente da atual.");
         }
         users.changePassword(user.id(), passwords.hash(replacement));
+        session.refreshCredential(user.id());
         users.clearFailures(user.id());
       }
     }

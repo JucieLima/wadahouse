@@ -21,6 +21,7 @@
         <Button id="user-save" text="Salvar conta" styleClass="primary-button" onAction="#save"/>
         <Button id="user-new" text="Nova conta / Cancelar edição" onAction="#fresh"/>
         <Button id="user-refresh" text="Atualizar usuários" onAction="#refresh"/>
+        <Button id="user-reset-password" text="Redefinir senha da conta selecionada" onAction="#resetPassword"/>
     </HBox>
     <Label fx:id="message" id="user-message" wrapText="true"/>
 </VBox>

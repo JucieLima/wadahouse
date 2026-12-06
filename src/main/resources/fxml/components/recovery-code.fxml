@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<fx:root type="VBox" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" spacing="12">
+    <Label text="Guarde seu código de recuperação" styleClass="account-section-title" wrapText="true"/>
+    <Label text="Este código permite redefinir sua senha uma única vez. Guarde-o em local seguro, preferencialmente fora deste computador. Não será possível consultá-lo novamente. Um novo código substituirá o anterior ao confirmar a operação." styleClass="muted" wrapText="true"/>
+    <TextField fx:id="code" id="recovery-issued-code" editable="false" accessibleText="Código de recuperação, confidencial"/>
+    <FlowPane hgap="10" vgap="10"><Button text="Copiar código" onAction="#copy"/><Button text="Salvar em arquivo" onAction="#save"/><Button text="Imprimir código" onAction="#print"/></FlowPane>
+    <CheckBox fx:id="stored" id="recovery-code-stored" text="Guardei este código em um local seguro" wrapText="true"/>
+    <Label fx:id="result" styleClass="form-message" wrapText="true"/>
+</fx:root>

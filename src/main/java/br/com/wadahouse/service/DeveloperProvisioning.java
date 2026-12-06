@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
+@org.springframework.context.annotation.Profile("!production")
 public class DeveloperProvisioning implements ApplicationRunner {
     private static final Logger LOG = LoggerFactory.getLogger(DeveloperProvisioning.class);
     private final UserRepository users;

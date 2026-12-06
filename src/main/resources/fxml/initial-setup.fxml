@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import br.com.wadahouse.view.PasswordInput?>
+<?import br.com.wadahouse.view.RecoveryCodePane?>
+<?import br.com.wadahouse.view.BrandMark?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.InitialSetupController" fx:id="root" id="initial-setup-root" styleClass="workspace" spacing="12">
+    <Label text="Bem-vindo ao WadaHouse" styleClass="page-title"><graphic><BrandMark originalExtent="38" themeExtent="38"/></graphic></Label>
+    <Label fx:id="heading" styleClass="card-title"/>
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="content-scroll"><content>
+        <VBox spacing="16" maxWidth="780" styleClass="account-card">
+            <VBox fx:id="academyPage" spacing="12"><Label text="Configure o essencial para começar. Os demais dados poderão ser preenchidos depois em Configurações." styleClass="muted" wrapText="true"/>
+                <Label text="Nome da academia *"/><TextField fx:id="academy" id="setup-academy" promptText="Nome da academia"/><Label fx:id="academyError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
+                <Label text="Cidade (opcional)"/><TextField fx:id="city" id="setup-city"/><Label fx:id="cityError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
+                <Label text="Estado (opcional)"/><ComboBox fx:id="state" id="setup-state" maxWidth="Infinity"/><Label fx:id="stateError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
+                <Label text="Identidade visual *"/><ComboBox fx:id="theme" id="setup-theme" maxWidth="Infinity"/><Label fx:id="themeError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
+            </VBox>
+            <VBox fx:id="adminPage" spacing="10"><Label text="Crie sua conta administrativa. Não há usuário ou senha padrão nesta instalação." styleClass="muted" wrapText="true"/>
+                <Label text="Nome completo *"/><TextField fx:id="name" id="setup-name"/><Label fx:id="nameError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
+                <Label text="Nome de usuário *"/><TextField fx:id="username" id="setup-username" promptText="3 a 64 caracteres: letras, números, ponto, hífen ou sublinhado"/><Label fx:id="usernameError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
+                <Label text="E-mail (opcional)"/><TextField fx:id="email" id="setup-email"/><Label fx:id="emailError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
+                <Label text="Senha *"/><PasswordInput fx:id="password" inputId="setup-password" promptText="Frase-senha com pelo menos 15 caracteres"/><Label fx:id="passwordError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
+                <Label text="Use pelo menos 15 caracteres e no máximo 72 bytes UTF-8. Espaços e caracteres especiais são permitidos. Senhas não serão exibidas no resumo." styleClass="muted" wrapText="true"/>
+                <Label text="Confirmação da senha *"/><PasswordInput fx:id="confirmation" inputId="setup-confirmation" promptText="Repita a senha"/><Label fx:id="confirmationError" styleClass="setup-field-error,account-field-error" wrapText="true"/>
+            </VBox>
+            <VBox fx:id="codePage" spacing="16"><Label fx:id="summary" styleClass="muted" wrapText="true"/><RecoveryCodePane fx:id="code"/></VBox>
+        </VBox>
+    </content></ScrollPane>
+    <Label fx:id="message" id="setup-message" styleClass="form-message" wrapText="true"/>
+    <FlowPane alignment="CENTER_RIGHT" hgap="12" vgap="10"><Button fx:id="previous" text="Voltar" onAction="#previous"/><Button fx:id="next" id="setup-next" text="Continuar" onAction="#next" styleClass="primary-button"/><Button fx:id="finish" id="setup-finish" text="Concluir configuração" onAction="#finish" styleClass="primary-button"/></FlowPane>
+</VBox>
