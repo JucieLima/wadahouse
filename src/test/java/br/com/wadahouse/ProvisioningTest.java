@@ -18,7 +18,7 @@ class ProvisioningTest {
     @TempDir Path directory;
 
     @Test void provisionsOnceAndNeverRecreatesDeletedAccountOrReadsNewCredentials() {
-        try (var context = TestSupport.start(directory)) {
+        try (var context = TestSupport.startBoot(directory)) {
             var auth = context.getBean(AuthenticationService.class);
             assertThat(auth.login("jucie", TestSupport.PASSWORD).role()).isEqualTo(Role.DEVELOPER);
             assertThat(context.getBean(SessionService.class).requireUser().passwordChangeRequired()).isTrue();
@@ -40,7 +40,7 @@ class ProvisioningTest {
             assertThat(result.next()).isTrue();
             assertThat(result.getInt(1)).isZero();
         }
-        try (var context = TestSupport.start(directory)) {
+        try (var context = TestSupport.startBoot(directory)) {
             assertThat(context.getBean(UserRepository.class).find("jucie")).isPresent();
         }
     }
@@ -62,7 +62,7 @@ class ProvisioningTest {
                 insert.executeUpdate();
             }
         }
-        try (var context = TestSupport.start(directory)) {
+        try (var context = TestSupport.startBoot(directory)) {
             var users = context.getBean(UserRepository.class);
             var legacy = users.find("legacy").orElseThrow();
             assertThat(legacy.role()).isEqualTo(Role.STUDENT);
@@ -84,7 +84,7 @@ class ProvisioningTest {
     }
 
     @Test void existingAccountsCanLoginAndChangePasswordWhileDeveloperSetupIsPending() {
-        try (var context = TestSupport.start(directory)) {
+        try (var context = TestSupport.startBoot(directory)) {
             var jdbc = context.getBean(JdbcTemplate.class);
             jdbc.update("DELETE FROM app_setting WHERE key = 'developer_provisioned'");
             jdbc.update("UPDATE app_user SET role = 'STUDENT', must_change_password = 1 WHERE username = 'jucie'");

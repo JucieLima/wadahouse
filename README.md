@@ -226,6 +226,10 @@ Controllers são fornecidos pelo Spring ao FXML. Operações demoradas devem exe
 
 ## Política de desenvolvimento e testes
 
+Para a estratégia de fixtures isoladas, comandos `-Punit`, `-Pintegration` e
+`-Pconcurrency`, métricas de recursos e resultados atuais, consulte
+[Estabilização e otimização da suíte](docs/test-suite-stability.md).
+
 Seguir o `AGENTS.md`: entregas funcionais, reaproveitamento, simplicidade, segurança e testes proporcionais ao impacto. Agrupar alterações e executar somente testes diretamente afetados nas entregas intermediárias. Não repetir a suíte completa sem justificativa. Preservar os testes existentes.
 
 Exemplo de execução direcionada (selecionar apenas classes ou métodos pertinentes):

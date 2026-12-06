@@ -22,7 +22,7 @@ class AttendanceAutomationTest {
     SessionAutomationService lifecycle;
     OperationalAvailability availability;
     static class MutableTime extends AcademicTime {
-        Instant instant;
+        volatile Instant instant;
         MutableTime(){super("America/Fortaleza");instant=at(LocalDate.of(2030,6,10),LocalTime.of(18,44));}
         @Override public Instant now(){return instant;}
         @Override public LocalDate today(){return date(now());}
@@ -38,7 +38,9 @@ class AttendanceAutomationTest {
     void tickAt(String time){clock.at(time);ReflectionTestUtils.setField(lifecycle,"previous",clock.now().minusSeconds(1));lifecycle.tick();}
     void prove(TrainingSession lesson){
         var window=CollectionWindow.of(lesson,clock,repository.tolerance());
-        for(Instant from=window.from();from.isBefore(window.through());){var end=from.plusSeconds(30);if(end.isAfter(window.through()))end=window.through();availability.confirmed(from,end);from=end;}
+        // This is fixture history, not a live capture: persist every original cycle in one setup commit.
+        synchronized(availability){new org.springframework.transaction.support.TransactionTemplate(f.context.getBean(org.springframework.transaction.PlatformTransactionManager.class))
+            .executeWithoutResult(tx->{for(Instant from=window.from();from.isBefore(window.through());){var end=from.plusSeconds(30);if(end.isAfter(window.through()))end=window.through();availability.confirmed(from,end);from=end;}});}
     }
     TrainingClass otherClass(){
         var c=f.classes.save(new TrainingClass(null,"Segunda turma","","Jiu-Jitsu","Livre",null,true,null,null));f.classes.assignTeacher(c.id(),f.teacher,true);f.classes.enroll(c.id(),f.pupil.id(),"");
@@ -147,15 +149,16 @@ class AttendanceAutomationTest {
         assertThat(TerminalScreenPlacement.target(List.of(primary,secondary),primary)).isEqualTo(secondary);
         assertThat(TerminalScreenPlacement.target(List.of(primary),primary)).isEqualTo(primary);
     }
+    @Tag("concurrency")
     @Test void concurrentSchedulersStartAndCloseOnlyOnce()throws Exception{
         var l=lesson();clock.at("19:00");
         var other=new SessionAutomationService(f.repo,repository,f.context.getBean(AcademicOperations.class),clock,availability,f.attendance);
         ReflectionTestUtils.setField(lifecycle,"previous",clock.now().minusSeconds(1));ReflectionTestUtils.setField(other,"previous",clock.now().minusSeconds(1));
-        try(var workers=Executors.newFixedThreadPool(2)){
-            var first=workers.submit(lifecycle::tick);var second=workers.submit(other::tick);first.get(10,TimeUnit.SECONDS);second.get(10,TimeUnit.SECONDS);
+        try(var workers=new TestTasks()){
+            var first=workers.call(()->{lifecycle.tick();return null;});var second=workers.call(()->{other.tick();return null;});first.get(10,TimeUnit.SECONDS);second.get(10,TimeUnit.SECONDS);
             assertThat(f.repo.events(l.id())).filteredOn(e->e.action().equals("SYSTEM_STARTED")).hasSize(1);
             prove(l);clock.at("20:00");ReflectionTestUtils.setField(lifecycle,"previous",clock.now().minusSeconds(1));ReflectionTestUtils.setField(other,"previous",clock.now().minusSeconds(1));
-            first=workers.submit(lifecycle::tick);second=workers.submit(other::tick);first.get(10,TimeUnit.SECONDS);second.get(10,TimeUnit.SECONDS);
+            first=workers.call(()->{lifecycle.tick();return null;});second=workers.call(()->{other.tick();return null;});first.get(10,TimeUnit.SECONDS);second.get(10,TimeUnit.SECONDS);
             assertThat(f.repo.events(l.id())).filteredOn(e->e.action().equals("COMPLETED")).hasSize(1);assertThat(f.repo.attendance(l.id())).hasSize(1);
         }
     }

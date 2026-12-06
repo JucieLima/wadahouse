@@ -260,6 +260,7 @@ class TrainingAttendanceServiceTest {
         assertThatThrownBy(() -> attendance.recordManual(l.id(),l.revision(),pupil.id(),ClassAttendance.Status.PRESENT,"Negado",true)).isInstanceOf(SecurityException.class);
         context.getBean(SessionService.class).logout();assertThatThrownBy(() -> lessons.list(new TrainingSessionService.Filter(time.today(),time.today(),null,null,null))).isInstanceOf(IllegalStateException.class);
     }
+    @org.junit.jupiter.api.Tag("concurrency")
     @Test void concurrentRegistrationsAcrossContextsProduceOneRecord() throws Exception {
         var l=running();try(var otherContext=TestSupport.start(directory)) {
             TestSupport.loginDeveloper(otherContext);var secondService=otherContext.getBean(ClassAttendanceService.class);

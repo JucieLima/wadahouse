@@ -193,6 +193,7 @@ class TrainingClassServiceTest {
         if(role==Role.STUDENT)assertThatThrownBy(() -> service.list(null)).isInstanceOf(SecurityException.class);
     }
 
+    @org.junit.jupiter.api.Tag("concurrency")
     @Test void concurrentEnrollmentsAcrossContextsCannotOverfillOneRemainingVacancy() throws Exception {
         var c=create("Última vaga",1);
         try(var second=TestSupport.start(directory)) {

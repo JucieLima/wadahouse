@@ -22,6 +22,7 @@ import static br.com.wadahouse.service.ClassAttendanceService.BiometricStatus.*;
 import static br.com.wadahouse.service.BiometricAttendanceMonitor.State.*;
 
 class BiometricAttendanceMonitorTest {
+    private final TestTasks tasks=new TestTasks();
     @TempDir Path directory;
     ConfigurableApplicationContext context;
     BiometricAttendanceMonitor monitor;
@@ -78,7 +79,8 @@ class BiometricAttendanceMonitorTest {
     @AfterEach void shutdown() throws Exception {
         cancelCompletes.set(true);
         if(pending.get()!=null)pending.get().complete(OptionalLong.empty());
-        monitor.stop().get(5,TimeUnit.SECONDS);context.close();
+        try{if(monitor!=null)monitor.stop().get(5,TimeUnit.SECONDS);}
+        finally{try{tasks.close();}finally{if(context!=null)context.close();}}
     }
     TrainingSession create(long classId,String start,String end){return sessions.create(new TrainingSessionService.Draft(classId,time.today(),LocalTime.parse(start),LocalTime.parse(end),teacher,TrainingSession.Type.EXTRAORDINARY,null,"Aula fictícia",false),Set.of());}
     TrainingSession running(){var lesson=create(group.id(),"00:00","00:01");return sessions.start(lesson.id(),lesson.revision());}
@@ -194,14 +196,23 @@ class BiometricAttendanceMonitorTest {
         var l=running();var active=new AtomicBoolean(true);monitor.start(l.id(),active::get);waitFor(() -> captures.get()==1);
         cancelCompletes.set(false);active.set(false);scan(900001);waitFor(() -> !monitor.running());assertThat(repo.attendance(l.id())).isEmpty();
     }
+    @Tag("concurrency") @Timeout(20)
     @Test void simultaneousManualAndBiometricWritesProduceSingleRecordAndAudit() throws Exception {
-        var l=running();start(l.id());var pool=Executors.newSingleThreadExecutor();
+        var l=running();start(l.id());
+        var bothAtWrite=new CountDownLatch(2);
+        var original=context.getBean(TrainingClassRepository.class);
+        var observed=spy(org.springframework.test.util.AopTestUtils.<TrainingClassRepository>getUltimateTargetObject(original));
+        doAnswer(call->{bothAtWrite.countDown();assertThat(bothAtWrite.await(3,TimeUnit.SECONDS)).as("ambas as operações chegaram à transação").isTrue();return call.callRealMethod();}).when(observed).lockWrites();
+        org.springframework.test.util.ReflectionTestUtils.setField(context.getBean(AcademicOperations.class),"classes",observed);
         try {
-            var manual=pool.submit(() -> {try{attendance.recordManual(l.id(),l.revision(),pupil.id(),ClassAttendance.Status.PRESENT,"Conferência concorrente",false);}catch(IllegalArgumentException expected){/* competing write or revision won */}});
-            scan(900001);manual.get(5,TimeUnit.SECONDS);waitFor(() -> monitor.snapshot().result()!=null);
+            var manual=tasks.submit(() -> {try{attendance.recordManual(l.id(),l.revision(),pupil.id(),ClassAttendance.Status.PRESENT,"Conferência concorrente",false);}catch(IllegalArgumentException expected){/* competing write or revision won */}return null;});
+            scan(900001);
+            try{manual.get(5,TimeUnit.SECONDS);}catch(TimeoutException failure){throw new AssertionError("Escrita concorrente bloqueada:\n"+TestTasks.threadDump(),failure);}
+            waitFor(() -> monitor.snapshot().result()!=null);
             assertThat(repo.attendance(l.id())).hasSize(1);assertThat(repo.events(l.id()).stream().filter(e -> e.action().equals("RECORDED"))).hasSize(1);
-        } finally {pool.shutdownNow();}
+        } finally {org.springframework.test.util.ReflectionTestUtils.setField(context.getBean(AcademicOperations.class),"classes",original);}
     }
+    @Tag("concurrency")
     @Test void biometricWritesFromTwoApplicationContextsAreSerializedBySqlite() throws Exception {
         var l=running();
         try(var second=TestSupport.start(directory)) {

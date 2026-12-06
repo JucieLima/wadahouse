@@ -18,6 +18,7 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class ManagedEnrollmentTest {
+    private final TestTasks tasks=new TestTasks();
     @TempDir Path directory;
     ConfigurableApplicationContext context;StudentBiometricService service;BiometricReader reader;
     Student student;JdbcTemplate jdbc;BiometricTemplateRepository vault;
@@ -47,7 +48,7 @@ class ManagedEnrollmentTest {
         org.springframework.test.util.ReflectionTestUtils.setField(service,"feedback",feedback);
         service.connect();flow.set(new EnrollmentSession(p->{progress.add(p);if(p.decision())flow.get().proceed();}));
     }
-    @AfterEach void stop(){if(context!=null)context.close();}
+    @AfterEach void stop(){try{tasks.close();}finally{if(context!=null)context.close();}}
     StudentBiometric enroll(){return service.enroll(student.id(),"Indicador direito",flow.get());}
     @Test void fourIndependentCapturesPersistOnlyValidatedCompoundAndConfirmHash(){
         var a=enroll();assertThat(captures.get()).isEqualTo(4);assertThat(ids).contains(900001L,a.templateId());
@@ -108,13 +109,17 @@ class ManagedEnrollmentTest {
         assertThatThrownBy(this::enroll).isInstanceOf(BiometricException.class);verify(reader,never()).saveNewTemplate(anyLong(),anyString());
         assertThat(ids).containsExactly(900001L);assertThat(sounds).hasSize(position).allMatch(s->s==SoundEvent.ENROLLMENT_CAPTURE_SUCCESS);
     }
+    @Tag("concurrency")
     @Test void cancellationDuringNativeCaptureWaitsForItsReturnAndWritesNothing() throws Exception {
         var entered=new CountDownLatch(1);var nativeCapture=new CompletableFuture<BiometricReader.Sample>();
         doAnswer(i->{entered.countDown();return nativeCapture;}).when(reader).captureSample();
         when(reader.cancelCapture()).thenAnswer(i->{nativeCapture.completeExceptionally(new BiometricException(BiometricException.Reason.CANCELED,"capture","ERROR_CAPTURE_CANCELED"));return CompletableFuture.completedFuture(null);});
-        var work=CompletableFuture.supplyAsync(this::enroll);assertThat(entered.await(5,TimeUnit.SECONDS)).isTrue();
+        var work=tasks.submit(this::enroll);
+        try{
+        assertThat(entered.await(5,TimeUnit.SECONDS)).isTrue();
         assertThat(service.gateFree()).isFalse();service.cancelCapture();assertThatThrownBy(()->work.get(5,TimeUnit.SECONDS)).hasCauseInstanceOf(BiometricException.class);
         assertThat(service.gateFree()).isTrue();verify(reader,never()).saveNewTemplate(anyLong(),anyString());assertThat(sounds).isEmpty();
+        }finally{nativeCapture.completeExceptionally(new IllegalStateException("test cleanup"));}
     }
     @Test void restartDiscardsABCAndDIsNotMerged(){
         AtomicBoolean restart=new AtomicBoolean();flow.set(new EnrollmentSession(p->{if(p.decision()){if(p.accepted()==3&&restart.compareAndSet(false,true))flow.get().restart();else flow.get().proceed();}}));

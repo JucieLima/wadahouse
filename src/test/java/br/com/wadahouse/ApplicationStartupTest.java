@@ -35,6 +35,6 @@ class ApplicationStartupTest {
     }
 
     private ConfigurableApplicationContext start(Path data) {
-        return TestSupport.start(data);
+        return TestSupport.startBoot(data);
     }
 }

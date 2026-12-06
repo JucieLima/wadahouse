@@ -19,7 +19,9 @@ import static org.mockito.Mockito.*;
 
 /** The central manager must hand the single native gate to enrollment without stopping monitoring
  * by force, cancelling an idle capture, duplicating a reader owner or creating false absences. */
+@Tag("concurrency")
 class BiometricDeviceManagerTest {
+    private final TestTasks tasks=new TestTasks();
     @TempDir Path directory;
     ConfigurableApplicationContext context;
     BiometricDeviceManager manager;
@@ -128,8 +130,8 @@ class BiometricDeviceManagerTest {
         var capture = enrollment.get();
         if (capture != null) capture.completeExceptionally(
                 new BiometricException(BiometricException.Reason.CANCELED, "cadastrar", "TEST_CANCEL"));
-        monitor.stop().get(5, TimeUnit.SECONDS);
-        context.close();
+        try { if(monitor!=null)monitor.stop().get(5, TimeUnit.SECONDS); }
+        finally {try { tasks.close(); } finally { if(context!=null)context.close(); }}
     }
 
     private void enterNative() {
@@ -138,7 +140,7 @@ class BiometricDeviceManagerTest {
     }
 
     private CompletableFuture<?> enrollWithMonitor() {
-        return CompletableFuture.supplyAsync(() -> manager.exclusive(BiometricDeviceManager.ENROLLMENT,
+        return tasks.submit(() -> manager.exclusive(BiometricDeviceManager.ENROLLMENT,
                 () -> biometrics.enroll(pupil.id(), "Indicador direito"), () -> false));
     }
     @org.junit.jupiter.params.ParameterizedTest
@@ -159,7 +161,7 @@ class BiometricDeviceManagerTest {
             assertThat(biometrics.gateFree()).isFalse();
             if(p.decision()){if(outcome.equals("cancel")&&p.accepted()==1)interaction.get().cancel();else interaction.get().proceed();}
         }));
-        var operation=CompletableFuture.supplyAsync(()->manager.exclusive(BiometricDeviceManager.ENROLLMENT,()->biometrics.enroll(pupil.id(),"Indicador direito",interaction.get()),()->false));
+        var operation=tasks.submit(()->manager.exclusive(BiometricDeviceManager.ENROLLMENT,()->biometrics.enroll(pupil.id(),"Indicador direito",interaction.get()),()->false));
         await(()->monitor.snapshot().state()==BiometricAttendanceMonitor.State.PREPARING_EXCLUSIVE);
         verify(reader,never()).captureSample();verify(reader,never()).cancelCapture();
         pending.get().complete(OptionalLong.empty());
@@ -253,7 +255,7 @@ class BiometricDeviceManagerTest {
     }
 
     @Test void inspectionAndInternalQueriesInsideOneExclusiveOperationDoNotRestartMonitoring() {
-        var operation = CompletableFuture.supplyAsync(() -> manager.exclusive(BiometricDeviceManager.MAINTENANCE, () -> {
+        var operation = tasks.submit(() -> manager.exclusive(BiometricDeviceManager.MAINTENANCE, () -> {
             manager.inspect();
             return biometrics.listChecked(pupil.id()).size();
         }, () -> false));
@@ -279,7 +281,7 @@ class BiometricDeviceManagerTest {
             return CompletableFuture.completedFuture(null);
         });
 
-        var operation = CompletableFuture.supplyAsync(() -> manager.exclusive(BiometricDeviceManager.MAINTENANCE,
+        var operation = tasks.submit(() -> manager.exclusive(BiometricDeviceManager.MAINTENANCE,
                 () -> { biometrics.deleteFromDevice("MANAGER-DEVICE", second.templateId(), second.id(), true);
                     return Boolean.TRUE; }, () -> false));
         await(() -> monitor.snapshot().state() == BiometricAttendanceMonitor.State.PREPARING_EXCLUSIVE);
@@ -295,7 +297,7 @@ class BiometricDeviceManagerTest {
     }
 
     @Test void diagnosticIdentificationRecordsNothingAndResumesMonitoring() {
-        var operation = CompletableFuture.supplyAsync(manager::testIdentification);
+        var operation = tasks.submit(manager::testIdentification);
         await(() -> monitor.snapshot().state() == BiometricAttendanceMonitor.State.PREPARING_EXCLUSIVE);
         diagnostic.set(true);
         pending.get().complete(OptionalLong.empty());

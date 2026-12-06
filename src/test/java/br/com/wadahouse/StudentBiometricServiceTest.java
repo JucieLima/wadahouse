@@ -22,6 +22,7 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class StudentBiometricServiceTest {
+    private final TestTasks tasks=new TestTasks();
     @TempDir Path directory;
     private ConfigurableApplicationContext context;
     private StudentBiometricService service;
@@ -65,7 +66,7 @@ class StudentBiometricServiceTest {
         context.getBeanFactory().registerSingleton("testBiometricReader", reader);
     }
 
-    @AfterEach void stop() { if (context != null) context.close(); }
+    @AfterEach void stop() { try { tasks.close(); } finally { if (context != null) context.close(); } }
 
     private StudentBiometric enroll() { service.connect(); return service.enroll(student.id(), "Indicador direito"); }
 
@@ -405,6 +406,7 @@ class StudentBiometricServiceTest {
         assertThat(service.inspect().pendingDeletions()).hasSize(1);
     }
 
+    @org.junit.jupiter.api.Tag("concurrency") @org.junit.jupiter.api.Timeout(20)
     @Test void cancellationAndConcurrentOperationsAreControlled() throws Exception {
         service.connect();
         var entered = new CountDownLatch(1);
@@ -414,9 +416,12 @@ class StudentBiometricServiceTest {
             capture.completeExceptionally(new BiometricException(BiometricException.Reason.CANCELED, "capturar", "ERROR_CAPTURE_CANCELED"));
             return CompletableFuture.completedFuture(null);
         });
-        var enrollment = CompletableFuture.supplyAsync(() -> service.enroll(student.id(), ""));
+        var enrollment = tasks.submit(() -> service.enroll(student.id(), ""));
         try {
-            assertThat(entered.await(3, TimeUnit.SECONDS)).isTrue();
+            if(!entered.await(3,TimeUnit.SECONDS)){
+                if(enrollment.isDone())enrollment.join();
+                fail("A captura não foi alcançada. Threads:\n"+TestTasks.threadDump());
+            }
             assertThatThrownBy(service::identify).hasMessageContaining("ocupado");
             assertThatThrownBy(() -> service.deleteFromDevice(serial.get(), 900001, null, true)).hasMessageContaining("ocupado");
             service.cancelCapture();
@@ -441,7 +446,7 @@ class StudentBiometricServiceTest {
         var entered = new CountDownLatch(1);
         var capture = new CompletableFuture<Void>();
         when(reader.enroll(anyLong())).thenAnswer(i -> { deviceIds.add(i.getArgument(0)); entered.countDown(); return capture; });
-        var enrollment = CompletableFuture.supplyAsync(() -> service.enroll(student.id(), ""));
+        var enrollment = tasks.submit(() -> service.enroll(student.id(), ""));
         try {
             assertThat(entered.await(3, TimeUnit.SECONDS)).isTrue();
             change.run(); capture.complete(null);

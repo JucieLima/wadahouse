@@ -14,10 +14,10 @@ public class AuthenticationService {
     private final SessionService session;
     private final AuthorizationService authorization;
     private final String dummyHash;
-    private final AccessRecoveryService recovery;
+    private final org.springframework.beans.factory.ObjectProvider<AccessRecoveryService> recovery;
 
     public AuthenticationService(UserRepository users, PasswordService passwords,
-                                 SessionService session, AuthorizationService authorization, AccessRecoveryService recovery) {
+                                 SessionService session, AuthorizationService authorization, org.springframework.beans.factory.ObjectProvider<AccessRecoveryService> recovery) {
         this.users = users; this.passwords = passwords; this.session = session; this.authorization = authorization;
         dummyHash = passwords.hash(UUID.randomUUID().toString());
         this.recovery=recovery;
@@ -42,7 +42,7 @@ public class AuthenticationService {
     public User requireUser() { return session.requireUser(); }
     public void requireDashboardAccess() { authorization.require(Permission.VIEW_DASHBOARD); }
     public void logout() { session.logout(); }
-    public AccessRecoveryService recovery(){return recovery;}
+    public AccessRecoveryService recovery(){return recovery.getObject();}
 
     public synchronized void changePassword(String existing, String replacement, String confirmation) {
         changePassword(session.currentGeneration(),existing,replacement,confirmation);

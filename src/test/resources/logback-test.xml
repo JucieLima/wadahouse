@@ -1,0 +1,7 @@
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder><pattern>%level %logger{40} - %msg%n</pattern></encoder>
+    </appender>
+    <!-- Surefire reports class, duration, failures and totals. Keep warnings/errors and opt-in detail. -->
+    <root level="${wadahouse.test.loglevel:-WARN}"><appender-ref ref="CONSOLE"/></root>
+</configuration>
