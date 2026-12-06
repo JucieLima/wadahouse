@@ -54,7 +54,7 @@ class ThemeUiTest {
                 }
                 for(String navigation:List.of("nav-students","nav-classes","nav-sessions","nav-account","nav-users","nav-settings")){
                     fx(()->{click(navigation);return null;});Thread.sleep(150);
-                    await(()->!busy());fx(()->{css();assertThat(stage.getScene().getRoot().getStyleClass()).contains(identity==VisualTheme.KIMURA_WADA?"theme-kimura":"theme-original");if(navigation.equals("nav-students"))assertSelection(identity);return null;});
+                    await(()->!busy());fx(()->{css();assertSharedDimensions();assertThat(stage.getScene().getRoot().getStyleClass()).contains(identity==VisualTheme.KIMURA_WADA?"theme-kimura":"theme-original");if(navigation.equals("nav-students"))assertSelection(identity);return null;});
                 }
                 fx(()->{click("appbar-profile");return null;});
                 await(()->Window.getWindows().stream().anyMatch(w->w instanceof ContextMenu&&w.isShowing()));
@@ -74,6 +74,21 @@ class ThemeUiTest {
             assertThat(restored.getBean(ThemeManager.class).theme()).isEqualTo(VisualTheme.ORIGINAL);
             fx(()->{stage=new Stage();restored.getBean(MainWindow.class).show(stage);css();assertLogo("login-brand-mark",false);stage.close();return null;});
         }finally{Platform.exit();}
+    }
+    void assertSharedDimensions(){
+        for(var node:stage.getScene().getRoot().lookupAll(".button"))if(node instanceof Button button && button.getHeight()>0){
+            var styles=button.getStyleClass();double expected=40;
+            if(styles.contains("compact-button")||styles.contains("table-action")||styles.contains("icon-button")||styles.contains("dashboard-refresh")||styles.contains("dashboard-warning-close"))expected=32;
+            else if(styles.contains("breadcrumb-item"))expected=24;
+            else if(styles.contains("dashboard-kpi-link"))expected=28;
+            else if(styles.contains("shell-profile-button"))expected=38;
+            else if(styles.contains("dashboard-shortcut"))expected=66;
+            else for(Node parent=button.getParent();parent!=null;parent=parent.getParent())if(parent instanceof TableView<?>){expected=32;break;}
+            assertThat(button.getHeight()).as("button "+button.getId()+" "+styles).isCloseTo(expected,within(.81));
+        }
+        for(String selector:List.of(".text-field",".combo-box-base",".menu-button",".split-menu-button"))
+            for(var node:stage.getScene().getRoot().lookupAll(selector))if(node instanceof Region control&&control.getHeight()>0&&!(control.getParent() instanceof ComboBoxBase<?>)&&!(control.getParent() instanceof Spinner<?>))
+                assertThat(control.getHeight()).as("control "+control.getId()+" "+selector).isCloseTo(40,within(.81));
     }
     void assertBelts(){
         for(var belt:br.com.wadahouse.model.Belt.values()){

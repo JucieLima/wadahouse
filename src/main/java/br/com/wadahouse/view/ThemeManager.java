@@ -22,6 +22,7 @@ import org.springframework.stereotype.Component;
 public final class ThemeManager {
     private static ThemeManager active;
     private static final String BASE=url("/css/base.css");
+    private static final String CONTROLS=url("/css/controls.css");
     private final AppearancePreferences preferences;
     private final AuthorizationService authorization;
     private VisualTheme theme;
@@ -127,8 +128,10 @@ public final class ThemeManager {
         if(!sheets.contains(BASE))sheets.add(BASE);
         sheets.remove(url(VisualTheme.ORIGINAL.stylesheet()));sheets.remove(url(VisualTheme.KIMURA_WADA.stylesheet()));
         sheets.add(url(theme.stylesheet()));
+        sheets.remove(CONTROLS);sheets.add(CONTROLS);
         root.getStyleClass().removeAll("theme-kimura","theme-original");root.getStyleClass().add(theme==VisualTheme.KIMURA_WADA?"theme-kimura":"theme-original");
         root.applyCss();
+        ContentSizing.install(root);
     }
     void register(BrandMark mark){marks.add(new WeakReference<>(mark));mark.render(theme,applicationImage());}
     private static String url(String resource){return Objects.requireNonNull(ThemeManager.class.getResource(resource),resource).toExternalForm();}

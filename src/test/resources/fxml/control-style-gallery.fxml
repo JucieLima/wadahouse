@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" spacing="16" style="-fx-padding: 24;">
+    <Label text="Componentes compartilhados — dados fictícios"/>
+    <FlowPane hgap="12" vgap="12">
+        <TextField id="field" text="Campo de texto"/>
+        <PasswordField id="password" text="exemplo"/>
+        <ComboBox id="combo" promptText="Selecionar"/>
+        <DatePicker id="date"/>
+        <MenuButton id="menu" text="Menu"/>
+        <SplitMenuButton id="split" text="Ações"/>
+    </FlowPane>
+    <FlowPane hgap="12" vgap="12">
+        <Button id="primary" text="Primário" styleClass="primary-button"/>
+        <Button id="secondary" text="Secundário" styleClass="secondary-button"/>
+        <Button id="neutral" text="Neutro" styleClass="neutral-button"/>
+        <Button id="destructive" text="Excluir" styleClass="destructive-button"/>
+        <Button id="compact" text="Ação da linha" styleClass="compact-button"/>
+        <Button id="disabled" text="Indisponível" disable="true" styleClass="primary-button"/>
+    </FlowPane>
+    <TableView id="table" styleClass="content-table">
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+        <columns><TableColumn text="Registro de teste" prefWidth="600"/></columns>
+        <placeholder><Label text="Nenhum registro"/></placeholder>
+    </TableView>
+    <TabPane tabClosingPolicy="UNAVAILABLE"><tabs>
+        <Tab text="Selecionada"><content><Label text="Conteúdo da aba"/></content></Tab>
+        <Tab text="Outra aba"><content><Label text="Outro conteúdo"/></content></Tab>
+    </tabs></TabPane>
+</VBox>

@@ -3,7 +3,7 @@
 <?import javafx.scene.layout.*?>
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.UserManagementController" fx:id="root" spacing="12" styleClass="placeholder-card" stylesheets="@../css/base.css">
     <Label text="Gerenciamento de usuários"/>
-    <TableView fx:id="table" id="user-table" prefHeight="240">
+    <TableView fx:id="table" id="user-table" styleClass="content-table">
         <columns>
             <TableColumn fx:id="nameColumn" text="Nome" prefWidth="180"/>
             <TableColumn fx:id="usernameColumn" text="Usuário" prefWidth="180"/>

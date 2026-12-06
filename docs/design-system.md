@@ -50,7 +50,9 @@ estados completos, proteção de edições e resolução disponível antes da en
 
 ## Gestão de alunos e biometria
 
-Listagem e cabeçalho de contexto ficam fora do conteúdo rolável das abas. Nome
+O cabeçalho de contexto fica fixo acima da área de trabalho rolável. Listagem e
+conteúdo da aba ativa compartilham essa rolagem, permitindo tabelas com cinco linhas
+completas também em 1366×768. Nome
 completo tem destaque; faixa/situação são secundárias. Alternar abas conserva o
 formulário e seu rascunho. O inventário e as notificações são explicitamente globais.
 Ações de vínculos/templates ficam nas linhas, com ícone e texto. A captura usa
@@ -181,3 +183,39 @@ Sem logo, o componente `BrandMark` mostra o símbolo branco em verde no tema
 original e em vermelho no Kimura. Logos retangulares preservam a proporção nas
 páginas e recebem margens transparentes no ícone nativo quadrado. Remover e salvar
 restaura o símbolo em todas as janelas abertas, sem interferir nos rascunhos.
+
+
+## Componentes e medidas compartilhadas — dezembro de 2026
+
+`css/controls.css` concentra medidas e estados, aplicado após a paleta pelo
+`ThemeManager` e importado por `base.css` para as views isoladas. Os dois temas
+compartilham a geometria, mantendo suas cores. Medidas em pixels lógicos JavaFX;
+a escala do monitor pode arredondar a dimensão efetiva para o pixel físico.
+
+| Componente | Altura / convenção |
+| --- | --- |
+| Button, TextField, PasswordField, ComboBox, DatePicker, MenuButton, SplitMenuButton | 40 px, borda de 1 px, raio 7 px |
+| `.compact-button`, ações dentro de tabelas | 32 px, texto 13 px, preenchimento horizontal 9 px |
+| `.icon-button`, `.table-action`, atualizar painel | 32 px; ícone com nome acessível ou tooltip |
+| Navegação lateral | 40 px, fundo próprio da identidade e marcador de seleção preservados |
+| Breadcrumb / link de indicador / perfil | 24 / 28 / 38 px, exceções pela função de navegação |
+| Atalhos do painel | 66 px, título e descrição existentes |
+| TableView | linha 42 px, cabeçalho 40 px; altura conforme conteúdo, até cinco linhas |
+
+Variantes: `.primary-button` para a ação principal, `.secondary-button` para ação
+alternativa com borda da identidade, `.neutral-button` e botão sem variante para
+ações comuns, `.destructive-button` para exclusões. Cada variante distingue hover,
+pressionado, foco e desabilitado. Hover desabilitado preserva a aparência inativa.
+O foco tem borda cinza estável; abas usam fundo discreto e título sublinhado quando
+recebem foco, além do marcador da aba selecionada. Não remover foco de teclado.
+
+As tabelas FXML usam `.content-table`. `ContentSizing` mede o cabeçalho, os insets,
+a escala e a barra horizontal real, reservando de uma a cinco linhas; excedentes
+rolam internamente. Tabelas vazias continuam com placeholder legível. Não fixar
+alturas concorrentes nos controllers. `.content-tabs` dimensiona o TabPane pela aba
+ativa; adicionar conteúdo em outra aba não cria espaço vazio na atual.
+
+No cadastro, 100% significa quatro capturas aceitas. A barra e os indicadores são
+verdes mesmo se a gravação falhar; somente `completed()` apresenta o ícone de
+sucesso e transforma Fechar em ação primária. Continuar e Reiniciar ficam inativos.
+Consulte [a entrega e as evidências](ui-design-system-standardization-delivery.md).

@@ -365,6 +365,9 @@ interface e não exige restaurar esse commit. Consulte
 A página Alunos organiza dados, Cadastro Biométrico e notificações em abas, com
 nome, faixa e situação do aluno sempre visíveis. O cadastro tem acompanhamento
 modal com quatro indicadores reais; inventário e notificações mantêm escopo global.
+Os controles compartilham alturas de 40 px, com ações de tabela de 32 px. As tabelas
+ajustam a altura até cinco linhas; em Alunos, a área de trabalho rola sob o cabeçalho
+fixo. Consulte a [padronização visual e suas verificações](docs/ui-design-system-standardization-delivery.md).
 Veja a [entrega da interface de gestão de alunos e biometria](docs/student-management-biometric-ui-refactoring-delivery-2026-12-05.md).
 
 A ampliação independente C++ inclui M7 (verificação 1:1, sensor e imagem) e M8

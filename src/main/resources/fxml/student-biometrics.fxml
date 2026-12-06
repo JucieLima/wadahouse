@@ -15,7 +15,7 @@
     </VBox>
     <Separator/>
     <Label text="Digitais do aluno" styleClass="student-section-title"/>
-    <TableView fx:id="table" id="real-biometric-table" prefHeight="96" minHeight="86" fixedCellSize="40">
+    <TableView fx:id="table" id="real-biometric-table" styleClass="content-table">
         <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
         <placeholder><Label fx:id="associationPlaceholder" text="Nenhuma digital vinculada a este aluno." wrapText="true"/></placeholder>
         <columns>
@@ -26,7 +26,7 @@
         </columns>
     </TableView>
     <Label text="Cadastro e vínculo" styleClass="student-section-title"/>
-    <FlowPane hgap="12" vgap="10" alignment="BOTTOM_LEFT">
+    <FlowPane hgap="12" vgap="10" alignment="BOTTOM_LEFT" rowValignment="BOTTOM">
         <VBox spacing="5"><Label text="Dedo" labelFor="$finger"/><ComboBox fx:id="finger" id="real-biometric-finger" promptText="Selecione o dedo" prefWidth="240"/></VBox>
         <Button fx:id="enroll" id="real-biometric-enroll" text="Cadastrar nova digital" onAction="#enrollAction" styleClass="primary-button"><graphic><FontIcon iconLiteral="mdi2f-fingerprint"/></graphic></Button>
     </FlowPane>
@@ -35,7 +35,7 @@
     <TitledPane id="biometric-global-inventory" text="Digitais armazenadas no leitor — inventário global" expanded="false" animated="false"><content><VBox spacing="8">
         <Label id="real-biometric-device-help" text="Inventário global: estas digitais podem pertencer a outros alunos. Para vincular um ID livre, confira o aluno no cabeçalho e escolha o dedo acima. Desvincular preserva a digital; excluir a remove do leitor." wrapText="true"/>
         <Label fx:id="inventoryStamp" id="biometric-inventory-stamp" text="Inventário ainda não conferido." wrapText="true" styleClass="muted"/>
-        <TableView fx:id="deviceTable" id="real-biometric-device-table" prefHeight="110" minHeight="86" fixedCellSize="42">
+        <TableView fx:id="deviceTable" id="real-biometric-device-table" styleClass="content-table">
             <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
             <placeholder><Label fx:id="devicePlaceholder" text="Conferir leitor e vínculos para atualizar o inventário." wrapText="true"/></placeholder>
             <columns>
@@ -58,7 +58,7 @@
                 <Button id="biometric-clear-notifications" text="Limpar notificações" onAction="#clearNotifications"><graphic><FontIcon iconLiteral="mdi2b-broom"/></graphic></Button>
                 <Button id="biometric-refresh-notifications" text="Atualizar notificações" onAction="#refreshNotifications"><graphic><FontIcon iconLiteral="mdi2r-refresh"/></graphic></Button>
             </FlowPane>
-            <TableView fx:id="notifications" id="biometric-notifications" minHeight="70" VBox.vgrow="ALWAYS" fixedCellSize="42">
+            <TableView fx:id="notifications" id="biometric-notifications" VBox.vgrow="ALWAYS" styleClass="content-table">
                 <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
                 <placeholder><Label text="Nenhuma notificação nesta categoria."/></placeholder>
                 <columns>

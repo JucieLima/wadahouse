@@ -13,6 +13,7 @@ public final class EnrollmentDialogController {
     @FXML private VBox root,captureIndicators,sample1,sample2,sample3,sample4;
     @FXML private Label studentName,fingerName,intro,step,notice,captureCount,state1,state2,state3,state4,captureComplete;
     @FXML private ProgressBar progress;
+    @FXML private org.kordamp.ikonli.javafx.FontIcon completionCheck;
     @FXML private Button continueButton,restartButton,cancelButton,closeButton;
     private final Runnable onContinue,onRestart,onCancel;
     private Stage window;
@@ -33,7 +34,7 @@ public final class EnrollmentDialogController {
         else if(p.stage()!=EnrollmentSession.Stage.WAITING && p.stage()!=EnrollmentSession.Stage.FAILED)managedStarted=true;
         if(p.stage()!=EnrollmentSession.Stage.FAILED)accepted=p.accepted();
         boolean managed=managedStarted && !conventional;
-        window.setHeight(managed?690:450);
+        window.setHeight(managed?610:420);
         captureIndicators.setVisible(managed);captureIndicators.setManaged(managed);
         continueButton.setVisible(!conventional);continueButton.setManaged(!conventional);
         restartButton.setVisible(!conventional);restartButton.setManaged(!conventional);
@@ -67,7 +68,11 @@ public final class EnrollmentDialogController {
         progress.setProgress(accepted/4.0);captureCount.setText(accepted+" de 4 capturas validadas — "+accepted*25+"%");
         captureComplete.setVisible(accepted==4&&active);captureComplete.setManaged(captureComplete.isVisible());
     }
-    public void completed(){ended("Cadastro concluído","Digital cadastrada e vinculada ao aluno com sucesso.");}
+    public void completed(){
+        completionCheck.setVisible(true);completionCheck.setManaged(true);step.getStyleClass().add("enrollment-confirmed");
+        closeButton.getStyleClass().add("primary-button");
+        ended("Cadastro concluído","Digital cadastrada e vinculada ao aluno com sucesso.");
+    }
     public void failed(String message){ended("Cadastro não concluído",message);}
     private void ended(String title,String message){active=false;critical=false;step.setText(title);notice.setText(message);captureComplete.setVisible(false);captureComplete.setManaged(false);continueButton.setDisable(true);restartButton.setDisable(true);cancelButton.setVisible(false);cancelButton.setManaged(false);closeButton.setVisible(true);closeButton.setManaged(true);closeButton.requestFocus();}
     public void retire(){if(window!=null)window.hide();}

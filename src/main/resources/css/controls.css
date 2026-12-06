@@ -1,0 +1,87 @@
+/* Shared dimensions and interaction states. Palette values come from the selected theme. */
+.root .button, .root .menu-button, .root .split-menu-button,
+.root .text-field, .root .password-field, .root .combo-box-base, .root .spinner {
+    -fx-min-height: 40; -fx-pref-height: 40; -fx-max-height: 40;
+    -fx-font-size: 14px; -fx-background-radius: 7; -fx-border-radius: 7;
+    -fx-border-width: 1; -fx-background-insets: 0;
+}
+.root .button, .root .menu-button, .root .split-menu-button {
+    -fx-background-color: -brand-surface; -fx-border-color: -brand-border;
+    -fx-text-fill: -brand-text; -fx-padding: 0 14; -fx-alignment: CENTER;
+    -fx-graphic-text-gap: 7; -fx-cursor: hand;
+}
+.root .button .ikonli-font-icon, .root .menu-button .ikonli-font-icon { -fx-icon-color: -brand-text; -fx-icon-size: 16; }
+.root .button:hover, .root .menu-button:hover, .root .split-menu-button:hover { -fx-background-color: -w-brand-tone-edf2f5; }
+.root .button:armed, .root .button:pressed, .root .menu-button:showing { -fx-background-color: -brand-border; }
+.root .primary-button { -fx-background-color: -brand-action; -fx-border-color: -brand-action; -fx-text-fill: -brand-inverse; -fx-font-weight: bold; }
+.root .primary-button .ikonli-font-icon { -fx-icon-color: -brand-inverse; }
+.root .primary-button:hover { -fx-background-color: -brand-secondary; -fx-border-color: -brand-secondary; }
+.root .primary-button:armed, .root .primary-button:pressed { -fx-background-color: -brand-tertiary; -fx-border-color: -brand-tertiary; }
+.root .secondary-button { -fx-background-color: -brand-surface; -fx-border-color: -brand-action; -fx-text-fill: -brand-action; }
+.root .secondary-button .ikonli-font-icon { -fx-icon-color: -brand-action; }
+.root .secondary-button:hover { -fx-background-color: derive(-brand-action, 92%); }
+.root .secondary-button:armed { -fx-background-color: derive(-brand-action, 78%); }
+.root .neutral-button { -fx-background-color: -w-brand-tone-edf2f5; -fx-text-fill: -brand-text; }
+.root .neutral-button:hover { -fx-background-color: -brand-border; }
+.root .neutral-button:armed { -fx-background-color: derive(-brand-border, -8%); }
+.root .destructive-button { -fx-background-color: -brand-surface; -fx-border-color: -w-error-tone-a51620; -fx-text-fill: -w-error-tone-a51620; }
+.root .destructive-button .ikonli-font-icon { -fx-icon-color: -w-error-tone-a51620; }
+.root .destructive-button:hover { -fx-background-color: -w-error-tone-fff1f2; }
+.root .destructive-button:armed { -fx-background-color: -w-error-tone-f3bfc3; }
+/* Reserve the same border in every state: focus never changes layout. */
+.root .button:focused, .root .menu-button:focused, .root .split-menu-button:focused { -fx-border-color: #64748b; -fx-border-radius: 7; -fx-effect: null; }
+.root .button:disabled, .root .button:disabled:hover, .root .button:disabled:pressed,
+.root .menu-button:disabled, .root .menu-button:disabled:hover { -fx-opacity: 0.55; -fx-background-color: -brand-surface; -fx-border-color: -brand-border; -fx-text-fill: -brand-text-muted; -fx-effect: null; }
+.root .primary-button:disabled, .root .primary-button:disabled:hover { -fx-background-color: -brand-action; -fx-border-color: -brand-action; -fx-text-fill: -brand-inverse; }
+.root .destructive-button:disabled, .root .destructive-button:disabled:hover { -fx-text-fill: -w-error-tone-a51620; }
+.root .text-field, .root .password-field { -fx-padding: 0 12; -fx-alignment: CENTER_LEFT; }
+.root .combo-box-base, .root .spinner { -fx-padding: 0; }
+.root .combo-box-base > .list-cell { -fx-padding: 0 12; -fx-alignment: CENTER_LEFT; }
+.root .combo-box-base > .text-field, .root .spinner > .text-field {
+    -fx-min-height: 0; -fx-pref-height: -1; -fx-max-height: Infinity;
+    -fx-border-width: 0; -fx-border-color: transparent; -fx-background-color: transparent; -fx-padding: 0 12;
+}
+.root .combo-box-base > .arrow-button { -fx-padding: 0 10; -fx-background-radius: 0 7 7 0; }
+.root .password-input > .toggle-button { -fx-min-height: 40; -fx-pref-height: 40; -fx-max-height: 40; -fx-padding: 0 12; -fx-background-radius: 7; }
+/* Intentional exceptions: row actions, icon tools, breadcrumbs and dashboard shortcuts. */
+.root .table-view .button, .root .table-view .toggle-button, .root .compact-button {
+    -fx-min-height: 32; -fx-pref-height: 32; -fx-max-height: 32; -fx-padding: 0 9; -fx-font-size: 13px;
+}
+.root .icon-button { -fx-min-height: 32; -fx-pref-height: 32; -fx-max-height: 32; }
+.root .table-action, .root .icon-button { -fx-min-width: 32; -fx-pref-width: 32; -fx-max-width: 32; -fx-padding: 0; }
+.root .breadcrumb-item { -fx-min-height: 24; -fx-pref-height: 24; -fx-max-height: 24; -fx-padding: 0; -fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 13px; }
+.root .dashboard-shortcut { -fx-min-height: 66; -fx-pref-height: 66; -fx-max-height: 66; -fx-padding: 12; -fx-alignment: CENTER_LEFT; }
+.root .dashboard-kpi-link { -fx-min-height: 28; -fx-pref-height: 28; -fx-max-height: 28; -fx-padding: 0; -fx-alignment: CENTER_LEFT; }
+.root .shell-profile-button { -fx-min-height: 38; -fx-pref-height: 38; -fx-max-height: 38; -fx-padding: 0; -fx-background-color: transparent; -fx-border-color: transparent; }
+.root .dashboard-warning-close { -fx-min-height: 32; -fx-pref-height: 32; -fx-max-height: 32; -fx-padding: 0 7; }
+.root .tab-pane .tab { -fx-padding: 9 16; -fx-border-width: 0 0 2 0; -fx-border-color: transparent; }
+.root .tab-pane .tab:hover { -fx-background-color: -w-brand-tone-edf2f5; }
+.root .tab-pane .tab:selected { -fx-border-color: transparent transparent -brand-action transparent; -fx-font-weight: bold; }
+.root .tab-pane .tab .focus-indicator { -fx-border-color: transparent; -fx-background-color: transparent; }
+.root .tab-pane:focused .tab:selected .tab-label { -fx-underline: true; }
+.root .tab-pane:focused .tab:selected { -fx-background-color: -w-brand-tone-eaf0f6; }
+.root .table-view { -fx-fixed-cell-size: 42; }
+.root .table-view .column-header, .root .table-view .filler { -fx-size: 40; }
+.root .table-view .column-header .label { -fx-padding: 0 10; }
+.enrollment-dialog .progress-bar > .track { -fx-background-color: -brand-border; -fx-background-radius: 6; -fx-border-width: 0; -fx-background-insets: 0; }
+.enrollment-dialog .progress-bar > .bar { -fx-background-color: #15803d; -fx-background-radius: 6; -fx-background-insets: 0; -fx-padding: 5; }
+.root .enrollment-confirmed { -fx-text-fill: #15803d; }
+.root .enrollment-confirmed .ikonli-font-icon { -fx-icon-color: #15803d; -fx-icon-size: 19; }
+
+/* Navigation keeps its identity and selection marker instead of form-button surfaces. */
+.root .nav-button {
+    -fx-min-height: 40; -fx-pref-height: 40; -fx-max-height: 40;
+    -fx-background-color: transparent; -fx-text-fill: -w-brand-tone-ecf1f7;
+    -fx-border-color: transparent; -fx-border-width: 0 0 0 3; -fx-border-radius: 0 10 10 0;
+    -fx-background-radius: 0 10 10 0; -fx-padding: 0 10; -fx-alignment: CENTER_LEFT;
+    -fx-font-size: 12px; -fx-graphic-text-gap: 10;
+}
+.root .nav-button .ikonli-font-icon { -fx-icon-color: -w-brand-tone-ecf1f7; }
+.root .nav-button:hover { -fx-background-color: -w-brand-tone-25395b; }
+.root .nav-button:armed { -fx-background-color: -w-brand-tone-2b4163; }
+.root .nav-button:selected, .root .nav-button:current-page { -fx-background-color: -w-brand-tone-1d2e49; -fx-border-color: -brand-primary; -fx-font-weight: bold; }
+.root .nav-button:selected:hover, .root .nav-button:current-page:hover { -fx-background-color: -w-brand-tone-2b4163; }
+.root .nav-button:focused { -fx-underline: true; -fx-effect: null; }
+.root .nav-button:disabled, .root .nav-button:disabled:hover { -fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: -w-brand-tone-ecf1f7; }
+.root .dashboard-enroll { -fx-min-height: 40; -fx-pref-height: 40; -fx-max-height: 40; }
+.root .dashboard-refresh { -fx-min-height: 32; -fx-pref-height: 32; -fx-max-height: 32; -fx-min-width: 32; -fx-pref-width: 32; -fx-max-width: 32; -fx-padding: 0; }

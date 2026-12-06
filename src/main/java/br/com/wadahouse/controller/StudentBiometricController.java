@@ -75,7 +75,7 @@ public final class StudentBiometricController {
         notifications.getItems().setAll(allNotifications.stream().filter(n->category==null||category==BiometricNotificationService.Category.ALL||category==BiometricNotificationService.category(n)).toList());
     }
     private Button rowButton(String text,String icon,String id,Runnable work){
-        var button=new Button(text,new org.kordamp.ikonli.javafx.FontIcon(icon));button.setId(id);button.setTooltip(new Tooltip(text));button.setOnAction(e->work.run());return button;
+        var button=new Button(text,new org.kordamp.ikonli.javafx.FontIcon(icon));button.getStyleClass().add("compact-button");button.setId(id);button.setTooltip(new Tooltip(text));button.setOnAction(e->work.run());return button;
     }
     private void configureRowActions(){
         associationActions.setCellValueFactory(c->new javafx.beans.property.ReadOnlyObjectWrapper<>(c.getValue()));
@@ -109,7 +109,7 @@ public final class StudentBiometricController {
             @Override protected void updateItem(br.com.wadahouse.repository.BiometricNotificationRepository.Notification row,boolean empty){super.updateItem(row,empty);setText(null);setGraphic(null);if(empty||row==null)return;
                 Button details=new Button("Ver detalhes",new org.kordamp.ikonli.javafx.FontIcon("mdi2i-information-outline"));
                 Button remove=new Button("Excluir",new org.kordamp.ikonli.javafx.FontIcon("mdi2d-delete-outline"));
-                remove.getStyleClass().add("destructive-button");
+                details.getStyleClass().add("compact-button");remove.getStyleClass().addAll("compact-button","destructive-button");
                 details.setOnAction(e->{var alert=new Alert(Alert.AlertType.INFORMATION);alert.setTitle("Detalhes da notificação");alert.setHeaderText(categoryText(row)+" • "+row.at());alert.initOwner(root.getScene().getWindow());TextArea text=FxmlViews.load("/fxml/components/diagnostic-details.fxml",null);text.setText("Tipo registrado: "+row.type()+"\n\n"+row.details());text.setEditable(false);alert.getDialogPane().setContent(text);alert.showAndWait();});
                 remove.setOnAction(e->notificationWork(()->{notificationService.dismiss(row.id());return notificationService.list();},"Notificação excluída."));
                 setGraphic(new HBox(8,details,remove));
@@ -349,8 +349,6 @@ public final class StudentBiometricController {
 
         finger.setDisable(busy || selected == null || !selected.active());
         deviceTable.setDisable(busy); table.setDisable(busy);
-        table.setPrefHeight(Math.max(86,Math.min(5,table.getItems().size())*40+34));
-        deviceTable.setPrefHeight(Math.max(86,Math.min(5,deviceTable.getItems().size())*42+34));
 
     }
 

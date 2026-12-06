@@ -26,7 +26,7 @@
         <Button id="class-new" fx:id="freshButton" onAction="#freshClass" text="Nova turma" />
     </FlowPane>
     <Label id="class-message" fx:id="message" wrapText="true" />
-    <TableView id="class-table" fx:id="table" minHeight="245" prefHeight="245">
+    <TableView id="class-table" fx:id="table" styleClass="content-table">
         <placeholder>
             <Label text="Nenhum registro." />
         </placeholder>
@@ -77,7 +77,7 @@
             <Tab closable="false" text="Professores e histórico">
                 <content>
                     <VBox spacing="10">
-                        <TableView id="class-teacher-table" fx:id="teacherTable" minHeight="180" prefHeight="180">
+                        <TableView id="class-teacher-table" fx:id="teacherTable" styleClass="content-table">
                             <placeholder>
                                 <Label text="Nenhum registro." />
                             </placeholder>
@@ -114,7 +114,7 @@
                         <Insets top="10.0" />
                      </padding>
                         </FlowPane>
-                        <TableView id="class-schedule-table" fx:id="scheduleTable" minHeight="190" prefHeight="190">
+                        <TableView id="class-schedule-table" fx:id="scheduleTable" styleClass="content-table">
                             <placeholder>
                                 <Label text="Nenhum registro." />
                             </placeholder>
@@ -156,7 +156,7 @@
             <Tab closable="false" text="Alunos e matrículas">
                 <content>
                     <VBox spacing="10">
-                        <TableView id="class-enrollment-table" fx:id="enrollmentTable" minHeight="230" prefHeight="230">
+                        <TableView id="class-enrollment-table" fx:id="enrollmentTable" styleClass="content-table">
                             <placeholder>
                                 <Label text="Nenhum registro." />
                             </placeholder>
@@ -187,7 +187,7 @@
                 <content>
                     <VBox spacing="10">
                         <Label id="class-week-notice" text="Horários recorrentes das turmas ativas. Não são aulas realizadas." wrapText="true" />
-                        <TableView id="class-week-table" fx:id="weekTable" minHeight="330" prefHeight="330">
+                        <TableView id="class-week-table" fx:id="weekTable" styleClass="content-table">
                             <placeholder>
                                 <Label text="Nenhum registro." />
                             </placeholder>

@@ -1,4 +1,5 @@
 @import "themes/original.css";
+@import "controls.css";
 /* Gestão de alunos: contexto persistente, áreas separadas e progresso factual. */
 .student-context { -fx-padding: 10 16; -fx-background-color: -w-brand-surface; -fx-background-radius: 8; -fx-border-color: -w-brand-border; -fx-border-radius: 8; }
 .student-context-name { -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: -w-brand-neutral-core; }
@@ -131,8 +132,8 @@
    is replaced by border-width, and selectors target JavaFX Label/FontIcon. */
 .dashboard-header { -fx-min-height: 70; }
 .dashboard-greeting { -fx-text-fill: -w-brand-text-secondary; -fx-font-size: 13px; }
-.dashboard-view .dashboard-refresh, .dashboard-view .dashboard-enroll { -fx-min-height: 36; -fx-pref-height: 36; -fx-max-height: 36; -fx-background-radius: 4; -fx-border-radius: 4; }
-.dashboard-view .dashboard-refresh { -fx-background-color: -w-brand-tone-f0f3f6; -fx-padding: 7; -fx-min-width: 36; -fx-pref-width: 36; -fx-max-width: 36; -fx-border-color: transparent; }
+
+.dashboard-view .dashboard-refresh { -fx-background-color: -w-brand-tone-f0f3f6; -fx-border-color: transparent; }
 .dashboard-refresh .ikonli-font-icon { -fx-icon-color: -w-brand-primary; }
 .dashboard-view .dashboard-refresh:hover { -fx-background-color: -w-brand-tone-e3eeec; }
 .dashboard-refresh .progress-indicator { -fx-progress-color: -w-brand-primary; }
@@ -238,7 +239,7 @@
 .account-view .combo-box, .account-view .date-picker { -fx-background-color: -w-brand-canvas; -fx-border-color: -w-brand-input-border; -fx-border-radius: 7; -fx-background-radius: 7; }
 .account-view .combo-box { -fx-padding: 3; }
 .account-view .date-picker .text-field { -fx-border-color: transparent; }
-.account-view .button, .account-view .toggle-button { -fx-padding: 10 14; -fx-background-radius: 7; -fx-cursor: hand; }
+.account-view .toggle-button { -fx-padding: 10 14; -fx-background-radius: 7; -fx-cursor: hand; }
 .account-view .primary-button { -fx-background-color: -w-brand-primary-strong; -fx-text-fill: -w-brand-surface; }
 .account-view .primary-button:hover { -fx-background-color: -w-brand-tone-00544f; }
 .account-view .button:focused, .account-view .toggle-button:focused, .account-view .combo-box:focused { -fx-border-color: -w-brand-primary-strong; -fx-border-radius: 7; }

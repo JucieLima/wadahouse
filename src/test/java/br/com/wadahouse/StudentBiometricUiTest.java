@@ -35,7 +35,7 @@ class StudentBiometricUiTest {
     private final AtomicReference<CompletableFuture<Void>> saveGate=new AtomicReference<>(new CompletableFuture<>());
     private final AtomicReference<CompletableFuture<Void>> conventional=new AtomicReference<>();
     private final AtomicBoolean rejectB=new AtomicBoolean(true);
-    private final Map<Long,String> device=new ConcurrentHashMap<>(Map.of(900001L,"QQ=="));
+    private final Map<Long,String> device=new ConcurrentHashMap<>(Map.of(900001L,"QQ==",900002L,"QQ==",900003L,"QQ==",900004L,"QQ==",900005L,"QQ=="));
     @Test void contextTabsRowActionsModalStatesAndNotificationSemantics() throws Exception {
         var ready=new CompletableFuture<Void>();Platform.startup(()->{Platform.setImplicitExit(false);ready.complete(null);});ready.get(20,TimeUnit.SECONDS);
         TestSupport.biometricKey(directory);
@@ -47,6 +47,7 @@ class StudentBiometricUiTest {
             var students=context.getBean(StudentService.class);
             var luisa=students.save(new Student(null,"Luísa Oliveira — teste","","",null,Belt.BLUE,null,true));
             var marcos=students.save(new Student(null,"Marcos Gomes — teste","","",null,Belt.PURPLE,null,true));
+            for(int i=1;i<=3;i++)students.save(new Student(null,"Aluno fictício "+i,"","",null,Belt.WHITE,null,true));
             var reader=mock(BiometricReader.class);
             when(reader.initialize()).thenReturn(CompletableFuture.completedFuture(null));
             when(reader.information()).thenReturn(CompletableFuture.completedFuture(new BiometricReader.Information("Leitor de teste","teste","TESTE-UI")));
@@ -72,6 +73,7 @@ class StudentBiometricUiTest {
             var notifications=context.getBean(BiometricNotificationService.class);
             notifications.add("Falha na operação","Captura cancelada. ERROR_CAPTURE_CANCELED");
             notifications.add("Falha na operação","Houve uma falha de comunicação. ERROR_COMM_USB");
+            for(int i=1;i<=3;i++)notifications.add("Informação de teste","Ocorrência fictícia "+i);
             fx(()->{
                 var loader=new FXMLLoader(getClass().getResource("/fxml/main-window.fxml"));loader.setControllerFactory(context::getBean);
                 stage=new Stage();stage.setScene(new Scene(loader.load(),1366,768));mainController=loader.getController();ThemeManager.current().watch(stage.getScene());stage.show();
@@ -94,8 +96,15 @@ class StudentBiometricUiTest {
                 for(int[] size:List.of(new int[]{1366,768},new int[]{1680,900},new int[]{1920,1080})){
                     fx(()->{stage.setWidth(size[0]);stage.setHeight(size[1]);return null;});
                     await(()->stage.getScene().getWidth()<=size[0]&&stage.getScene().getWidth()>size[0]-35);
+                    settleLayout();
                     fx(()->{
                         stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();
+                        assertThat(((javafx.scene.layout.Region)node("student-search")).getHeight()).isEqualTo(40);
+                        assertThat(((javafx.scene.layout.Region)node("student-search-submit")).getHeight()).isEqualTo(40);
+                        assertThat(((javafx.scene.layout.Region)node("student-filter")).getHeight()).isEqualTo(40);
+                        assertThat(node("student-search").localToScene(0,0).getY()).isEqualTo(node("student-search-submit").localToScene(0,0).getY());
+                        assertThat(node("real-biometric-finger").localToScene(0,0).getY()).isEqualTo(node("real-biometric-enroll").localToScene(0,0).getY());
+                        assertThat(table("student-table").getHeight()).isBetween(250.0,270.0);
                         double y=node("student-context-name").localToScene(0,0).getY();
                         for(String title:List.of("Dados do aluno","Cadastro Biométrico","Notificações biométricas")){
                             tab(title);stage.getScene().getRoot().layout();
@@ -107,6 +116,14 @@ class StudentBiometricUiTest {
                         assertThat(node("real-biometric-panel").getBoundsInLocal().getWidth()).isLessThanOrEqualTo(stage.getScene().getWidth());
                         screenshot(stage.getScene().getRoot(),"students-"+theme.name()+"-"+size[0]+"x"+size[1]);return null;
                     });
+                    fx(()->{((TitledPane)node("biometric-global-inventory")).setExpanded(true);return null;});settleLayout();
+                    fx(()->{
+                        fiveRows("student-table");fiveRows("real-biometric-device-table");
+                        double contextY=node("student-context-name").localToScene(0,0).getY();scrollBio(1);
+                        assertThat(node("student-context-name").localToScene(0,0).getY()).isEqualTo(contextY);
+                        assertOnPage("real-biometric-device-table");screenshot(stage.getScene().getRoot(),"inventory-"+theme.name()+"-"+size[0]);tab("Notificações biométricas");return null;
+                    });settleLayout();
+                    fx(()->{((ScrollPane)node("student-workspace-scroll")).setVvalue(1);stage.getScene().getRoot().layout();fiveRows("biometric-notifications");screenshot(stage.getScene().getRoot(),"notifications-"+theme.name()+"-"+size[0]);tab("Cadastro Biométrico");((ScrollPane)node("student-workspace-scroll")).setVvalue(0);return null;});settleLayout();
                 }
             }
             fx(()->{ThemeManager.current().apply(VisualTheme.KIMURA_WADA);stage.setWidth(1366);stage.setHeight(768);tab("Cadastro Biométrico");((ComboBox<String>)node("real-biometric-finger")).setValue("Indicador direito");((TitledPane)node("biometric-global-inventory")).setExpanded(true);return null;});
@@ -116,6 +133,10 @@ class StudentBiometricUiTest {
             await(()->notifications.list().size()==before+1);
             // Explicit confer/automatic post-mutation refresh must not produce duplicate outcomes.
             fx(()->{click("real-biometric-refresh");return null;});idle();assertThat(notifications.list()).hasSize((int)before+1);
+            // Render-only fixture: exercise five fingerprint rows without creating extra templates or links.
+            var originalRows=fx(()->new ArrayList<>(table("real-biometric-table").getItems()));
+            fx(()->{setRows(table("real-biometric-table"),Collections.nCopies(5,originalRows.getFirst()));return null;});settleLayout();
+            fx(()->{fiveRows("real-biometric-table");((ScrollPane)node("student-workspace-scroll")).setVvalue(.65);stage.getScene().getRoot().layout();screenshot(stage.getScene().getRoot(),"fingerprints-five-render-fixture");setRows(table("real-biometric-table"),originalRows);return null;});settleLayout();
             fx(()->{assertThat(table("real-biometric-table").getItems()).hasSize(1);select(marcos.id());return null;});
             await(()->table("real-biometric-table").getItems().isEmpty());
             fx(()->{assertThat(text("real-biometric-selected-student")).contains(marcos.fullName());select(luisa.id());return null;});
@@ -152,10 +173,10 @@ class StudentBiometricUiTest {
             capture("RA==");await(()->node("real-biometric-cancel").isDisabled());
             fx(()->{indicator(4);assertThat(text("real-biometric-enrollment-step")).contains("Gravando");var w=dialogWindow();w.fireEvent(new WindowEvent(w,WindowEvent.WINDOW_CLOSE_REQUEST));assertThat(w.isShowing()).isTrue();snapshotDialog("capture-4-saving");return null;});
             saveGate.get().complete(null);await(()->text("real-biometric-enrollment-step").equals("Cadastro concluído"));
-            fx(()->{snapshotDialog("capture-completed");click("enrollment-close");return null;});idle();
+            fx(()->{assertThat(node("enrollment-close").getStyleClass()).contains("primary-button");assertThat(node("real-biometric-enrollment-step").getStyleClass()).contains("enrollment-confirmed");snapshotDialog("capture-completed");click("enrollment-close");return null;});idle();
             long enrolled=context.getBean(StudentBiometricService.class).list(luisa.id()).getFirst().association().templateId();
             // Row action owns its record; a refresh may follow but emits only one deletion notification.
-            int count=notifications.list().size();fx(()->{((TitledPane)node("biometric-global-inventory")).setExpanded(true);confirmAndClick("biometric-delete-"+enrolled);return null;});feedback("Digital excluída");idle();
+            int count=notifications.list().size();fx(()->{((TitledPane)node("biometric-global-inventory")).setExpanded(true);table("real-biometric-device-table").scrollTo(table("real-biometric-device-table").getItems().size()-1);return null;});settleLayout();fx(()->{confirmAndClick("biometric-delete-"+enrolled);return null;});feedback("Digital excluída");idle();
             await(()->notifications.list().size()==count+1);assertThat(device).doesNotContainKey(enrolled).containsKey(900001L);
             // Conventional progress is unavailable, and a voluntary window close is a cancellation.
             context.getBean(AcademySettingsRepository.class).updateEnrollmentStrategy(EnrollmentStrategy.CONVENTIONAL);
@@ -179,7 +200,7 @@ class StudentBiometricUiTest {
             for(String value:List.of("QQ==","Qg==","Qw==")){capture(value);awaitDecision();}capture("RA==");
             await(()->node("real-biometric-cancel").isDisabled());saveGate.get().completeExceptionally(new BiometricException(BiometricException.Reason.COMMUNICATION,"save","ERROR_COMM_USB"));
             await(()->text("real-biometric-enrollment-step").equals("Cadastro não concluído"));
-            fx(()->{indicator(4);assertThat(text("real-biometric-enrollment-notice")).contains("vínculo");snapshotDialog("capture-pending");click("enrollment-close");return null;});idle();
+            fx(()->{indicator(4);assertThat(node("enrollment-close").getStyleClass()).doesNotContain("primary-button");assertThat(text("real-biometric-enrollment-notice")).contains("vínculo");snapshotDialog("capture-pending");click("enrollment-close");return null;});idle();
             assertThat(context.getBean(StudentBiometricService.class).pending()).hasSize(pendingBefore+1);
             fx(()->{tab("Notificações biométricas");((ComboBox<BiometricNotificationService.Category>)node("biometric-notification-filter")).setValue(BiometricNotificationService.Category.ALL);return null;});
             await(()->!table("biometric-notifications").isDisabled()&&table("biometric-notifications").getItems().size()==notifications.list().size());
@@ -192,6 +213,19 @@ class StudentBiometricUiTest {
             verify(reader,never()).identify();
         }finally{fx(()->{for(var w:List.copyOf(Window.getWindows()))w.hide();return null;});Platform.exit();}
     }
+    @SuppressWarnings({"rawtypes","unchecked"}) private void setRows(TableView table,List rows){table.getItems().setAll(rows);}
+    private void assertOnPage(String id){
+        var viewport=((ScrollPane)node("student-workspace-scroll")).lookup(".viewport");var available=viewport.localToScene(viewport.getBoundsInLocal());var table=node(id);var bounds=table.localToScene(table.getBoundsInLocal());
+        assertThat(bounds.getMinY()).as(id+" top visible").isGreaterThanOrEqualTo(available.getMinY()-.5);
+        assertThat(bounds.getMaxY()).as(id+" bottom visible").isLessThanOrEqualTo(available.getMaxY()+.5);
+    }
+    private void fiveRows(String id){
+        var table=table(id);assertThat(table.getItems().size()).isGreaterThanOrEqualTo(5);assertThat(table.getHeight()).isBetween(250.0,275.0);
+        var clip=table.lookup(".clipped-container");assertThat(clip).isNotNull();var bounds=clip.localToScene(clip.getBoundsInLocal());
+        long complete=table.lookupAll(".table-row-cell").stream().filter(n->n instanceof TableRow<?> r&&!r.isEmpty()).filter(n->{var b=n.localToScene(n.getBoundsInLocal());return b.getMinY()>=bounds.getMinY()-.5&&b.getMaxY()<=bounds.getMaxY()+.5;}).count();
+        assertThat(complete).as(id+" complete rows").isGreaterThanOrEqualTo(5);
+    }
+    private void settleLayout() throws Exception {for(int i=0;i<4;i++){Thread.sleep(60);fx(()->{stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();return null;});}}
     private void indicator(int accepted){
         assertThat(((ProgressBar)node("real-biometric-enrollment-bar")).getProgress()).isEqualTo(accepted/4.0);
         for(int i=1;i<=4;i++)assertThat(node("enrollment-sample-"+i).getStyleClass().contains("capture-accepted")).isEqualTo(i<=accepted);
@@ -206,7 +240,8 @@ class StudentBiometricUiTest {
     private String text(String id){return ((Label)node(id)).getText();}
     private void click(String id){stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();((Button)node(id)).fire();}
     private Button notificationButton(String title){return table("biometric-notifications").lookupAll(".button").stream().filter(n->n instanceof Button b&&b.getText().equals(title)).map(n->(Button)n).findFirst().orElseThrow();}
-    private void scrollBio(double value){for(Node n=node("real-biometric-panel");n!=null;n=n.getParent())if(n instanceof ScrollPane p){p.applyCss();p.layout();var content=p.getContent();double range=content.getLayoutBounds().getHeight()-p.getViewportBounds().getHeight();double y=content.sceneToLocal(node("biometric-global-inventory").localToScene(0,0)).getY();p.setVvalue(range<=0?0:Math.max(0,Math.min(1,y/range)));p.layout();break;}}
+    private void scrollBio(double value){var scroll=(ScrollPane)node("student-workspace-scroll");scroll.setVvalue(value);scroll.layout();}
+
     private void confirmAndClick(String id){Platform.runLater(()->answer("OK"));click(id);}
     private void answer(String title){for(var w:List.copyOf(Window.getWindows()))if(w.getScene().getRoot() instanceof DialogPane p){var type=p.getButtonTypes().stream().filter(b->b.getText().equals(title)).findFirst();if(type.isPresent()){((Button)p.lookupButton(type.get())).fire();return;}}throw new AssertionError("Resposta ausente: "+title);}
     private void feedback(String title) throws Exception {await(()->Window.getWindows().stream().anyMatch(w->w.getScene().getRoot() instanceof DialogPane p&&p.getHeaderText()!=null&&p.getHeaderText().contains(title)));fx(()->{answer("OK");return null;});}

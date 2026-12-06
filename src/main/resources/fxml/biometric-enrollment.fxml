@@ -2,7 +2,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.EnrollmentDialogController" fx:id="root" id="biometric-enrollment-dialog" spacing="16" prefWidth="720" styleClass="enrollment-dialog" stylesheets="@../css/base.css">
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.EnrollmentDialogController" fx:id="root" id="biometric-enrollment-dialog" spacing="12" prefWidth="720" styleClass="enrollment-dialog" stylesheets="@../css/base.css">
     <VBox spacing="4">
         <Label text="Cadastro Biométrico" styleClass="card-title"/>
         <Label fx:id="studentName" id="enrollment-student-name" wrapText="true" minHeight="-Infinity" styleClass="student-context-name"/>
@@ -20,12 +20,12 @@
         <ProgressBar fx:id="progress" id="real-biometric-enrollment-bar" progress="0" maxWidth="Infinity" accessibleText="Progresso das quatro capturas; a gravação é conferida depois"/>
     </VBox>
     <Separator/>
-    <Label fx:id="step" id="real-biometric-enrollment-step" text="Aguardando liberação do leitor" wrapText="true" styleClass="student-section-title"/>
-    <Label fx:id="notice" id="real-biometric-enrollment-notice" text="Aguardando liberação do leitor biométrico. Não coloque o dedo no sensor até que seja solicitado." wrapText="true" minHeight="60"/>
+    <Label fx:id="step" id="real-biometric-enrollment-step" text="Aguardando liberação do leitor" wrapText="true" styleClass="student-section-title"><graphic><FontIcon fx:id="completionCheck" iconLiteral="mdi2c-check-circle" visible="false" managed="false"/></graphic></Label>
+    <Label fx:id="notice" id="real-biometric-enrollment-notice" text="Aguardando liberação do leitor biométrico. Não coloque o dedo no sensor até que seja solicitado." wrapText="true" minHeight="-Infinity"/>
     <Label fx:id="captureComplete" text="Todas as capturas foram validadas. Aguarde a gravação e a conferência do cadastro biométrico." wrapText="true" visible="false" managed="false" styleClass="capture-complete"/>
-    <FlowPane hgap="10" vgap="10">
+    <FlowPane hgap="10" vgap="10" alignment="CENTER_RIGHT">
         <Button fx:id="continueButton" id="real-biometric-enrollment-continue" text="Continuar captura" onAction="#proceed" disable="true" styleClass="primary-button"/>
-        <Button fx:id="restartButton" id="real-biometric-enrollment-restart" text="Reiniciar cadastro" onAction="#restart" disable="true"/>
+        <Button fx:id="restartButton" id="real-biometric-enrollment-restart" text="Reiniciar cadastro" onAction="#restart" disable="true" styleClass="secondary-button"/>
         <Button fx:id="cancelButton" id="real-biometric-cancel" text="Cancelar captura" onAction="#cancel"/>
         <Button fx:id="closeButton" id="enrollment-close" text="Fechar" onAction="#close" visible="false" managed="false"/>
     </FlowPane>

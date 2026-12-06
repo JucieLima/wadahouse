@@ -57,7 +57,7 @@
                 <content>
                     <VBox spacing="12">
                         <Label styleClass="muted" text="Agenda tabular por período, ordenada por data e horário. Filtre sete dias para uma visão semanal ou o mês desejado. Use Gerenciar na linha da aula para abrir suas ações." wrapText="true" />
-                        <TableView id="lesson-calendar" fx:id="calendar" minHeight="300" prefHeight="300">
+                        <TableView id="lesson-calendar" fx:id="calendar" styleClass="content-table">
                             <placeholder>
                                 <Label text="Nenhum registro para esta consulta." />
                             </placeholder>
@@ -89,7 +89,7 @@
                             <Button id="lesson-searchHistory" onAction="#searchHistory" text="Consultar histórico" />
                         </FlowPane>
                         <Label id="lesson-indicators" fx:id="indicators" text="O percentual usa somente registros explícitos em aulas concluídas. Sem registro não significa ausência." wrapText="true" />
-                        <TableView id="lesson-history" fx:id="history" minHeight="240" prefHeight="240">
+                        <TableView id="lesson-history" fx:id="history" styleClass="content-table">
                             <placeholder>
                                 <Label text="Nenhum registro para esta consulta." />
                             </placeholder>
@@ -106,7 +106,7 @@
                             </columns>
                         </TableView>
                         <Label styleClass="card-title" text="Auditoria da aula selecionada no calendário — valores anteriores e novos preservados" wrapText="true" />
-                        <TableView id="lesson-events" fx:id="events" minHeight="220" prefHeight="220">
+                        <TableView id="lesson-events" fx:id="events" styleClass="content-table">
                             <placeholder>
                                 <Label text="Nenhum registro para esta consulta." />
                             </placeholder>
@@ -178,7 +178,7 @@
         <VBox id="lesson-rosterPage" fx:id="rosterPage" spacing="10">
             <Label text="Frequência da aula" styleClass="card-title"/>
             <Label text="Sem registro significa que ainda não houve uma decisão. Alterações são confirmadas ao salvar; ao encerrar, os pendentes elegíveis serão marcados ausentes." wrapText="true" styleClass="muted"/>
-            <TableView id="lesson-roster" fx:id="roster" minHeight="200" prefHeight="280" fixedCellSize="44">
+            <TableView id="lesson-roster" fx:id="roster" styleClass="content-table">
                 <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
                 <placeholder><Label text="Nenhum aluno vinculado no início desta aula."/></placeholder>
                 <columns>
