@@ -1,0 +1,38 @@
+WadaHouse - instalação operacional Windows x64
+
+Aplicativo: Program Files\WadaHouse. Dados: ProgramData\WadaHouse.
+Antes da primeira execução, o administrador deve preparar o diretório vazio para
+a conta Windows operacional explicitamente autorizada, que pode ser diferente
+da conta que instalou o aplicativo:
+
+  powershell -File "C:\Program Files\WadaHouse\app\Prepare-DataDirectory.ps1" -WindowsAccount "DOMINIO\operador"
+
+O script não modifica ambientes existentes com dados. Não concede acesso a Everyone
+ou Users. A conta operacional recebe Modify; Administrators e SYSTEM recebem FullControl.
+Não execute a primeira configuração como administrador: a chave biométrica será
+criada pela aplicação com ACL restrita ao seu proprietário operacional. Compartilhar
+essa chave com outras identidades Windows exige avaliação específica, não permissões
+globais. Usuários internos do WadaHouse são independentes das identidades Windows.
+
+A instalação/desinstalação do aplicativo não remove nem substitui ProgramData.
+Atualizações devem usar a mesma identidade/UUID de produto e preservar esse diretório.
+Feche o aplicativo antes de atualizar. Não apague marcadores ou chaves para corrigir
+falhas; preserve os dados e solicite suporte. Downgrade não é suportado.
+
+O perfil production é selecionado pelo launcher. Não há usuários de demonstração
+nem provisionamento automático de desenvolvedor no pacote. Uma instalação nova
+apresenta o assistente; uma instalação existente válida apresenta o login.
+
+Biometria: o SDK/driver Control iD não foi redistribuído porque sua licença não
+confirmou autorização. O restante do sistema inicia sem SDK e sem leitor. Após obter
+legitimamente o SDK 1.7.0 e confirmar as permissões de uso, o administrador pode
+executar Enable-BiometricSdk.ps1 -SdkDirectory C:\SDK -ConfirmLicensedLocalUse.
+Instale separadamente o driver oficial do fabricante e confira a porta COM.
+Ative explicitamente na inicialização, conforme mensagem do script. Não atualize
+firmware/SDK indiscriminadamente. A homologação física permanece separada.
+
+O runtime Java/JavaFX é privado: não precisa instalar Java, Maven ou Studio.
+O aplicativo não altera o PATH global. Logs ficam no diretório de dados/logs.
+O EXE e instalador não possuem assinatura de código: confira SHA256SUMS.txt;
+o Windows pode apresentar avisos de editor/SmartScreen. Não desative sua proteção.
+Licenças e avisos: THIRD-PARTY-NOTICES.txt, DEPENDENCIES.csv e licenses/.

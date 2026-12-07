@@ -4,7 +4,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $projectDirectory = Split-Path -Parent $PSScriptRoot
-$jarPath = Join-Path $projectDirectory 'target\wadahouse-0.1.0-SNAPSHOT.jar'
+[xml]$projectPom = Get-Content (Join-Path $projectDirectory 'pom.xml')
+$jarPath = Join-Path $projectDirectory ('target\wadahouse-' + $projectPom.project.version + '.jar')
 if (-not (Test-Path -LiteralPath $jarPath -PathType Leaf)) {
     throw 'Gere o executável antes: .\mvnw.cmd -B -DskipTests package'
 }

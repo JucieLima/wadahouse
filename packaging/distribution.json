@@ -1,0 +1,52 @@
+{
+  "product": "WadaHouse",
+  "vendor": "WadaHouse",
+  "description": "Sistema de gestão de academias de jiu-jitsu.",
+  "upgradeUuid": "0eb56ae9-a665-4222-bafd-4beb011f49e1",
+  "jdk": {
+    "directory": "temurin/jdk-21.0.13.1+2",
+    "release": "jdk-21.0.13.1+2",
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip",
+    "sha256": "bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2",
+    "sourceUrl": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz",
+    "sourceSha256": "427e3eaec042f61c93258b5a42c86f3ddbad45a2ba95132dd4a3e3c07414bc8c"
+  },
+  "wix": {
+    "directory": "wix3",
+    "version": "3.14.1.8722",
+    "url": "https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip",
+    "sha256": "6ac824e1642d6f7277d0ed7ea09411a508f6116ba6fae0aa5f2c7daa2ff43d31"
+  },
+  "runtimeModules": [
+    "java.se",
+    "jdk.crypto.ec",
+    "jdk.crypto.mscapi",
+    "jdk.localedata",
+    "jdk.charsets",
+    "jdk.unsupported",
+    "jdk.unsupported.desktop",
+    "jdk.zipfs",
+    "jdk.management",
+    "jdk.naming.dns",
+    "jdk.security.auth",
+    "jdk.xml.dom",
+    "jdk.accessibility"
+  ],
+  "componentSources": [
+    {
+      "url": "https://github.com/openjdk/jfx21u/archive/refs/tags/21.0.13%2B1.tar.gz",
+      "name": "OpenJFX-21.0.13+1.tar.gz",
+      "sha256": "335a23ecce983969f5b594aa1b14af4b78f0015e419b6bb8b99033f396f13e78"
+    },
+    {
+      "url": "https://github.com/Jaspersoft/jasperreports/archive/refs/tags/7.1.1.tar.gz",
+      "name": "JasperReports-7.1.1.tar.gz",
+      "sha256": "a79cf167e598251f4e61559da4bc54c1c4d110e9586c3e07f33e53a85c71fcac"
+    },
+    {
+      "url": "https://jaspersoft.jfrog.io/jaspersoft/third-party-ce-artifacts/com/github/librepdf/openpdf/1.3.43.jaspersoft.2/openpdf-1.3.43.jaspersoft.2-sources.jar",
+      "name": "openpdf-1.3.43.jaspersoft.2-sources.jar",
+      "sha256": "7798cb3843586b317785c2e0da4b483b4a500c1cf96dbf03be551c527c11ae9c"
+    }
+  ]
+}

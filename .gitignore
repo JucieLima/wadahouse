@@ -22,3 +22,6 @@ installation.lock
 biometric-installation.lock
 # Evidências locais de diagnóstico; podem conter templates criptografados e metadados.
 **/diagnostic-interference/
+
+# Distribuições geradas; SDKs proprietários locais permanecem fora do Git
+/dist/

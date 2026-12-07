@@ -1,0 +1,17 @@
+{
+  "sdk": "Control iD 1.7.0",
+  "file": "lib/C_C++/win64/libcidbio.dll",
+  "machine": "0x8664",
+  "imports": [
+    "ADVAPI32.dll",
+    "KERNEL32.dll",
+    "msvcrt.dll",
+    "SETUPAPI.dll"
+  ],
+  "redistribution": "not authorized by evidence; not included",
+  "wrapper": "CIDBio.jar 1.7.0 (contains win32-x86-64/cidbio.dll and x86/Linux variants)",
+  "jna": "4.5.1; SHA-1 matches official Maven Central 65bd0cacc9c79a21c6ed8e9f588577cd3c2f85b9",
+  "driver": "Control iD Virtual COM INF/CAT 2.0.0.1, Windows usbser.sys; VID_3036 PID_0002",
+  "extraNativeRuntime": "SDK DLL imports only Windows ADVAPI32, KERNEL32, msvcrt, SETUPAPI; device/driver still require physical homologation",
+  "distribution": "Only JNA (Apache option) is included; no CIDBio.jar, libcidbio.dll, INF/CAT or full SDK."
+}
