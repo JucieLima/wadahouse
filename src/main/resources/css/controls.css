@@ -141,8 +141,9 @@
 .recovery-code-box { -fx-background-color: #f5f5f5; -fx-border-color: #d8d8d8; -fx-background-radius: 11; -fx-border-radius: 11; -fx-padding: 20 12; }
 .root .recovery-secret, .root .recovery-secret:readonly { -fx-font-family: 'DejaVu Sans Mono', 'Consolas', monospace; -fx-font-size: 19; -fx-text-fill: -brand-text; -fx-border-color: transparent; -fx-background-color: transparent; -fx-alignment: CENTER; -fx-padding: 0; }
 .root .recovery-action { -fx-min-height: 60; -fx-pref-height: 60; -fx-max-height: 60; -fx-pref-width: 200; -fx-min-width: 90; -fx-background-color: white; -fx-font-size: 18; }
-.root.app-dialog { -fx-background-color: white; -fx-background-radius: 16; -fx-border-color: #dedede; -fx-border-radius: 16; -fx-padding: 0; -fx-pref-width: 620; }
-.app-dialog-bar { -fx-background-color: #f7f7f7; -fx-background-radius: 16 16 0 0; -fx-padding: 14 18; }
+.root.app-dialog { -fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #dedede; -fx-border-radius: 8; -fx-padding: 0; -fx-pref-width: 620; }
+.app-dialog-bar { -fx-background-color: #f7f7f7; -fx-background-radius: 8 8 0 0; -fx-padding: 14 18; }
+.app-dialog > .content { -fx-padding: 0 12; }
 
 .dialog-heading { -fx-font-size: 23; -fx-font-weight: bold; }
 .dialog-message { -fx-font-size: 17; -fx-text-fill: #626262; -fx-line-spacing: 4; }

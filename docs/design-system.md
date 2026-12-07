@@ -307,3 +307,18 @@ a seleção usa preenchimento. A geometria nativa do DatePicker é preservada.
 BrazilianDates sincroniza o editor nas alterações programáticas do valor, inclusive
 antes da criação da skin; consultas e salvamentos continuam validando texto manual
 estritamente, inclusive entrada vazia ou inválida.
+
+
+### Altura proporcional dos diálogos — 06/12/2026
+
+AppDialog mede o corpo e as linhas de ações na largura efetiva, limita a altura
+à área útil do monitor e centraliza depois desse cálculo. A rolagem só aparece
+quando o corpo excede a área restante. Foi removido o padding vertical duplicado
+do contêiner de conteúdo; margens horizontais e estilos dos botões permanecem.
+O raio externo é 8 px, coerente com o recorte e a barra superior.
+
+Validação exclusiva: `AppDialogSizingUiTest`, com
+`-Dwadahouse.dialogSizingUiTest=true`; seis cenários nos dois temas, DPI de 125%:
+mensagem curta com uma/duas ações, longa, três ações, quebra de ações e excesso
+limitado pelo monitor. Não foi executada a suíte consolidada nesta correção.
+Capturas locais: `target/dialog-sizing-ui/`; log: `target/dialog-sizing-ui.log`.

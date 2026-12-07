@@ -16,6 +16,9 @@ public final class AppDialog extends Dialog<ButtonType> {
     @FXML private Label heading,message;
     @FXML private StackPane symbol;
     @FXML private javafx.scene.layout.FlowPane actions;
+    @FXML private javafx.scene.layout.VBox dialogContent;
+    @FXML private javafx.scene.layout.HBox body;
+    @FXML private ScrollPane bodyScroll;
     private double dragX,dragY;
     private boolean moving,userMoved;
     private final boolean confirmation;
@@ -36,7 +39,7 @@ public final class AppDialog extends Dialog<ButtonType> {
         setOnShowing(e->{
             userMoved=false;
             pane.getScene().setFill(javafx.scene.paint.Color.TRANSPARENT);
-            var clip=new javafx.scene.shape.Rectangle();clip.widthProperty().bind(pane.widthProperty());clip.heightProperty().bind(pane.heightProperty());clip.setArcWidth(32);clip.setArcHeight(32);pane.setClip(clip);
+            var clip=new javafx.scene.shape.Rectangle();clip.widthProperty().bind(pane.widthProperty());clip.heightProperty().bind(pane.heightProperty());clip.setArcWidth(16);clip.setArcHeight(16);pane.setClip(clip);
             ThemeManager.current().watch(pane.getScene());
             var safest=cancellation();
             ButtonBar bar=(ButtonBar)pane.lookup(".button-bar");
@@ -53,13 +56,28 @@ public final class AppDialog extends Dialog<ButtonType> {
             pane.applyCss();pane.layout();
         });
         setOnShown(e->{
-            WindowPlacement.center(pane.getScene().getWindow(),getOwner());
-            // Dialog.show() can still size its window after WINDOW_SHOWN. Center
-            // once more after that call returns, unless the operator has moved it.
-            javafx.application.Platform.runLater(()->{if(isShowing()&&!userMoved){pane.applyCss();pane.layout();WindowPlacement.center(pane.getScene().getWindow(),getOwner());}});
+            // Dialog.show() can still size its window after WINDOW_SHOWN.
+            javafx.application.Platform.runLater(()->{if(isShowing()){fitHeight();if(!userMoved)WindowPlacement.center(pane.getScene().getWindow(),getOwner());}});
         });
+        pane.widthProperty().addListener((o,a,b)->{if(isShowing())javafx.application.Platform.runLater(()->{if(isShowing())fitHeight();});});
     }
     public AppDialog(Alert.AlertType type){this(type,"",ButtonType.OK);}
+    private void fitHeight(){
+        pane.applyCss();
+        var window=pane.getScene().getWindow();var reference=getOwner()==null?window:getOwner();
+        var screens=javafx.stage.Screen.getScreensForRectangle(reference.getX()+reference.getWidth()/2,reference.getY()+reference.getHeight()/2,1,1);
+        var bounds=(screens.isEmpty()?javafx.stage.Screen.getPrimary():screens.getFirst()).getVisualBounds();
+        double width=Math.min(window.getWidth(),bounds.getWidth()-24);
+        double bodyWidth=width-pane.getInsets().getLeft()-pane.getInsets().getRight()-dialogContent.getInsets().getLeft()-dialogContent.getInsets().getRight()-bodyScroll.getInsets().getLeft()-bodyScroll.getInsets().getRight();
+        body.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
+        double natural=Math.ceil(body.prefHeight(bodyWidth)+bodyScroll.getInsets().getTop()+bodyScroll.getInsets().getBottom());
+        bodyScroll.setPrefHeight(natural);bodyScroll.setMaxHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
+        double chrome=pane.prefHeight(width)-natural;
+        bodyScroll.setPrefHeight(Math.max(0,Math.min(natural,bounds.getHeight()-24-chrome)));
+        double height=Math.ceil(pane.prefHeight(width));
+        if(window instanceof javafx.stage.Stage stage)stage.setMinHeight(Math.min(stage.getMinHeight(),height));
+        window.setHeight(height);pane.layout();
+    }
     @FXML private void beginMove(javafx.scene.input.MouseEvent event){
         moving=event.getButton()==javafx.scene.input.MouseButton.PRIMARY;
         for(javafx.scene.Node node=event.getTarget() instanceof javafx.scene.Node n?n:null;node!=null;node=node.getParent())if(node instanceof ButtonBase){moving=false;break;}
