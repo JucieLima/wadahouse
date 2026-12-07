@@ -370,8 +370,8 @@ public final class BiometricAttendanceMonitor {
     }
     private static String readerFailure(BiometricException failure) {
         return switch(failure.reason()) {
-            case COMMUNICATION -> "Falha de comunicação. Confira o cabo USB, a porta e o serviço BioUSB; desconecte e reconecte o leitor.";
-            case NATIVE_LIBRARY -> "SDK indisponível. Confira sua instalação, o Java de 64 bits e o serviço BioUSB antes de reconectar.";
+            case COMMUNICATION -> failure.sdkCode().equals("ERROR_NO_DEVICE") ? "Equipamento não encontrado. Confira USB, driver e porta COM; feche outros programas que utilizam o leitor." : "Falha de comunicação ou porta indisponível. Confira USB, driver, porta COM e outros programas que utilizam o leitor.";
+            case NATIVE_LIBRARY -> "Biblioteca nativa indisponível ou incompatível. Execute o diagnóstico e confira o SDK x64 e suas dependências antes de reconectar.";
             case UNAVAILABLE -> "Função indisponível no leitor ou SDK. Confira a instalação e a compatibilidade antes de reconectar.";
             case BUSY -> "Leitor ocupado. Aguarde a operação atual terminar antes de conectar novamente.";
             case NOT_INITIALIZED, CLOSED -> "Leitor desconectado. Use Conectar leitor antes de iniciar o monitor.";

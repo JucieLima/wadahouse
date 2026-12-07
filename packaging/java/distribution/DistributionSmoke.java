@@ -22,7 +22,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 public class DistributionSmoke {
  static Stage stage;
  static void check(boolean condition,String message){if(!condition)throw new AssertionError(message);}
- static ConfigurableApplicationContext start(Path root){return new SpringApplicationBuilder(SpringConfiguration.class).web(WebApplicationType.NONE).headless(false).run("--spring.profiles.active=production","--wadahouse.data-dir="+root,"--wadahouse.automation.enabled=false");}
+ static ConfigurableApplicationContext start(Path root){return start(root,false);}
+ static ConfigurableApplicationContext start(Path root,boolean enabled){return new SpringApplicationBuilder(SpringConfiguration.class).web(WebApplicationType.NONE).headless(false).run("--spring.profiles.active=production","--wadahouse.data-dir="+root,"--wadahouse.automation.enabled=false","--wadahouse.biometric.enabled="+enabled);}
  public static void main(String[] args)throws Exception{
   Path root=Path.of(args[0]).toAbsolutePath(),evidence=Path.of(args[1]).toAbsolutePath();
   if(Files.exists(root))throw new IllegalArgumentException("Only a NEW isolated smoke directory is allowed.");
@@ -64,6 +65,13 @@ public class DistributionSmoke {
     await(()->String.valueOf(stage.getTitle()).contains("Acesso à Academia"));
     check(context.getBean(JdbcTemplate.class).queryForObject("SELECT count(*) FROM app_user",Integer.class)==1,"Persistent account, no duplicates");
     fx(()->{snapshot(stage.getScene().getRoot(),evidence.resolve("existing-login.png"));stage.hide();return null;});
+   }
+   try(var context=start(root,true)){
+    check(context.getBean(BiometricReader.class) instanceof br.com.wadahouse.service.biometric.UnavailableBiometricReader,"Missing SDK fallback");
+    context.getBean(AuthenticationService.class).login("homologacao.local",secret);
+    check(context.getBean(UserManagementService.class).list().size()==1,"Administration with biometrics enabled, SDK absent");
+    boolean failed=false;try{context.getBean(BiometricReader.class).initialize().join();}catch(CompletionException expected){failed=true;}check(failed,"Unavailable reader reports failure");
+    System.out.println("ENABLED_WITHOUT_SDK_ADMIN_OK; lock acquired once, clean restart.");
    }
    // A missing database from a completed installation must not become a new wizard.
    Path missing=root.resolveSibling(root.getFileName()+"-missing");Files.createDirectories(missing.resolve("config"));Files.copy(root.resolve("config/installation.properties"),missing.resolve("config/installation.properties"));

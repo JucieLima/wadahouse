@@ -1,8 +1,8 @@
 # WadaHouse
 
-## Distribuição Windows 0.9.0 — homologação operacional
+## Distribuição Windows 0.9.1 — inicialização e diagnóstico biométrico
 
-App-image com runtime privado e instalador EXE: [processo, artefatos, hashes e limitações](docs/windows-distribution-0.9.0.md).
+App-image com runtime privado e instalador EXE: [correções, atualização e diagnóstico](docs/windows-distribution-0.9.1.md). A referência de retorno [0.9.0](docs/windows-distribution-0.9.0.md) permanece preservada.
 Geração reproduzível em PowerShell x64: `powershell -File .\packaging\Build-Distribution.ps1`.
 O instalador mantém os dados em ProgramData; prepare a conta Windows autorizada conforme o guia antes do primeiro uso.
 O SDK/driver Control iD exige obtenção legítima e instalação separada; não está incluído nesta distribuição.
@@ -55,7 +55,7 @@ Para empacotar após executar os testes direcionados:
 
 ```powershell
 .\mvnw.cmd -B -DskipTests package
-java -jar target/wadahouse-0.9.0.jar
+java -jar target/wadahouse-0.9.1.jar
 ```
 
 No Linux/macOS, utilizar `./mvnw` ou `sh ./mvnw`. A distribuição e o hardware nessas plataformas ainda requerem validação. O JAR não inclui JRE ou instalador. Compilar para a plataforma de destino.
@@ -73,7 +73,7 @@ Na IDE, executar `br.com.wadahouse.Launcher`. A configuração compartilhada **W
 O banco `wadahouse.db` usa WAL, chaves estrangeiras e espera de 5 segundos por bloqueios. O caminho efetivo aparece no log de inicialização. Para escolher outro diretório:
 
 ```powershell
-java -jar target/wadahouse-0.9.0.jar --wadahouse.data-dir=C:/dados/WadaHouse
+java -jar target/wadahouse-0.9.1.jar --wadahouse.data-dir=C:/dados/WadaHouse
 ```
 
 Também é possível definir `WADAHOUSE_DATA_DIR`. Não guardar dados em `target`. Fazer backup da pasta de dados com a aplicação fechada antes de alterações relevantes. Não há backup automático nem criptografia do SQLite pelo aplicativo. Proteger o acesso pelo sistema operacional. As digitais permanecem no leitor; o SQLite mantém associações e metadados, não imagens de digitais.
@@ -83,11 +83,11 @@ Também é possível definir `WADAHOUSE_DATA_DIR`. Não guardar dados em `target
 Não existe senha padrão. Em banco ainda não provisionado, gerar o hash em console interativo:
 
 ```powershell
-java -jar target/wadahouse-0.9.0.jar --hash-password
+java -jar target/wadahouse-0.9.1.jar --hash-password
 $env:WADAHOUSE_BOOTSTRAP_USERNAME = Read-Host 'Login do desenvolvedor'
 $env:WADAHOUSE_BOOTSTRAP_NAME = Read-Host 'Nome de exibição'
 $env:WADAHOUSE_BOOTSTRAP_PASSWORD_HASH = Read-Host 'Hash BCrypt gerado'
-java -jar target/wadahouse-0.9.0.jar
+java -jar target/wadahouse-0.9.1.jar
 ```
 
 O provisionamento aceita apenas hash BCrypt, ocorre uma única vez e exige troca de senha no primeiro acesso. Não divulgar o hash nem alterar o marcador `app_setting.developer_provisioned` para recuperar acesso. Após provisionar, remover as variáveis da sessão:

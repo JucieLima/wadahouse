@@ -13,8 +13,7 @@ import org.springframework.stereotype.Component;
 public final class StoragePaths implements AutoCloseable {
     private final Path root,config,database,marker;
     private final boolean production;
-    private FileChannel channel;
-    private FileLock lock;
+    private InstallationLock installationLock,biometricLock;
     private final Properties installation=new Properties();
     public StoragePaths(Environment env) {
         production=env.matchesProfiles("production");
@@ -30,9 +29,9 @@ public final class StoragePaths implements AutoCloseable {
         marker=config.resolve("installation.properties");
         try {
             Files.createDirectories(config);Files.createDirectories(database.getParent());
+            if(production)installationLock=new InstallationLock(root,"installation.lock");
+            if(env.getProperty("wadahouse.biometric.enabled",Boolean.class,false))biometricLock=new InstallationLock(config);
             if(production){
-                channel=FileChannel.open(root.resolve("installation.lock"),StandardOpenOption.CREATE,StandardOpenOption.WRITE);
-                lock=channel.tryLock();if(lock==null)throw new IOException();
                 preflight();
                 for(String directory:List.of("uploads","backups","logs"))Files.createDirectories(root.resolve(directory));
             }
@@ -61,7 +60,7 @@ public final class StoragePaths implements AutoCloseable {
             }
         }else{
             // Existing key/config evidence is never interpreted as a clean installation.
-            try(var entries=Files.list(config)){if(entries.findAny().isPresent())throw new IOException("Configuração anterior sem banco.");}
+            try(var entries=Files.list(config)){if(entries.anyMatch(p->!p.getFileName().toString().equals("biometric-installation.lock")))throw new IOException("Configuração anterior sem banco.");}
             if(Files.exists(root.resolve("security")))throw new IOException("Segurança anterior sem banco.");
             installation.setProperty("id",UUID.randomUUID().toString());installation.setProperty("state","PENDING");writeMarker();
             Files.createFile(database);
@@ -86,6 +85,6 @@ public final class StoragePaths implements AutoCloseable {
     public Path config(){return config;}
     public Path database(){return database;}
     public Path key(){return root.resolve("security/biometric.key");}
-    @jakarta.annotation.PreDestroy @Override public void close() throws IOException {if(lock!=null&&lock.isValid())lock.release();if(channel!=null)channel.close();}
+    @jakarta.annotation.PreDestroy @Override public void close() throws IOException {try{if(biometricLock!=null)biometricLock.close();}finally{if(installationLock!=null)installationLock.close();}}
     private void closeQuietly(){try{close();}catch(IOException ignored){}}
 }

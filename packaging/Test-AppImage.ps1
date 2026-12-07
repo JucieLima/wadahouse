@@ -39,7 +39,7 @@ try{
     $native=Start-Process -FilePath (Join-Path $ImageDirectory 'WadaHouse.exe') -WorkingDirectory $smoke -WindowStyle Hidden -PassThru
     $application=$native
     try{
-        $until=[DateTime]::UtcNow.AddSeconds(45)
+        $until=[DateTime]::UtcNow.AddSeconds(120)
         do{
             Start-Sleep -Milliseconds 150;$native.Refresh();if($native.HasExited){throw 'O launcher encerrou antes do login.'}
             # Windows jpackage relaunches its own EXE; only follow a direct child

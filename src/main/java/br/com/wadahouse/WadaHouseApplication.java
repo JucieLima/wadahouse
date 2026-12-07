@@ -19,8 +19,8 @@ public class WadaHouseApplication extends Application {
                 .headless(false)
                 .run(getParameters().getRaw().toArray(String[]::new));
         }catch(Exception failure){
-            Throwable cause=failure;while(cause.getCause()!=null)cause=cause.getCause();
-            startupFailure="Não foi possível abrir o ambiente de dados. Preserve o banco e a chave biométrica. Confira o diretório, suas permissões e se outra instância está aberta; solicite suporte antes de remover arquivos.";
+            org.slf4j.LoggerFactory.getLogger(getClass()).error("Falha ao iniciar o ambiente da instalação",failure);
+            startupFailure=br.com.wadahouse.config.StartupFailure.message(failure);
         }
     }
 

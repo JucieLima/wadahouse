@@ -34,7 +34,7 @@ public class AutomaticBiometricCoordinator {
             monitor.startAutomatic();repository.resolve("reader");
             if(lastFailure!=null){lastFailure=null;log.info("Leitor biométrico reconectado; monitoramento automático ativo.");}
         }catch(RuntimeException failure){
-            repository.notice("reader",null,"Leitor indisponível. Confira USB, BioUSB e configuração do SDK. Nova tentativa automática em até 10 segundos.",time.now());
+            repository.notice("reader",null,"Leitor indisponível. Confira USB, driver, porta COM e configuração do SDK. Nova tentativa automática em até 10 segundos.",time.now());
             // One line per distinct cause: a reader left unplugged must not flood the log every ten seconds.
             String detail=failure.getMessage();
             if(!Objects.equals(detail,lastFailure)){lastFailure=detail;log.warn("Leitor biométrico indisponível; nova tentativa automática em até 10 s: {}",detail);}

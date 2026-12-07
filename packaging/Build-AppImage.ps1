@@ -10,6 +10,7 @@ try {
     $inputDirectory=Join-Path $work 'input'; New-Item -ItemType Directory -Path $inputDirectory | Out-Null
     $sourceJar=Join-Path $script:ProjectRoot "target/wadahouse-$script:ProductVersion.jar"
     if (-not (Test-Path -LiteralPath $sourceJar)) { throw 'Compile primeiro a versão Maven atual.' }
+    Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $packagedJar=Join-Path $inputDirectory "wadahouse-$script:ProductVersion.jar"
     [IO.File]::Copy($sourceJar,$packagedJar)
@@ -25,6 +26,7 @@ try {
     & "$PSScriptRoot/Write-Notices.ps1" -Jar $packagedJar -OutputDirectory $inputDirectory
     Copy-Item -LiteralPath "$PSScriptRoot/Prepare-DataDirectory.ps1" -Destination $inputDirectory
     Copy-Item -LiteralPath "$PSScriptRoot/Enable-BiometricSdk.ps1" -Destination $inputDirectory
+    Copy-Item -LiteralPath "$PSScriptRoot/Diagnose-Biometrics.ps1" -Destination $inputDirectory
     Copy-Item -LiteralPath "$PSScriptRoot/INSTALLATION.txt" -Destination $inputDirectory
     New-Item -ItemType Directory -Path (Join-Path $inputDirectory 'biometric') | Out-Null
     Set-Content (Join-Path $inputDirectory 'biometric/README.txt') 'SDK Control iD não redistribuído. Consulte INSTALLATION.txt.' -Encoding UTF8

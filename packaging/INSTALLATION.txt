@@ -1,4 +1,4 @@
-WadaHouse - instalação operacional Windows x64
+﻿WadaHouse - instalação operacional Windows x64
 
 Aplicativo: Program Files\WadaHouse. Dados: ProgramData\WadaHouse.
 Antes da primeira execução, o administrador deve preparar o diretório vazio para
@@ -36,3 +36,35 @@ O aplicativo não altera o PATH global. Logs ficam no diretório de dados/logs.
 O EXE e instalador não possuem assinatura de código: confira SHA256SUMS.txt;
 o Windows pode apresentar avisos de editor/SmartScreen. Não desative sua proteção.
 Licenças e avisos: THIRD-PARTY-NOTICES.txt, DEPENDENCIES.csv e licenses/.
+
+Diagnóstico instalado (PowerShell x64, conta Windows operacional, WadaHouse fechado):
+  powershell -File "C:\Program Files\WadaHouse\app\Diagnose-Biometrics.ps1" -Port COM3
+A opção padrão verifica runtime, SDK, arquitetura da DLL e exclusividade, e consulta
+as portas e o serviço BioUSB sem carregar a DLL. Para inicializar e consultar o
+modelo/firmware, acrescente -Connect. Use -Report C:\caminho\relatorio.txt para
+escolher o arquivo; por padrão ele é criado em Documentos. O relatório não contém
+senhas, chaves, templates nem números de série do leitor. Não há captura, cadastro,
+exclusão, sincronização, atualização de firmware ou escrita de parâmetros.
+O diagnóstico usa somente o runtime privado e recusa acesso com a instalação em uso.
+Feche também os outros programas do fabricante que utilizem a porta/leitor.
+O BioUSB é observado, não iniciado/parado nem tratado como pré-requisito do SDK direto.
+
+Atualização 0.9.0 -> 0.9.1: feche o WadaHouse e diagnósticos, preserve uma cópia de
+segurança íntegra do diretório de dados completo e execute o instalador 0.9.1.
+Não execute Prepare-DataDirectory.ps1 no ambiente existente. Mantenha a mesma conta
+Windows operacional. Confira o SDK externo após a atualização e, se necessário,
+reaplique Enable-BiometricSdk.ps1 a partir da sua cópia legitimamente obtida.
+Não exclua installation.lock, biometric-installation.lock, banco, marcador ou chave.
+O arquivo de lock permanecer no disco após fechar é normal; o bloqueio é do sistema
+operacional. Falhas de permissão agora são diferenciadas de instalação em uso.
+
+Ocorrência confirmada na homologação 0.9.0: arquivo biometric-installation.lock
+com ACL Administradores/SYSTEM FullControl e Usuários apenas ReadAndExecute,
+impedindo escrita da conta operacional DOMINIO\operador. Não era outra instância.
+Na VM afetada, com o aplicativo fechado, execute em PowerShell como administrador:
+  icacls "C:\ProgramData\WadaHouse\config\biometric-installation.lock" /grant "DOMINIO\operador:(M)"
+Este comando altera somente o arquivo de bloqueio existente, não sua identidade,
+conteúdo ou a proteção contra concorrência. Não usar /T nem aplicá-lo ao banco ou
+à chave. Em outra máquina, substitua pela conta operacional autorizada. Depois
+retorne à conta sem elevação para diagnóstico e uso normal. A atualização do
+aplicativo não repara automaticamente ACLs dos dados existentes.

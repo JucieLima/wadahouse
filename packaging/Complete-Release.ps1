@@ -26,6 +26,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'distribution.json') -Destinatio
 $image=Join-Path $script:ReleaseRoot 'app-image/WadaHouse'
 $archive=Join-Path $script:ReleaseRoot "WadaHouse-AppImage-$script:ProductVersion-x64.zip"
 if(Test-Path -LiteralPath $archive){[IO.File]::Delete($archive)}
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [IO.Compression.ZipFile]::CreateFromDirectory($image,$archive,[IO.Compression.CompressionLevel]::Optimal,$true)
 $root=[IO.Path]::GetFullPath($script:ReleaseRoot).TrimEnd('\')+'\'

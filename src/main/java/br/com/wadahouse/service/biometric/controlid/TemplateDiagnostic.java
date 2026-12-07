@@ -21,8 +21,8 @@ public final class TemplateDiagnostic {
         boolean production=Files.exists(directory.resolve("config/installation.properties"))||Files.exists(directory.resolve("database/wadahouse.db"));
         if(!Files.isRegularFile(production?directory.resolve("database/wadahouse.db"):directory.resolve("wadahouse.db")))throw new IllegalArgumentException("Banco existente não encontrado. Confira o diretório; nenhum banco foi criado.");
         var environment=new org.springframework.core.env.StandardEnvironment();environment.setActiveProfiles(production?"production":"development");
-        environment.getPropertySources().addFirst(new org.springframework.core.env.MapPropertySource("diagnostic-storage",Map.of("wadahouse.data-dir",directory.toString())));
-        try(var paths=new br.com.wadahouse.config.StoragePaths(environment);var lock=new InstallationLock(paths.config())) {
+        environment.getPropertySources().addFirst(new org.springframework.core.env.MapPropertySource("diagnostic-storage",Map.of("wadahouse.data-dir",directory.toString(),"wadahouse.biometric.enabled","true")));
+        try(var paths=new br.com.wadahouse.config.StoragePaths(environment)) {
             var source=new SQLiteDataSource();source.setUrl("jdbc:sqlite:"+paths.database());
             source.setEnforceForeignKeys(true);source.setBusyTimeout(5000);
             var jdbc=new JdbcTemplate(source);

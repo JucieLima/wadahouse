@@ -319,6 +319,7 @@ public final class ControlIdBiometricReader implements BiometricReader {
                         throw error(COMMUNICATION,operation,"BUZZER_RESTORE_PENDING");
                     value = action.get();
                 } catch (LinkageError e) {
+                    log.error("Biblioteca biométrica ausente ou incompatível. Execute o diagnóstico da instalação.",e);
                     failure = error(NATIVE_LIBRARY, operation, "NATIVE_LOAD_OR_LINK_FAILED");
                 } catch (Throwable e) {
                     if(pendingEnrollmentBuzzer==null && operation.equals("identificar") && e instanceof BiometricException bio

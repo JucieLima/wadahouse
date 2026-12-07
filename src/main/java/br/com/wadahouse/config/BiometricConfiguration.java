@@ -15,10 +15,14 @@ public class BiometricConfiguration {
     private static final Logger log=LoggerFactory.getLogger(BiometricConfiguration.class);
     @Bean(destroyMethod = "close")
     @ConditionalOnProperty(name = "wadahouse.biometric.enabled", havingValue = "true")
-    BiometricReader biometricReader(@Value("${wadahouse.biometric.serial-port:COM5}") String port,@Value("${wadahouse.biometric.buzzer-enabled:false}") boolean buzzerEnabled,
+    BiometricReader biometricReader(StoragePaths paths,@Value("${wadahouse.biometric.serial-port:COM5}") String port,@Value("${wadahouse.biometric.buzzer-enabled:false}") boolean buzzerEnabled,
             @Value("${wadahouse.biometric.buzzer-mode:PASSIVE}") BuzzerMode buzzerMode) {
         // The application coordinator connects automatically only when real biometrics is configured.
         log.info("Leitor biométrico habilitado na configuração: porta serial {}",port);
-        return new ControlIdBiometricReader(port,buzzerEnabled,buzzerMode);
+        try{return new ControlIdBiometricReader(port,buzzerEnabled,buzzerMode);}
+        catch(LinkageError failure){
+            log.error("SDK biométrico ausente ou incompatível; administração disponível. Execute Diagnose-Biometrics.ps1.",failure);
+            return new br.com.wadahouse.service.biometric.UnavailableBiometricReader();
+        }
     }
 }
