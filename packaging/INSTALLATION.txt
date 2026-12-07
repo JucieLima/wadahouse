@@ -1,70 +1,81 @@
-﻿WadaHouse - instalação operacional Windows x64
+﻿WadaHouse 0.9.2 - instalação Windows x64
 
-Aplicativo: Program Files\WadaHouse. Dados: ProgramData\WadaHouse.
-Antes da primeira execução, o administrador deve preparar o diretório vazio para
-a conta Windows operacional explicitamente autorizada, que pode ser diferente
-da conta que instalou o aplicativo:
+INSTALAÇÃO E ATUALIZAÇÃO
+Execute WadaHouse-Setup-0.9.2-x64.exe. Runtime Java privado; não exige Java,
+Maven ou alterações globais no PATH. Feche o aplicativo e diagnósticos antes
+de atualizar. O UUID permanece o mesmo; ProgramData não é gerenciado pelo MSI.
+Versões 0.9.0/0.9.1 permanecem referências de retorno. Não faça downgrade sobre
+um ambiente sem conferir compatibilidade e preservar uma cópia dos dados.
 
-  powershell -File "C:\Program Files\WadaHouse\app\Prepare-DataDirectory.ps1" -WindowsAccount "DOMINIO\operador"
+Execute o WadaHouse sob a conta Windows operacional, sem elevação. O ambiente
+padrão é C:\ProgramData\WadaHouse. Um ambiente novo recebe ACL restrita à conta
+atual, SYSTEM e Administrators; a chave recebe proteção exclusiva do titular.
+Se a política do computador impedir criar essa pasta, o administrador pode
+preparar SOMENTE um diretório novo/vazio para a conta autorizada:
+ powershell -File "C:\Program Files\WadaHouse\app\Prepare-DataDirectory.ps1" -WindowsAccount "DOMINIO\operador"
+Em ambientes existentes com permissões inadequadas, use Correção assistida de
+permissões na tela de contingência/assistente de recuperação. A manutenção
+pede UAC somente para o reparo e não executa o aplicativo elevado. Não apaga
+locks nem transfere a chave de outra conta. Para trocar a conta, restaure um
+backup validado sob a conta de destino. Não conceda acesso a Users/Everyone.
 
-O script não modifica ambientes existentes com dados. Não concede acesso a Everyone
-ou Users. A conta operacional recebe Modify; Administrators e SYSTEM recebem FullControl.
-Não execute a primeira configuração como administrador: a chave biométrica será
-criada pela aplicação com ACL restrita ao seu proprietário operacional. Compartilhar
-essa chave com outras identidades Windows exige avaliação específica, não permissões
-globais. Usuários internos do WadaHouse são independentes das identidades Windows.
+BIOMETRIA E SDK EXTERNO
+Em Configurações > Dispositivos biométricos, escolha habilitação e porta COM,
+salve e use Reiniciar com segurança. Argumentos de suporte e propriedades JVM/
+ambiente têm prioridade sobre a configuração salva. O aplicativo administrativo
+continua disponível sem SDK/leitor. Mudanças do adaptador exigem reinício.
+Use Instalar pela pasta SDK ou Instalar pelo ZIP oficial, após obter legitimamente
+o SDK 1.7.0 do fabricante. Somente esse helper solicita elevação. JAR, DLL AMD64,
+hashes conhecidos e ACL são conferidos antes de carregar código externo.
+Destino: C:\Program Files\WadaHouse-SDK\ControlId\1.7.0, fora da desinstalação.
+A atualização preserva o SDK 1.7.0 reconhecido da pasta antiga app\biometric
+antes da remoção da versão anterior. Componentes incompatíveis não são apagados
+para forçar a atualização. Instale o driver oficial separadamente. BioUSB é
+informativo; não é instalado, iniciado nem considerado obrigatório sem evidência.
+Nenhum componente proprietário do SDK/driver acompanha este pacote.
 
-A instalação/desinstalação do aplicativo não remove nem substitui ProgramData.
-Atualizações devem usar a mesma identidade/UUID de produto e preservar esse diretório.
-Feche o aplicativo antes de atualizar. Não apague marcadores ou chaves para corrigir
-falhas; preserve os dados e solicite suporte. Downgrade não é suportado.
+Cadastro exige três amostras mescladas e uma quarta independente. Antes de gravar,
+a aplicação compara com o banco criptografado inteiro e o inventário global do
+leitor. Erro/inconclusão bloqueia a gravação. Vínculo/importação exige prova física
+da digital selecionada; não transfere titular automaticamente. Em Ver detalhes,
+diferencie vínculo, presença por ID, igualdade de conteúdo e similaridade SDK.
+Auditoria de duplicidades é somente leitura, com progresso/cancelamento. Recuperar
+um template ausente do leitor é individual, confirmado e sem sobrescrever IDs.
 
-O perfil production é selecionado pelo launcher. Não há usuários de demonstração
-nem provisionamento automático de desenvolvedor no pacote. Uma instalação nova
-apresenta o assistente; uma instalação existente válida apresenta o login.
+BACKUP E RECUPERAÇÃO
+Configurações > Backup e recuperação permite escolher destino, criar, verificar,
+exportar, agendar e consultar cópias. Use senha própria de pelo menos 12 caracteres;
+guarde-a fora do computador. Não é automaticamente a senha administrativa.
+Pacote .wbackup contém snapshot SQLite consistente, chave correspondente, identidade
+/configurações essenciais e uploads, com manifesto autenticado e AES-256-GCM.
+Sem a senha não há recuperação. Backups automáticos lembram a senha via DPAPI da
+conta Windows; para outro computador/conta informe a senha original do pacote.
+O agendamento funciona enquanto o aplicativo está aberto, recupera atrasos e
+preserva ao menos a última cópia válida. Mantenha também uma cópia externa.
 
-Biometria: o SDK/driver Control iD não foi redistribuído porque sua licença não
-confirmou autorização. O restante do sistema inicia sem SDK e sem leitor. Após obter
-legitimamente o SDK 1.7.0 e confirmar as permissões de uso, o administrador pode
-executar Enable-BiometricSdk.ps1 -SdkDirectory C:\SDK -ConfirmLicensedLocalUse.
-Instale separadamente o driver oficial do fabricante e confira a porta COM.
-Ative explicitamente na inicialização, conforme mensagem do script. Não atualize
-firmware/SDK indiscriminadamente. A homologação física permanece separada.
+Para recuperar sem abrir o banco, execute sob a conta operacional de destino:
+ powershell -File "C:\Program Files\WadaHouse\app\Restore-WadaHouse.ps1"
+Ou use Recuperar backup na configuração inicial/contingência. Selecione pacote,
+senha e destino; valide antes de confirmar. Feche o aplicativo e diagnósticos.
+A chave recebe a ACL da conta de destino, sem copiar permissões da origem.
+O ambiente anterior fica protegido em .recovery-previous-*. Uma interrupção
+bloqueia a inicialização até Reverter recuperação interrompida. Não remova
+marcadores manualmente. O backup não altera templates do equipamento. Confira
+os dados após recuperar e reconfigure agendamento/senha automática no destino.
 
-O runtime Java/JavaFX é privado: não precisa instalar Java, Maven ou Studio.
-O aplicativo não altera o PATH global. Logs ficam no diretório de dados/logs.
-O EXE e instalador não possuem assinatura de código: confira SHA256SUMS.txt;
-o Windows pode apresentar avisos de editor/SmartScreen. Não desative sua proteção.
-Licenças e avisos: THIRD-PARTY-NOTICES.txt, DEPENDENCIES.csv e licenses/.
+DIAGNÓSTICO SEM MAVEN/JAVA GLOBAL
+Com o aplicativo fechado, PowerShell x64:
+ powershell -File "C:\Program Files\WadaHouse\app\Diagnose-Biometrics.ps1" -Port COM3 -Connect
+ powershell -File "C:\Program Files\WadaHouse\app\Verify-BiometricTemplates.ps1"
+Consulte os parâmetros -Report dos scripts para escolher o relatório UTF-8.
+O primeiro usa o SDK somente para operações básicas não destrutivas. O segundo
+confere chave, autenticação GCM, hash, formato e vínculos sem leitor/SDK. O diagnóstico
+interno da página Dispositivos usa o mesmo acesso exclusivo do aplicativo.
+Não compartilhe banco/chave/templates/senhas como se fossem relatórios de suporte.
 
-Diagnóstico instalado (PowerShell x64, conta Windows operacional, WadaHouse fechado):
-  powershell -File "C:\Program Files\WadaHouse\app\Diagnose-Biometrics.ps1" -Port COM3
-A opção padrão verifica runtime, SDK, arquitetura da DLL e exclusividade, e consulta
-as portas e o serviço BioUSB sem carregar a DLL. Para inicializar e consultar o
-modelo/firmware, acrescente -Connect. Use -Report C:\caminho\relatorio.txt para
-escolher o arquivo; por padrão ele é criado em Documentos. O relatório não contém
-senhas, chaves, templates nem números de série do leitor. Não há captura, cadastro,
-exclusão, sincronização, atualização de firmware ou escrita de parâmetros.
-O diagnóstico usa somente o runtime privado e recusa acesso com a instalação em uso.
-Feche também os outros programas do fabricante que utilizem a porta/leitor.
-O BioUSB é observado, não iniciado/parado nem tratado como pré-requisito do SDK direto.
-
-Atualização 0.9.0 -> 0.9.1: feche o WadaHouse e diagnósticos, preserve uma cópia de
-segurança íntegra do diretório de dados completo e execute o instalador 0.9.1.
-Não execute Prepare-DataDirectory.ps1 no ambiente existente. Mantenha a mesma conta
-Windows operacional. Confira o SDK externo após a atualização e, se necessário,
-reaplique Enable-BiometricSdk.ps1 a partir da sua cópia legitimamente obtida.
-Não exclua installation.lock, biometric-installation.lock, banco, marcador ou chave.
-O arquivo de lock permanecer no disco após fechar é normal; o bloqueio é do sistema
-operacional. Falhas de permissão agora são diferenciadas de instalação em uso.
-
-Ocorrência confirmada na homologação 0.9.0: arquivo biometric-installation.lock
-com ACL Administradores/SYSTEM FullControl e Usuários apenas ReadAndExecute,
-impedindo escrita da conta operacional DOMINIO\operador. Não era outra instância.
-Na VM afetada, com o aplicativo fechado, execute em PowerShell como administrador:
-  icacls "C:\ProgramData\WadaHouse\config\biometric-installation.lock" /grant "DOMINIO\operador:(M)"
-Este comando altera somente o arquivo de bloqueio existente, não sua identidade,
-conteúdo ou a proteção contra concorrência. Não usar /T nem aplicá-lo ao banco ou
-à chave. Em outra máquina, substitua pela conta operacional autorizada. Depois
-retorne à conta sem elevação para diagnóstico e uso normal. A atualização do
-aplicativo não repara automaticamente ACLs dos dados existentes.
+LICENÇAS E LIMITES
+Licenças e avisos em THIRD-PARTY-NOTICES.txt, DEPENDENCIES.csv e licenses/.
+EXE sem assinatura de código: confira SHA256SUMS.txt; não desative SmartScreen.
+Testes automatizados usam banco temporário e leitor simulado. Instalação/atualização
+na VM, troca de conta, leitura física e estabilidade ociosa exigem homologação
+assistida. Resultados físicos da 0.9.1 não equivalem à aprovação física da 0.9.2.

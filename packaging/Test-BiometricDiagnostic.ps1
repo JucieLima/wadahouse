@@ -6,7 +6,7 @@ $work=New-BuildDirectory
 $layout=Join-Path $work 'diagnostic-installation';$app=Join-Path $layout 'app'
 New-Item -ItemType Directory -Path $app | Out-Null
 New-Item -ItemType Junction -Path (Join-Path $layout 'runtime') -Target (Join-Path $image 'runtime') | Out-Null
-foreach($name in @('Diagnose-Biometrics.ps1','Enable-BiometricSdk.ps1',"wadahouse-$script:ProductVersion.jar")){Copy-Item -LiteralPath (Join-Path $image "app/$name") -Destination $app}
+foreach($name in @('Diagnose-Biometrics.ps1','Enable-BiometricSdk.ps1','wadahouse-bootstrap.jar',"wadahouse-$script:ProductVersion.jar")){Copy-Item -LiteralPath (Join-Path $image "app/$name") -Destination $app}
 $data=Join-Path $work 'isolated-data';New-Item -ItemType Directory -Path (Join-Path $data 'config') | Out-Null
 $java=Join-Path $layout 'runtime/bin/java.exe'
 $oldHome=$env:JAVA_HOME;$oldPath=$env:PATH;$oldMock=$env:IDBIO_MOCK_CASE
@@ -25,16 +25,24 @@ try {
  $env:JAVA_HOME='';$env:PATH=Join-Path $env:SystemRoot 'System32';$env:IDBIO_MOCK_CASE='success'
  $missing=Run-Report 'sdk-absent' $false
  if(-not $missing.Contains('ClassNotFoundException')){throw 'SDK ausente não diagnosticado.'}
- & (Join-Path $app 'Enable-BiometricSdk.ps1') -SdkDirectory $SdkDirectory -ConfirmLicensedLocalUse
- $metadata=Run-Report 'sdk-metadata' $true
- if(-not $metadata.Contains('DLL AMD64=') -or -not $metadata.Contains('SDK externo=') -or -not $metadata.Contains('Nenhuma biblioteca nativa')){throw 'Metadados externos incompletos.'}
+ & (Join-Path $app 'Enable-BiometricSdk.ps1') -SdkDirectory $SdkDirectory -ConfirmLicensedLocalUse -ValidateOnly
+ $sdk=Join-Path $app 'biometric';$native=Join-Path $sdk 'native';New-Item -ItemType Directory -Path $native -Force | Out-Null
+ Copy-Item -LiteralPath (Join-Path $SdkDirectory 'lib/java/CIDBio.jar') -Destination $sdk
+ Add-Type -AssemblyName System.IO.Compression.FileSystem
+ $wrapper=[IO.Compression.ZipFile]::OpenRead((Join-Path $sdk 'CIDBio.jar'))
+ try{[IO.Compression.ZipFileExtensions]::ExtractToFile($wrapper.GetEntry('win32-x86-64/cidbio.dll'),(Join-Path $native 'cidbio.dll'))}finally{$wrapper.Dispose()}
+ $jar=Join-Path $app "wadahouse-$script:ProductVersion.jar"
+ # Metadata only: bypass the production trust loader solely for the isolated test fixture.
+ $metadata=(& $java "-Dloader.path=$sdk" '-Dloader.main=br.com.wadahouse.service.biometric.controlid.DistributionDiagnostic' '-cp' $jar 'org.springframework.boot.loader.launch.PropertiesLauncher' $data COM3 (Join-Path $native 'cidbio.dll') metadata 2>&1 | Out-String)
+ $metadata | Out-File -LiteralPath (Join-Path $work 'sdk-metadata.txt') -Encoding utf8
+ if($LASTEXITCODE -ne 0 -or -not $metadata.Contains('SDK externo=')){throw 'Metadados externos incompletos.'}
  $lock=[IO.File]::Open((Join-Path $data 'installation.lock'),[IO.FileMode]::Open,[IO.FileAccess]::Write,[IO.FileShare]::ReadWrite)
  try {$lock.Lock(0,1);$busy=Run-Report 'installation-busy' $false;if(-not $busy.Contains('instalação está em uso')){throw 'Diagnóstico não recusou instalação ocupada.'}}
  finally {$lock.Unlock(0,1);$lock.Dispose()}
  # Strictly a known test double; never execute the vendor DLL in automated checks.
  $fakeBytes=[Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $TestDll)))
  if(-not $fakeBytes.Contains('MOCK_READER') -or -not $fakeBytes.Contains('MOCK_SECRET_REFERENCE')){throw 'Biblioteca não identificada como test double. Nenhuma conexão será tentada.'}
- $native=Join-Path $app 'biometric/native';Copy-Item -LiteralPath $TestDll -Destination (Join-Path $native 'cidbio.dll') -Force
+ Copy-Item -LiteralPath $TestDll -Destination (Join-Path $native 'cidbio.dll') -Force
  $jar=Join-Path $app "wadahouse-$script:ProductVersion.jar"
  $output=(& $java "-Dloader.path=$app/biometric" '-Dloader.main=br.com.wadahouse.service.biometric.controlid.DistributionDiagnostic' "-Djna.library.path=$native" '-cp' $jar 'org.springframework.boot.loader.launch.PropertiesLauncher' $data 'COM_TEST' (Join-Path $native 'cidbio.dll') 'connect' 2>&1 | Out-String)
  $output | Out-File -LiteralPath (Join-Path $work 'fake-sdk-session.txt') -Encoding utf8

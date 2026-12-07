@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" alignment="CENTER" spacing="16" styleClass="workspace" stylesheets="@../css/base.css">
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.StartupCheckController" fx:id="root" alignment="CENTER" spacing="16" styleClass="workspace" stylesheets="@../css/base.css">
     <Label text="WadaHouse" styleClass="page-title"/>
-    <Label id="startup-status" text="Verificando os dados da instalação…" maxWidth="680" wrapText="true" styleClass="form-message"/>
+    <Label fx:id="startupStatus" id="startup-status" text="Verificando os dados da instalação…" maxWidth="680" wrapText="true" styleClass="form-message"/>
+    <Button text="Backup e recuperação" onAction="#recover" id="startup-recovery"/>
+    <Button text="Correção assistida de permissões" onAction="#repair" id="startup-repair-permissions"/>
+    <Label text="A correção exige aprovação administrativa somente para esta manutenção. A recuperação valida o backup antes de substituir dados. Não apague o banco, a chave nem arquivos de bloqueio." maxWidth="680" wrapText="true" styleClass="muted"/>
+    <Label fx:id="maintenanceStatus" maxWidth="680" wrapText="true"/>
 </VBox>

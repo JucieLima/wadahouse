@@ -29,6 +29,7 @@ public class DistributionSmoke {
   if(Files.exists(root))throw new IllegalArgumentException("Only a NEW isolated smoke directory is allowed.");
   Files.createDirectories(evidence);
   var ready=new CompletableFuture<Void>();Platform.startup(()->{Platform.setImplicitExit(false);ready.complete(null);});ready.get(15,TimeUnit.SECONDS);
+  Path portable=null;
   String secret="Homologação local 42! "+UUID.randomUUID().toString().substring(0,12);
   try{
    try(var context=start(root)){
@@ -60,6 +61,12 @@ public class DistributionSmoke {
     check(context.getBean(StudentService.class).search("",null).isEmpty(),"Academic services without SDK");
     check(context.getBean(UserManagementService.class).list().size()==1,"Administrative services without SDK");
     check(java.awt.print.PrinterJob.getPrinterJob()!=null,"AWT Windows print infrastructure");
+    var maintenance=context.getBean(br.com.wadahouse.controller.MaintenanceController.class);
+    Parent maintenancePage=fx(()->FxmlViews.load("/fxml/maintenance-settings.fxml",maintenance));await(()->!maintenancePage.isDisabled());fx(()->{maintenance.dispose();return null;});
+    var backups=context.getBean(br.com.wadahouse.service.backup.BackupService.class);long stamp=context.getBean(SessionService.class).generation();
+    var copy=backups.create(stamp,evidence,"Portable fixture password 92!".toCharArray());portable=Path.of(copy.file());
+    check(backups.verify(stamp,portable,"Portable fixture password 92!".toCharArray()).templates()==0,"Private-runtime authenticated backup and local cryptography");
+
     System.out.println("ACADEMIC_ADMIN_FXML_NO_SDK_OK; AWT_PRINT_INFRASTRUCTURE_OK (no physical print).");
     fx(()->{stage=new Stage();context.getBean(MainWindow.class).show(stage);return null;});
     await(()->String.valueOf(stage.getTitle()).contains("Acesso à Academia"));
@@ -73,8 +80,12 @@ public class DistributionSmoke {
     boolean failed=false;try{context.getBean(BiometricReader.class).initialize().join();}catch(CompletionException expected){failed=true;}check(failed,"Unavailable reader reports failure");
     System.out.println("ENABLED_WITHOUT_SDK_ADMIN_OK; lock acquired once, clean restart.");
    }
+   var recovery=new br.com.wadahouse.service.backup.OfflineRecovery();Path restored=root.resolveSibling("portable-restored");
+   try(var prepared=recovery.prepare(portable,"Portable fixture password 92!".toCharArray())){recovery.restore(prepared,restored,true);}
+   try(var recovered=start(restored)){recovered.getBean(AuthenticationService.class).login("homologacao.local",secret);check(recovered.getBean(UserManagementService.class).list().size()==1,"Portable offline restore and login");}
+   System.out.println("PORTABLE_ENCRYPTED_BACKUP_RESTORE_PRIVATE_RUNTIME_OK");
    // A missing database from a completed installation must not become a new wizard.
-   Path missing=root.resolveSibling(root.getFileName()+"-missing");Files.createDirectories(missing.resolve("config"));Files.copy(root.resolve("config/installation.properties"),missing.resolve("config/installation.properties"));
+   Path missing=root.resolveSibling(root.getFileName()+"-missing");SecureStorage.ensureRoot(missing);Files.createDirectories(missing.resolve("config"));Files.copy(root.resolve("config/installation.properties"),missing.resolve("config/installation.properties"));
    boolean refused=false;try(var ignored=start(missing)){}catch(RuntimeException expected){refused=true;}check(refused,"Missing existing DB must be refused");
    check(!Files.exists(missing.resolve("database/wadahouse.db")),"Missing DB was not recreated");
    System.out.println("DISTRIBUTION_SMOKE_OK: private runtime; production; no SDK/developer/demo; wizard; both themes; SQLite; protected key; PDF; restart/login; missing DB refusal.");

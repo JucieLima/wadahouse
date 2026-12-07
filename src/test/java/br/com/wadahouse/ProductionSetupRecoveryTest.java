@@ -21,7 +21,7 @@ class ProductionSetupRecoveryTest {
     @TempDir Path directory;
     static final String PASSWORD="Minha frase segura inicial 42!", NEXT="Outra frase segura e pessoal 73!";
     String previous;
-    @BeforeEach void isolate(){previous=System.getProperty("wadahouse.biometric.key-file");System.setProperty("wadahouse.biometric.key-file","");}
+    @BeforeEach void isolate(){TestSupport.secureTestDirectory(directory);previous=System.getProperty("wadahouse.biometric.key-file");System.setProperty("wadahouse.biometric.key-file","");}
     @AfterEach void restore(){if(previous==null)System.clearProperty("wadahouse.biometric.key-file");else System.setProperty("wadahouse.biometric.key-file",previous);}
     static ConfigurableApplicationContext start(Path root){return new SpringApplicationBuilder(SpringConfiguration.class).web(WebApplicationType.NONE).headless(false)
         .run("--spring.profiles.active=production","--logging.file.name=","--wadahouse.data-dir="+root,"--wadahouse.biometric.enabled=false","--wadahouse.automation.enabled=false",

@@ -28,9 +28,11 @@ public final class StoragePaths implements AutoCloseable {
         database=production?root.resolve("database/wadahouse.db"):root.resolve("wadahouse.db");
         marker=config.resolve("installation.properties");
         try {
+            if(production){SecureStorage.ensureRoot(root);SecureStorage.checkEnvironment(root);}
             Files.createDirectories(config);Files.createDirectories(database.getParent());
             if(production)installationLock=new InstallationLock(root,"installation.lock");
             if(env.getProperty("wadahouse.biometric.enabled",Boolean.class,false))biometricLock=new InstallationLock(config);
+            if(Files.exists(root.resolve("recovery-in-progress.properties")))throw new IOException("Recuperação interrompida. Use o assistente para reverter antes de abrir o banco.");
             if(production){
                 preflight();
                 for(String directory:List.of("uploads","backups","logs"))Files.createDirectories(root.resolve(directory));

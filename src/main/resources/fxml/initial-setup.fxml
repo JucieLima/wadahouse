@@ -37,4 +37,5 @@
    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="setup-actions"><Button fx:id="previous" text="←  Voltar" onAction="#previous"/><Region HBox.hgrow="ALWAYS"/><Button fx:id="next" id="setup-next" text="Continuar  →" onAction="#next" styleClass="primary-button"/><Button fx:id="finish" id="setup-finish" text="Concluir configuração  ✓" onAction="#finish" styleClass="primary-button"/></HBox>
   </VBox><Label text="WadaHouse · Configuração inicial" styleClass="muted"/>
  </VBox></content></ScrollPane>
+<Button text="Recuperar instalação a partir de backup" onAction="#openRecovery" id="setup-recovery"/>
 </VBox>

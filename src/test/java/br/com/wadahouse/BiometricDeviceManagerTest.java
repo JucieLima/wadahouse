@@ -28,6 +28,9 @@ class BiometricDeviceManagerTest {
     BiometricAttendanceMonitor monitor;
     StudentBiometricService biometrics;
     BiometricReader reader;
+    final java.util.Map<Long,String> storedContents=new java.util.concurrent.ConcurrentHashMap<>();
+    final AtomicReference<String> managedCandidate=new AtomicReference<>(ManagedReaderFixture.content("manager-distinct-finger"));
+    private StudentBiometric guardedEnrollment(){return biometrics.enroll(pupil.id(),"Indicador direito",ManagedReaderFixture.interaction());}
     TrainingSessionRepository sessions;
     AcademicTime time;
     Student pupil;
@@ -70,19 +73,20 @@ class BiometricDeviceManagerTest {
         jdbc.update("UPDATE class_enrollment SET enrolled_at=?", now.minus(Duration.ofDays(3)).toString());
         context.getBean(StudentBiometricRepository.class).insert(new StudentBiometric(UUID.randomUUID().toString(),
                 pupil.id(), "MANAGER-DEVICE", 900001, "Indicador direito", Instant.now()));
+        context.getBean(BiometricTemplateRepository.class).store(context.getBean(StudentBiometricRepository.class).find("MANAGER-DEVICE",900001).orElseThrow(),ManagedReaderFixture.content("existing-fixture-900001"),"test-format");
         var lesson = context.getBean(TrainingSessionService.class).create(new TrainingSessionService.Draft(
                 group.id(), time.today(), LocalTime.of(0, 0), LocalTime.of(0, 1), teacher,
                 TrainingSession.Type.EXTRAORDINARY, null, "Aula do gestor", false), Set.of());
         lessonId = context.getBean(TrainingSessionService.class).start(lesson.id(), lesson.revision()).id();
 
         reader = mock(BiometricReader.class);
-        when(reader.exportTemplate(anyLong())).thenAnswer(i->CompletableFuture.completedFuture("TEST-ONLY-TEMPLATE-"+i.getArgument(0)));
+        ManagedReaderFixture.configure(reader,managedCandidate,id->storedContents.getOrDefault(id,ManagedReaderFixture.content("existing-fixture-"+id)));
         when(reader.templateCompatibility()).thenReturn(CompletableFuture.completedFuture("test-format"));
         when(reader.initialize()).thenReturn(CompletableFuture.completedFuture(null));
         when(reader.information()).thenReturn(CompletableFuture.completedFuture(
                 new BiometricReader.Information("Leitor do gestor", "1.6.4", "MANAGER-DEVICE")));
         when(reader.disconnect()).thenReturn(CompletableFuture.completedFuture(null));
-        when(reader.templateIds()).thenReturn(CompletableFuture.completedFuture(Set.of()));
+        when(reader.templateIds()).thenAnswer(i->CompletableFuture.completedFuture(Set.copyOf(storedContents.keySet())));
         when(reader.diagnostics()).thenReturn(Map.of("Porta serial", "COM5", "SDK", "SDK real",
                 "Timeout de captura", "30000ms", "Buzzer físico", "0"));
         when(reader.identifyTimed(any())).thenCallRealMethod();
@@ -94,10 +98,10 @@ class BiometricDeviceManagerTest {
             pending.set(future);
             return future;
         });
-        when(reader.enroll(anyLong())).thenAnswer(invocation -> {
+        when(reader.saveNewTemplate(anyLong(),anyString())).thenAnswer(invocation -> {
             enterNative();
             var future = new CompletableFuture<Void>();
-            future.whenComplete((value, failure) -> activeNative.decrementAndGet());
+            future.whenComplete((value, failure) -> {activeNative.decrementAndGet();if(failure==null)storedContents.put(invocation.getArgument(0),invocation.getArgument(1));});
             if (enrollmentFails.get()) {
                 future.completeExceptionally(new BiometricException(
                         BiometricException.Reason.CAPTURE, "cadastrar", "ERROR_MERGING"));
@@ -141,7 +145,7 @@ class BiometricDeviceManagerTest {
 
     private CompletableFuture<?> enrollWithMonitor() {
         return tasks.submit(() -> manager.exclusive(BiometricDeviceManager.ENROLLMENT,
-                () -> biometrics.enroll(pupil.id(), "Indicador direito"), () -> false));
+                () -> guardedEnrollment(), () -> false));
     }
     @org.junit.jupiter.params.ParameterizedTest
     @org.junit.jupiter.params.provider.ValueSource(strings={"success","cancel","error"})
@@ -150,9 +154,9 @@ class BiometricDeviceManagerTest {
         when(reader.supportsManagedEnrollment()).thenReturn(true);when(reader.sensorFree()).thenReturn(CompletableFuture.completedFuture(true));
         var captures=new AtomicInteger();var stored=new AtomicReference<String>();
         when(reader.captureSample()).thenAnswer(i->{enterNative();try{captures.incrementAndGet();return CompletableFuture.completedFuture(new br.com.wadahouse.service.biometric.BiometricReader.Sample("QQ==",80));}finally{activeNative.decrementAndGet();}});
-        when(reader.matches(anyString(),anyString())).thenReturn(CompletableFuture.completedFuture(true));
+        when(reader.matches(anyString(),anyString())).thenAnswer(i->CompletableFuture.completedFuture(!i.getArgument(0).equals(ManagedReaderFixture.content("existing-fixture-900001"))&&!i.getArgument(1).equals(ManagedReaderFixture.content("existing-fixture-900001"))||i.getArgument(0).equals(i.getArgument(1))));
         when(reader.merge(anyString(),anyString(),anyString())).thenReturn(outcome.equals("error")?CompletableFuture.failedFuture(new BiometricException(BiometricException.Reason.CAPTURE,"merge","ERROR_MERGING")):CompletableFuture.completedFuture("TQ=="));
-        when(reader.saveNewTemplate(anyLong(),anyString())).thenAnswer(i->{stored.set(i.getArgument(1));return CompletableFuture.completedFuture(null);});
+        doAnswer(i->{stored.set(i.getArgument(1));return CompletableFuture.completedFuture(null);}).when(reader).saveNewTemplate(anyLong(),anyString());
         when(reader.exportTemplate(anyLong())).thenAnswer(i->CompletableFuture.completedFuture(stored.get()));
         when(reader.matchesById(anyLong(),anyString())).thenReturn(CompletableFuture.completedFuture(true));
         var interaction=new AtomicReference<br.com.wadahouse.service.biometric.EnrollmentSession>();
@@ -173,6 +177,23 @@ class BiometricDeviceManagerTest {
         assertThat(sounds).doesNotContain(SoundEvent.READER_DISCONNECTED,SoundEvent.READER_RECONNECTED);
     }
 
+    @Test void handoffRequestedAfterLoopCheckCannotQueueAnotherCapture() throws Exception {
+        monitor.stop().get(5,TimeUnit.SECONDS);
+        var blocked=new CompletableFuture<BiometricReader.Information>();var calls=new AtomicInteger();
+        var entered=new CountDownLatch(1);var info=new BiometricReader.Information("Leitor do gestor","1.6.4","MANAGER-DEVICE");
+        doAnswer(i->{if(calls.incrementAndGet()==2){entered.countDown();return blocked;}return CompletableFuture.completedFuture(info);}).when(reader).information();
+        clearInvocations(reader);monitor.allowAutomatic();monitor.start(lessonId);assertThat(entered.await(5,TimeUnit.SECONDS)).isTrue();
+        var exclusiveEntered=new CountDownLatch(1);var release=new CompletableFuture<Void>();
+        var operation=tasks.submit(()->manager.exclusive("Teste de passagem de controle",()->{exclusiveEntered.countDown();release.join();return true;},()->false));
+        try{
+            await(monitor::exclusiveHold);blocked.complete(info);
+            assertThat(exclusiveEntered.await(5,TimeUnit.SECONDS)).isTrue();
+            verify(reader,never()).identify();assertThat(activeNative.get()).isZero();
+            release.complete(null);assertThat(operation.get(5,TimeUnit.SECONDS)).isEqualTo(true);
+            await(()->activeNative.get()==1);assertThat(maxNative.get()).isEqualTo(1);
+        }finally{blocked.complete(info);release.complete(null);}
+    }
+
     @Test void enrollmentWaitsForNaturalCaptureEndAndResumesMonitoring() {
         var operation = enrollWithMonitor();
         await(() -> monitor.snapshot().state() == BiometricAttendanceMonitor.State.PREPARING_EXCLUSIVE);
@@ -190,7 +211,7 @@ class BiometricDeviceManagerTest {
         assertThat(association.fingerLabel()).isEqualTo("Indicador direito");
         await(() -> monitor.running() && monitor.snapshot().state() == BiometricAttendanceMonitor.State.WAITING);
         assertThat(maxNative.get()).isEqualTo(1);
-        assertThat(sounds).containsExactly(SoundEvent.ENROLLMENT_SUCCESS);
+        assertThat(sounds).filteredOn(s->s!=SoundEvent.ENROLLMENT_CAPTURE_SUCCESS).containsExactly(SoundEvent.ENROLLMENT_SUCCESS);
         assertThat(sounds).doesNotContain(SoundEvent.READER_DISCONNECTED, SoundEvent.READER_RECONNECTED);
         assertThat(sessions.attendance(lessonId)).isEmpty();
     }
@@ -199,9 +220,9 @@ class BiometricDeviceManagerTest {
         await(()->monitor.snapshot().state()==BiometricAttendanceMonitor.State.PREPARING_EXCLUSIVE);
         pending.get().complete(OptionalLong.of(900001L));
         await(()->enrollment.get()!=null);
-        assertThat(sessions.attendance(lessonId)).isEmpty();assertThat(sounds).isEmpty();
+        assertThat(sessions.attendance(lessonId)).isEmpty();assertThat(sounds).filteredOn(s->s!=SoundEvent.ENROLLMENT_CAPTURE_SUCCESS).isEmpty();
         enrollment.get().complete(null);join(operation);
-        assertThat(sounds).containsExactly(SoundEvent.ENROLLMENT_SUCCESS);
+        assertThat(sounds).filteredOn(s->s!=SoundEvent.ENROLLMENT_CAPTURE_SUCCESS).containsExactly(SoundEvent.ENROLLMENT_SUCCESS);
         assertThat(sessions.attendance(lessonId)).isEmpty();verify(reader,never()).cancelCapture();
     }
 
@@ -213,7 +234,7 @@ class BiometricDeviceManagerTest {
         verify(reader, never()).enroll(anyLong());
         assertThat(monitor.running()).isTrue();
         assertThat(monitor.snapshot().state()).isEqualTo(BiometricAttendanceMonitor.State.WAITING);
-        assertThat(sounds).isEmpty();
+        assertThat(sounds).filteredOn(s->s!=SoundEvent.ENROLLMENT_CAPTURE_SUCCESS).isEmpty();
     }
 
     @Test void recoverableEnrollmentFailureResumesMonitoringWithoutAttendance() {
@@ -223,8 +244,8 @@ class BiometricDeviceManagerTest {
         pending.get().complete(OptionalLong.empty());
         assertThatThrownBy(operation::join).hasCauseInstanceOf(StudentBiometricService.EnrollmentFailure.class);
         await(() -> monitor.running() && monitor.snapshot().state() == BiometricAttendanceMonitor.State.WAITING);
-        assertThat(sounds).contains(SoundEvent.ENROLLMENT_CAPTURE_ERROR);
-        assertThat(sounds).doesNotContain(SoundEvent.ENROLLMENT_ERROR, SoundEvent.ENROLLMENT_SUCCESS,
+        assertThat(sounds).contains(SoundEvent.ENROLLMENT_ERROR);
+        assertThat(sounds).doesNotContain(SoundEvent.ENROLLMENT_SUCCESS,
                 SoundEvent.READER_DISCONNECTED, SoundEvent.READER_RECONNECTED);
         assertThat(sessions.attendance(lessonId)).isEmpty();
         assertThat(maxNative.get()).isEqualTo(1);

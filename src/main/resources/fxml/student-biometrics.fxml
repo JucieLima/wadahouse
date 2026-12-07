@@ -22,7 +22,7 @@
             <TableColumn fx:id="fingerColumn" text="Dedo" prefWidth="190" minWidth="120"/>
             <TableColumn fx:id="templateColumn" text="ID no leitor" prefWidth="140" minWidth="100"/>
             <TableColumn fx:id="verificationColumn" text="Conferência" prefWidth="210" minWidth="140"/>
-            <TableColumn fx:id="associationActions" text="Ações" prefWidth="150" minWidth="140" maxWidth="165" sortable="false"/>
+            <TableColumn fx:id="associationActions" text="Ações" prefWidth="300" minWidth="240" sortable="false"/>
         </columns>
     </TableView>
     <Label text="Cadastro e vínculo" styleClass="student-section-title"/>

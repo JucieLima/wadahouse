@@ -67,6 +67,10 @@ public class StudentBiometricRepository {
     public List<StudentBiometric> forDevice(String serial) {
         return jdbc.query("SELECT * FROM student_biometrics WHERE device_serial = ?", this::map, serial);
     }
+    public List<StudentBiometric> all(){return jdbc.query("SELECT * FROM student_biometrics ORDER BY device_serial,template_id",this::map);}
+    public String origin(String serial,long id){
+        return jdbc.query("SELECT action,detail_code FROM biometric_operation WHERE device_serial=? AND template_id=? AND action IN ('ENROLL','LINK') ORDER BY CASE action WHEN 'ENROLL' THEN 0 ELSE 1 END,created_at LIMIT 1",(r,n)->r.getString(1).equals("ENROLL")?(r.getString(2).contains("MANAGED")?"Cadastro gerenciado — histórico local":"Cadastro legado — histórico local"):"Vínculo de ID existente; data original da captura não disponível",serial,id).stream().findFirst().orElse("Origem da captura não disponível no histórico local");
+    }
 
     public void requestDeletion(String id, String serial, long templateId, String associationId, long actorId) {
         String now = Instant.now().toString();

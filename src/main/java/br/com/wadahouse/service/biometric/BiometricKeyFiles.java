@@ -69,7 +69,8 @@ public final class BiometricKeyFiles {
             if(acl.getAcl().stream().anyMatch(a->a.type()==AclEntryType.ALLOW&&!a.principal().equals(owner)))throw new KeyFailure(State.INSECURE_PERMISSIONS);
         } else if(Files.getPosixFilePermissions(path).stream().anyMatch(p->p.name().startsWith("GROUP_")||p.name().startsWith("OTHERS_")))throw new KeyFailure(State.INSECURE_PERMISSIONS);
     }
-    public void select(Path path) {
+    public void select(Path path) {try(var lease=br.com.wadahouse.config.StorageGate.read()){selectLocked(path);}}
+    private void selectLocked(Path path) {
         if(externallyConfigured()&&!activePath().equals(path.toAbsolutePath().normalize()))
             throw new IllegalStateException("Há um caminho definido pela configuração externa. Ele tem prioridade; selecione esse mesmo arquivo ou solicite ao responsável o ajuste da configuração.");
         if(externallyConfigured())return;
@@ -83,7 +84,8 @@ public final class BiometricKeyFiles {
         finally { if(temporary!=null)try{Files.deleteIfExists(temporary);}catch(java.io.IOException ignored){/* Contains only a path, never key data. */} }
     }
     /** Explicit initialization only; never overwrites a directory ACL or an existing file. */
-    public void createNew() {
+    public void createNew() {try(var lease=br.com.wadahouse.config.StorageGate.read()){createNewLocked();}}
+    private void createNewLocked() {
         Path path=activePath();byte[] secret=new byte[32],encoded=null;
         try {
             Path parent=path.getParent();
@@ -95,7 +97,7 @@ public final class BiometricKeyFiles {
         }catch(Exception e){throw new IllegalStateException("Não foi possível concluir a inicialização segura. Nenhum arquivo anterior foi substituído. Confira o armazenamento e as permissões antes de localizar uma chave existente.");}
         finally {Arrays.fill(secret,(byte)0);if(encoded!=null)Arrays.fill(encoded,(byte)0);}
     }
-    private static void createProtected(Path path,boolean directory)throws java.io.IOException {
+    public static void createProtected(Path path,boolean directory)throws java.io.IOException {
         FileAttribute<?> permission;
         var acl=Files.getFileAttributeView(path.getParent(),AclFileAttributeView.class);
         UserPrincipal owner=null;
@@ -104,7 +106,9 @@ public final class BiometricKeyFiles {
             if(domain==null||domain.isBlank()||user==null||user.isBlank())throw new java.io.IOException("Identidade Windows não confirmada.");
             // An unqualified name may resolve to a machine/domain instead of the current user.
             owner=path.getFileSystem().getUserPrincipalLookupService().lookupPrincipalByName(domain+"\\"+user);
-            var entries=List.of(AclEntry.newBuilder().setType(AclEntryType.ALLOW).setPrincipal(owner).setPermissions(AclEntryPermission.values()).build());
+            var entry=AclEntry.newBuilder().setType(AclEntryType.ALLOW).setPrincipal(owner).setPermissions(AclEntryPermission.values());
+            if(directory)entry.setFlags(AclEntryFlag.DIRECTORY_INHERIT,AclEntryFlag.FILE_INHERIT);
+            var entries=List.of(entry.build());
             permission=new FileAttribute<List<AclEntry>>() { public String name(){return "acl:acl";}public List<AclEntry> value(){return entries;} };
         }else permission=PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString(directory?"rwx------":"rw-------"));
         if(directory)Files.createDirectory(path,permission);else Files.createFile(path,permission);

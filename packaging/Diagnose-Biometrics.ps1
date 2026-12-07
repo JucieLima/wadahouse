@@ -7,10 +7,10 @@
 $ErrorActionPreference='Stop'
 $app=Split-Path -Parent $PSCommandPath
 $java=Join-Path (Split-Path -Parent $app) 'runtime/bin/java.exe'
-$jars=@(Get-ChildItem -LiteralPath $app -Filter 'wadahouse-*.jar' -File)
+$jars=@(Get-ChildItem -LiteralPath $app -Filter 'wadahouse-*.jar' -File | Where-Object { $_.Name -match '^wadahouse-[0-9]+\.[0-9]+\.[0-9]+\.jar$' })
 if($jars.Count -ne 1){throw 'JAR principal ausente ou ambíguo na instalação.'}
 $jar=$jars[0].FullName
-$native=Join-Path $app 'biometric/native'
+$native=Join-Path $env:ProgramFiles 'WadaHouse-SDK/ControlId/1.7.0/native'
 if(-not (Test-Path -LiteralPath $java)){throw 'Runtime privado ausente. Execute o script na pasta app da instalação.'}
 $reportPath=[IO.Path]::GetFullPath($Report)
 if(Test-Path -LiteralPath $reportPath){throw 'O relatório já existe. Escolha outro nome.'}
@@ -25,10 +25,12 @@ try {
     if($services.Count -eq 0){'Não encontrado.' | Out-File -LiteralPath $reportPath -Append -Encoding utf8}
     $services | Select-Object Name,DisplayName,State | Format-Table -AutoSize | Out-String | Out-File -LiteralPath $reportPath -Append -Encoding utf8
 } catch { "Consulta Windows indisponível: $($_.Exception.GetType().Name)" | Out-File -LiteralPath $reportPath -Append -Encoding utf8 }
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$OutputEncoding=[Text.UTF8Encoding]::new($false)
 $oldPreference=$ErrorActionPreference
 try {
 $ErrorActionPreference='Continue'
-& $java "-Dloader.path=$app/biometric" '-Dloader.main=br.com.wadahouse.service.biometric.controlid.DistributionDiagnostic' "-Djna.library.path=$native" '-cp' $jar 'org.springframework.boot.loader.launch.PropertiesLauncher' $DataDirectory $Port (Join-Path $native 'cidbio.dll') $mode 2>&1 | ForEach-Object { $line=$_.ToString(); $line | Out-File -LiteralPath $reportPath -Append -Encoding utf8; Write-Output $line }
+& $java '-Dloader.main=br.com.wadahouse.service.biometric.controlid.DistributionDiagnostic' '-cp' (Join-Path $app 'wadahouse-bootstrap.jar') 'br.com.wadahouse.bootstrap.DistributionBootstrap' $DataDirectory $Port (Join-Path $native 'cidbio.dll') $mode 2>&1 | ForEach-Object { $line=$_.ToString(); $line | Out-File -LiteralPath $reportPath -Append -Encoding utf8; Write-Output $line }
 $result=$LASTEXITCODE
 } finally { $ErrorActionPreference=$oldPreference }
 Write-Output "Relatório: $reportPath"

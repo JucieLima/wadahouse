@@ -97,12 +97,13 @@ public final class BiometricAttendanceMonitor {
     public synchronized void cancelExclusiveRequest(){
         var current=handoff.get();
         if(current==null)return;
+        current.canceled=true;
         if(!current.ready.isDone()){
-            current.canceled=true;
             current.ready.complete(null);
         }
         handoff.compareAndSet(current,null);
         if(running())publish(State.WAITING,snapshot.device(),snapshot.result(),"Aguardando digital…");
+        else publish(State.STOPPED,snapshot.device(),null,"Solicitação exclusiva cancelada. Leitor liberado; reconexão automática disponível.");
     }
     /** Called in a finally block by the central manager. Restarts only a monitoring run that was
      * active before the handoff and was not explicitly stopped or paused by the operator. */
@@ -228,7 +229,12 @@ public final class BiometricAttendanceMonitor {
                 Instant captureFrom=time.now();
                 // The adapter stamps inside the native task, before completing this future.
                 // The device's own detect timeout bounds the idle wait, so no cancellation is needed to probe it.
-                capture=lease.identify(time::now);cancellation=null;
+                synchronized(this){
+                    // Atomic with prepareExclusive(): no capture can be queued after a handoff request.
+                    if(handoffPending())break;
+                    capture=lease.identify(time::now);
+                }
+                cancellation=null;
                 while(!capture.isDone()) {
                     try {lease.validate();if(!automaticRun && !attendance.monitorLessonValid(fixed))paused=true;}
                     catch(SecurityException revoked){stopping=true;terminal=State.REVOKED;finalMessage="Sessão revogada ou substituída. Entre novamente e inicie outro monitor.";}

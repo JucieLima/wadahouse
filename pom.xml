@@ -10,7 +10,7 @@
     </parent>
     <groupId>br.com.wadahouse</groupId>
     <artifactId>wadahouse</artifactId>
-    <version>0.9.1</version>
+    <version>0.9.2</version>
     <name>WadaHouse</name>
     <description>Gerenciamento desktop de academia de Jiu-Jitsu</description>
     <properties>

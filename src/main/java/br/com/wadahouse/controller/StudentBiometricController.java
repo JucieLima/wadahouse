@@ -82,7 +82,9 @@ public final class StudentBiometricController {
         associationActions.setCellFactory(c->new TableCell<>(){
             @Override protected void updateItem(StudentBiometricService.Listed row,boolean empty){super.updateItem(row,empty);setText(null);setGraphic(null);if(empty||row==null)return;
                 var button=rowButton("Desvincular","mdi2l-link-off","biometric-unlink-"+row.association().templateId(),()->unlinkAction(row));
-                button.disableProperty().bind(table.disabledProperty());setGraphic(button);
+                button.disableProperty().bind(table.disabledProperty());
+                var details=rowButton("Ver detalhes","mdi2i-information-outline","biometric-details-"+row.association().templateId(),()->detailsAction(row));details.disableProperty().bind(table.disabledProperty());
+                setGraphic(new HBox(8,details,button));
             }
         });
         deviceActions.setCellValueFactory(c->new javafx.beans.property.ReadOnlyObjectWrapper<>(c.getValue()));
@@ -182,7 +184,7 @@ public final class StudentBiometricController {
         long id = selected.id(); String name = selected.fullName();
         if (!confirm("Cadastrar digital", "Cadastrar uma nova digital para " + name + " (" + label + ")?\n"
                 + "No cadastro gerenciado são quatro capturas do mesmo dedo: três para compor o registro e a quarta para validar.\n"
-                + "Retire completamente o dedo entre as capturas e apresente-o apenas quando solicitado.\nNo convencional, siga os sinais do equipamento.")) return;
+                + "Retire completamente o dedo entre as capturas e apresente-o apenas quando solicitado.\nA comparação de duplicidades é obrigatória antes de salvar.")) return;
         long sequence=++enrollmentSequence;
         var flow=new EnrollmentSession(progress->javafx.application.Platform.runLater(()->{
             if(!retired && currentSession() && sequence==enrollmentSequence && enrollmentSession!=null && enrollmentDialog!=null)enrollmentDialog.render(progress);
@@ -208,12 +210,31 @@ public final class StudentBiometricController {
         if (label == null) return;
         long id = selected.id(); String name = selected.fullName();
         if (!confirm("Vincular digital existente", "Confirma que o ID " + row.templateId() + " do leitor " + row.serial() + " pertence a "
-                + name + " (" + label + ")? Nenhuma captura ou alteração da digital será realizada.")) return;
-        runManaged(false, BiometricDeviceManager.MAINTENANCE, "Conferindo ID existente.",
+                + name + " (" + label + ")? Apresente o dedo do titular quando solicitado: haverá uma captura para confirmar a correspondência com o ID. Nenhum template será alterado.")) return;
+        runManaged(true, BiometricDeviceManager.MAINTENANCE, "Conferindo duplicidades. Depois apresente o dedo do titular para comprovar o ID selecionado.",
                 () -> service.linkExisting(id, row.serial(), row.templateId(), label, true), a -> {
             message.setText("ID existente vinculado ao aluno. Digital do equipamento preservada."); refreshAfterChange();
             feedback(Alert.AlertType.INFORMATION, "Digital vinculada com sucesso",
                     label + " associado a " + name + ". A digital foi preservada no leitor.", null);
+        });
+    }
+
+    private void detailsAction(StudentBiometricService.Listed row){
+        String id=row.association().id();
+        run(false,"Conferindo integridade local…",()->service.details(id,false),details->{
+            String text=details.text();
+            var compare=new ButtonType("Conferir conteúdo no leitor",ButtonBar.ButtonData.OTHER);
+            var recover=new ButtonType("Recuperar ID ausente",ButtonBar.ButtonData.YES);
+            var importContent=new ButtonType("Importar conteúdo do leitor",ButtonBar.ButtonData.OTHER);
+            var dialog=new AppDialog(Alert.AlertType.INFORMATION,text,ButtonType.CLOSE,compare);
+            if(row.presence()==StudentBiometricService.Presence.MISSING)dialog.getDialogPane().getButtonTypes().add(recover);
+            if(details.canImport()&&row.presence()==StudentBiometricService.Presence.PRESENT)dialog.getDialogPane().getButtonTypes().add(importContent);
+            dialog.setHeaderText("Detalhes da digital • ID "+row.association().templateId());dialog.initOwner(root.getScene().getWindow());
+            dialog.setOnHidden(e->{
+                if(dialog.getResult()==compare)runManaged(false,BiometricDeviceManager.DIAGNOSTIC,"Conferindo conteúdo local e remoto…",()->service.details(id,true),value->feedback(Alert.AlertType.INFORMATION,"Conferência da digital",value.text(),null));
+                else if(dialog.getResult()==importContent&&confirm("Importar conteúdo com prova de titularidade",text+"\nO banco não possui este template. Apresente o dedo do titular para conferir o ID. Nenhum template do equipamento será alterado ou excluído."))runManaged(true,BiometricDeviceManager.MAINTENANCE,"Conferindo duplicidades; apresente o dedo do titular…",()->{service.importLocalContent(id,true);return true;},ok->{message.setText("Conteúdo importado, criptografado e autenticado. Equipamento preservado.");loadLocal();});
+                else if(dialog.getResult()==recover&&confirm("Recuperar digital ausente",text+"\nReinserir somente este ID, sem sobrescrever ou excluir outros templates?"))runManaged(false,BiometricDeviceManager.MAINTENANCE,"Conferindo duplicidades e recuperando…",()->{service.recoverMissing(id,true);return true;},ok->{message.setText("Template reinserido e conferido. Valide o reconhecimento físico com o titular.");refreshAfterChange();});
+            });dialog.show();
         });
     }
 

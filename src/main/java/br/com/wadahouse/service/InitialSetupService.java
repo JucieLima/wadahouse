@@ -120,4 +120,5 @@ public final class InitialSetupService {
         }catch(Exception e){throw new IllegalStateException("Os dados foram salvos. Reinicie para concluir a preferência visual; não refaça o cadastro.");}
     }
     private static String clean(String value){return value==null?"":value.strip();}
+    public Path dataRoot(){return paths.root();}
 }

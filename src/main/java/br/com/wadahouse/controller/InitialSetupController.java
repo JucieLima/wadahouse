@@ -26,6 +26,11 @@ public final class InitialSetupController {
     private String issuedAccount;
     @FXML private Button previous,next,finish;
     public InitialSetupController(InitialSetupService setup,AccessRecoveryService recovery,Runnable complete){this.setup=setup;this.recovery=recovery;this.complete=complete;}
+    @FXML private void openRecovery(){
+        if(busy)return;
+        try{MaintenanceTools.recovery(setup.dataRoot(),null);message.setText("Assistente aberto. Feche esta configuração antes de efetivar a restauração; não é necessário criar uma conta ou concluir o cadastro inicial.");}
+        catch(Exception e){UserFeedback.error(root,"Não foi possível abrir o assistente de recuperação. Use Restore-WadaHouse.ps1 da instalação.");}
+    }
     @FXML private void initialize(){
         for(var label:java.util.List.of(academyError,cityError,stateError,themeError,nameError,usernameError,emailError,passwordError,confirmationError)){
             label.visibleProperty().bind(label.textProperty().isNotEmpty());label.managedProperty().bind(label.visibleProperty());

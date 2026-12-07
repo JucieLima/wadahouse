@@ -73,6 +73,12 @@ public class BiometricTemplateRepository {
     }
     public String compatibility(String serial,long id) { return jdbc.queryForObject("SELECT compatibility FROM biometric_template WHERE device_serial=? AND template_id=?",String.class,serial,id); }
     public Set<Long> ids(String serial) { return new TreeSet<>(jdbc.query("SELECT template_id FROM biometric_template WHERE device_serial=?",(r,n)->r.getLong(1),serial)); }
+    public record Reference(String serial,long id,long student,String finger,String enrolledAt,String compatibility) { }
+    public List<Reference> references(){
+        return jdbc.query("SELECT device_serial,template_id,student_id,finger_label,enrolled_at,compatibility FROM biometric_template ORDER BY device_serial,template_id",
+            (r,n)->new Reference(r.getString(1),r.getLong(2),r.getLong(3),r.getString(4),r.getString(5),r.getString(6)));
+    }
+    public boolean contains(String serial,long id){return jdbc.queryForObject("SELECT count(*) FROM biometric_template WHERE device_serial=? AND template_id=?",Integer.class,serial,id)>0;}
     public Optional<String> read(String serial,long id) {
         return jdbc.query("SELECT * FROM biometric_template WHERE device_serial=? AND template_id=?",(r,n)-> {
             String plain=cipher.decrypt(r.getBytes("encrypted"),context(serial,id,r.getLong("student_id"),r.getString("finger_label"),r.getString("enrolled_at"),r.getString("compatibility"),r.getString("sha256")));

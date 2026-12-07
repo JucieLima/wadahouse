@@ -40,17 +40,25 @@ public final class ThemeManager {
         if(change.wasAdded())change.getAddedSubList().forEach(this::watchWindow);
         if(change.wasRemoved())for(var window:change.getRemoved()){var listener=windows.remove(window);if(listener!=null)window.sceneProperty().removeListener(listener);}
     }};
+    @org.springframework.beans.factory.annotation.Autowired
     public ThemeManager(Path dataDirectory,AuthorizationService authorization,br.com.wadahouse.service.AcademySettingsService academy){
         this.authorization=authorization;preferences=new AppearancePreferences(dataDirectory);
         try{theme=preferences.read();}catch(IOException failure){theme=VisualTheme.KIMURA_WADA;warning="Não foi possível ler a identidade visual salva. O tema padrão está em uso; selecione novamente para salvar.";}
         storedLogo=academy.applicationLogo();
         active=this;BrandMark.registration=this::register;
     }
+    /** Recovery/contingency presentation without Spring, database access or configuration writes. */
+    public static void initializeStandalone(Path configDirectory){if(active==null)new ThemeManager(configDirectory);}
+    private ThemeManager(Path configDirectory){
+        authorization=null;preferences=new AppearancePreferences(configDirectory);
+        try{theme=preferences.read();}catch(IOException failure){theme=VisualTheme.KIMURA_WADA;}
+        storedLogo=new br.com.wadahouse.model.AcademyLogo(null,0);active=this;BrandMark.registration=this::register;
+    }
     public static ThemeManager current(){if(active==null)throw new IllegalStateException("Gerenciamento de temas não inicializado.");return active;}
     public VisualTheme theme(){return theme;}
     public String warning(){return warning.isBlank()?logoWarning:warning;}
     /** Called on a background task. The UI changes only after successful persistence. */
-    public void persist(VisualTheme value) throws IOException {authorization.require(Permission.MANAGE_ACADEMY_SETTINGS);preferences.save(value);}
+    public void persist(VisualTheme value) throws IOException {if(authorization==null)throw new SecurityException("A recuperação não altera a identidade visual.");authorization.require(Permission.MANAGE_ACADEMY_SETTINGS);preferences.save(value);}
     public void apply(VisualTheme value){
         if(!Platform.isFxApplicationThread())throw new IllegalStateException("Aplique o tema pela interface gráfica.");
         theme=Objects.requireNonNull(value);warning="";

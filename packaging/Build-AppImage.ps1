@@ -27,9 +27,19 @@ try {
     Copy-Item -LiteralPath "$PSScriptRoot/Prepare-DataDirectory.ps1" -Destination $inputDirectory
     Copy-Item -LiteralPath "$PSScriptRoot/Enable-BiometricSdk.ps1" -Destination $inputDirectory
     Copy-Item -LiteralPath "$PSScriptRoot/Diagnose-Biometrics.ps1" -Destination $inputDirectory
+    Copy-Item -LiteralPath "$PSScriptRoot/Repair-DataPermissions.ps1" -Destination $inputDirectory
+    Copy-Item -LiteralPath "$PSScriptRoot/Start-Maintenance.ps1" -Destination $inputDirectory
+    Copy-Item -LiteralPath "$PSScriptRoot/Restore-WadaHouse.ps1" -Destination $inputDirectory
+    Copy-Item -LiteralPath "$PSScriptRoot/Verify-BiometricTemplates.ps1" -Destination $inputDirectory
+    Copy-Item -LiteralPath "$PSScriptRoot/Restart-WadaHouse.ps1" -Destination $inputDirectory
     Copy-Item -LiteralPath "$PSScriptRoot/INSTALLATION.txt" -Destination $inputDirectory
     New-Item -ItemType Directory -Path (Join-Path $inputDirectory 'biometric') | Out-Null
     Set-Content (Join-Path $inputDirectory 'biometric/README.txt') 'SDK Control iD não redistribuído. Consulte INSTALLATION.txt.' -Encoding UTF8
+    $bootstrapClasses=Join-Path $work 'bootstrap-classes';New-Item -ItemType Directory -Path (Join-Path $bootstrapClasses 'br/com/wadahouse/bootstrap') -Force | Out-Null
+    Get-ChildItem -LiteralPath (Join-Path $classDirectory 'br/com/wadahouse/bootstrap') -Filter '*.class' | Copy-Item -Destination (Join-Path $bootstrapClasses 'br/com/wadahouse/bootstrap')
+    $manifest=Join-Path $work 'bootstrap-manifest.mf'
+    [IO.File]::WriteAllText($manifest,"Manifest-Version: 1.0`r`nClass-Path: wadahouse-$script:ProductVersion.jar`r`n`r`n",[Text.Encoding]::ASCII)
+    Invoke-Checked (Join-Path $jdk 'bin/jar.exe') @('--create','--file',(Join-Path $inputDirectory 'wadahouse-bootstrap.jar'),'--manifest',$manifest,'-C',$bootstrapClasses,'.')
     $runtime=Join-Path $work 'runtime'
     Invoke-Checked (Join-Path $jdk 'bin/jlink.exe') @('--add-modules',($script:Distribution.runtimeModules -join ','),'--bind-services','--include-locales=en,pt-BR','--strip-debug','--no-header-files','--no-man-pages','--output',$runtime)
     Copy-Item -LiteralPath (Join-Path $jdk 'NOTICE') -Destination (Join-Path $runtime 'NOTICE')
@@ -37,7 +47,7 @@ try {
     & "$PSScriptRoot/New-Icon.ps1" -JdkHome $jdk -ClassDirectory $classDirectory -LibraryDirectory $libraryDirectory -OutputFile $icon
     $imageParent=Join-Path $script:ReleaseRoot 'app-image'
     Reset-GeneratedDirectory $imageParent
-    Invoke-Checked (Join-Path $jdk 'bin/jpackage.exe') @('--type','app-image','--name',$script:Distribution.product,'--app-version',$script:ProductVersion,'--vendor',$script:Distribution.vendor,'--description',$script:Distribution.description,'--input',$inputDirectory,'--main-jar',"wadahouse-$script:ProductVersion.jar",'--main-class','org.springframework.boot.loader.launch.PropertiesLauncher','--runtime-image',$runtime,'--icon',$icon,'--dest',$imageParent,'--java-options','-Dspring.profiles.active=production','--java-options','-Dloader.path=$APPDIR/biometric','--java-options','-Djna.library.path=$APPDIR/biometric/native','--arguments','--spring.profiles.active=production')
+    Invoke-Checked (Join-Path $jdk 'bin/jpackage.exe') @('--type','app-image','--name',$script:Distribution.product,'--app-version',$script:ProductVersion,'--vendor',$script:Distribution.vendor,'--description',$script:Distribution.description,'--input',$inputDirectory,'--main-jar','wadahouse-bootstrap.jar','--main-class','br.com.wadahouse.bootstrap.DistributionBootstrap','--runtime-image',$runtime,'--icon',$icon,'--dest',$imageParent,'--java-options','-Dspring.profiles.active=production','--arguments','--spring.profiles.active=production')
     Copy-Item -LiteralPath $icon -Destination (Join-Path $script:ReleaseRoot 'WadaHouse.ico')
     Copy-Item -LiteralPath (Join-Path $inputDirectory 'THIRD-PARTY-NOTICES.txt') -Destination $script:ReleaseRoot
     Copy-Item -LiteralPath (Join-Path $inputDirectory 'DEPENDENCIES.csv') -Destination $script:ReleaseRoot

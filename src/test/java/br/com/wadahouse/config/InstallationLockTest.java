@@ -9,6 +9,10 @@ import static org.assertj.core.api.Assertions.*;
 
 class InstallationLockTest {
     @TempDir Path root;
+    @BeforeEach void secureFixture()throws Exception {
+        var acl=Files.getFileAttributeView(root,java.nio.file.attribute.AclFileAttributeView.class);
+        if(acl!=null)acl.setAcl(java.util.List.of(java.nio.file.attribute.AclEntry.newBuilder().setType(java.nio.file.attribute.AclEntryType.ALLOW).setPrincipal(Files.getOwner(root)).setPermissions(java.nio.file.attribute.AclEntryPermission.values()).setFlags(java.nio.file.attribute.AclEntryFlag.DIRECTORY_INHERIT,java.nio.file.attribute.AclEntryFlag.FILE_INHERIT).build()));
+    }
     MockEnvironment environment(){
         var env=new MockEnvironment().withProperty("wadahouse.data-dir",root.toString()).withProperty("wadahouse.biometric.enabled","true");
         env.setActiveProfiles("production");return env;

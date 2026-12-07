@@ -27,8 +27,10 @@ public class WadaHouseApplication extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         if(startupFailure!=null){
-            var root=javafx.fxml.FXMLLoader.<javafx.scene.Parent>load(getClass().getResource("/fxml/startup-check.fxml"));
-            ((javafx.scene.control.Label)root.lookup("#startup-status")).setText(startupFailure);
+            String configured=System.getProperty("wadahouse.data-dir",System.getenv().getOrDefault("WADAHOUSE_DATA_DIR",java.nio.file.Path.of(System.getenv().getOrDefault("ProgramData","C:\\ProgramData"),"WadaHouse").toString()));
+            for(String arg:getParameters().getRaw())if(arg.startsWith("--wadahouse.data-dir="))configured=arg.substring("--wadahouse.data-dir=".length());
+            br.com.wadahouse.view.ThemeManager.initializeStandalone(java.nio.file.Path.of(configured).resolve("config"));
+            var root=br.com.wadahouse.view.FxmlViews.<javafx.scene.Parent>load("/fxml/startup-check.fxml",new br.com.wadahouse.controller.StartupCheckController(java.nio.file.Path.of(configured),startupFailure));
             stage.setTitle("WadaHouse | Ambiente indisponível");stage.setScene(new javafx.scene.Scene(root,960,640));stage.show();return;
         }
         try {

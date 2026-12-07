@@ -44,6 +44,6 @@ public class DatabaseConfiguration {
             statement.execute("PRAGMA journal_mode=WAL");
         }
         LOG.info("SQLite inicializado em {}", database);
-        return source;
+        return new SnapshotDataSource(source);
     }
 }

@@ -25,7 +25,7 @@ public class MainWindow {
         auth.logout();
         // Existing development/test entry points retain the synchronous login view contract.
         if(!context.getEnvironment().matchesProfiles("production")){showLogin(stage);return;}
-        var root=javafx.fxml.FXMLLoader.<javafx.scene.Parent>load(getClass().getResource("/fxml/startup-check.fxml"));
+        var root=FxmlViews.<javafx.scene.Parent>load("/fxml/startup-check.fxml",new br.com.wadahouse.controller.StartupCheckController(context.getBean(br.com.wadahouse.config.StoragePaths.class).root(),"Verificando os dados da instalação…"));
         Scene checking=new Scene(root,1180,760);stage.setScene(checking);stage.setMinWidth(960);stage.setMinHeight(640);
         context.getBean(ThemeManager.class).watch(checking);stage.setOnCloseRequest(null);stage.show();
         var setup=context.getBean(br.com.wadahouse.service.InitialSetupService.class);

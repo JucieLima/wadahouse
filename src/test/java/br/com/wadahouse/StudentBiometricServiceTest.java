@@ -30,6 +30,13 @@ class StudentBiometricServiceTest {
     private JdbcTemplate jdbc;
     private Student student;
     private BiometricReader reader;
+    private final java.util.Map<Long,String> contents=new java.util.concurrent.ConcurrentHashMap<>();
+    private final AtomicReference<String> candidate=new AtomicReference<>(ManagedReaderFixture.content("fixture-initial"));
+    private final java.util.concurrent.atomic.AtomicInteger captureSequence=new java.util.concurrent.atomic.AtomicInteger();
+    private String content(long id){return contents.getOrDefault(id,ManagedReaderFixture.content("external-fixture-"+id));}
+    private StudentBiometric guardedEnroll(long studentId,String finger){candidate.set(ManagedReaderFixture.content("distinct-fixture-finger-"+captureSequence.incrementAndGet()));return service.enroll(studentId,finger,ManagedReaderFixture.interaction());}
+    private StudentBiometric guardedLink(long studentId,long id,String finger,boolean confirmed){candidate.set(content(id));return service.linkExisting(studentId,id,finger,confirmed);}
+    private StudentBiometric guardedLink(long studentId,String serial,long id,String finger,boolean confirmed){candidate.set(content(id));return service.linkExisting(studentId,serial,id,finger,confirmed);}
     private final Set<Long> deviceIds = ConcurrentHashMap.newKeySet();
     private final AtomicReference<String> serial = new AtomicReference<>("fake-device-A");
 
@@ -47,13 +54,13 @@ class StudentBiometricServiceTest {
         jdbc = context.getBean(JdbcTemplate.class);
         student = context.getBean(StudentService.class).save(new Student(null, "Aluno fictício", "", "", null, Belt.BLUE, null, true));
         reader = mock(BiometricReader.class);
-        when(reader.exportTemplate(anyLong())).thenAnswer(i->CompletableFuture.completedFuture("TEST-ONLY-TEMPLATE-"+i.getArgument(0)));
+        ManagedReaderFixture.configure(reader,candidate,this::content);
         when(reader.templateCompatibility()).thenReturn(CompletableFuture.completedFuture("test-format"));
         when(reader.initialize()).thenReturn(CompletableFuture.completedFuture(null));
         when(reader.information()).thenAnswer(i -> CompletableFuture.completedFuture(new BiometricReader.Information("simulado", "test", serial.get())));
         when(reader.templateIds()).thenAnswer(i -> CompletableFuture.completedFuture(Set.copyOf(deviceIds)));
-        when(reader.enroll(anyLong())).thenAnswer(i -> {
-            long id = i.getArgument(0);
+        when(reader.saveNewTemplate(anyLong(),anyString())).thenAnswer(i -> {
+            long id = i.getArgument(0);contents.put(id,i.getArgument(1));
             if (!deviceIds.add(id)) return CompletableFuture.failedFuture(new BiometricException(BiometricException.Reason.ID_OCCUPIED, "cadastrar", "ERROR_BUSY_ID"));
             return CompletableFuture.completedFuture(null);
         });
@@ -68,11 +75,11 @@ class StudentBiometricServiceTest {
 
     @AfterEach void stop() { try { tasks.close(); } finally { if (context != null) context.close(); } }
 
-    private StudentBiometric enroll() { service.connect(); return service.enroll(student.id(), "Indicador direito"); }
+    private StudentBiometric enroll() { service.connect(); return guardedEnroll(student.id(), "Indicador direito"); }
 
     @Test void encryptsTemplatesAndDetectsMetadataOrCiphertextTampering() {
         var a=enroll();var vault=context.getBean(BiometricTemplateRepository.class);
-        String value="TEST-ONLY-TEMPLATE-"+a.templateId();
+        String value=content(a.templateId());
         assertThat(vault.read(a.deviceSerial(),a.templateId())).contains(value);
         byte[] encrypted=jdbc.queryForObject("SELECT encrypted FROM biometric_template",byte[].class);
         assertThat(new String(encrypted,java.nio.charset.StandardCharsets.UTF_8)).doesNotContain(value);
@@ -82,16 +89,16 @@ class StudentBiometricServiceTest {
 
     @Test void failedExtractionPreservesHardwareAndJournalWithoutAnnouncingSuccess() {
         service.connect();when(reader.exportTemplate(anyLong())).thenReturn(CompletableFuture.failedFuture(new IllegalStateException("Extração indisponível")));
-        assertThatThrownBy(()->service.enroll(student.id(),"Indicador")).isInstanceOf(StudentBiometricService.EnrollmentFailure.class);
+        assertThatThrownBy(()->guardedEnroll(student.id(),"Indicador")).isInstanceOf(StudentBiometricService.EnrollmentFailure.class);
         assertThat(deviceIds).hasSize(1);assertThat(service.pending()).hasSize(1);
         assertThat(service.list(student.id())).isEmpty();assertThat(sounds).doesNotContain(SoundEvent.ENROLLMENT_SUCCESS);
-        assertThat(context.getBean(BiometricTemplateRepository.class).ids(serial.get())).isEmpty();
+        assertThat(context.getBean(BiometricTemplateRepository.class).ids(serial.get())).containsExactly(service.pending().getFirst().templateId());
     }
 
     @Test void divergentImportNeverOverwritesValidOriginal() {
         var a=enroll();var vault=context.getBean(BiometricTemplateRepository.class);
         assertThatThrownBy(()->vault.store(a,"DIVERGENT","test-format")).hasMessageContaining("preservado");
-        assertThat(vault.read(a.deviceSerial(),a.templateId())).contains("TEST-ONLY-TEMPLATE-"+a.templateId());
+        assertThat(vault.read(a.deviceSerial(),a.templateId())).contains(content(a.templateId()));
     }
 
     @Test void coordinatedDeletionRetainsCiphertextUntilLocalTransactionCanCommit() {
@@ -109,12 +116,12 @@ class StudentBiometricServiceTest {
     @Test void enrollsMultipleFingersAndPersistsIndependentReferences() {
         deviceIds.add(900001L);
         var first = enroll();
-        var second = service.enroll(student.id(), "Indicador esquerdo");
+        var second = guardedEnroll(student.id(), "Indicador esquerdo");
         assertThat(first.id()).isNotEqualTo(second.id());
         assertThat(first.templateId()).isNotEqualTo(student.id()).isNotEqualTo(900001L);
         assertThat(second.templateId()).isNotEqualTo(first.templateId());
         assertThat(service.list(student.id())).hasSize(2);
-        assertThat(sounds).containsExactly(br.com.wadahouse.model.SoundEvent.ENROLLMENT_SUCCESS,br.com.wadahouse.model.SoundEvent.ENROLLMENT_SUCCESS);
+        assertThat(sounds).filteredOn(s->s!=SoundEvent.ENROLLMENT_CAPTURE_SUCCESS).containsExactly(br.com.wadahouse.model.SoundEvent.ENROLLMENT_SUCCESS,br.com.wadahouse.model.SoundEvent.ENROLLMENT_SUCCESS);
         assertThat(associations.find(serial.get(), first.templateId())).contains(first);
         assertThat(jdbc.queryForList("SELECT state FROM biometric_operation", String.class)).containsOnly("LINKED");
         assertThat(jdbc.queryForList("SELECT actor_id FROM biometric_operation", Long.class)).doesNotContainNull();
@@ -135,12 +142,12 @@ class StudentBiometricServiceTest {
     }
 
     @Test void requiresSavedActiveStudentAndConnectedReader() {
-        assertThatThrownBy(() -> service.enroll(999999, "")).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("não encontrado");
-        assertThatThrownBy(() -> service.enroll(student.id(), "")).isInstanceOf(IllegalStateException.class)
+        assertThatThrownBy(() -> guardedEnroll(999999, "")).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("não encontrado");
+        assertThatThrownBy(() -> guardedEnroll(student.id(), "")).isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("conexão é automática");
         context.getBean(StudentService.class).deactivate(student.id());
-        assertThatThrownBy(() -> service.enroll(student.id(), "")).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("inativo");
-        verify(reader, never()).enroll(anyLong());
+        assertThatThrownBy(() -> guardedEnroll(student.id(), "")).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("inativo");
+        verify(reader, never()).saveNewTemplate(anyLong(),anyString());
         verify(reader, never()).initialize();
     }
 
@@ -148,19 +155,19 @@ class StudentBiometricServiceTest {
         when(reader.initialize()).thenReturn(CompletableFuture.failedFuture(new BiometricException(BiometricException.Reason.COMMUNICATION, "inicializar", "ERROR_NO_DEVICE")));
         assertThatThrownBy(service::connect).isInstanceOf(BiometricException.class);
         assertThat(service.list(student.id())).isEmpty();
-        verify(reader, never()).enroll(anyLong());
+        verify(reader, never()).saveNewTemplate(anyLong(),anyString());
     }
 
     @Test void linkingAnExistingTemplateRequiresConfirmationAndNeverCaptures() {
         deviceIds.add(900001L);
         service.connect();
-        assertThatThrownBy(() -> service.linkExisting(student.id(), 900001, "Teste", false)).hasMessageContaining("Confirmação");
+        assertThatThrownBy(() -> guardedLink(student.id(), 900001, "Teste", false)).hasMessageContaining("Confirmação");
         assertThat(service.list(student.id())).isEmpty();
-        var association = service.linkExisting(student.id(), 900001, "Teste confirmado", true);
+        var association = guardedLink(student.id(), 900001, "Teste confirmado", true);
         assertThat(association.templateId()).isEqualTo(900001);
-        assertThatThrownBy(() -> service.linkExisting(student.id(), 900001, "", true)).hasMessageContaining("já possui");
-        assertThatThrownBy(() -> service.linkExisting(student.id(), 999, "", true)).hasMessageContaining("não existe");
-        verify(reader, never()).enroll(anyLong());
+        assertThatThrownBy(() -> guardedLink(student.id(), 900001, "", true)).hasMessageContaining("já possui");
+        assertThatThrownBy(() -> guardedLink(student.id(), 999, "", true)).hasMessageContaining("não existe");
+        verify(reader, never()).saveNewTemplate(anyLong(),anyString());
     }
 
     @Test void uniquenessIsEnforcedByDatabaseForSameOrDifferentStudent() {
@@ -205,8 +212,8 @@ class StudentBiometricServiceTest {
         var association = enroll();
         context.getBean(StudentService.class).deactivate(student.id());
         assertThat(service.list(student.id())).hasSize(1);
-        assertThatThrownBy(() -> service.enroll(student.id(), "")).hasMessageContaining("inativo");
-        assertThatThrownBy(() -> service.linkExisting(student.id(), 900001, "", true)).hasMessageContaining("inativo");
+        assertThatThrownBy(() -> guardedEnroll(student.id(), "")).hasMessageContaining("inativo");
+        assertThatThrownBy(() -> guardedLink(student.id(), 900001, "", true)).hasMessageContaining("inativo");
         when(reader.identify()).thenReturn(CompletableFuture.completedFuture(OptionalLong.of(association.templateId())));
         assertThat(service.identify().status()).isEqualTo(INACTIVE_STUDENT);
     }
@@ -223,23 +230,23 @@ class StudentBiometricServiceTest {
         service.deleteFromDevice(serial.get(),association.templateId(),null,true);
         jdbc.update("DELETE FROM student WHERE id = ?", student.id());
         assertThat(jdbc.queryForObject("SELECT count(*) FROM biometric_operation WHERE student_id IS NULL", Integer.class)).isEqualTo(2);
-        verify(reader, times(1)).enroll(anyLong());
+        verify(reader, times(1)).saveNewTemplate(anyLong(),anyString());
     }
 
     @ParameterizedTest @EnumSource(value = BiometricException.Reason.class, names = {"ID_OCCUPIED", "CAPTURE", "COMMUNICATION", "CANCELED", "TIMEOUT", "UNAVAILABLE"})
     void failedCaptureDoesNotCreateAssociationAndKeepsRecoveryMetadata(BiometricException.Reason reason) {
         service.connect();
-        when(reader.enroll(anyLong())).thenReturn(CompletableFuture.failedFuture(new BiometricException(reason, "cadastrar", reason.name())));
-        assertThatThrownBy(() -> service.enroll(student.id(), "")).isInstanceOf(StudentBiometricService.EnrollmentFailure.class);
+        doReturn(CompletableFuture.failedFuture(new BiometricException(reason, "cadastrar", reason.name()))).when(reader).saveNewTemplate(anyLong(),anyString());
+        assertThatThrownBy(() -> guardedEnroll(student.id(), "")).isInstanceOf(StudentBiometricService.EnrollmentFailure.class);
         assertThat(service.list(student.id())).isEmpty();
         assertThat(service.pending()).hasSize(1);
         assertThat(service.pending().getFirst().state()).isEqualTo("REVIEW_REQUIRED");
         var expectedSound = switch (reason) {
             case CANCELED -> null;
-            case CAPTURE, TIMEOUT -> br.com.wadahouse.model.SoundEvent.ENROLLMENT_CAPTURE_ERROR;
+            case CAPTURE, TIMEOUT -> br.com.wadahouse.model.SoundEvent.ENROLLMENT_ERROR;
             default -> br.com.wadahouse.model.SoundEvent.ENROLLMENT_ERROR;
         };
-        if (expectedSound == null) assertThat(sounds).isEmpty(); else assertThat(sounds).containsExactly(expectedSound);
+        if (expectedSound == null) assertThat(sounds).filteredOn(s->s!=SoundEvent.ENROLLMENT_CAPTURE_SUCCESS).isEmpty(); else assertThat(sounds).filteredOn(s->s!=SoundEvent.ENROLLMENT_CAPTURE_SUCCESS).containsExactly(expectedSound);
         assertThat(jdbc.queryForObject("SELECT detail_code FROM biometric_operation", String.class)).isEqualTo(reason.name());
     }
 
@@ -249,17 +256,18 @@ class StudentBiometricServiceTest {
                 CREATE TRIGGER simulate_failed_association BEFORE INSERT ON student_biometrics
                 BEGIN SELECT RAISE(ABORT, 'simulated database failure'); END
                 """);
-        assertThatThrownBy(() -> service.enroll(student.id(), "Teste"))
+        assertThatThrownBy(() -> guardedEnroll(student.id(), "Teste"))
                 .isInstanceOf(StudentBiometricService.EnrollmentFailure.class).hasMessageContaining("Não repita");
         assertThat(service.list(student.id())).isEmpty();
         var pending = service.pending().getFirst();
         assertThat(deviceIds).contains(pending.templateId());
         assertThat(service.inspect().unassociatedIds()).contains(pending.templateId());
         jdbc.execute("DROP TRIGGER simulate_failed_association");
-        service.linkExisting(student.id(), pending.templateId(), "Recuperado", true);
+        assertThatThrownBy(()->guardedLink(student.id(), pending.templateId(), "Recuperado", true)).hasMessageContaining("preservado");
+        guardedLink(student.id(), pending.templateId(), "Teste", true);
         assertThat(service.pending()).isEmpty();
         assertThat(service.list(student.id())).hasSize(1);
-        verify(reader, times(1)).enroll(anyLong());
+        verify(reader, times(1)).saveNewTemplate(anyLong(),anyString());
     }
 
     @Test void failureToReserveInDatabasePreventsHardwareCapture() {
@@ -268,8 +276,8 @@ class StudentBiometricServiceTest {
                 CREATE TRIGGER fail_reservation BEFORE INSERT ON biometric_operation
                 BEGIN SELECT RAISE(ABORT, 'simulated reservation failure'); END
                 """);
-        assertThatThrownBy(() -> service.enroll(student.id(), "")).isInstanceOf(DataAccessException.class);
-        verify(reader, never()).enroll(anyLong());
+        assertThatThrownBy(() -> guardedEnroll(student.id(), "")).isInstanceOf(DataAccessException.class);
+        verify(reader, never()).saveNewTemplate(anyLong(),anyString());
     }
 
     @Test void inventoryListsLinkedAndOrphanTemplatesFromOnlyTheConnectedDevice() {
@@ -327,7 +335,7 @@ class StudentBiometricServiceTest {
 
     @Test void deletesOnlySelectedTemplateAndItsOwnLocalAssociation() {
         var first = enroll();
-        var second = service.enroll(student.id(), "Outro dedo");
+        var second = guardedEnroll(student.id(), "Outro dedo");
         deviceIds.add(900001L);
         service.deleteFromDevice(serial.get(), first.templateId(), first.id(), true);
         assertThat(deviceIds).containsExactlyInAnyOrder(second.templateId(), 900001L);
@@ -351,7 +359,7 @@ class StudentBiometricServiceTest {
         assertThatThrownBy(() -> service.deleteFromDevice("other-reader", linked.templateId(), linked.id(), true)).isInstanceOf(IllegalStateException.class);
         assertThatThrownBy(() -> service.deleteFromDevice(serial.get(), linked.templateId(), null, true)).isInstanceOf(IllegalStateException.class);
         assertThatThrownBy(() -> service.deleteFromDevice(serial.get(), 999, null, true)).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> service.linkExisting(student.id(), "other-reader", linked.templateId(), "", true)).isInstanceOf(IllegalStateException.class);
+        assertThatThrownBy(() -> guardedLink(student.id(), "other-reader", linked.templateId(), "", true)).isInstanceOf(IllegalStateException.class);
         verify(reader, never()).deleteTemplate(anyLong());
         assertThat(jdbc.queryForObject("SELECT count(*) FROM biometric_deletion", Integer.class)).isZero();
     }
@@ -410,13 +418,13 @@ class StudentBiometricServiceTest {
     @Test void cancellationAndConcurrentOperationsAreControlled() throws Exception {
         service.connect();
         var entered = new CountDownLatch(1);
-        var capture = new CompletableFuture<Void>();
-        when(reader.enroll(anyLong())).thenAnswer(i -> { entered.countDown(); return capture; });
+        var capture = new CompletableFuture<BiometricReader.Sample>();
+        when(reader.captureSample()).thenAnswer(i -> { entered.countDown(); return capture; });
         when(reader.cancelCapture()).thenAnswer(i -> {
             capture.completeExceptionally(new BiometricException(BiometricException.Reason.CANCELED, "capturar", "ERROR_CAPTURE_CANCELED"));
             return CompletableFuture.completedFuture(null);
         });
-        var enrollment = tasks.submit(() -> service.enroll(student.id(), ""));
+        var enrollment = tasks.submit(() -> guardedEnroll(student.id(), ""));
         try {
             if(!entered.await(3,TimeUnit.SECONDS)){
                 if(enrollment.isDone())enrollment.join();
@@ -425,8 +433,8 @@ class StudentBiometricServiceTest {
             assertThatThrownBy(service::identify).hasMessageContaining("ocupado");
             assertThatThrownBy(() -> service.deleteFromDevice(serial.get(), 900001, null, true)).hasMessageContaining("ocupado");
             service.cancelCapture();
-            assertThatThrownBy(() -> enrollment.get(3, TimeUnit.SECONDS)).hasCauseInstanceOf(StudentBiometricService.EnrollmentFailure.class);
-            assertThat(service.list(student.id())).isEmpty();assertThat(sounds).isEmpty();
+            assertThatThrownBy(() -> enrollment.get(3, TimeUnit.SECONDS)).hasCauseInstanceOf(BiometricException.class);
+            assertThat(service.list(student.id())).isEmpty();assertThat(sounds).filteredOn(s->s!=SoundEvent.ENROLLMENT_CAPTURE_SUCCESS).isEmpty();
         } finally { capture.completeExceptionally(new IllegalStateException("test cleanup")); }
     }
 
@@ -445,8 +453,8 @@ class StudentBiometricServiceTest {
         service.connect();
         var entered = new CountDownLatch(1);
         var capture = new CompletableFuture<Void>();
-        when(reader.enroll(anyLong())).thenAnswer(i -> { deviceIds.add(i.getArgument(0)); entered.countDown(); return capture; });
-        var enrollment = tasks.submit(() -> service.enroll(student.id(), ""));
+        doAnswer(i -> { deviceIds.add(i.getArgument(0)); contents.put(i.getArgument(0),i.getArgument(1)); entered.countDown(); return capture; }).when(reader).saveNewTemplate(anyLong(),anyString());
+        var enrollment = tasks.submit(() -> guardedEnroll(student.id(), ""));
         try {
             assertThat(entered.await(3, TimeUnit.SECONDS)).isTrue();
             change.run(); capture.complete(null);
@@ -460,8 +468,8 @@ class StudentBiometricServiceTest {
     void serviceRejectsNonAdministrativeRoles(Role role) {
         jdbc.update("UPDATE app_user SET role = ? WHERE username = 'jucie'", role.name());
         assertThatThrownBy(service::connect).isInstanceOf(SecurityException.class);
-        assertThatThrownBy(() -> service.enroll(student.id(), "")).isInstanceOf(SecurityException.class);
-        assertThatThrownBy(() -> service.linkExisting(student.id(), 900001, "", true)).isInstanceOf(SecurityException.class);
+        assertThatThrownBy(() -> guardedEnroll(student.id(), "")).isInstanceOf(SecurityException.class);
+        assertThatThrownBy(() -> guardedLink(student.id(), 900001, "", true)).isInstanceOf(SecurityException.class);
         assertThatThrownBy(() -> service.unlink("any", true)).isInstanceOf(SecurityException.class);
         assertThatThrownBy(() -> service.deleteFromDevice("any", 900001, null, true)).isInstanceOf(SecurityException.class);
         assertThatThrownBy(() -> service.list(student.id())).isInstanceOf(SecurityException.class);

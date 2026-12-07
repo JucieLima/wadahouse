@@ -59,22 +59,24 @@ public final class BiometricDeviceManager {
         exclusiveDepth++;
         cancelRequested = false;
         boolean acquired = false;
+        long requestedAt=System.nanoTime();
         try {
             CompletableFuture<Void> ready = monitor.prepareExclusive(purpose);
             awaitHandoff(ready, canceled);
             acquired = true;
+            log.info("Acesso exclusivo recebido após {} ms; finalidade={}; estado={}",TimeUnit.NANOSECONDS.toMillis(System.nanoTime()-requestedAt),purpose,monitor.snapshot().state());
             if (cancelRequested || (canceled != null && canceled.getAsBoolean())) throw new OperationCanceled();
             biometrics.ensureConnected();
             return work.call();
         } catch (OperationCanceled failure) {
-            if (!acquired) monitor.cancelExclusiveRequest();
+            if (!acquired) {log.warn("Solicitação exclusiva encerrada sem aquisição após {} ms; estado={}; motivo={}",TimeUnit.NANOSECONDS.toMillis(System.nanoTime()-requestedAt),monitor.snapshot().state(),failure.getClass().getSimpleName());monitor.cancelExclusiveRequest();}
             throw failure;
         } catch (InterruptedException failure) {
             Thread.currentThread().interrupt();
             if (!acquired) monitor.cancelExclusiveRequest();
             throw new IllegalStateException("Solicitação interrompida. Nenhuma operação no leitor foi iniciada.", failure);
         } catch (RuntimeException failure) {
-            if (!acquired) monitor.cancelExclusiveRequest();
+            if (!acquired) {log.warn("Solicitação exclusiva encerrada sem aquisição após {} ms; estado={}; motivo={}",TimeUnit.NANOSECONDS.toMillis(System.nanoTime()-requestedAt),monitor.snapshot().state(),failure.getClass().getSimpleName());monitor.cancelExclusiveRequest();}
             throw failure;
         } catch (Exception failure) {
             if (!acquired) monitor.cancelExclusiveRequest();

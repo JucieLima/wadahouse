@@ -1,11 +1,11 @@
 # WadaHouse
 
-## Distribuição Windows 0.9.1 — inicialização e diagnóstico biométrico
+## Distribuição Windows 0.9.2 — integridade biométrica, segurança e recuperação
 
-App-image com runtime privado e instalador EXE: [correções, atualização e diagnóstico](docs/windows-distribution-0.9.1.md). A referência de retorno [0.9.0](docs/windows-distribution-0.9.0.md) permanece preservada.
-Geração reproduzível em PowerShell x64: `powershell -File .\packaging\Build-Distribution.ps1`.
-O instalador mantém os dados em ProgramData; prepare a conta Windows autorizada conforme o guia antes do primeiro uso.
-O SDK/driver Control iD exige obtenção legítima e instalação separada; não está incluído nesta distribuição.
+App-image com runtime privado e instalador EXE: [entrega, atualização, backup e diagnóstico](docs/windows-distribution-0.9.2.md). As referências [0.9.1](docs/windows-distribution-0.9.1.md) e [0.9.0](docs/windows-distribution-0.9.0.md) permanecem preservadas.
+Geração em PowerShell x64: `powershell -File .\packaging\Build-Distribution.ps1`.
+Configurações reúne Dispositivos biométricos, auditoria de duplicidades e Backup e recuperação. Backups portáveis exigem uma senha própria; o assistente independente também funciona sem inicializar o banco ativo.
+O SDK Control iD continua externo, protegido em Program Files\WadaHouse-SDK, fora da pasta removida nas atualizações. Não está incluído na distribuição.
 
 **Investigação do SDK (04/12/2026):** a captura diagnóstica preserva agora o retorno externo de `CaptureImageAndTemplate`. Para comparar as três DLLs x64 em processos independentes, use os consoles isolados Java/C++, somente leitura, descritos em [correção e isolamento experimental](docs/biometric-sdk-isolation-delivery-2026-12-04.md). Eles não usam banco, não alteram parâmetros ou templates e exigem confirmação do módulo carregado. A execução física continua pendente e assistida; não há diagnóstico definitivo da perda de reconhecimento. Os scripts de diagnóstico anteriores mantêm seus modos legados, inclusive comandos de escrita, e não devem ser usados como substitutos desse protocolo. As baterias Java/C++ pedem dedos por menu numerado, ID quando necessário e quantidade; preservam resultados individuais/consolidados e distinguem SAIR na bateria (cancelar) de SAIR no menu (encerrar).
 

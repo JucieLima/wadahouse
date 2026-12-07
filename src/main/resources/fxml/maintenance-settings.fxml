@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import br.com.wadahouse.view.PasswordInput?>
+<VBox fx:id="root" id="maintenance-settings" minWidth="0" spacing="18" styleClass="academy-view,account-view" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.MaintenanceController">
+ <VBox fx:id="deviceForm" minWidth="0" spacing="12" styleClass="account-card">
+  <Label text="Dispositivos biométricos" styleClass="account-section-title"/>
+  <Label fx:id="deviceStatus" wrapText="true"/><Label fx:id="sdkStatus" wrapText="true"/>
+  <CheckBox fx:id="biometricEnabled" id="settings-biometric-enabled" text="Habilitar biometria nesta instalação"/>
+  <FlowPane hgap="12" vgap="10" alignment="BOTTOM_LEFT"><VBox spacing="5"><Label text="Porta serial" labelFor="$port"/><ComboBox fx:id="port" id="settings-biometric-port" editable="true" promptText="COM3" prefWidth="200"/></VBox><Button text="Atualizar portas" onAction="#refreshPorts"/><Button text="Salvar configuração biométrica" onAction="#saveBiometric" id="settings-save-biometric" styleClass="primary-button"/><Button text="Reiniciar com segurança" onAction="#restart" id="settings-restart"/></FlowPane>
+  <Label text="Mudanças de habilitação/porta exigem reinício para recriar o adaptador. Argumentos de suporte têm prioridade sobre a configuração salva. O uso administrativo permanece disponível sem leitor." wrapText="true" styleClass="footer-note"/>
+  <TitledPane text="SDK e pré-requisitos" expanded="false" animated="false"><content><VBox spacing="10" minWidth="0"><Label text="Use o driver oficial, SDK Java 1.7.0 e DLL x64. Confira a COM no Gerenciador de Dispositivos. BioUSB é informativo: a homologação não demonstrou que seja obrigatório para o SDK direto. Nenhum firmware é instalado por estas ações." wrapText="true"/><FlowPane hgap="10" vgap="10"><Button text="Instalar pela pasta SDK" onAction="#installSdkDirectory"/><Button text="Instalar pelo ZIP oficial" onAction="#installSdkArchive"/></FlowPane></VBox></content></TitledPane>
+  <FlowPane hgap="10" vgap="10"><Button text="Diagnóstico e teste de comunicação" onAction="#diagnose" id="settings-biometric-diagnose"/><Button text="Exportar diagnóstico UTF-8" onAction="#exportDiagnostic"/></FlowPane>
+  <TextArea fx:id="diagnostic" id="settings-diagnostic-report" editable="false" wrapText="true" prefRowCount="6" promptText="O diagnóstico interno usa o mesmo acesso exclusivo do aplicativo; não inicia uma sessão concorrente."/>
+  <Separator/>
+  <Label text="Integridade biométrica" styleClass="account-section-title"/>
+  <FlowPane hgap="10" vgap="10"><Button text="Validar templates locais sem leitor" onAction="#verifyLocal" id="settings-verify-templates"/><Button text="Verificar duplicidades biométricas" onAction="#audit" id="settings-audit-duplicates"/></FlowPane>
+  <Label text="A auditoria não altera dados. Comparações usam o SDK e podem levar tempo. Regularize conflitos pelas operações existentes após conferir a titularidade; não há exclusão ou mesclagem automática." wrapText="true" styleClass="footer-note"/>
+  <TableView fx:id="conflicts" id="biometric-conflicts" prefHeight="240" minHeight="120" styleClass="content-table"><placeholder><Label text="Nenhum resultado de auditoria. Execute a verificação para consultar." wrapText="true"/></placeholder><columns>
+   <TableColumn fx:id="firstId" text="ID A" prefWidth="140"/><TableColumn fx:id="firstStudent" text="Aluno A" prefWidth="150"/><TableColumn fx:id="firstFinger" text="Dedo A" prefWidth="130"/><TableColumn fx:id="firstOrigin" text="Origem A" prefWidth="180"/>
+   <TableColumn fx:id="secondId" text="ID B" prefWidth="140"/><TableColumn fx:id="secondStudent" text="Aluno B" prefWidth="150"/><TableColumn fx:id="secondFinger" text="Dedo B" prefWidth="130"/><TableColumn fx:id="secondOrigin" text="Origem B" prefWidth="180"/>
+   <TableColumn fx:id="comparison" text="Comparação" prefWidth="230"/><TableColumn fx:id="situation" text="Situação" prefWidth="180"/>
+  </columns></TableView>
+ </VBox>
+ <FlowPane hgap="12" vgap="8"><Label fx:id="auditStatus" wrapText="true"/><Button fx:id="cancelAudit" text="Cancelar auditoria" onAction="#cancelAudit" disable="true"/></FlowPane>
+ <VBox fx:id="backupForm" minWidth="0" spacing="12" styleClass="account-card">
+  <Label text="Backup e recuperação" styleClass="account-section-title"/>
+  <Label fx:id="backupStatus" wrapText="true" text="Consultando histórico de backups…"/>
+  <Label text="Diretório de destino" labelFor="$destination"/><TextField fx:id="destination" id="backup-destination" editable="false" promptText="Selecione o diretório de destino"/><Button text="Selecionar diretório" onAction="#chooseDestination"/>
+  <Label text="Senha de recuperação do backup" labelFor="$backupPassword"/><PasswordInput fx:id="backupPassword" id="backup-password" promptText="Senha de recuperação do backup"/>
+  <Label text="Use uma senha própria, com ao menos 12 caracteres. Guarde-a fora deste computador: sem ela não é possível recuperar as cópias. A senha administrativa não é usada automaticamente. Backups automáticos lembram a senha via DPAPI desta conta Windows; para recuperar em outro computador, informe a senha original." wrapText="true" styleClass="footer-note"/>
+  <CheckBox fx:id="automatic" id="backup-automatic-enabled" text="Executar backups automaticamente enquanto o WadaHouse estiver aberto"/>
+  <FlowPane hgap="16" vgap="10" alignment="BOTTOM_LEFT"><VBox spacing="5"><Label text="Periodicidade (horas)" labelFor="$hours"/><Spinner fx:id="hours" editable="true" prefWidth="160"/></VBox><VBox spacing="5"><Label text="Retenção (cópias)" labelFor="$retention"/><Spinner fx:id="retention" editable="true" prefWidth="160"/></VBox><Button text="Salvar agendamento" onAction="#saveSchedule" id="backup-save-schedule"/></FlowPane>
+  <Label text="Atrasos são recuperados na próxima execução do aplicativo. A última cópia válida nunca é excluída pela retenção. Faça também uma cópia externa; um backup no mesmo disco não protege contra falha física." wrapText="true" styleClass="footer-note"/>
+  <FlowPane hgap="10" vgap="10"><Button text="Criar backup agora" onAction="#createBackup" id="backup-create" styleClass="primary-button"/><Button text="Verificar integridade de backup" onAction="#verifyBackup" id="backup-verify"/><Button text="Restaurar backup" onAction="#restoreBackup" id="backup-restore"/><Button text="Exportar cópia externa" onAction="#exportBackup"/><Button text="Atualizar histórico" onAction="#refreshHistory"/></FlowPane>
+  <TableView fx:id="history" id="backup-history" prefHeight="240" minHeight="120" styleClass="content-table"><placeholder><Label text="Nenhum backup registrado nesta instalação." wrapText="true"/></placeholder><columns><TableColumn fx:id="backupDate" text="Data e horário" prefWidth="150"/><TableColumn fx:id="backupSize" text="Tamanho" prefWidth="95"/><TableColumn fx:id="backupVersion" text="Versão" prefWidth="75"/><TableColumn fx:id="backupFile" text="Localização" prefWidth="320"/><TableColumn fx:id="backupIntegrity" text="Estado da conferência" prefWidth="240"/></columns></TableView>
+ </VBox>
+ <Label fx:id="message" id="maintenance-message" wrapText="true" styleClass="form-message"/>
+</VBox>

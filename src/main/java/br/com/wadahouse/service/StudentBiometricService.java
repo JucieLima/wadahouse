@@ -57,6 +57,7 @@ public class StudentBiometricService {
 
     @org.springframework.beans.factory.annotation.Autowired private OperationFeedback feedback;
     @org.springframework.beans.factory.annotation.Autowired private BiometricTemplateRepository templates;
+    @org.springframework.beans.factory.annotation.Autowired private BiometricIntegrityService integrity;
     @org.springframework.beans.factory.annotation.Autowired private AcademySettingsRepository settings;
     private volatile EnrollmentSession activeEnrollment;
     private final Object enrollmentLock=new Object();
@@ -207,73 +208,16 @@ public class StudentBiometricService {
         return pending;
     }
 
-    public StudentBiometric enroll(long studentId, String fingerLabel) {
-        operator();if(!gateFree())throw new IllegalStateException("O leitor está ocupado por outra operação.");
-        if(enrollmentStrategy()==EnrollmentStrategy.MANAGED)throw new IllegalStateException("Abra o cadastro gerenciado em Alunos para acompanhar as capturas e confirmar a retirada do dedo.");
-        return enrollConventional(studentId,fingerLabel);
+    /** All operator enrollment requires the four-capture interaction, including legacy saved strategies. */
+    public StudentBiometric enroll(long studentId,String fingerLabel){
+        operator();student(studentId,true);
+        if(!gateFree())throw new IllegalStateException("O leitor está ocupado por outra operação.");
+        if(connectedSerial==null)throw new IllegalStateException("Leitor não conectado. A conexão é automática; aguarde a inicialização e tente novamente.");
+        throw new IllegalStateException("Abra o cadastro gerenciado em Alunos para acompanhar as quatro capturas. O comando convencional que grava antes da conferência não é permitido.");
     }
-
-    public EnrollmentStrategy enrollmentStrategy(){operator();return settings.enrollmentStrategy();}
-
+    public EnrollmentStrategy enrollmentStrategy(){operator();return EnrollmentStrategy.MANAGED;}
     public StudentBiometric enroll(long studentId,String fingerLabel,EnrollmentSession interaction){
-        // Snapshot before acquiring the service gate; a later settings save cannot switch this operation.
-        EnrollmentStrategy strategy=enrollmentStrategy();
-        if(strategy==EnrollmentStrategy.CONVENTIONAL){interaction.publish(EnrollmentSession.Stage.CONVENTIONAL,0,"Cadastro convencional: apresente o mesmo dedo três vezes, seguindo os sinais do leitor. Aguarde a confirmação.");return enrollConventional(studentId,fingerLabel);}
         return exclusive(()->enrollManaged(studentId,fingerLabel,interaction));
-    }
-
-    private StudentBiometric enrollConventional(long studentId, String fingerLabel) {
-        return exclusive(() -> {
-            if(feedback!=null)feedback.beginEnrollment();
-            Operator actor = operator();
-            captureOwner = actor;
-            student(studentId, true);
-            String label = label(fingerLabel);
-            var info = device();
-            templates.checkKey();
-            String compatibility = await(reader().templateCompatibility());
-            String serial = info.serialNumber();
-            var used = new HashSet<>(await(reader().templateIds()));
-            used.addAll(associations.usedIds(serial));
-            used.addAll(templates.ids(serial));
-            long id = allocate(used);
-            String operation = UUID.randomUUID().toString();
-            transactions.executeWithoutResult(tx -> {
-                revalidate(actor); student(studentId, true);
-                associations.operation(operation, studentId, actor.id(), serial, id, "ENROLL", "RESERVED");
-            });
-            boolean captureAttempted = false;
-            try {
-                revalidate(actor);
-                beginCapture(actor);
-                associations.state(operation, "CAPTURE_REQUESTED", "");
-                checkCanceled();
-                captureAttempted = true;
-                await(reader().enroll(id));
-                String template = await(reader().exportTemplate(id));
-                var association = new StudentBiometric(UUID.randomUUID().toString(), studentId, serial, id, label, Instant.now());
-                transactions.executeWithoutResult(tx -> {
-                    revalidate(actor); student(studentId, true);
-                    associations.insert(association);
-                    templates.store(association, template, compatibility);
-                    associations.state(operation, "LINKED", "SUCCESS");
-                });
-                sound(br.com.wadahouse.model.SoundEvent.ENROLLMENT_SUCCESS);
-                return association;
-            } catch (RuntimeException failure) {
-                // The Control iD SDK exposes no intermediate capture callback, so per-sample feedback
-                // cannot be safely emitted. Only the final native outcome is available: a rejected
-                // sample (recoverable) uses the capture sound; a definitive failure uses enrollment-error.
-                if(!cancelRequested && !(failure instanceof BiometricException bio && bio.reason()==BiometricException.Reason.CANCELED))
-                    sound(recoverableCapture(failure) ? br.com.wadahouse.model.SoundEvent.ENROLLMENT_CAPTURE_ERROR
-                            : br.com.wadahouse.model.SoundEvent.ENROLLMENT_ERROR);
-                if (failure instanceof BiometricException bio && bio.reason() == BiometricException.Reason.COMMUNICATION)
-                    connectedSerial = null;
-                markForReview(operation, captureAttempted ? "REVIEW_REQUIRED" : "ABORTED", code(failure));
-                if (captureAttempted) throw new EnrollmentFailure(operation, serial, id, code(failure));
-                throw failure;
-            } finally { captureOwner = null; }
-        });
     }
 
     private StudentBiometric enrollManaged(long studentId,String fingerLabel,EnrollmentSession flow){
@@ -319,6 +263,7 @@ public class StudentBiometricService {
                 }catch(EnrollmentSession.Restart restart){merged=null;validation=null;flow.publish(EnrollmentSession.Stage.WAITING,0,"Cadastro reiniciado. Amostras anteriores descartadas.");}
             }
             validateEnrollment(actor,flow);
+            integrity.requireUnique(reader(),serial,merged,null,()->validateEnrollment(actor,flow),text->flow.publish(EnrollmentSession.Stage.MATCHING,4,text));
             var used=new HashSet<>(await(reader().templateIds()));used.addAll(associations.usedIds(serial));used.addAll(templates.ids(serial));id=allocate(used);
             var association=new StudentBiometric(UUID.randomUUID().toString(),studentId,serial,id,label,Instant.now());
             operation=UUID.randomUUID().toString();String op=operation,content=merged;
@@ -381,7 +326,7 @@ public class StudentBiometricService {
         }
     }
 
-    /** This explicit recovery path never captures, overwrites or deletes the existing template. */
+    /** Linking reads the selected content and captures proof; it never overwrites or deletes templates. */
     public StudentBiometric linkExisting(long studentId, long templateId, String fingerLabel, boolean confirmed) {
         return linkExisting(studentId, null, templateId, fingerLabel, confirmed);
     }
@@ -405,6 +350,17 @@ public class StudentBiometricService {
             templates.checkKey();
             String compatibility=await(reader().templateCompatibility());
             String template=await(reader().exportTemplate(templateId));
+            validateTemplate(template);
+            integrity.requireUnique(reader(),serial,template,templateId,()->{revalidate(actor);checkCanceled();},text->{});
+            captureOwner=actor;
+            CompletableFuture<BiometricReader.Sample> proofFuture;
+            synchronized(enrollmentLock){revalidate(actor);checkCanceled();proofFuture=reader().captureSample();}
+            var proof=await(proofFuture);validateTemplate(proof.template());
+            if(proof.quality()<0||proof.quality()>100)throw new IllegalStateException("A amostra de conferência é inválida. Vínculo não realizado.");
+            if(!await(reader().matches(template,proof.template())))throw new IllegalArgumentException("A digital apresentada não corresponde ao ID selecionado. Vínculo não realizado; confira a titularidade.");
+            revalidate(actor);checkCanceled();
+            if(!await(reader().templateIds()).contains(templateId)||!TemplateCipher.hash(await(reader().exportTemplate(templateId))).equals(TemplateCipher.hash(template)))
+                throw new IllegalStateException("O conteúdo do leitor mudou. Atualize o inventário antes de vincular.");
             transactions.executeWithoutResult(tx -> {
                 revalidate(actor); student(studentId, true);
                 associations.insert(association);
@@ -505,6 +461,58 @@ public class StudentBiometricService {
         } catch (RuntimeException failure) {
             throw new DeletionFailure(reference, templateId, failure);
         }
+    }
+
+    public BiometricIntegrityService.Check verifyLocalIntegrity(){var actor=operator();var result=integrity.verifyLocal();revalidate(actor);return result;}
+    public BiometricIntegrityService.Audit auditDuplicates(java.util.function.BooleanSupplier canceled,java.util.function.Consumer<String> progress){
+        return exclusive(()->{var actor=operator();String serial=device().serialNumber();var result=integrity.audit(reader(),serial,canceled,progress,()->revalidate(actor));if(result.failureCode().equals("COMMUNICATION"))connectedSerial=null;revalidate(actor);return result;});
+    }
+    public record Details(String text,boolean canImport) { }
+    public Details details(String associationId,boolean compareDevice){
+        java.util.function.Supplier<Details> inspect=()->{
+            var actor=operator();var a=associations.find(associationId).orElseThrow(()->new IllegalArgumentException("Vínculo não encontrado. Atualize a lista."));
+            var owner=student(a.studentId(),false);String content=null,crypto="Não existe template local",presence="Não consultada",exact="Não verificada",similar="Não comparada";
+            try{content=templates.read(a.deviceSerial(),a.templateId()).orElse(null);if(content!=null)crypto="AES-GCM e SHA-256 válidos";}catch(RuntimeException failure){crypto="Integridade não confirmada; preserve banco e chave";}
+            if(compareDevice){
+                var info=device();if(!info.serialNumber().equals(a.deviceSerial()))presence="Outro leitor conectado";
+                else if(!await(reader().templateIds()).contains(a.templateId()))presence="Ausente";
+                else{presence="ID presente";String remote=await(reader().exportTemplate(a.templateId()));if(content!=null){exact=TemplateCipher.hash(content).equals(TemplateCipher.hash(remote))?"Conteúdo idêntico":"Conteúdo divergente";similar=await(reader().matches(content,remote))?"Correspondência positiva pelo SDK":"Sem correspondência pelo SDK";}}
+            }
+            revalidate(actor);
+            return new Details("Aluno: "+owner.fullName()+"\nDedo: "+a.fingerLabel()+"\nID: "+a.templateId()+"\nData do vínculo: "+a.createdAt()+"\nOrigem: "+associations.origin(a.deviceSerial(),a.templateId())+"\nSituação: vinculado\nBanco: "+crypto+"\nEquipamento: "+presence+"\nIgualdade exata: "+exact+"\nSimilaridade: "+similar+"\nConferência: "+java.time.Instant.now()+" (esta consulta; não é histórico persistido)",!templates.contains(a.deviceSerial(),a.templateId()));
+        };
+        return compareDevice?exclusive(inspect):inspect.get();
+    }
+    public void importLocalContent(String associationId,boolean confirmed){
+        exclusive(()->{
+            confirmation(confirmed);var actor=operator();var a=associations.find(associationId).orElseThrow(()->new IllegalArgumentException("Vínculo não encontrado."));
+            if(templates.contains(a.deviceSerial(),a.templateId()))throw new IllegalStateException("Já existe conteúdo local. Nenhum registro criptografado será sobrescrito.");
+            if(!a.deviceSerial().equals(device().serialNumber())||!await(reader().templateIds()).contains(a.templateId()))throw new IllegalStateException("Conecte o leitor do vínculo e confira a presença deste ID.");
+            String content=await(reader().exportTemplate(a.templateId()));validateTemplate(content);
+            integrity.requireUnique(reader(),a.deviceSerial(),content,a.templateId(),()->{revalidate(actor);checkCanceled();},text->{});
+            captureOwner=actor;CompletableFuture<BiometricReader.Sample> proof;
+            synchronized(enrollmentLock){revalidate(actor);checkCanceled();proof=reader().captureSample();}
+            var captured=await(proof);validateTemplate(captured.template());
+            if(captured.quality()<0||captured.quality()>100||!await(reader().matches(content,captured.template())))throw new IllegalStateException("A amostra não confirmou a titularidade do ID. Nenhum conteúdo foi importado.");
+            if(!TemplateCipher.hash(content).equals(TemplateCipher.hash(await(reader().exportTemplate(a.templateId())))))throw new IllegalStateException("Conteúdo alterado durante a conferência. Atualize o inventário.");
+            String compatibility=await(reader().templateCompatibility());
+            transactions.executeWithoutResult(tx->{revalidate(actor);if(!associations.find(associationId).orElseThrow().equals(a))throw new IllegalStateException("Vínculo alterado. Atualize a lista.");templates.store(a,content,compatibility);associations.operation(UUID.randomUUID().toString(),a.studentId(),actor.id(),a.deviceSerial(),a.templateId(),"LINK","COMPLETED");});
+            return null;
+        });
+    }
+    public void recoverMissing(String associationId,boolean confirmed){
+        exclusive(()->{
+            confirmation(confirmed);var actor=operator();var a=associations.find(associationId).orElseThrow(()->new IllegalArgumentException("Vínculo não encontrado."));
+            if(!a.deviceSerial().equals(device().serialNumber()))throw new IllegalStateException("Conecte o leitor original do vínculo.");
+            if(await(reader().templateIds()).contains(a.templateId()))throw new IllegalStateException("O ID já existe no leitor. Nenhum conteúdo será sobrescrito.");
+            String content=templates.read(a.deviceSerial(),a.templateId()).orElseThrow(()->new IllegalStateException("Template local ausente. Não há conteúdo para recuperar."));validateTemplate(content);
+            String expected=templates.compatibility(a.deviceSerial(),a.templateId()),actual=await(reader().templateCompatibility());
+            if(!expected.equals(actual))throw new IllegalStateException("Compatibilidade diferente da armazenada. Recuperação bloqueada; confira modelo, firmware e formato.");
+            integrity.requireUnique(reader(),a.deviceSerial(),content,a.templateId(),()->{revalidate(actor);checkCanceled();},text->{});
+            await(reader().saveNewTemplate(a.templateId(),content));
+            if(!TemplateCipher.hash(content).equals(TemplateCipher.hash(await(reader().exportTemplate(a.templateId())))))throw new IllegalStateException("Reinserção não confirmada. Preserve os dados e confira o leitor; não repita automaticamente.");
+            return null;
+        });
     }
 
     public Identification identify() {

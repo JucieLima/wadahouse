@@ -14,7 +14,8 @@ public final class AppearancePreferences {
         try{return VisualTheme.valueOf(properties.getProperty("identity","KIMURA_WADA"));}
         catch(IllegalArgumentException invalid){throw new IOException("Identidade visual desconhecida. Selecione novamente nas configurações.",invalid);}
     }
-    public void save(VisualTheme theme) throws IOException {
+    public void save(VisualTheme theme) throws IOException {try(var lease=br.com.wadahouse.config.StorageGate.read()){saveLocked(theme);}}
+    private void saveLocked(VisualTheme theme) throws IOException {
         if(theme==null)throw new IllegalArgumentException("Selecione uma identidade visual.");
         Files.createDirectories(file.getParent());Path temporary=Files.createTempFile(file.getParent(),"appearance-",".tmp");
         try{

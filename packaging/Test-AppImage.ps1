@@ -55,7 +55,9 @@ try{
         if($native.ExitCode -ne 0){throw 'O launcher retornou erro.'}
         Write-Host 'Native WadaHouse.exe: private JVM, independent PATH/JAVA_HOME, existing-installation login FXML and normal shutdown OK.'
     }finally{if($application.Id -ne $native.Id -and -not $application.HasExited){$application.Kill();$application.WaitForExit()};if(-not $native.HasExited){$native.Kill();$native.WaitForExit()}} # Only the isolated processes created above.
+    & "$env:SystemRoot/System32/WindowsPowerShell/v1.0/powershell.exe" -NoProfile -File (Join-Path $ImageDirectory 'app/Verify-BiometricTemplates.ps1') -DataDirectory (Join-Path $smoke 'fixture-data') -Report (Join-Path $smoke 'template-integrity.txt')
+    if($LASTEXITCODE -ne 0){throw 'Verificação criptográfica instalada falhou.'}
     $hash=(Get-FileHash -LiteralPath $jar -Algorithm SHA256).Hash.ToLowerInvariant()
-    [ordered]@{version=$script:ProductVersion;jarSha256=$hash;imageSha256=(Get-ImageDigest $ImageDirectory);nativeLauncher=$true;privateRuntime=$true;production=$true;pdf=$true;isolatedData=$smoke.Substring($script:ProjectRoot.Length+1).Replace('\','/');completedUtc=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content (Join-Path $script:ReleaseRoot 'app-image-validation.json') -Encoding UTF8
+    [ordered]@{version=$script:ProductVersion;jarSha256=$hash;imageSha256=(Get-ImageDigest $ImageDirectory);nativeLauncher=$true;privateRuntime=$true;production=$true;pdf=$true;portableBackupRestore=$true;installedCryptoDiagnostic=$true;isolatedData=$smoke.Substring($script:ProjectRoot.Length+1).Replace('\','/');completedUtc=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content (Join-Path $script:ReleaseRoot 'app-image-validation.json') -Encoding UTF8
     Write-Output "Isolated smoke evidence: $smoke"
 }finally{$env:PATH=$oldPath;$env:JAVA_HOME=$oldHome;$env:WADAHOUSE_DATA_DIR=$oldData;$env:WADAHOUSE_BIOMETRIC_ENABLED=$oldPort}

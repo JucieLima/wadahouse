@@ -120,7 +120,7 @@ public final class AcademySettingsController {
             deviceReconnect.setOnAction(e->deviceAction(deviceReconnect,"Reconectando ao leitor…",devices::reconnect,
                     snapshot->{renderDevice(snapshot);deviceMessage.setText("Conexão restabelecida com o equipamento informado.");}));
         }
-        enrollmentStrategy.getItems().setAll(br.com.wadahouse.model.EnrollmentStrategy.values());
+        enrollmentStrategy.getItems().setAll(br.com.wadahouse.model.EnrollmentStrategy.MANAGED);
         enrollmentStrategy.valueProperty().addListener((o,a,b)->changed());
         soundEnabled.selectedProperty().addListener((o,a,b)->changed());
         soundVolume.valueProperty().addListener((o,a,b)->{soundVolumeText.setText(Math.round(b.doubleValue())+"%");changed();});
@@ -158,7 +158,7 @@ public final class AcademySettingsController {
         },failure->{if(!validScreen())return;busy(false,"");visible(retry,true);failure(failure,"Não foi possível carregar as configurações. Tente novamente.");});
     }
     private void fill(Snapshot saved){
-        filling=true;baseline=saved;enrollmentStrategy.setValue(saved.enrollmentStrategy());soundEnabled.setSelected(saved.sound().enabled());soundVolume.setValue(saved.sound().volume());collectionTolerance.setText(Integer.toString(saved.collectionTolerance()));var d=saved.data();draftLogo=saved.logo();
+        filling=true;baseline=saved;enrollmentStrategy.setValue(br.com.wadahouse.model.EnrollmentStrategy.MANAGED);soundEnabled.setSelected(saved.sound().enabled());soundVolume.setValue(saved.sound().volume());collectionTolerance.setText(Integer.toString(saved.collectionTolerance()));var d=saved.data();draftLogo=saved.logo();
         academyName.setText(d.name());tradeName.setText(d.tradeName());legalName.setText(d.legalName());cnpj.setText(d.cnpj());
         foundedOn.setValue(d.foundedOn().isEmpty()?null:LocalDate.parse(d.foundedOn()));foundedOn.getEditor().setText(foundedOn.getConverter().toString(foundedOn.getValue()));responsible.setText(d.responsible());
         postalCode.setText(d.postalCode());street.setText(d.street());houseNumber.setText(d.number());complement.setText(d.complement());
@@ -248,7 +248,7 @@ public final class AcademySettingsController {
         });
     }
     private br.com.wadahouse.model.SoundPreferences soundDraft(){return new br.com.wadahouse.model.SoundPreferences(soundEnabled.isSelected(),(int)Math.round(soundVolume.getValue()));}
-    private boolean dirty(){return baselineForm!=null&&(baseline.enrollmentStrategy()!=enrollmentStrategy.getValue()||!baseline.sound().equals(soundDraft())||!baselineForm.equals(read())||!Arrays.equals(baseline.logo(),draftLogo)||!collectionTolerance.getText().equals(Integer.toString(baseline.collectionTolerance())));}
+    private boolean dirty(){return baselineForm!=null&&(enrollmentStrategy.getValue()!=br.com.wadahouse.model.EnrollmentStrategy.MANAGED||!baseline.sound().equals(soundDraft())||!baselineForm.equals(read())||!Arrays.equals(baseline.logo(),draftLogo)||!collectionTolerance.getText().equals(Integer.toString(baseline.collectionTolerance())));}
     private void changed(){
         if(filling||baseline==null)return;
         if(dirty())visible(result,false);
@@ -332,7 +332,14 @@ public final class AcademySettingsController {
         grid.getColumnConstraints().get(0).setPercentWidth(narrow?100:50);grid.getColumnConstraints().get(1).setPercentWidth(narrow?0:50);
         int i=0;for(var child:grid.getChildren()){GridPane.setColumnIndex(child,narrow?0:i%2);GridPane.setRowIndex(child,narrow?i:i/2);i++;}
     }
+    private MaintenanceController maintenance;
+    public void attachMaintenance(MaintenanceController controller){maintenance=controller;}
     public void requestLeave(String destination,Runnable after){
+        if(disposed||promptOpen)return;
+        if(busy||keyBusy){notice("Aguarde a operação em andamento antes de sair desta página.",false);return;}
+        if(maintenance!=null)maintenance.requestLeave(destination,()->requestLeaveAcademy(destination,after));else requestLeaveAcademy(destination,after);
+    }
+    private void requestLeaveAcademy(String destination,Runnable after){
         if(disposed||promptOpen)return;
         if(busy||keyBusy){notice("Aguarde a operação em andamento antes de sair desta página.",false);return;}
         if(!dirty()){dispose();after.run();return;}
@@ -342,5 +349,5 @@ public final class AcademySettingsController {
         ((Button)dialog.getDialogPane().lookupButton(stay)).setDefaultButton(true);
         dialog.setOnHidden(e->{promptOpen=false;if(dialog.getResult()==discard){dispose();after.run();}else if(dialog.getResult()==save)save(()->{dispose();after.run();});});dialog.show();
     }
-    private void dispose(){disposed=true;if(deviceUpdates!=null)deviceUpdates.stop();}
+    private void dispose(){disposed=true;if(maintenance!=null)maintenance.dispose();if(deviceUpdates!=null)deviceUpdates.stop();}
 }

@@ -53,6 +53,7 @@ public class MainController {
     private StudentController studentController;
     private final AcademySettingsService academySettings;
     private AcademySettingsController settingsController;
+    @org.springframework.beans.factory.annotation.Autowired private org.springframework.beans.factory.ObjectProvider<MaintenanceController> maintenanceControllers;
     private final DashboardService dashboardService;
     private DashboardController dashboardController;
     private OperationalDashboardController operationsController;
@@ -200,7 +201,9 @@ public class MainController {
             settings.pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass("current-page"),true);
             pageTitle.setText("Configurações da Academia");
             pageSubtitle.setText("Gerencie os dados institucionais e as informações operacionais da academia.");
-            var page=AcademySettingsView.create(academySettings,biometricDeviceManager,authorization,biometricKeys);settingsController=page.controller();replaceContent(page.root());syncSelection();
+            var page=AcademySettingsView.create(academySettings,biometricDeviceManager,authorization,biometricKeys);settingsController=page.controller();
+            if(maintenanceControllers!=null){var maintenance=maintenanceControllers.getObject();page.root().getChildren().add(FxmlViews.load("/fxml/maintenance-settings.fxml",maintenance));settingsController.attachMaintenance(maintenance);}
+            replaceContent(page.root());syncSelection();
         });
     }
     /** Abre o terminal do aluno direto do menu lateral, reutilizando a janela existente. */

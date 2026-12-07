@@ -10,7 +10,8 @@ public final class DistributionDiagnostic {
     private DistributionDiagnostic(){}
     public static void main(String[] args) {
         DiagnosticConsole.configureUtf8();
-        NativeLibraryEvidence.environment(System.out);
+        for(String key:java.util.List.of("java.version","java.home","os.arch","sun.arch.data.model","jna.library.path"))System.out.println(key+"="+System.getProperty(key,"não informado"));
+        System.out.println(System.getProperty("wadahouse.sdk.status","SDK: conferência explícita da seleção técnica."));
         if(args.length!=4)throw new IllegalArgumentException("Use: <dados> <COM> <DLL> <metadata|connect>.");
         Path root=Path.of(args[0]).toAbsolutePath().normalize(),dll=Path.of(args[2]).toAbsolutePath().normalize();
         System.out.println("Porta selecionada="+args[1]);
@@ -31,7 +32,8 @@ public final class DistributionDiagnostic {
                 NativeLibrary.addSearchPath("cidbio",dll.getParent().toString());
                 if(!Files.isSameFile(NativeLibrary.getInstance("cidbio").getFile().toPath(),dll))throw new IOException("Resolução nativa divergente; conexão bloqueada.");
                 Class.forName("CIDBio.CIDBio$CLibrary",true,DistributionDiagnostic.class.getClassLoader());
-                NativeLibraryEvidence.confirm(NativeLibraryEvidence.modules(),dll,hash,System.out);
+                NativeLibraryEvidence.confirm(NativeLibraryEvidence.modules(),dll,hash,new PrintStream(OutputStream.nullOutputStream()));
+                System.out.println("DLL selecionada observada e JNA x64 confirmada por SHA-256; sessão nativa exclusiva.");
                 BasicSession.run(new NativeControlIdSdk(),args[1],System.out);
             }
         }catch(Exception | LinkageError failure){

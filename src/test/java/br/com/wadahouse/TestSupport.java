@@ -30,6 +30,13 @@ final class TestSupport {
         }catch(java.io.IOException e) { throw new IllegalStateException(e); }
     }
 
+    /** Only isolated JUnit fixtures: remove the host sandbox's inherited access from the data root. */
+    static void secureTestDirectory(Path directory){
+        try{var acl=java.nio.file.Files.getFileAttributeView(directory,java.nio.file.attribute.AclFileAttributeView.class);
+            if(acl!=null){var owner=java.nio.file.Files.getOwner(directory);acl.setAcl(java.util.List.of(java.nio.file.attribute.AclEntry.newBuilder().setType(java.nio.file.attribute.AclEntryType.ALLOW).setPrincipal(owner).setPermissions(java.nio.file.attribute.AclEntryPermission.values()).setFlags(java.nio.file.attribute.AclEntryFlag.DIRECTORY_INHERIT,java.nio.file.attribute.AclEntryFlag.FILE_INHERIT).build()));}
+            else java.nio.file.Files.setPosixFilePermissions(directory,java.nio.file.attribute.PosixFilePermissions.fromString("rwx------"));
+        }catch(java.io.IOException e){throw new IllegalStateException("Não foi possível isolar a fixture temporária.",e);}
+    }
     static ConfigurableApplicationContext start(Path directory) {
         // Tests must never read a production key inherited from the developer's environment.
         if(System.getProperty("wadahouse.biometric.key-file")==null)System.setProperty("wadahouse.biometric.key-file","");

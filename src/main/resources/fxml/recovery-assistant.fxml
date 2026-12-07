@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import br.com.wadahouse.view.PasswordInput?>
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.RecoveryController" fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" stylesheets="@../css/base.css">
+ <content><VBox fx:id="root" spacing="18" minWidth="0" styleClass="academy-view,account-view">
+  <Label text="Backup e recuperação" styleClass="page-title" wrapText="true"/>
+  <Label text="Assistente independente • runtime privado • sem acesso ao leitor" styleClass="muted" wrapText="true"/>
+  <VBox fx:id="form" spacing="12" minWidth="0" styleClass="account-card">
+   <Label text="Recuperar uma instalação" styleClass="account-section-title"/>
+   <Label text="Backup criptografado" labelFor="$archive"/><TextField fx:id="archive" id="recovery-archive" promptText="Arquivo .wbackup"/>
+   <Button text="Selecionar backup" onAction="#chooseArchive"/>
+   <Label text="Senha de recuperação do backup" labelFor="$password"/><PasswordInput fx:id="password" id="recovery-password" promptText="Senha de recuperação do backup"/>
+   <Label text="A senha não é necessariamente a senha do administrador. Sem a senha de recuperação não é possível recuperar o pacote." wrapText="true" styleClass="footer-note"/>
+   <Button text="Validar backup e templates" onAction="#verify" id="recovery-verify"/>
+   <Label fx:id="summary" wrapText="true" text="Valide o pacote antes de restaurar. Nenhum banco novo será criado por este assistente."/>
+   <Separator/>
+   <Label text="Diretório de dados no computador de destino" labelFor="$destination"/><TextField fx:id="destination" id="recovery-destination"/>
+   <Button text="Selecionar diretório" onAction="#chooseDestination"/>
+   <Label text="Use a conta Windows operacional autorizada. As permissões da chave serão estabelecidas para esta conta, sem copiar ACLs do computador de origem. O ambiente anterior será preservado." wrapText="true" styleClass="footer-note"/>
+   <FlowPane hgap="10" vgap="10"><Button fx:id="restore" id="recovery-restore" text="Restaurar backup validado" onAction="#restore" styleClass="primary-button"/><Button text="Reverter recuperação interrompida" onAction="#rollback" id="recovery-rollback"/><Button text="Correção assistida de permissões" onAction="#repair" id="recovery-permissions"/></FlowPane>
+  </VBox>
+  <Label fx:id="message" id="recovery-message" wrapText="true" styleClass="form-message"/>
+ </VBox></content>
+</ScrollPane>
