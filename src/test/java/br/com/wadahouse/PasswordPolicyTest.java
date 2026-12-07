@@ -12,7 +12,7 @@ class PasswordPolicyTest {
   String hash=passwords.hash(" Café com chuva 42! ");assertThat(passwords.matches(" Café com chuva 42! ",hash)).isTrue();assertThat(passwords.matches("Café com chuva 42!",hash)).isFalse();
  }
  @Test void rejectsMissingRequirementsAndPredictableVariants(){
-  for(String value:new String[]{null,"","Curta12!","apenasminuscula12!","APENASMAIUSCULA12!","Sem algarismo aqui!","SemEspecialAqui42 ","Password123!","WadaHouse2026!","Senha123456!","Aa1234567890!","Aa11111111111!"})assertThatThrownBy(()->passwords.validateNew(value)).isInstanceOf(IllegalArgumentException.class);
+  for(String value:new String[]{null,"","Curta12!","apenasminuscula12!","APENASMAIUSCULA12!","Sem algarismo aqui!","SemEspecialAqui42 ","Password123!","WadaHouse2026!","Senha123456!","WadaHouse123!","Abcdef123456!","Aa1234567890!","Aa11111111111!"})assertThatThrownBy(()->passwords.validateNew(value)).isInstanceOf(IllegalArgumentException.class);
   assertThatThrownBy(()->passwords.validateNew("AliceAdmin2026!","alice.admin")).hasMessageContaining("previsível");
   assertThatCode(()->passwords.validateNew("Passeio com Alice 42!","alice")).doesNotThrowAnyException();
  }

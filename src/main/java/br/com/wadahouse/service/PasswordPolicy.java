@@ -32,7 +32,8 @@ public final class PasswordPolicy {
         if(!r.upper()||!r.lower()||!r.number()||!r.special())throw new IllegalArgumentException("Inclua uma letra maiúscula, uma minúscula, um número e um caractere especial (espaço não conta como especial).");
         String normalized=canonical(text),stem=base(text),user=username==null?"":canonical(username);
         String plain=Normalizer.normalize(text.toLowerCase(Locale.ROOT),Normalizer.Form.NFD).replaceAll("\\p{M}","").replaceAll("[^\\p{L}\\p{N}]","");
-        boolean trivial=plain.matches("[a-z]{0,3}(0123456789|1234567890|123456789|9876543210|qwertyuiop|abcdefghijkl)[a-z0-9]{0,6}")||plain.matches("[a-z]{0,3}([0-9])\\1{7,}[a-z0-9]{0,4}");
+        boolean trivial=plain.matches("[a-z]{0,3}(0123456789|1234567890|123456789|9876543210|qwertyuiop|abcdefghijkl)[a-z0-9]{0,6}")||plain.matches("[a-z]{0,3}([0-9])\\1{7,}[a-z0-9]{0,4}")
+            ||plain.matches("(?:abcdef|qwerty|asdfgh)(?:[0-9]{4,10})");
         if(trivial||COMMON.contains(normalized)||COMMON.contains(stem)||(!user.isEmpty()&&(normalized.equals(user)||stem.equals(user)||(base(username).length()>=3&&stem.equals(base(username)))))
             ||normalized.matches("(?:senha|password|admin|administrador|wadahouse|kimurawada|jiujitsu)[a-z0-9]{0,6}"))
             throw new IllegalArgumentException("Esta senha é previsível ou muito comum. Escolha uma frase pessoal diferente do nome de usuário e do aplicativo.");

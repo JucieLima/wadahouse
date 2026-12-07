@@ -15,12 +15,15 @@ public final class AppDialog extends Dialog<ButtonType> {
     @FXML private DialogPane pane;
     @FXML private Label heading,message;
     @FXML private StackPane symbol;
+    @FXML private javafx.scene.layout.FlowPane actions;
+    private double dragX,dragY;
+    private boolean moving,userMoved;
     private final boolean confirmation;
     public AppDialog(Alert.AlertType type,String text,ButtonType... buttons){
         confirmation=type==Alert.AlertType.CONFIRMATION;
         var loader=new FXMLLoader(getClass().getResource("/fxml/components/app-dialog.fxml"));loader.setController(this);
         try{setDialogPane(loader.load());}catch(java.io.IOException e){throw new IllegalStateException("Não foi possível abrir o diálogo.",e);}
-        initStyle(StageStyle.UNDECORATED);setTitle("WadaHouse");setContentText(text);
+        initStyle(StageStyle.TRANSPARENT);setTitle("WadaHouse");setContentText(text);
         heading.textProperty().bind(pane.headerTextProperty());message.textProperty().bind(pane.contentTextProperty());
         String semantic=switch(type){case ERROR->"error";case WARNING->"warning";case CONFIRMATION->"confirmation";default->"information";};
         pane.getStyleClass().add("dialog-"+semantic);
@@ -31,19 +34,38 @@ public final class AppDialog extends Dialog<ButtonType> {
         setResultConverter(b->b);setResizable(true);
         ThemeManager.install(pane);
         setOnShowing(e->{
+            userMoved=false;
+            pane.getScene().setFill(javafx.scene.paint.Color.TRANSPARENT);
+            var clip=new javafx.scene.shape.Rectangle();clip.widthProperty().bind(pane.widthProperty());clip.heightProperty().bind(pane.heightProperty());clip.setArcWidth(32);clip.setArcHeight(32);pane.setClip(clip);
             ThemeManager.current().watch(pane.getScene());
-            var safest=pane.getButtonTypes().stream().filter(b->b.getButtonData().isCancelButton()).findFirst().orElse(null);
-            if(pane.lookup(".button-bar") instanceof ButtonBar bar)bar.setButtonOrder(ButtonBar.BUTTON_ORDER_NONE);
+            var safest=cancellation();
+            ButtonBar bar=(ButtonBar)pane.lookup(".button-bar");
+            if(bar!=null){bar.setButtonOrder(ButtonBar.BUTTON_ORDER_NONE);bar.getButtons().clear();bar.setVisible(false);bar.setManaged(false);bar.setMinHeight(0);bar.setPrefHeight(0);bar.setMaxHeight(0);bar.setStyle("-fx-padding: 0;");}
+            actions.getChildren().clear();
             for(var b:pane.getButtonTypes()){
                 var button=(Button)pane.lookupButton(b);boolean safe=b.getButtonData().isCancelButton();
                 if(confirmation&&getHeaderText()!=null&&getHeaderText().toLowerCase(java.util.Locale.ROOT).contains("cancelar")){if(b==ButtonType.CANCEL)button.setText("Continuar edição");if(b==ButtonType.OK||b==ButtonType.YES)button.setText("Sim, cancelar");}
                 button.setDefaultButton(confirmation?b==safest:b==pane.getButtonTypes().getLast());
                 button.getStyleClass().add(safe?"neutral-button":"primary-button");
+                ButtonBar.setButtonUniformSize(button,false);button.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);button.setMaxWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
+                actions.getChildren().add(button);
             }
             pane.applyCss();pane.layout();
         });
-        setOnShown(e->WindowPlacement.center(pane.getScene().getWindow(),getOwner()));
+        setOnShown(e->{
+            WindowPlacement.center(pane.getScene().getWindow(),getOwner());
+            // Dialog.show() can still size its window after WINDOW_SHOWN. Center
+            // once more after that call returns, unless the operator has moved it.
+            javafx.application.Platform.runLater(()->{if(isShowing()&&!userMoved){pane.applyCss();pane.layout();WindowPlacement.center(pane.getScene().getWindow(),getOwner());}});
+        });
     }
     public AppDialog(Alert.AlertType type){this(type,"",ButtonType.OK);}
-    @FXML private void dismiss(){setResult(pane.getButtonTypes().stream().filter(b->b.getButtonData().isCancelButton()).findFirst().orElse(ButtonType.CANCEL));close();}
+    @FXML private void beginMove(javafx.scene.input.MouseEvent event){
+        moving=event.getButton()==javafx.scene.input.MouseButton.PRIMARY;
+        for(javafx.scene.Node node=event.getTarget() instanceof javafx.scene.Node n?n:null;node!=null;node=node.getParent())if(node instanceof ButtonBase){moving=false;break;}
+        if(moving){var window=pane.getScene().getWindow();dragX=event.getScreenX()-window.getX();dragY=event.getScreenY()-window.getY();}
+    }
+    @FXML private void move(javafx.scene.input.MouseEvent event){if(moving&&event.isPrimaryButtonDown()){userMoved=true;var window=pane.getScene().getWindow();window.setX(event.getScreenX()-dragX);window.setY(event.getScreenY()-dragY);event.consume();}}
+    private ButtonType cancellation(){return pane.getButtonTypes().stream().filter(b->b.getButtonData()==ButtonBar.ButtonData.CANCEL_CLOSE).findFirst().orElseGet(()->pane.getButtonTypes().stream().filter(b->b.getButtonData().isCancelButton()).findFirst().orElse(ButtonType.CANCEL));}
+    @FXML private void dismiss(){setResult(cancellation());close();}
 }

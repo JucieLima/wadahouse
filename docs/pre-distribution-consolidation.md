@@ -1,4 +1,172 @@
-# Consolidação da segurança de acesso, refinamento visual e correções de homologação pré-distribuição do WadaHouse.
+# Ajustes finais de homologação pré-distribuição do WadaHouse.
+
+## Entrega e escopo
+
+Ajustes realizados sobre `e117e29`, preservado pela tag
+`codex/pre-distribution-release-candidate-20261206`, na branch
+`codex/final-homologation-fixes-20261206`. Referência do commit desta entrega:
+`codex/final-homologation-20261206`. O hash completo pode ser consultado com
+`git rev-parse codex/final-homologation-20261206`.
+Este documento incorpora a especificação principal, o complemento, as seis capturas
+de defeitos e a solicitação posterior de centralização. As capturas recebidas são
+evidências de comportamento, não novos protótipos.
+
+Não foram alterados bancos operacionais, chaves, templates biométricos, leitor,
+JasperReports, política de papéis ou recuperação de acesso. SDKs locais continuam
+fora do Git. Nenhum instalador/jpackage foi criado. A homologação manual anterior
+(35/37 itens, incluindo impressão) foi informada pelo desenvolvedor; não é
+apresentada como execução física desta rodada.
+
+## Causas e correções
+
+| Ponto | Causa e resultado |
+| --- | --- |
+| Usuários | O limite local de 770 px restringia o módulo; foi removido somente dessa página. Tabela e formulário expandem, mantendo os grupos e a reorganização em uma coluna. Raio dos campos voltou a 7 px. `clear()` também limpa a orientação de edição, que antes sobrevivia ao retorno a Nova conta. |
+| Período inicial de aulas | A consulta inicial lia o texto dos DatePicker antes da criação da skin. Os valores internos já estavam definidos, mas os editores estavam vazios: chegavam `null` à validação. `BrazilianDates.configure()` agora sincroniza alterações programáticas do valor com o editor, sem aceitar datas inválidas nem ignorar o apagamento manual. |
+| Transição de ano | 06/12/2026 a 05/01/2027 é aceito: 30 dias decorridos e 31 datas inclusivas. O limite continua 366 dias decorridos/367 datas inclusivas. Ausência, inversão e excesso têm mensagens próprias. Não houve mudança de ISO/UTC ou persistência. |
+| Turma salva | A recarga assíncrona existente foi preservada e testada com seleção automática. Faltava tratar explicitamente o registro oculto pelos filtros: agora os critérios permanecem, a mensagem explica a situação e o contexto da turma salva continua disponível para professores, horários e matrículas. Nenhum sucesso é exibido em falha de persistência. |
+| Calendário Kimura | Bordas comuns ficaram neutras; dias adjacentes secundários; cabeçalhos e destaques vermelhos usam branco. Hoje mantém contorno e seleção usa preenchimento. Geometria e calendário pt-BR preservados. |
+| Nome vinculado | O nome digitado independente podia divergir do aluno. A seleção agora preenche e torna Nome completo somente leitura, com origem indicada. Outro aluno atualiza o nome; remover o vínculo libera edição sem gravar. Login não muda. |
+| Senhas previsíveis | Os casos solicitados foram verificados; faltava reconhecer `Abcdef123456!`. Acrescentada regra estreita para prefixos sequenciais com sufixo numérico, sem rejeitar frases só por conterem palavras comuns. Lista offline, BCrypt e login legado preservados. |
+
+A inspeção pontual confirmou que Alunos já recarrega com o ID persistido. Aulas
+mantém recarga após persistência. Planos e Mensalidades permanece o módulo previsto
+no produto atual, sem nova implementação por semelhança. Não houve refatoração de
+fluxos independentes.
+
+## Diálogos e centralização
+
+Mantida a decoração personalizada: Stage e Scene transparentes, recorte arredondado
+coerente com o FXML/CSS, sem fundo quadrado residual. A barra superior usa diferenças
+de coordenadas de tela para arrastar, sem converter manualmente o DPI e sem assumir
+coordenadas positivas. O botão X permanece funcional e não inicia arraste.
+
+Os botões reais do DialogPane foram reaproveitados em uma FlowPane: largura pelo
+texto/padding, alturas consistentes e quebra das ações em áreas estreitas. Não são
+réplicas dos botões nem perdem handlers, identificação ou estado desabilitado.
+O cenário obrigatório usa **Descartar alterações / Continuar edição / Salvar e sair**,
+com a última ação desabilitada. A ação segura CANCEL_CLOSE tem prioridade sobre NO
+no padrão e no retorno de X/Esc; NO também é considerado cancelamento pelo JavaFX e
+não deve tornar Descartar a ação padrão. O contorno vermelho foi suavizado.
+
+A centralização considera a proprietária, seu monitor e a área útil. A escolha do
+monitor usa o centro da proprietária, com fallback quando ele está fora das telas.
+Há uma correção única na abertura depois que `Dialog.show()` termina de dimensionar
+a janela; o cálculo anterior podia acontecer antes do tamanho final. Arraste do
+operador cancela esse ajuste pendente. Mensagens curtas/longas e preservação da
+posição após arraste têm regressão. Não há recentralização contínua.
+
+## Consistência acadêmica do nome
+
+O relacionamento `student_id` estável é a fonte de verdade nas leituras de contas e
+perfil, inclusive para vínculos legados cuja cópia do nome tenha divergido. Nenhuma
+vinculação é inferida por nome. `UserManagementService` resolve o nome acadêmico ao
+salvar, sem confiar na interface. `StudentService` sincroniza a cópia em `app_user`
+na mesma transação da renomeação; o trigger de revisão do perfil continua operante.
+Uma falha provocada na sincronização deve desfazer também a alteração acadêmica.
+Não houve migração ou alteração de esquema.
+
+Minha conta mostra o nome acadêmico somente leitura para Aluno vinculado; o serviço
+preserva essa fonte mesmo se receber um DTO com outro nome. Os demais dados próprios,
+revisões e campos legados seguem seus contratos. Desvincular a conta torna seu nome
+independente na confirmação da edição, sem alterar o aluno ou o nome de login.
+
+## Validação desta rodada
+
+Regressões direcionadas: **71 casos aprovados**, zero falhas/erros
+(`target/homologation-directed.log`). Foram executados PasswordPolicyTest,
+BrazilianDatesTest, UserManagementTest, AccountProfileServiceTest,
+TrainingAttendanceServiceTest e TrainingClassServiceTest. As novas verificações de
+rollback e do nome no perfil também integram a consolidada final abaixo.
+
+Cada regressão JavaFX rodou em uma JVM separada:
+
+| Teste | Resultado | Tempo Maven |
+| --- | --- | ---: |
+| PreDistributionUiTest | Aprovado; Usuários, datas antes da skin, calendários, três ações, cantos, arraste e centralização | 34,534 s |
+| TrainingClassUiTest | Aprovado; seleção automática, professores/horários/matrículas e registro oculto por filtro | 43,481 s |
+| TrainingSessionUiTest | Aprovado integralmente, incluindo foco, gestão contextual e histórico | 1 min 02 s |
+| AccountProfileUiTest | Aprovado; perfil e proteção de alterações | 40,884 s |
+
+A falha de foco de Aulas registrada na entrega anterior não reapareceu após corrigir
+a leitura inicial das datas. O teste foi preservado; nenhum timeout foi aumentado e
+não se desabilitou o cenário.
+
+Senhas: `Senha123456!`, `Password123!`, `WadaHouse123!`, `Abcdef123456!` e variação
+trivial de usuário foram rejeitadas com dados fictícios. Frases com palavras comuns,
+acentos, espaços e caracteres internacionais permanecem aceitas; login BCrypt
+legado continua coberto. Nenhuma credencial real foi utilizada.
+
+Usuários foi exercitado em janelas lógicas 1366×768, 1680×900 e 1920×1080 nos dois
+temas, com escala observada de 125%. O diálogo de três ações foi verificado também
+com **620 e 440 px de largura real**, todos os textos completos e Salvar desabilitado.
+As asserções de posicionamento toleram até 1,5 pixel lógico por arredondamento de
+DPI; timeouts e regras de negócio não foram relaxados. As capturas novas de Usuários,
+três ações e calendário foram inspecionadas visualmente.
+
+Limitações: não se alterou a resolução física do monitor; outras escalas DPI e
+múltiplos monitores físicos não foram homologados. Não foi repetida a impressão
+física nem usado leitor real nesta rodada. A aprovação gráfica acima não representa
+homologação física desses recursos.
+
+Comandos executados (cada JavaFX em invocação própria):
+
+```powershell
+.\mvnw.cmd -B '-Dtest=PasswordPolicyTest,BrazilianDatesTest,UserManagementTest,AccountProfileServiceTest,TrainingAttendanceServiceTest,TrainingClassServiceTest' test
+.\mvnw.cmd -B '-Dtest=PreDistributionUiTest' '-Dwadahouse.consolidationUiTest=true' test
+.\mvnw.cmd -B '-Dtest=TrainingClassUiTest' '-Dwadahouse.classesUiTest=true' test
+.\mvnw.cmd -B '-Dtest=TrainingSessionUiTest' '-Dwadahouse.sessionsUiTest=true' test
+.\mvnw.cmd -B '-Dtest=AccountProfileUiTest' '-Dwadahouse.accountUiTest=true' test
+.\mvnw.cmd -B verify
+.\mvnw.cmd -B -DskipTests package
+```
+
+A consolidada final `./mvnw.cmd -B verify` terminou com **BUILD SUCCESS**, em
+**9 min 36 s**, às 21:46 de 06/12/2026 (America/Fortaleza): **472 casos, 455 aprovados,
+17 gráficos ignorados por opt-in, zero falhas e zero erros**. Os quatro gráficos
+relacionados acima passaram separadamente; os ignorados não representam aprovação
+visual dos módulos intocados.
+
+Infraestrutura: 266 contextos de serviço abertos/fechados, 29 tentativas Boot
+(24 prontas e cinco falhas induzidas esperadas), 26 fechamentos Boot registrados e
+zero workers remanescentes conhecidos. O rollback da renomeação acadêmica e a
+proteção da fonte do nome em Minha conta foram aprovados nesta execução final.
+Log: `target/homologation-verify.log`. Demais logs desta rodada:
+`target/homologation-*.log`.
+
+A ausência de instância antiga usando o JAR foi verificada antes da consolidada.
+Não foi encerrado nenhum processo do usuário.
+
+Capturas produzidas com dados fictícios (arquivos locais sob `target`, fora do Git):
+
+- [Usuários — Kimura](../target/consolidation-ui/users-top-KIMURA_WADA.png) e [original](../target/consolidation-ui/users-top-ORIGINAL.png).
+- [Três ações — Kimura](../target/consolidation-ui/three-actions-KIMURA_WADA-620.png), [largura reduzida](../target/consolidation-ui/three-actions-KIMURA_WADA-440.png) e [original](../target/consolidation-ui/three-actions-ORIGINAL-620.png).
+- [Calendário Kimura](../target/consolidation-ui/calendar-KIMURA_WADA.png) e [original](../target/consolidation-ui/calendar-ORIGINAL.png).
+
+## Aplicativo para revalidação
+
+[Executável final](../target/wadahouse-0.1.0-SNAPSHOT.jar):
+`C:\Users\jucie\IdeaProjects\WadaHouse\target\wadahouse-0.1.0-SNAPSHOT.jar`
+(**64.539.501 bytes**).
+
+SHA-256: `b4508e85b1213878e1413a3f790239d63c94b131477325594f67fa17a8e4fd1f`.
+
+O pacote final `-DskipTests package` terminou com **BUILD SUCCESS** em 16,672 s,
+às 21:47 de 06/12/2026, sem reexecutar a suíte. Integridade ZIP/CRC conferida,
+manifesto com `br.com.wadahouse.Launcher`, AppDialog atualizado presente e ausência
+de TestSupport/logback-test. Log: `target/homologation-package.log`.
+
+Revalidação curta: abrir Aulas e Frequência; consultar 06/12/2026–05/01/2027; cadastrar
+uma turma e continuar sua configuração; conferir Usuários em Nova/Editar conta e
+vínculo acadêmico; abrir o diálogo de alterações não salvas, verificar centralização,
+arraste e os três rótulos nos dois temas. Usar o ambiente de homologação já existente,
+sem recriar diretórios ou dados.
+
+<details>
+<summary>Referência técnica da consolidação anterior — resultados históricos</summary>
+
+Os resultados e limitações abaixo pertencem à entrega anterior (`e117e29`); a tabela
+atual acima prevalece. Preservados aqui os detalhes de segurança, Jasper e licenças.
 
 ## Escopo e preservação
 
@@ -296,3 +464,5 @@ e revisão do PDF pela biblioteca foram verificadas. Nenhum hardware real foi us
 
 As demais propriedades de opt-in e perfis unit/integration/concurrency permanecem
 no README e nos guias existentes. JavaFX sempre em invocações separadas.
+
+</details>

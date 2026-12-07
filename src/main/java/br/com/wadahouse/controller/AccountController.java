@@ -93,6 +93,8 @@ public final class AccountController {
     private void fill(AccountProfileService.Snapshot loaded){
         filling=true;snapshot=loaded;var d=loaded.data();
         fullName.setText(d.name());email.setText(d.email());phone.setText(d.phone());postalCode.setText(d.postalCode());
+        boolean academicName=loaded.user().role()==br.com.wadahouse.model.Role.STUDENT&&loaded.user().studentId()!=null;
+        fullName.setEditable(!academicName);fullName.setTooltip(academicName?new Tooltip("Nome obtido do cadastro acadêmico. Solicite a alteração em Alunos."):null);
         street.setText(d.street());number.setText(d.number());complement.setText(d.complement());neighborhood.setText(d.neighborhood());city.setText(d.city());state.setValue(d.state());
         weight.setText(d.weight());emergencyName.setText(d.emergencyName());emergencyPhone.setText(d.emergencyPhone());
         try{birthDate.setValue(d.birthDate().isBlank()?null:LocalDate.parse(d.birthDate()));}catch(DateTimeException ex){birthDate.setValue(null);birthDate.getEditor().setText(d.birthDate());}

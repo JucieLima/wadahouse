@@ -130,12 +130,16 @@ public final class TrainingClassController {
     private long loadSequence;
     private void load(Long id,String notice){load(id,notice,true);}
     private void load(Long id,String notice,boolean blocking) {
+        load(id,notice,blocking,false);
+    }
+    private void load(Long id,String notice,boolean blocking,boolean justSaved) {
         long request=++loadSequence;
         String query=search.getText(),modality=modalityFilter.getText(); User teacher=teacherFilter.getValue();
         Boolean enabled=switch(activeFilter.getSelectionModel().getSelectedIndex()){case 1 -> true; case 2 -> false; default -> null;};
         selectionQuery(blocking,() -> {
             var rows=service.list(new Filter(query,modality,teacher==null?null:teacher.id(),enabled));
             var selected=id==null?null:rows.stream().filter(s -> s.trainingClass().id().equals(id)).findFirst().orElse(null);
+            if(selected==null&&id!=null&&justSaved)selected=service.details(id);
             long classId=selected==null?0:selected.trainingClass().id();
             return new Snapshot(rows,service.list(new Filter("","",null,true)),service.weeklySchedule(),authorization.can(MANAGE_CLASSES)?service.teacherOptions():List.of(authorization.currentUser()),
                     authorization.can(MANAGE_CLASS_ENROLLMENTS)?service.studentOptions():List.of(),selected,
@@ -151,7 +155,9 @@ public final class TrainingClassController {
             clearDetails();
             if(snapshot.selected()!=null) {
                 Summary selected=snapshot.selected(); var c=selected.trainingClass(); selectedId=c.id();
-                table.getSelectionModel().select(selected); name.setText(c.name()); description.setText(c.description()); this.modality.setText(c.modality());
+                if(snapshot.classes().stream().anyMatch(row->row.trainingClass().id().equals(c.id())))table.getSelectionModel().select(selected);
+                else table.getSelectionModel().clearSelection();
+                name.setText(c.name()); description.setText(c.description()); this.modality.setText(c.modality());
                 level.setText(c.level()); capacity.setText(c.capacity()==null?"":c.capacity().toString()); active.setSelected(c.active());
                 selection.setText("Turma: "+c.name()+" • "+selected.enrolled()+" aluno(s) • Capacidade: "+(c.capacity()==null?"Sem limite":c.capacity())
                         +" • Vagas: "+(selected.vacancies()==null?"Sem limite":selected.vacancies()));
@@ -159,6 +165,8 @@ public final class TrainingClassController {
             }
             updateScheduleActions();
             rendering=false; message.setText(notice+" "+snapshot.classes().size()+" turma(s).");
+            if(justSaved&&snapshot.selected()!=null&&snapshot.classes().stream().noneMatch(row->row.trainingClass().id().equals(id)))
+                message.setText(notice+" A turma salva não aparece nos filtros atuais. Os filtros foram preservados; você pode continuar configurando a turma abaixo ou ajustar a pesquisa.");
         });
     }
     private <T>void selectionQuery(boolean blocking,Callable<T> work,java.util.function.Consumer<T> success){
@@ -183,7 +191,7 @@ public final class TrainingClassController {
             Integer limit=capacity.getText().isBlank()?null:Integer.valueOf(capacity.getText().strip());
             var input=new TrainingClass(selectedId,name.getText(),description.getText(),modality.getText(),level.getText(),limit,active.isSelected(),null,null);
             if(selectedId!=null && !confirm("Salvar turma","Salvar as alterações da turma? Desativar preserva alunos, professores e horários."))return;
-            runWithConflicts(approved -> service.save(input,approved),saved -> load(saved.id(),"Turma salva com sucesso."),Set.of());
+            runWithConflicts(approved -> service.save(input,approved),saved -> load(saved.id(),"Turma salva com sucesso.",true,true),Set.of());
         } catch(NumberFormatException e) { error("Capacidade deve ser um número inteiro positivo ou ficar vazia."); }
     }
     @FXML private void addTeacher() {

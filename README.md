@@ -91,7 +91,7 @@ Remove-Item Env:WADAHOUSE_BOOTSTRAP_USERNAME, Env:WADAHOUSE_BOOTSTRAP_NAME, Env:
 
 Novas senhas usam uma política única: 12 caracteres, maiúscula, minúscula, número e caractere especial, até 72 bytes UTF-8; espaços são permitidos, mas não contam como especiais. Uma lista local MIT bloqueia senhas previsíveis. BCrypt mantém custo 12 e o login continua compatível com hashes antigos. Cinco tentativas inválidas bloqueiam a conta por um minuto. A recuperação offline continua com código pessoal de uso único.
 
-A [consolidação pré-distribuição](docs/pre-distribution-consolidation.md) documenta os protótipos implementados, JasperReports 7.1.1, licenças, comandos e validações. Administradores ativos podem atuar como professores; isso não amplia permissões de professores ou desenvolvedores.
+Os [ajustes finais de homologação pré-distribuição](docs/pre-distribution-consolidation.md) registram as correções, evidências e validações atuais, preservando a referência técnica de JasperReports 7.1.1 e suas licenças. Administradores ativos podem atuar como professores; isso não amplia permissões de professores ou desenvolvedores.
 
 ## Perfis e permissões
 

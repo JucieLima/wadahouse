@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?><?import javafx.scene.layout.*?><?import br.com.wadahouse.view.*?>
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.UserManagementController" fx:id="root" spacing="18" styleClass="user-form-card" maxWidth="770">
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.wadahouse.controller.UserManagementController" fx:id="root" spacing="18" styleClass="user-form-card" maxWidth="Infinity">
  <Label fx:id="pageHeading" text="Gerenciamento de usuários" styleClass="card-title"/>
  <HBox spacing="12" styleClass="user-mode-tabs"><ToggleButton fx:id="newTab" text="Nova conta" selected="true" onAction="#fresh"/><ToggleButton fx:id="editTab" text="Editar conta" onAction="#browse"/><Region HBox.hgrow="ALWAYS"/><Button id="user-refresh" text="Atualizar" onAction="#refresh"/></HBox><Separator/>
  <VBox fx:id="editList" spacing="10"><Label text="Selecione a conta que deseja editar"/><TableView fx:id="table" id="user-table" styleClass="content-table"><columns><TableColumn fx:id="nameColumn" text="Nome" prefWidth="220"/><TableColumn fx:id="usernameColumn" text="Usuário" prefWidth="180"/><TableColumn fx:id="roleColumn" text="Papel" prefWidth="150"/><TableColumn fx:id="statusColumn" text="Situação" prefWidth="130"/></columns><placeholder><Label text="Nenhuma conta cadastrada. Use Nova conta para cadastrar." wrapText="true"/></placeholder></TableView></VBox>
  <Label fx:id="formTitle" text="Cadastrar usuário" styleClass="account-section-title"/>
  <GridPane fx:id="fields" hgap="16" vgap="14"><columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
-  <VBox spacing="6"><Label text="Nome completo *"/><TextField fx:id="name" id="user-name" promptText="Nome completo"/></VBox>
+  <VBox spacing="6"><Label text="Nome completo *"/><TextField fx:id="name" id="user-name" promptText="Nome completo"/><Label fx:id="linkedNameHint" text="Nome obtido do cadastro acadêmico do aluno." wrapText="true" styleClass="muted" visible="false" managed="false"/></VBox>
   <VBox spacing="6" GridPane.columnIndex="1"><Label text="Nome de usuário *"/><TextField fx:id="username" id="user-username" promptText="Nome de acesso"/></VBox>
   <VBox spacing="6" GridPane.rowIndex="1"><Label text="Papel *"/><ComboBox fx:id="role" id="user-role" maxWidth="Infinity"/></VBox>
   <VBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="1"><Label text="Situação"/><CheckBox fx:id="active" id="user-active" text="Conta ativa" selected="true"/></VBox>

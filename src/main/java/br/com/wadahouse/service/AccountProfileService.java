@@ -51,9 +51,14 @@ public class AccountProfileService {
             return transactions.execute(tx -> {
                 var current=snapshot();
                 if(current.user().passwordChangeRequired()) throw new IllegalStateException("Defina sua senha pessoal na aba Segurança antes de editar os dados.");
-                var errors=validate(input);
+                AccountData submitted=input;
+                if(submitted!=null&&current.user().role()==Role.STUDENT&&current.user().studentId()!=null){
+                    String academicName=students.find(current.user().studentId()).orElseThrow(()->new IllegalArgumentException("O cadastro acadêmico vinculado não foi encontrado.")).fullName();
+                    submitted=new AccountData(academicName,input.email(),input.phone(),input.birthDate(),input.postalCode(),input.street(),input.number(),input.complement(),input.neighborhood(),input.city(),input.state(),input.weight(),input.emergencyName(),input.emergencyPhone());
+                }
+                var errors=validate(submitted);
                 if(!errors.isEmpty()) throw new IllegalArgumentException(String.join("\n",errors.values()));
-                AccountData d=clean(input);
+                AccountData d=clean(submitted);
                 String address=current.user().profile().address();
                 if(!addressFields(d).equals(addressFields(current.data()))) {
                     address=String.join(", ",addressFields(d).stream().filter(s -> !s.isBlank()).toList());

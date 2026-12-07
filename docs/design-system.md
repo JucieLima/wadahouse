@@ -285,3 +285,25 @@ seguem o protótipo de 620 px, adaptados à área útil e ao DPI. As medidas ref
 a pixels lógicos; arredondamentos de um pixel físico são esperados em DPI fracionário.
 
 Veja [resultados, imagens e limitações](pre-distribution-consolidation.md).
+
+
+## Ajustes da homologação final — 06/12/2026
+
+Usuários acompanha a largura útil do módulo; a referência de 770 px continua
+restrita ao assistente inicial. Os campos usam o raio compartilhado de 7 px.
+Nome de conta Aluno vinculada é somente leitura, com origem acadêmica indicada.
+Nova conta não mantém orientações pertencentes ao estado Editar conta.
+
+AppDialog mantém FXML e decoração própria: Stage transparente, Scene transparente,
+recorte arredondado e arraste por coordenadas de tela na barra superior. Centraliza
+somente na abertura. As ações são os botões reais do DialogPane, preservando handlers,
+IDs e estados, numa FlowPane com largura pelo conteúdo e quebra de linha. Enter,
+Esc e X priorizam CANCEL_CLOSE (permanecer na edição), inclusive quando existe uma
+alternativa NO para descarte. Não uniformizar larguras à custa de truncar rótulos.
+
+Calendário Kimura usa texto branco nos cabeçalhos/destaques vermelhos, bordas
+neutras nos dias comuns e texto secundário nos meses adjacentes. Hoje usa contorno;
+a seleção usa preenchimento. A geometria nativa do DatePicker é preservada.
+BrazilianDates sincroniza o editor nas alterações programáticas do valor, inclusive
+antes da criação da skin; consultas e salvamentos continuam validando texto manual
+estritamente, inclusive entrada vazia ou inválida.

@@ -22,7 +22,7 @@ public final class UserManagementController {
  @FXML private CheckBox active;
  @FXML private PasswordInput password;
  @FXML private PasswordRequirements requirements;
- @FXML private Label message,formTitle,restriction,pageHeading;
+ @FXML private Label message,formTitle,restriction,pageHeading,linkedNameHint;
  @FXML private ToggleButton newTab,editTab;
  @FXML private Button reset,saveButton;
  private AutoCompleteComboBox<Student> choices;
@@ -38,11 +38,14 @@ public final class UserManagementController {
   root.widthProperty().addListener((o,a,b)->{boolean narrow=b.doubleValue()<650;fields.getColumnConstraints().get(0).setPercentWidth(narrow?100:50);fields.getColumnConstraints().get(1).setPercentWidth(narrow?0:50);for(int i=0;i<fields.getChildren().size();i++){var item=fields.getChildren().get(i);GridPane.setColumnIndex(item,narrow?0:i%2);GridPane.setRowIndex(item,narrow?i:i/2);}});
   root.getProperties().put(UserManagementController.class,this);
   column(nameColumn,User::name);column(usernameColumn,User::username);column(roleColumn,u->u.role().getDisplayName());column(statusColumn,u->u.active()?"Ativo":"Inativo");
+  table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
   for(var editor:List.of(name,username,role,student)){if(editor.getParent() instanceof VBox box&&box.getChildren().getFirst() instanceof Label label){label.setLabelFor(editor);editor.setAccessibleText(label.getText());}}
   role.getItems().setAll(Role.ADMIN,Role.TEACHER,Role.STUDENT);role.setValue(Role.STUDENT);
   ViewBindings.combo(student,s->s==null?"":s.fullName()+" • "+(s.birthDate()==null?"nascimento não informado":BrazilianDates.date(s.birthDate()))+" • cadastro "+s.id()+(s.active()?"":" • inativo"));
   choices=new AutoCompleteComboBox<>(student,s->s.fullName());requirements.observe(password,username::getText);username.textProperty().addListener((o,a,b)->requirements.update(password.getText(),b));
-  role.valueProperty().addListener((o,a,b)->{show(linkCard,b==Role.STUDENT);if(!filling)dirty=true;});
+  role.valueProperty().addListener((o,a,b)->{show(linkCard,b==Role.STUDENT);updateLinkedName();if(!filling)dirty=true;});
+  student.valueProperty().addListener((o,a,b)->updateLinkedName());
+  student.getEditor().textProperty().addListener((o,a,b)->updateLinkedName());
   for(var field:List.of(name,username,student.getEditor()))field.textProperty().addListener((o,a,b)->{if(!filling)dirty=true;});password.textProperty().addListener((o,a,b)->{if(!filling)dirty=true;});active.selectedProperty().addListener((o,a,b)->{if(!filling)dirty=true;});
   table.getSelectionModel().selectedItemProperty().addListener((o,a,b)->{if(b!=null&&!filling){if(!leave()){filling=true;table.getSelectionModel().select(a);filling=false;return;}select(b);}});
   clear();refresh();
@@ -53,7 +56,12 @@ public final class UserManagementController {
    var available=new ArrayList<>(options);if(linked!=null){available.removeIf(s->s.id().equals(linked.id()));available.add(linked);}choices.setItems(available);student.setValue(linked);newTab.setSelected(false);editTab.setSelected(true);show(editList,true);show(passwordBox,false);reset.setDisable(false);show(reset,true);formTitle.setText("Editar conta — "+user.name()+" (@"+user.username()+")");
    restriction.setText(user.role()==Role.ADMIN?"A última conta administrativa ativa é protegida. Para alterar seu próprio papel, solicite a outro administrador autorizado.":"");filling=false;dirty=false;},failure->{if(disposed)return;filling=true;table.getSelectionModel().select(editing);filling=false;message.setText(UserFeedback.description(failure));});
  }
- private void clear(){filling=true;editing=null;show(fields,true);saveButton.setDisable(false);table.getSelectionModel().clearSelection();username.clear();name.clear();password.clear();choices.setItems(options);role.setValue(Role.STUDENT);active.setSelected(true);show(editList,false);show(passwordBox,true);show(linkCard,true);reset.setDisable(true);show(reset,false);formTitle.setText("Cadastrar usuário");restriction.setText("");newTab.setSelected(true);editTab.setSelected(false);filling=false;dirty=false;}
+ private void clear(){filling=true;editing=null;show(fields,true);saveButton.setDisable(false);table.getSelectionModel().clearSelection();username.clear();password.clear();student.setValue(null);choices.setItems(options);role.setValue(Role.STUDENT);name.clear();updateLinkedName();active.setSelected(true);show(editList,false);show(passwordBox,true);show(linkCard,true);reset.setDisable(true);show(reset,false);formTitle.setText("Cadastrar usuário");restriction.setText("");message.setText("");newTab.setSelected(true);editTab.setSelected(false);filling=false;dirty=false;}
+ private void updateLinkedName(){
+  Student linked=role.getValue()==Role.STUDENT?choices.getSelectedItem():null;
+  name.setEditable(linked==null);name.pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass("readonly"),linked!=null);show(linkedNameHint,linked!=null);
+  if(linked!=null)name.setText(linked.fullName());
+ }
  @FXML private void fresh(){if(leave())clear();}
  @FXML private void browse(){
   if(editing!=null){newTab.setSelected(false);editTab.setSelected(true);return;}

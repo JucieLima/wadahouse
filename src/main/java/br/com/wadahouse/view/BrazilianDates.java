@@ -32,5 +32,9 @@ public final class BrazilianDates {
    public LocalDate fromString(String text){try{var parsed=parse(text);picker.pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass("invalid"),false);return parsed;}
     catch(IllegalArgumentException e){picker.pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass("invalid"),true);LocalDate previous=picker.getValue();javafx.application.Platform.runLater(()->{if(Objects.equals(previous,picker.getValue())&&picker.getEditor().getText().equals(toString(previous)))picker.getEditor().setText(text);});return previous;}}
   });
+  // The first query can run before a DatePickerSkin exists. Keep the editor and
+  // programmatic values in sync without replacing manually typed invalid input.
+  picker.getEditor().setText(date(picker.getValue()));
+  picker.valueProperty().addListener((o,previous,current)->picker.getEditor().setText(date(current)));
  }
 }

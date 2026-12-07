@@ -36,6 +36,7 @@ class TrainingClassUiTest {
             idle();
             fx(() -> {click("class-new");fill("class-name","Adulto Iniciante");fill("class-modality","Jiu-Jitsu");fill("class-level","Iniciante");fill("class-capacity","2");click("class-save");return null;});
             idle();
+            fx(()->{assertThat(table("class-table").getItems()).hasSize(2);assertThat(((TrainingClassService.Summary)table("class-table").getSelectionModel().getSelectedItem()).trainingClass().name()).isEqualTo("Adulto Iniciante");assertThat(text("class-selection")).contains("Adulto Iniciante");return null;});
             fx(()->{tab(0);var table=table("class-table");table.requestFocus();table.getSelectionModel().selectFirst();return null;});idle();
             fx(()->{var table=table("class-table");assertThat(table.isFocused()).isTrue();table.fireEvent(new javafx.scene.input.KeyEvent(javafx.scene.input.KeyEvent.KEY_PRESSED,"","",javafx.scene.input.KeyCode.DOWN,false,false,false,false));return null;});idle();
             fx(()->{var table=table("class-table");assertThat(table.getSelectionModel().getSelectedIndex()).isEqualTo(1);assertThat(table.isFocused()).isTrue();table.fireEvent(new javafx.scene.input.KeyEvent(javafx.scene.input.KeyEvent.KEY_PRESSED,"","",javafx.scene.input.KeyCode.UP,false,false,false,false));return null;});idle();
@@ -129,7 +130,8 @@ class TrainingClassUiTest {
             assertThat(service.details(sourceId).trainingClass().active()).isFalse();
             fx(() -> {tab(4);assertThat(table("class-week-table").getItems()).hasSize(1);fill("class-search","INICIANTE");click("class-refresh");return null;});
             idle();
-            fx(() -> {assertThat(table("class-table").getItems()).hasSize(1);return null;});
+            fx(() -> {assertThat(table("class-table").getItems()).hasSize(1);click("class-new");fill("class-name","Turma fora do filtro");click("class-save");return null;});idle();
+            fx(()->{assertThat(table("class-table").getItems()).hasSize(1);assertThat(((TextField)stage.getScene().lookup("#class-search")).getText()).isEqualTo("INICIANTE");assertThat(text("class-selection")).contains("Turma fora do filtro");assertThat(((TextField)stage.getScene().lookup("#class-name")).getText()).isEqualTo("Turma fora do filtro");return null;});
         } finally {fx(() -> {if(stage!=null)stage.close();return null;});Platform.exit();}
     }
     private void snapshot() throws Exception {

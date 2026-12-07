@@ -5,6 +5,15 @@ import java.util.*;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.*;
 class BrazilianDatesTest {
+ @Test void crossYearPeriodPreservesInclusiveLimit(){
+  var from=BrazilianDates.parse("06/12/2026");var to=BrazilianDates.parse("05/01/2027");
+  assertThat(java.time.temporal.ChronoUnit.DAYS.between(from,to)).isEqualTo(30);
+  assertThatCode(()->br.com.wadahouse.service.TrainingSessionService.validatePeriod(from,to)).doesNotThrowAnyException();
+  assertThatCode(()->br.com.wadahouse.service.TrainingSessionService.validatePeriod(from,from.plusDays(366))).doesNotThrowAnyException();
+  assertThatThrownBy(()->br.com.wadahouse.service.TrainingSessionService.validatePeriod(from,from.plusDays(367))).hasMessageContaining("até 367 dias");
+  assertThatThrownBy(()->br.com.wadahouse.service.TrainingSessionService.validatePeriod(to,from)).hasMessageContaining("anterior ou igual");
+  assertThatThrownBy(()->br.com.wadahouse.service.TrainingSessionService.validatePeriod(null,to)).hasMessageContaining("data inicial e a data final");
+ }
  @Test void strictCivilDatesAndChronologicalOrderAreIndependentOfDisplayText(){
   assertThat(BrazilianDates.date(LocalDate.of(2024,2,9))).isEqualTo("09/02/2024");
   assertThat(BrazilianDates.parse("29/02/2024")).isEqualTo(LocalDate.of(2024,2,29));

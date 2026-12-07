@@ -24,7 +24,7 @@ abaixo de 760 px de área útil. Não houve cópia de uma página web para WebVi
 
 | Informação | Comportamento |
 | --- | --- |
-| Nome completo | Editável e obrigatório; até 150 caracteres |
+| Nome completo | Editável e obrigatório, até 150 caracteres; para Aluno vinculado, somente leitura e obtido do cadastro acadêmico |
 | E-mail | Opcional; formato válido e até 254 caracteres |
 | Telefone | Opcional; celular, fixo ou outro formato/internacional |
 | Nascimento | DatePicker; opcional, data válida e não futura |
@@ -46,6 +46,10 @@ Formatos internacionais existentes permanecem disponíveis em Outro formato.
 ID de titular do controller e não exige permissão administrativa para editar a
 própria conta. Não modifica `student`, matrículas, faixas, papéis ou vínculos.
 Mesmo um aluno pode editar seu perfil sem obter permissões de administração.
+Na homologação de 06/12/2026, o nome de Aluno vinculado passou a respeitar a fonte
+acadêmica também no serviço, mesmo se um DTO tentar substituí-lo. Renomear em Alunos
+sincroniza a cópia da conta na mesma transação e atualiza a revisão do perfil;
+o nome de login permanece independente. Não houve nova migração.
 Uma conta com troca obrigatória de senha conclui Segurança antes de editar dados.
 
 ## Persistência e compatibilidade

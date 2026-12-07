@@ -134,7 +134,7 @@ class AccountProfileServiceTest {
             var service=context.getBean(AccountProfileService.class);var old=service.load();
             assertThatThrownBy(()->service.save(previousSession.generation(),previousSession.revision(),complete())).isInstanceOf(SecurityException.class);
             assertThat(old.graduation()).isEqualTo(Belt.BLUE.toString());
-            service.save(old.generation(),old.revision(),complete());
+            assertThat(service.save(old.generation(),old.revision(),complete()).data().name()).isEqualTo("Aluno acadêmico");
             assertThat(users.find("jucie").orElseThrow().name()).isEqualTo("Juciê Lima");
             assertThat(users.findById(id).orElseThrow().role()).isEqualTo(Role.STUDENT);
             assertThat(jdbc.queryForObject("SELECT full_name FROM student WHERE id=?",String.class,student)).isEqualTo("Aluno acadêmico");

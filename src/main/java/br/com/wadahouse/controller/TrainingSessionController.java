@@ -103,7 +103,7 @@ public final class TrainingSessionController {
         auth.require(VIEW_SESSIONS);root.getProperties().put(TrainingSessionController.class,this);
         visible(biometricMonitor,auth.can(MANAGE_BIOMETRICS) && auth.can(RECORD_ATTENDANCE));
         for(var picker:java.util.List.of(from,to,date,replacementDate))BrazilianDates.configure(picker);
-        from.setValue(sessions.today());to.setValue(sessions.today().plusDays(30));date.setValue(sessions.today());
+        var today=sessions.today();from.setValue(today);to.setValue(today.plusDays(30));date.setValue(today);
         combo(classFilter,c -> c==null?"Todas as turmas":c.name());combo(classChoice,c -> c==null?"Selecione a turma":c.name());
         combo(teacherFilter,t -> t==null?"Todos os professores":t.name());combo(teacherChoice,t -> t==null?"Selecione o professor":t.name());
         combo(sessionStatus,s -> s==null?"Todas as situações":sessionLabel(s));

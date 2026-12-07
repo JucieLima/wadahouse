@@ -12,6 +12,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 @Repository
 public class UserRepository {
+    private static final String USER_SELECT="SELECT u.*, CASE WHEN u.role='STUDENT' THEN COALESCE(s.full_name,u.name) ELSE u.name END AS effective_name FROM app_user u LEFT JOIN student s ON s.id=u.student_id";
     private final JdbcTemplate jdbc;
     private final TransactionTemplate transactions;
 
@@ -47,15 +48,15 @@ public class UserRepository {
     }
 
     public Optional<User> find(String username) {
-        return jdbc.query("SELECT * FROM app_user WHERE username = ?", this::map, username).stream().findFirst();
+        return jdbc.query(USER_SELECT+" WHERE u.username = ?", this::map, username).stream().findFirst();
     }
 
     public Optional<User> findById(long id) {
-        return jdbc.query("SELECT * FROM app_user WHERE id = ?", this::map, id).stream().findFirst();
+        return jdbc.query(USER_SELECT+" WHERE u.id = ?", this::map, id).stream().findFirst();
     }
 
     private User map(ResultSet rs, int row) throws SQLException {
-        var profile = new UserProfile(rs.getLong("id"), rs.getString("username"), rs.getString("name"),
+        var profile = new UserProfile(rs.getLong("id"), rs.getString("username"), rs.getString("effective_name"),
                 rs.getString("email"), rs.getString("phone"), rs.getString("address"),
                 rs.getString("birth_date"), rs.getString("belt"), rs.getInt("degrees"),
                 rs.getDouble("weight_kg"), rs.getString("emergency_contact"), rs.getBoolean("must_change_password"));
@@ -78,7 +79,12 @@ public class UserRepository {
     }
 
     public java.util.List<User> list() {
-        return jdbc.query("SELECT * FROM app_user ORDER BY name COLLATE NOCASE, id", this::map);
+        return jdbc.query(USER_SELECT+" ORDER BY effective_name COLLATE NOCASE, u.id", this::map);
+    }
+
+    /** Called in the student save transaction; profile revision triggers stay effective. */
+    public void synchronizeStudentName(long studentId,String name){
+        jdbc.update("UPDATE app_user SET name=? WHERE student_id=? AND role='STUDENT' AND name<>?",name,studentId,name);
     }
 
     public void update(long id, String username, String name, Role role, boolean active, Long studentId) {

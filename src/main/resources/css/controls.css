@@ -177,7 +177,7 @@
 .root .user-mode-tabs .toggle-button { -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 24; -fx-border-color: transparent; -fx-border-radius: 24; -fx-font-size: 14; -fx-font-weight: bold; -fx-padding: 8 18; }
 .root .user-mode-tabs .toggle-button:selected { -fx-background-color: #f1f1f1; -fx-text-fill: -brand-text; }
 .root .user-mode-tabs .toggle-button:focused { -fx-border-color: -brand-action; }
-.root .user-form-card .text-field, .root .user-form-card .combo-box-base { -fx-background-radius: 22; -fx-border-radius: 22; }
+.root .user-form-card .text-field, .root .user-form-card .combo-box-base { -fx-background-radius: 7; -fx-border-radius: 7; }
 .root .user-form-card .password-input .text-field { -fx-background-radius: 7; -fx-border-radius: 7; }
 .root .password-input:invalid { -fx-border-color: #c91425; }
 
@@ -198,3 +198,19 @@
 
 .root .recovery-code-panel .recovery-secret { -fx-font-size: 24; }
 .root .recovery-code-panel:compact .recovery-secret { -fx-font-size: 19; }
+
+/* Content-sized actions wrap together instead of sharing a fixed ButtonBar width. */
+.dialog-actions { -fx-padding: 22 28 28 28; -fx-border-color: #dedede transparent transparent transparent; -fx-border-insets: 0 28; }
+.root.app-dialog .dialog-actions .button { -fx-min-height: 48; -fx-pref-height: 48; -fx-max-height: 48; -fx-font-size: 16; -fx-padding: 0 16; }
+.root.app-dialog .dialog-actions .neutral-button { -fx-background-color: white; -fx-border-color: #d8d8d8; }
+.theme-kimura .primary-button { -fx-border-color: derive(-brand-action,-12%); }
+.theme-kimura .primary-button:hover { -fx-border-color: derive(-brand-secondary,-8%); }
+
+/* DatePicker geometry stays native; only semantic colours are overridden. */
+.theme-kimura .date-picker-popup .day-cell { -fx-background-color: white; -fx-border-color: #eeeeee; -fx-text-fill: -brand-text; }
+.theme-kimura .date-picker-popup .previous-month, .theme-kimura .date-picker-popup .next-month { -fx-text-fill: #888888; -fx-background-color: #f7f7f7; }
+.theme-kimura .date-picker-popup .day-name-cell { -fx-background-color: -brand-action; -fx-text-fill: white; -fx-border-color: transparent; }
+.theme-kimura .date-picker-popup .day-cell.today { -fx-border-color: -brand-action; -fx-text-fill: -brand-action; }
+.theme-kimura .date-picker-popup .day-cell:hover, .theme-kimura .date-picker-popup .day-cell:focused,
+.theme-kimura .date-picker-popup .day-cell.selected { -fx-background-color: -brand-action; -fx-text-fill: white; -fx-border-color: -brand-secondary; }
+.theme-kimura .date-picker-popup .day-cell.today.selected { -fx-border-color: -brand-secondary; -fx-background-insets: 1; }

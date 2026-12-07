@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class StudentService {
+    @org.springframework.beans.factory.annotation.Autowired private br.com.wadahouse.repository.UserRepository users;
     private final StudentRepository students;
     private final AuthorizationService authorization;
 
@@ -44,6 +45,7 @@ public class StudentService {
         if (students.update(student, searchText(student)) == 0) {
             throw new IllegalArgumentException("Aluno não encontrado. Atualize a listagem.");
         }
+        users.synchronizeStudentName(student.id(),student.fullName());
         return students.find(student.id()).orElseThrow();
     }
 

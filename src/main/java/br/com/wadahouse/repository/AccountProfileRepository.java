@@ -40,9 +40,11 @@ public class AccountProfileRepository {
     public record Row(AccountData data, long revision, String updatedAt) { }
     public Row read(long userId) {
         return jdbc.queryForObject("""
-            SELECT u.*, d.postal_code,d.street,d.house_number,d.complement,d.neighborhood,d.city,d.state,
-              d.emergency_name,d.emergency_phone FROM app_user u LEFT JOIN account_details d ON d.user_id=u.id WHERE u.id=?
-            """, (rs,n)->new Row(new AccountData(rs.getString("name"),rs.getString("email"),rs.getString("phone"),rs.getString("birth_date"),
+            SELECT u.*, CASE WHEN u.role='STUDENT' THEN COALESCE(s.full_name,u.name) ELSE u.name END AS effective_name,
+              d.postal_code,d.street,d.house_number,d.complement,d.neighborhood,d.city,d.state,
+              d.emergency_name,d.emergency_phone FROM app_user u LEFT JOIN account_details d ON d.user_id=u.id
+              LEFT JOIN student s ON s.id=u.student_id WHERE u.id=?
+            """, (rs,n)->new Row(new AccountData(rs.getString("effective_name"),rs.getString("email"),rs.getString("phone"),rs.getString("birth_date"),
                 value(rs.getString("postal_code")),value(rs.getString("street")),value(rs.getString("house_number")),value(rs.getString("complement")),
                 value(rs.getString("neighborhood")),value(rs.getString("city")),value(rs.getString("state")),
                 rs.getDouble("weight_kg")==0?"":java.math.BigDecimal.valueOf(rs.getDouble("weight_kg")).stripTrailingZeros().toPlainString(),

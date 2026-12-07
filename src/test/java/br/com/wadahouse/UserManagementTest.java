@@ -12,6 +12,33 @@ import static org.assertj.core.api.Assertions.*;
 class UserManagementTest {
     @TempDir Path directory;
 
+    @Test void linkedNameComesFromAcademicRecordAndRenameIsTransactional(){
+        try(var context=TestSupport.start(directory)){
+            TestSupport.loginDeveloper(context);
+            var students=context.getBean(StudentService.class);var accounts=context.getBean(UserManagementService.class);
+            var academic=students.save(new Student(null,"Nome acadêmico","","",null,null,null,true));
+            var other=students.save(new Student(null,"Outro aluno","","",null,null,null,true));
+            var account=accounts.save(null,"vinculo.nome","Nome adulterado",Role.STUDENT,true,academic.id(),TestSupport.PASSWORD);
+            assertThat(account.name()).isEqualTo(academic.fullName());
+            var repo=context.getBean(UserRepository.class);var jdbc=context.getBean(JdbcTemplate.class);
+            long revision=jdbc.queryForObject("SELECT profile_revision FROM app_user WHERE id=?",Long.class,account.id());
+            students.save(new Student(academic.id(),"Nome acadêmico alterado","","",null,null,null,true));
+            assertThat(repo.findById(account.id()).orElseThrow().name()).isEqualTo("Nome acadêmico alterado");
+            assertThat(jdbc.queryForObject("SELECT name FROM app_user WHERE id=?",String.class,account.id())).isEqualTo("Nome acadêmico alterado");
+            assertThat(jdbc.queryForObject("SELECT profile_revision FROM app_user WHERE id=?",Long.class,account.id())).isGreaterThan(revision);
+            assertThat(repo.findById(account.id()).orElseThrow().username()).isEqualTo("vinculo.nome");
+            assertThatThrownBy(()->students.save(new Student(academic.id(),"","","",null,null,null,true))).isInstanceOf(IllegalArgumentException.class);
+            assertThat(repo.findById(account.id()).orElseThrow().name()).isEqualTo("Nome acadêmico alterado");
+            jdbc.execute("CREATE TRIGGER fail_name_sync BEFORE UPDATE OF name ON app_user BEGIN SELECT RAISE(ABORT,'falha de teste'); END");
+            assertThatThrownBy(()->students.save(new Student(academic.id(),"Renomeação sem confirmação","","",null,null,null,true))).isInstanceOf(RuntimeException.class);
+            assertThat(students.search("Nome acadêmico alterado",null)).hasSize(1);
+            assertThat(students.search("Renomeação sem confirmação",null)).isEmpty();
+            jdbc.execute("DROP TRIGGER fail_name_sync");
+            assertThat(accounts.save(account.id(),account.username(),"Ignorado",Role.STUDENT,true,other.id(),null).name()).isEqualTo(other.fullName());
+            assertThat(accounts.save(account.id(),account.username(),"Nome livre",Role.STUDENT,true,null,null).name()).isEqualTo("Nome livre");
+        }
+    }
+
     @Test void managesAccountsAndEnforcesTargetAndActorPolicy() {
         try (var context = TestSupport.start(directory)) {
             TestSupport.loginDeveloper(context);

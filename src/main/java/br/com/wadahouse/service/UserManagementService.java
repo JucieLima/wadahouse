@@ -45,6 +45,10 @@ public class UserManagementService {
         }
         username = username == null ? "" : username.strip().toLowerCase(Locale.ROOT);
         name = name == null ? "" : name.strip();
+        if(studentId!=null){
+            if(role!=Role.STUDENT)throw new IllegalArgumentException("Vínculo deve apontar para um aluno existente e papel Aluno.");
+            name=students.find(studentId).orElseThrow(()->new IllegalArgumentException("O aluno vinculado não foi encontrado. Atualize a listagem.")).fullName();
+        }
         if (!username.matches("[a-z0-9][a-z0-9._-]{2,63}"))
             throw new IllegalArgumentException("Usuário deve ter de 3 a 64 caracteres: letras, números, ponto, hífen ou sublinhado.");
         if (name.isBlank() || name.length() > 150) throw new IllegalArgumentException("Informe um nome com até 150 caracteres.");

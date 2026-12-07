@@ -163,6 +163,10 @@ public class TrainingSessionService {
         return "Aula #"+lesson.id()+"; turma #"+lesson.classId()+"; data="+lesson.date()+"; horário="+lesson.start()+"–"+lesson.end()+"; professor #"+lesson.teacherId()+"; situação="+lesson.status()+"; observações="+lesson.notes();
     }
     private static void scheduled(TrainingSession lesson) {if(lesson.status()!=TrainingSession.Status.SCHEDULED)throw new IllegalArgumentException("A operação exige uma aula programada. Aulas iniciadas, encerradas ou canceladas são preservadas.");}
-    public static void validatePeriod(LocalDate from,LocalDate to) {if(from==null || to==null || to.isBefore(from) || ChronoUnit.DAYS.between(from,to)>366)throw new IllegalArgumentException("Informe um período válido de até 367 dias, com início anterior ou igual ao fim.");}
+    public static void validatePeriod(LocalDate from,LocalDate to) {
+        if(from==null || to==null)throw new IllegalArgumentException("Informe a data inicial e a data final do período.");
+        if(to.isBefore(from))throw new IllegalArgumentException("A data inicial deve ser anterior ou igual à data final.");
+        if(ChronoUnit.DAYS.between(from,to)>366)throw new IllegalArgumentException("Selecione um período de até 367 dias, contando as datas inicial e final.");
+    }
     private static void validateTime(LocalDate date,LocalTime start,LocalTime end) {if(date==null || start==null || end==null || !start.isBefore(end) || start.getSecond()!=0 || end.getSecond()!=0 || start.getNano()!=0 || end.getNano()!=0)throw new IllegalArgumentException("Informe data e horários HH:mm válidos, com início anterior ao fim no mesmo dia.");}
 }

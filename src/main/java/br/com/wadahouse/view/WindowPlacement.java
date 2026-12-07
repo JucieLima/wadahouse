@@ -4,7 +4,9 @@ import javafx.stage.*;
 public final class WindowPlacement {
  private WindowPlacement(){}
  public static void center(Window window,Window owner){
-  var screens=Screen.getScreensForRectangle(owner==null?window.getX():owner.getX(),owner==null?window.getY():owner.getY(),owner==null?window.getWidth():owner.getWidth(),owner==null?window.getHeight():owner.getHeight());
+  var reference=owner==null?window:owner;
+  var screens=Screen.getScreensForRectangle(reference.getX()+reference.getWidth()/2,reference.getY()+reference.getHeight()/2,1,1);
+  if(screens.isEmpty())screens=Screen.getScreensForRectangle(reference.getX(),reference.getY(),reference.getWidth(),reference.getHeight());
   var bounds=(screens.isEmpty()?Screen.getPrimary():screens.getFirst()).getVisualBounds();
   if(window instanceof Stage stage){stage.setMinWidth(Math.min(stage.getMinWidth(),bounds.getWidth()-24));stage.setMinHeight(Math.min(stage.getMinHeight(),bounds.getHeight()-24));}
   window.setWidth(Math.min(window.getWidth(),bounds.getWidth()-24));window.setHeight(Math.min(window.getHeight(),bounds.getHeight()-24));
