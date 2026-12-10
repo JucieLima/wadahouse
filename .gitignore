@@ -25,3 +25,7 @@ biometric-installation.lock
 
 # Distribuições geradas; SDKs proprietários locais permanecem fora do Git
 /dist/
+
+# Pacotes locais do SDK Control iD
+/IDBIO_SDK.zip
+/IDBIO_SDK_04-12-2026/
