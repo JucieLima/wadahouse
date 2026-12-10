@@ -177,10 +177,10 @@
         </VBox>
         <VBox id="lesson-rosterPage" fx:id="rosterPage" spacing="10">
             <Label text="Frequência da aula" styleClass="card-title"/>
-            <Label text="Sem registro significa que ainda não houve uma decisão. Alterações são confirmadas ao salvar; ao encerrar, os pendentes elegíveis serão marcados ausentes." wrapText="true" styleClass="muted"/>
+            <Label text="Sem registro não significa ausência. Matriculados durante a aula podem receber presença enquanto ela estiver em andamento; somente os matriculados no início são elegíveis para falta automática. Alterações são confirmadas ao salvar." wrapText="true" styleClass="muted"/>
             <TableView id="lesson-roster" fx:id="roster" styleClass="content-table">
                 <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
-                <placeholder><Label text="Nenhum aluno vinculado no início desta aula."/></placeholder>
+                <placeholder><Label text="Nenhum aluno elegível ou frequência registrada nesta aula."/></placeholder>
                 <columns>
                     <TableColumn fx:id="enrollmentColumn" text="ID" prefWidth="65" minWidth="55" maxWidth="90"/>
                     <TableColumn fx:id="pupilColumn" text="Aluno" prefWidth="240" minWidth="140"/>

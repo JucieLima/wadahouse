@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 /** Lifecycle operations share the academic lock with manual writes and pending assignments. */
 @Service
 public class SessionAutomationService {
+    private static final org.slf4j.Logger log=org.slf4j.LoggerFactory.getLogger(SessionAutomationService.class);
     private final TrainingSessionRepository lessons;
     private final AttendanceAutomationRepository repository;
     private final AcademicOperations ops;
@@ -15,6 +16,7 @@ public class SessionAutomationService {
     private final OperationalAvailability availability;
     private final ClassAttendanceService attendance;
     private Instant previous;
+    private Long previousMonotonic;
     private final java.util.Set<Long> failures=new java.util.HashSet<>();
     public SessionAutomationService(TrainingSessionRepository lessons,AttendanceAutomationRepository repository,
             AcademicOperations ops,AcademicTime time,OperationalAvailability availability,ClassAttendanceService attendance){
@@ -25,34 +27,41 @@ public class SessionAutomationService {
         for(var lesson:lessons.openSessions())ops.automated(lesson.createdBy(),()->{
             var current=lessons.find(lesson.id()).orElseThrow();
             if(open(current) && (time.at(current.date(),current.start()).isBefore(now) || !time.at(current.date(),current.end()).isAfter(now)))
-                review(current,"Aula #"+current.id()+" aguardando conferência após interrupção. Confira as presenças e encerre manualmente.");
+                block(current,"RESTART",true,"Aplicação iniciada ou reiniciada após o início previsto. Confira as presenças e encerre manualmente.");
             return null;
         });
-        previous=now;
+        previous=now;previousMonotonic=time.monotonicNanos();
     }
     public synchronized void tick(){
         if(previous==null){reconcile();return;}
         Instant now=time.now(),since=previous;
-        // A late scheduler cannot silently replay missed transitions.
-        boolean gap=now.isBefore(since) || Duration.between(since,now).compareTo(Duration.ofSeconds(5))>0;
+        long monotonic=time.monotonicNanos();
+        Duration wall=Duration.between(since,now);
+        Duration elapsed=previousMonotonic==null?wall:Duration.ofNanos(monotonic-previousMonotonic);
+        boolean clockChanged=wall.isNegative() || wall.minus(elapsed).abs().compareTo(Duration.ofSeconds(5))>0;
+        boolean gap=wall.compareTo(Duration.ofSeconds(5))>0;
+        Instant observedThrough=now.isAfter(since)?now:since;
         var reviewed=repository.notices().stream().filter(n->n.sessionId()!=null && n.key().equals("review:"+n.sessionId()))
                 .map(AttendanceAutomationRepository.Notice::sessionId).collect(java.util.stream.Collectors.toSet());
-        // Future lessons and already-notified reviews require no write lock every second.
-        // Each actionable lesson is still revalidated inside the shared transaction below.
+        // Hard integrity/restart reviews remain manual. Closing conditions are re-evaluated, not latched.
         for(var candidate:lessons.openSessions().stream().filter(s->!reviewed.contains(s.id()))
-                .filter(s->!time.at(s.date(),s.start()).minus(Duration.ofMinutes(15)).isAfter(now)).toList())try{ops.automated(candidate.createdBy(),()->{
+                .filter(s->s.status()==TrainingSession.Status.IN_PROGRESS || !time.at(s.date(),s.start()).minus(Duration.ofMinutes(15)).isAfter(observedThrough)).toList())try{ops.automated(candidate.createdBy(),()->{
             var lesson=lessons.find(candidate.id()).orElseThrow();
-            if(!open(lesson))return null;
-            if(failures.contains(lesson.id())){review(lesson,"Aula #"+lesson.id()+": falha na automação. Confira a frequência persistida e encerre manualmente.");return null;}
+            if(!open(lesson) || repository.notices().stream().anyMatch(n->n.key().equals("review:"+candidate.id())))return null;
+            if(failures.contains(lesson.id())){block(lesson,"AUTOMATION_FAILURE",true,"Falha anterior na automação. Confira a frequência persistida e encerre manualmente.");return null;}
             Instant start=time.at(lesson.date(),lesson.start()),end=time.at(lesson.date(),lesson.end());
-            long lessonId=lesson.id();
+            if(clockChanged){
+                String detail="Descontinuidade significativa do relógio: anterior="+since+", atual="+now+", intervalo civil="+wall+", intervalo monotônico="+elapsed+". Confira horários e registros; encerre manualmente.";
+                block(lesson,"CLOCK_DISCONTINUITY",true,detail);return null;
+            }
+            if(gap && !now.isBefore(start)){block(lesson,"SCHEDULER_GAP",true,"Intervalo sem execução comprovada do agendador ("+wall.getSeconds()+" s). Confira as presenças e encerre manualmente.");return null;}
             if(!now.isBefore(start.minus(Duration.ofMinutes(15))))repository.collectionTolerance(lesson);
-            boolean needsReview=repository.notices().stream().anyMatch(n->n.key().equals("review:"+lessonId));
-            if(needsReview)return null;
-            if(gap && !now.isBefore(start)){review(lesson,"Aula #"+lesson.id()+": intervalo sem execução comprovada. Confira e encerre manualmente.");return null;}
             if(lesson.status()==TrainingSession.Status.SCHEDULED && !now.isBefore(start)){
-                if(start.isBefore(since) || !now.isBefore(end) || !ops.requireClass(lesson.classId()).active()){
-                    review(lesson,"Aula #"+lesson.id()+" não iniciada no horário. Confira administrativamente.");return null;
+                if(start.isBefore(since) || !now.isBefore(end)){
+                    block(lesson,"MISSED_START",true,"Início previsto não acompanhado pelo agendador. Confira administrativamente; a aula não será iniciada retroativamente.");return null;
+                }
+                if(!ops.requireClass(lesson.classId()).active()){
+                    block(lesson,"INACTIVE_CLASS",true,"Turma inativa no início previsto. Confira administrativamente.");return null;
                 }
                 lessons.status(lesson.id(),TrainingSession.Status.IN_PROGRESS);
                 lessons.event(lesson.id(),null,lesson.createdBy(),"SYSTEM_STARTED","SCHEDULED","IN_PROGRESS","Início automático; conta responsável pelo cadastro da aula");
@@ -60,19 +69,34 @@ public class SessionAutomationService {
                 lesson=lessons.find(lesson.id()).orElseThrow();
             }
             if(lesson.status()==TrainingSession.Status.IN_PROGRESS && !now.isBefore(end)){
-                if(!ops.requireClass(lesson.classId()).active() || repository.blocks(lesson.id()) || !availability.covers(CollectionWindow.of(lesson,time,repository.collectionTolerance(lesson))))
-                    review(lesson,"Aula #"+lesson.id()+": coleta incompleta, indisponível ou com identificação pendente. Confira as presenças e encerre manualmente; faltas automáticas bloqueadas.");
-                else attendance.closeAutomatically(lesson);
+                if(availability.hasTemporalInconsistency())block(lesson,"TEMPORAL_INTEGRITY",true,"Relógio inconsistente durante os ciclos de identificação. Confira os horários e encerre manualmente.");
+                else if(!ops.requireClass(lesson.classId()).active())block(lesson,"INACTIVE_CLASS",false,"Turma inativa. Reative após conferência ou encerre manualmente.");
+                else if(repository.blocks(lesson.id()))block(lesson,"PENDING_IDENTIFICATION",false,"Identificação biométrica pendente de atribuição. Resolva as candidatas no Painel Geral; o encerramento será reavaliado.");
+                else{
+                    var preview=attendance.previewClose(lesson.id());
+                    if(!preview.pending().isEmpty() && !availability.covers(CollectionWindow.of(lesson,time,repository.collectionTolerance(lesson))))
+                        block(lesson,"MISSING_COVERAGE",false,"Há "+preview.pending().size()+" frequência(s) obrigatória(s) indefinida(s) e falta comprovação integral da coleta. Nenhuma falta será atribuída automaticamente. Confira e defina as frequências ou encerre manualmente.");
+                    else attendance.closeAutomatically(lesson);
+                }
             }
             return null;
         });}catch(RuntimeException failure){
             failures.add(candidate.id());
-            try{ops.automated(candidate.createdBy(),()->{review(candidate,"Aula #"+candidate.id()+": operação automática não concluída. Confira os registros antes do encerramento manual.");return null;});}
-            catch(RuntimeException storageFailure){org.slf4j.LoggerFactory.getLogger(getClass()).warn("Pendência de automação aguardando recuperação do banco.");}
+            log.warn("Automação não concluída: aula={}, tipo={}, estado={}, início={}, fim={}",candidate.id(),candidate.type(),candidate.status(),candidate.start(),candidate.end(),failure);
+            try{ops.automated(candidate.createdBy(),()->{block(candidate,"AUTOMATION_FAILURE",true,"Operação automática não concluída. Confira os registros antes do encerramento manual.");return null;});}
+            catch(RuntimeException storageFailure){log.warn("Pendência de automação aguardando recuperação do banco.");}
             throw failure;
         }
-        previous=now;
+        previous=now;previousMonotonic=monotonic;
     }
     private static boolean open(TrainingSession s){return s.status()==TrainingSession.Status.SCHEDULED || s.status()==TrainingSession.Status.IN_PROGRESS;}
-    private void review(TrainingSession s,String message){repository.notice("review:"+s.id(),s.id(),message,time.now());}
+    private void block(TrainingSession s,String code,boolean hard,String message){
+        String key=(hard?"review:":"closing:")+s.id();
+        if(hard)repository.resolve("closing:"+s.id());
+        String text="Encerramento automático impedido ["+code+"]: "+message;
+        if(repository.notices().stream().anyMatch(n->n.key().equals(key) && n.message().equals(text)))return;
+        repository.notice(key,s.id(),text,time.now());
+        repository.event(s.id(),"AUTOMATION_BLOCKED",time.now(),"motivo="+code+"; tipo="+s.type()+"; estado="+s.status()+"; início="+s.date()+"T"+s.start()+"; fim="+s.end()+"; "+message);
+        log.warn("Automação bloqueada: aula={}, tipo={}, estado={}, motivo={}; {}",s.id(),s.type(),s.status(),code,message);
+    }
 }

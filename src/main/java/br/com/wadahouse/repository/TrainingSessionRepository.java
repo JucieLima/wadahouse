@@ -82,8 +82,13 @@ public class TrainingSessionRepository {
     }
     public void status(long id,TrainingSession.Status status) {jdbc.update("UPDATE training_session SET status=?,revision=revision+1,updated_at=? WHERE id=?",status.name(),Instant.now().toString(),id);}
     public void touch(long id) {jdbc.update("UPDATE training_session SET revision=revision+1,updated_at=? WHERE id=?",Instant.now().toString(),id);}
+    private record EnrollmentPeriod(long student,Instant from,Instant through) { }
     public List<Long> enrolledAt(long classId,Instant instant) {
-        return jdbc.query("SELECT DISTINCT student_id FROM class_enrollment WHERE class_id=? AND julianday(enrolled_at)<=julianday(?) AND (ended_at IS NULL OR julianday(ended_at)>julianday(?))",(r,n) -> r.getLong(1),classId,instant.toString(),instant.toString());
+        // Instant preserves submillisecond boundaries; SQLite julianday rounds these values.
+        return jdbc.query("SELECT student_id,enrolled_at,ended_at FROM class_enrollment WHERE class_id=?",(r,n)->
+                new EnrollmentPeriod(r.getLong("student_id"),Instant.parse(r.getString("enrolled_at")),r.getString("ended_at")==null?null:Instant.parse(r.getString("ended_at"))),classId)
+                .stream().filter(e->!e.from().isAfter(instant) && (e.through()==null || e.through().isAfter(instant)))
+                .map(EnrollmentPeriod::student).distinct().toList();
     }
     public Set<Long> studentsOfTeacher(long teacherId) {
         return new HashSet<>(jdbc.query("SELECT e.student_id FROM class_enrollment e JOIN class_teacher t ON t.class_id=e.class_id WHERE t.user_id=? AND t.ended_at IS NULL UNION SELECT a.student_id FROM class_attendance a JOIN training_session s ON s.id=a.session_id JOIN class_teacher t ON t.class_id=s.class_id WHERE t.user_id=? AND t.ended_at IS NULL",(r,n) -> r.getLong(1),teacherId,teacherId));

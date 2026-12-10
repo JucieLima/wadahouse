@@ -31,12 +31,13 @@ class OperationalDashboardUiTest {
         f.jdbc.update("UPDATE class_enrollment SET enrolled_at=?",f.time.now().minusSeconds(86400).toString());
         f.sessions.create(new TrainingSessionService.Draft(other.id(),f.time.today(),lesson.start(),lesson.end(),f.teacher,TrainingSession.Type.EXTRAORDINARY,null,"Aula simultânea autorizada",false),Set.of(lesson.id()));
         f.start(null);f.scan(900001);f.result(ClassAttendanceService.BiometricStatus.AMBIGUOUS);f.monitor.stop().join();
-        var repository=f.context.getBean(AttendanceAutomationRepository.class);repository.notice("review:"+lesson.id(),lesson.id(),"Aula para conferência administrativa",f.time.now());
+        var repository=f.context.getBean(AttendanceAutomationRepository.class);repository.notice("review:"+lesson.id(),lesson.id(),"Encerramento automático impedido [MISSING_COVERAGE]: há uma frequência obrigatória indefinida e falta comprovação integral da coleta. Nenhuma falta será atribuída automaticamente. Confira e defina as frequências ou encerre manualmente.",f.time.now());
         try{
             fx(()->{var loader=new FXMLLoader(getClass().getResource("/fxml/main-window.fxml"));loader.setControllerFactory(f.context::getBean);var root=(Parent)loader.load();stage=new Stage();var scene=new Scene(root,1366,768);scene.getStylesheets().add(getClass().getResource("/css/theme.css").toExternalForm());stage.setScene(scene);stage.show();return null;});
             await(()->find("notices")!=null&&!find("notices").isDisabled()&&((ComboBox<?>)find("pending")).getItems().size()==1);
             await(()->find("dashboard-data").isVisible());
-            fx(()->{assertThat(find("dashboard-warnings").isManaged()).isTrue();stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();screenshot("dashboard-refinement-warning");return null;});
+            fx(()->{assertThat(find("dashboard-warnings").isManaged()).isTrue();assertThat(((ListView<?>)find("notices")).getItems()).anyMatch(n->n.toString().contains("MISSING_COVERAGE"));var noticeList=(ListView<?>)find("notices");noticeList.requestFocus();noticeList.getSelectionModel().selectFirst();noticeList.fireEvent(new javafx.scene.input.KeyEvent(javafx.scene.input.KeyEvent.KEY_PRESSED,"","",javafx.scene.input.KeyCode.END,false,false,false,false));assertThat(noticeList.getSelectionModel().getSelectedItem().toString()).contains("MISSING_COVERAGE");stage.getScene().getRoot().applyCss();stage.getScene().getRoot().layout();screenshot("dashboard-refinement-warning");return null;});
+            for(var theme:br.com.wadahouse.view.VisualTheme.values()){fx(()->{br.com.wadahouse.view.ThemeManager.current().apply(theme);return null;});
             for(int[] size:new int[][]{{1366,768},{1680,900},{1920,1080}}){
                 fx(()->{stage.setWidth(size[0]);stage.setHeight(size[1]);return null;});Thread.sleep(150);
                 fx(()->{
@@ -46,11 +47,12 @@ class OperationalDashboardUiTest {
                     for(Node node=find("state").getParent();node!=null;node=node.getParent())if(node instanceof ScrollPane scroll){
                         var bounds=scroll.getContent().sceneToLocal(find("state").getParent().localToScene(find("state").getParent().getBoundsInLocal()));
                         double range=Math.max(1,scroll.getContent().getBoundsInLocal().getHeight()-scroll.getViewportBounds().getHeight());
-                        scroll.setVvalue(Math.max(0,Math.min(1,(bounds.getMinY()-8)/range)));root.layout();screenshot("operations-"+size[0]+"x"+size[1]+"-top");
-                        scroll.setVvalue(1);root.layout();screenshot("operations-"+size[0]+"x"+size[1]+"-bottom");
+                        scroll.setVvalue(Math.max(0,Math.min(1,(bounds.getMinY()-8)/range)));root.layout();screenshot("operations-"+theme.name()+"-"+size[0]+"x"+size[1]+"-top");
+                        scroll.setVvalue(1);root.layout();screenshot("operations-"+theme.name()+"-"+size[0]+"x"+size[1]+"-bottom");
                     }
                     return null;
                 });
+            }
             }
             var noticesBefore=repository.notices();var pendingBefore=repository.pending();
             fx(()->{((Button)find("dashboard-dismiss-warning")).fire();assertThat(find("dashboard-warnings").isManaged()).isFalse();return null;});

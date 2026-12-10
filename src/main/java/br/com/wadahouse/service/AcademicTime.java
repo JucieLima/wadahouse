@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 public class AcademicTime {
     private final ZoneId zone;
     public AcademicTime(@Value("${wadahouse.academy-zone:America/Fortaleza}") String zone) { this.zone=ZoneId.of(zone); }
+    public long monotonicNanos() { return System.nanoTime(); }
     public Instant now() { return Instant.now(); }
     public LocalDate today() { return LocalDate.now(zone); }
     public Instant at(LocalDate date,LocalTime time) { return date.atTime(time).atZone(zone).toInstant(); }

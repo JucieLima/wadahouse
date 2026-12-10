@@ -13,7 +13,8 @@ public class OperationalAvailability {
     private final AcademicTime time;
     private final String boot=UUID.randomUUID().toString();
     private Instant continuousFrom, lastConfirmed;
-    private volatile boolean telemetryBroken;
+    private volatile boolean telemetryBroken,temporalInconsistent;
+    public boolean hasTemporalInconsistency(){return temporalInconsistent;}
     private final java.util.concurrent.atomic.AtomicLong continuity=new java.util.concurrent.atomic.AtomicLong();
     private long observedContinuity;
     private final java.util.List<Instant> faults=new java.util.concurrent.CopyOnWriteArrayList<>();
@@ -21,10 +22,10 @@ public class OperationalAvailability {
     public synchronized void confirmed(Instant from,Instant through){
         long version=continuity.get();
         if(version!=observedContinuity){continuousFrom=null;lastConfirmed=null;observedContinuity=version;}
-        if(through.isBefore(from)) { telemetryBroken=true;interrupted("Relógio retrocedeu"); return; }
+        if(through.isBefore(from)) { telemetryBroken=true;temporalInconsistent=true;interrupted("Relógio retrocedeu"); return; }
         // SDK identification is bounded; a stalled native call cannot prove an arbitrary outage-free period.
         if(Duration.between(from,through).compareTo(Duration.ofSeconds(35))>0){interrupted("Captura excedeu o prazo verificável");return;}
-        if(lastConfirmed!=null && from.isBefore(lastConfirmed)){telemetryBroken=true;interrupted("Relógio retrocedeu entre capturas");return;}
+        if(lastConfirmed!=null && from.isBefore(lastConfirmed)){telemetryBroken=true;temporalInconsistent=true;interrupted("Relógio retrocedeu entre capturas");return;}
         if(lastConfirmed==null || from.isBefore(lastConfirmed) || Duration.between(lastConfirmed,from).compareTo(Duration.ofSeconds(2))>0)continuousFrom=from;
         try{repository.availability(boot,continuousFrom,through,true,"Ciclos nativos confirmados; intervalo entre ciclos até 2 segundos");}
         catch(RuntimeException failure){telemetryBroken=true;continuousFrom=null;lastConfirmed=null;throw failure;}

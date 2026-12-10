@@ -51,6 +51,41 @@ class TrainingAttendanceServiceTest {
     ClassAttendanceService.HistoryFilter history(Long student){return new ClassAttendanceService.HistoryFilter(time.today().minusDays(10),time.today().plusDays(30),null,null,student,null,null,null);}
     ClassSchedule schedule(long classId,LocalDate date,String start,String end){return classes.saveSchedule(null,classId,date.getDayOfWeek(),LocalTime.parse(start),LocalTime.parse(end));}
 
+    AttendanceAutomationTest.MutableTime controlledTime(){
+        var clock=new AttendanceAutomationTest.MutableTime();clock.at("19:00");
+        org.springframework.test.util.ReflectionTestUtils.setField(attendance,"time",clock);org.springframework.test.util.ReflectionTestUtils.setField(lessons,"time",clock);time=clock;return clock;
+    }
+    @Test void teacherCanSaveLateStudentPresenceAfterCollectionWithoutExceptionalParticipation(){
+        var clock=controlledTime();var l=create(group.id(),clock.today(),"19:00","20:00");lessons.start(l.id(),l.revision());clock.at("19:40");
+        var late=context.getBean(StudentService.class).save(new Student(null,"Matriculado durante a aula","","",null,null,null,true));classes.enroll(group.id(),late.id(),"");
+        jdbc.update("UPDATE class_enrollment SET enrolled_at=? WHERE student_id=?",clock.at(clock.today(),LocalTime.of(19,35)).toString(),late.id());
+        context.getBean(AuthenticationService.class).login("teacher42",TestSupport.PASSWORD);
+        assertThat(attendance.roster(l.id())).filteredOn(r->r.student().id().equals(late.id())).singleElement().satisfies(r->{assertThat(r.enrolled()).isTrue();assertThat(r.requiredForAbsence()).isFalse();});
+        var edit=new TrainingSessionService.AttendanceEdit(late.id(),null,0,ClassAttendance.Status.PRESENT,"Participação conferida após matrícula");
+        lessons.saveManagement(l.id(),current(l.id()).revision(),teacher,"","",List.of(edit),false);
+        var record=repo.attendance(l.id(),late.id()).orElseThrow();assertThat(record.exceptional()).isFalse();assertThat(record.source()).isEqualTo(ClassAttendance.Source.MANUAL);assertThat(record.recordedBy()).isEqualTo(teacher);
+        var stable=record;assertThatThrownBy(()->manual(l,late.id(),ClassAttendance.Status.PRESENT)).hasMessageContaining("já possui");assertThat(repo.attendance(l.id(),late.id())).contains(stable);
+        TestSupport.loginDeveloper(context);assertThat(attendance.previewClose(l.id()).pending()).extracting(Student::id).containsExactlyInAnyOrder(pupil.id(),second.id());
+        lessons.close(l.id(),current(l.id()).revision(),true,"Conferência do grupo inicial");assertThat(repo.attendance(l.id(),late.id())).contains(stable);
+        clock.at("19:41");var after=context.getBean(StudentService.class).save(new Student(null,"Matrícula após encerramento","","",null,null,null,true));classes.enroll(group.id(),after.id(),"");
+        jdbc.update("UPDATE class_enrollment SET enrolled_at=? WHERE student_id=?",clock.now().toString(),after.id());
+        assertThat(attendance.roster(l.id())).extracting(r->r.student().id()).doesNotContain(after.id());assertThatThrownBy(()->manual(l,after.id(),ClassAttendance.Status.PRESENT)).hasMessageContaining("encerradas");
+    }
+    @Test void futureEnrollmentDoesNotAuthorizeCurrentManualPresenceOrEnterRoster(){
+        var clock=controlledTime();var l=create(group.id(),clock.today(),"19:00","20:00");lessons.start(l.id(),l.revision());clock.at("19:10");
+        var late=context.getBean(StudentService.class).save(new Student(null,"Matrícula futura","","",null,null,null,true));classes.enroll(group.id(),late.id(),"");
+        jdbc.update("UPDATE class_enrollment SET enrolled_at=? WHERE student_id=?",clock.now().plusSeconds(1).toString(),late.id());
+        assertThat(attendance.roster(l.id())).extracting(r->r.student().id()).doesNotContain(late.id());assertThatThrownBy(()->manual(l,late.id(),ClassAttendance.Status.PRESENT)).hasMessageContaining("matrícula vigente");assertThat(repo.attendance(l.id(),late.id())).isEmpty();
+    }
+    @Test void endedEnrollmentHasAnExclusiveEndBoundaryAndCannotAuthorizeNewPresence(){
+        var clock=controlledTime();Instant end=clock.at(clock.today(),LocalTime.of(19,10));
+        jdbc.update("UPDATE class_enrollment SET ended_at=?,status='ENDED' WHERE student_id=?",end.toString(),pupil.id());
+        assertThat(repo.enrolledAt(group.id(),end.minusNanos(1))).contains(pupil.id());assertThat(repo.enrolledAt(group.id(),end)).doesNotContain(pupil.id());
+        var l=create(group.id(),clock.today(),"19:00","20:00");lessons.start(l.id(),l.revision());clock.at("19:10");
+        context.getBean(AuthenticationService.class).login("teacher42",TestSupport.PASSWORD);assertThatThrownBy(()->manual(l,pupil.id(),ClassAttendance.Status.PRESENT)).hasMessageContaining("matrícula vigente");assertThat(repo.attendance(l.id(),pupil.id())).isEmpty();
+        var absence=manual(l,pupil.id(),ClassAttendance.Status.ABSENT);assertThat(absence.exceptional()).isFalse();
+        lessons.close(l.id(),current(l.id()).revision(),true,"Frequência original conferida após encerrar matrícula");assertThat(repo.attendance(l.id(),pupil.id())).contains(absence);
+    }
     @Test void managementSavesSubstituteJustificationsAndClosesPendingWithoutChangingClassTeacher() {
         var l=running();
         long independent=context.getBean(UserRepository.class).insert("independent","Professor sem turma",TestSupport.HASH,Role.TEACHER,true,null);

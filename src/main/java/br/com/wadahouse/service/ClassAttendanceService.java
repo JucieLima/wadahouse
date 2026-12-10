@@ -10,7 +10,7 @@ import static br.com.wadahouse.model.Permission.*;
 /** Academic attendance policy. Deliberately independent of reader, SDK and capture lifecycle. */
 @Service
 public class ClassAttendanceService {
-    public record RosterRow(Student student,boolean enrolled,ClassAttendance attendance) { }
+    public record RosterRow(Student student,boolean enrolled,boolean requiredForAbsence,ClassAttendance attendance) { }
     public record ClosingPreview(TrainingSession session,int present,int absent,List<Student> pending) { }
     public record HistoryFilter(LocalDate from,LocalDate to,Long classId,Long teacherId,Long studentId,
             TrainingSession.Status sessionStatus,ClassAttendance.Status status,ClassAttendance.Source source) { }
@@ -53,6 +53,7 @@ public class ClassAttendanceService {
         evidence.consume();
         return ops.write(RECORD_ATTENDANCE,() -> {
             evidence.validate();
+            if(evidence.identifiedAt.isAfter(time.now()))return outcome(BiometricStatus.INVALID_LESSON,null,null,"Identificação com horário futuro. Confira o relógio e a aula antes de registrar a presença.");
             var link=biometrics.find(evidence.serial,evidence.templateId).orElse(null);
             if(link==null)return outcome(BiometricStatus.UNASSOCIATED,null,null,"Digital sem vínculo. Um administrador deve conferir a titularidade em Alunos.");
             var pupil=student(link.studentId());
@@ -64,8 +65,8 @@ public class ClassAttendanceService {
             } else {
                 var running=lessons.openSessions().stream().filter(l -> ops.allowedClass(l.classId())).filter(l->collectibleAt(l,evidence.identifiedAt)).toList();
                 if(running.isEmpty())return outcome(BiometricStatus.NO_LESSON,pupil,null,"Nenhuma aula com janela de coleta aberta. Procure a administração.");
-                var enrolled=running.stream().filter(l -> lessons.enrolledAt(l.classId(),time.at(l.date(),l.start())).contains(pupil.id())).toList();
-                if(enrolled.isEmpty())return outcome(BiometricStatus.NO_ENROLLMENT,pupil,null,"Presença não autorizada: aluno sem matrícula válida no início das aulas com coleta aberta. Procure a administração.");
+                var enrolled=running.stream().filter(l -> lessons.enrolledAt(l.classId(),evidence.identifiedAt).contains(pupil.id())).toList();
+                if(enrolled.isEmpty())return outcome(BiometricStatus.NO_ENROLLMENT,pupil,null,"Presença não autorizada: aluno sem matrícula vigente no momento da identificação nas aulas com coleta aberta. Procure a administração.");
                 var latest=enrolled.stream().map(l->time.at(l.date(),l.start())).max(Comparator.naturalOrder()).orElseThrow();
                 var candidates=enrolled.stream().filter(l->time.at(l.date(),l.start()).equals(latest)).toList();
                 if(candidates.size()>1){
@@ -77,8 +78,8 @@ public class ClassAttendanceService {
                 }
                 chosen=candidates.getFirst();
             }
-            if(!lessons.enrolledAt(chosen.classId(),time.at(chosen.date(),chosen.start())).contains(pupil.id()))
-                return outcome(BiometricStatus.NO_ENROLLMENT,pupil,chosen,"Presença não autorizada: aluno sem matrícula válida no início desta aula. Participação excepcional exige o fluxo administrativo.");
+            if(!lessons.enrolledAt(chosen.classId(),evidence.identifiedAt).contains(pupil.id()))
+                return outcome(BiometricStatus.NO_ENROLLMENT,pupil,chosen,"Presença não autorizada: aluno sem matrícula vigente no momento desta identificação. Participação excepcional exige o fluxo administrativo.");
             var previous=lessons.attendance(chosen.id(),pupil.id()).orElse(null);
             if(previous!=null)return outcome(previous.status()==ClassAttendance.Status.PRESENT?BiometricStatus.ALREADY_PRESENT:BiometricStatus.ABSENCE_EXISTS,pupil,chosen,
                     previous.status()==ClassAttendance.Status.PRESENT?"Presença já registrada":"Ausência já registrada. Solicite correção administrativa com justificativa; a leitura não altera o registro.");
@@ -122,9 +123,10 @@ public class ClassAttendanceService {
             if(!pending.candidates().contains(sessionId))throw new IllegalArgumentException("Escolha uma das aulas candidatas da identificação.");
             var lesson=required(sessionId);var pupil=student(pending.studentId());
             if(lesson.status()==TrainingSession.Status.COMPLETED || lesson.status()==TrainingSession.Status.CANCELLED)throw new IllegalArgumentException("A aula foi encerrada ou cancelada; não aceita novos lançamentos.");
-            if(!pupil.active() || !lessons.enrolledAt(lesson.classId(),time.at(lesson.date(),lesson.start())).contains(pupil.id()))throw new IllegalArgumentException("Matrícula ou aluno indisponível. Confira a situação acadêmica.");
+            if(!ops.requireClass(lesson.classId()).active() || !pupil.active() || !lessons.enrolledAt(lesson.classId(),pending.identifiedAt()).contains(pupil.id()))throw new IllegalArgumentException("Matrícula ou aluno indisponível. Confira a situação acadêmica.");
             // Revalidate the original capture time, not today's window.
             if(!CollectionWindow.of(lesson,time,automation.collectionTolerance(lesson)).contains(pending.identifiedAt()))throw new IllegalArgumentException("A identificação não pertence à janela desta aula. Confira o horário.");
+            if(pending.identifiedAt().isAfter(time.now()))throw new IllegalStateException("Identificação com horário futuro. Confira o relógio antes de atribuir a presença.");
             String justification=AcademicOperations.reason(reason);
             var old=lessons.attendance(lesson.id(),pupil.id()).orElse(null);
             if(old!=null && old.status()!=ClassAttendance.Status.PRESENT)throw new IllegalArgumentException("Ausência existente exige correção administrativa antes da atribuição.");
@@ -139,9 +141,12 @@ public class ClassAttendanceService {
         });
     }
     void closeAutomatically(TrainingSession lesson){
-        // Called only while holding the academic write lock after availability/pending checks.
-        closeSession(lesson.id(),lesson.revision(),true,"Automação: coleta integral comprovada; responsável cadastral da aula, execução SYSTEM");
-        automation.event(lesson.id(),"SYSTEM_COMPLETED",time.now(),"Ausências automáticas após comprovação integral de disponibilidade");
+        // The caller holds the academic lock and has checked temporal integrity and pending identities.
+        int missing=previewInside(lesson).pending().size();
+        long eligible=rosterInside(lesson).stream().filter(r->r.requiredForAbsence() && r.student().active()).count();
+        String detail=eligible==0?"Nenhum aluno ativo matriculado no início; encerramento sem atribuir faltas":missing==0?"Todas as frequências obrigatórias já definidas; nenhuma falta automática necessária":"Coleta integral comprovada para atribuir "+missing+" falta(s) elegível(is)";
+        closeSession(lesson.id(),lesson.revision(),missing>0,"Automação SYSTEM: "+detail);
+        automation.event(lesson.id(),"SYSTEM_COMPLETED",time.now(),detail);
     }
     private BiometricResult outcome(BiometricStatus status,Student pupil,TrainingSession lesson,String message) {
         return new BiometricResult(status,pupil,lesson==null?null:new MonitorLesson(lesson,ops.requireSession(lesson).name()),message);
@@ -154,10 +159,12 @@ public class ClassAttendanceService {
     }
     public List<RosterRow> roster(long sessionId) {return ops.read(VIEW_SESSIONS,() -> rosterInside(required(sessionId)));}
     private List<RosterRow> rosterInside(TrainingSession lesson) {
-        var enrolled=new LinkedHashSet<>(lessons.enrolledAt(lesson.classId(),time.at(lesson.date(),lesson.start())));
+        var required=new LinkedHashSet<>(lessons.enrolledAt(lesson.classId(),time.at(lesson.date(),lesson.start())));
+        var enrolled=new LinkedHashSet<>(required);
+        if(lesson.status()==TrainingSession.Status.IN_PROGRESS)enrolled.addAll(lessons.enrolledAt(lesson.classId(),time.now()));
         var records=new HashMap<Long,ClassAttendance>();lessons.attendance(lesson.id()).forEach(a -> records.put(a.studentId(),a));
         var all=new LinkedHashSet<>(enrolled);all.addAll(records.keySet());
-        return all.stream().map(id -> new RosterRow(student(id),enrolled.contains(id),records.get(id)))
+        return all.stream().map(id -> new RosterRow(student(id),enrolled.contains(id),required.contains(id),records.get(id)))
                 .sorted(Comparator.comparing(row -> row.student().fullName())).toList();
     }
     public List<Student> studentOptions(long sessionId) {
@@ -197,10 +204,14 @@ public class ClassAttendanceService {
         if(!historicalCorrection && lesson.status()==TrainingSession.Status.COMPLETED)throw new IllegalArgumentException("Aulas encerradas exigem correção administrativa com justificativa.");
         if(!historicalCorrection && lesson.status()!=TrainingSession.Status.IN_PROGRESS && !(source==ClassAttendance.Source.BIOMETRIC && collectibleAt(lesson,capturedAt)))throw new IllegalArgumentException("Inicie a aula antes do lançamento comum.");
         if(source==ClassAttendance.Source.BIOMETRIC && (capturedAt==null || !collectibleAt(lesson,capturedAt)))throw new IllegalArgumentException("Identificação fora da janela original de coleta desta aula.");
+        if(status==ClassAttendance.Status.PRESENT && !ops.requireSession(lesson).active())throw new IllegalArgumentException("Turma inativa não pode receber nova presença. Confira a situação acadêmica.");
         if(!student.active() && !historicalCorrection)throw new IllegalArgumentException("Aluno inativo não pode receber lançamento comum de frequência.");
         if(lessons.attendance(lesson.id(),student.id()).isPresent())throw new IllegalArgumentException("O aluno já possui frequência nesta aula. Use Corrigir registro com autorização.");
-        boolean exceptional=!lessons.enrolledAt(lesson.classId(),time.at(lesson.date(),lesson.start())).contains(student.id());
-        if(exceptional && (!ops.admin() || !confirmExceptional))throw new IllegalArgumentException("Aluno sem matrícula válida no início desta aula. Exige confirmação administrativa de participação excepcional.");
+        Instant eligibility=source==ClassAttendance.Source.BIOMETRIC?capturedAt:time.now();
+        // Automatic absences belong exclusively to the cohort enrolled at the scheduled start.
+        if(status==ClassAttendance.Status.ABSENT && (ops.system() || lessons.enrolledAt(lesson.classId(),time.at(lesson.date(),lesson.start())).contains(student.id())))eligibility=time.at(lesson.date(),lesson.start());
+        boolean exceptional=!lessons.enrolledAt(lesson.classId(),eligibility).contains(student.id());
+        if(exceptional && (!ops.admin() || !confirmExceptional))throw new IllegalArgumentException("Aluno sem matrícula vigente no momento do lançamento. Exige confirmação administrativa de participação excepcional.");
         long actor=ops.system()?lesson.createdBy():ops.operator();
         long id=lessons.insertAttendance(lesson.id(),student.id(),status,source,reason,exceptional,actor);
         var created=lessons.attendanceById(id).orElseThrow();
@@ -235,7 +246,7 @@ public class ClassAttendanceService {
         var rows=rosterInside(lesson);
         return new ClosingPreview(lesson,(int)rows.stream().filter(r -> r.attendance()!=null && r.attendance().status()==ClassAttendance.Status.PRESENT).count(),
                 (int)rows.stream().filter(r -> r.attendance()!=null && r.attendance().status()==ClassAttendance.Status.ABSENT).count(),
-                rows.stream().filter(r -> r.enrolled() && r.student().active() && r.attendance()==null).map(RosterRow::student).toList());
+                rows.stream().filter(r -> r.requiredForAbsence() && r.student().active() && r.attendance()==null).map(RosterRow::student).toList());
     }
     public TrainingSession closeSession(long id,long expectedRevision,boolean markAbsent,String reason) {
         return ops.write(RUN_SESSIONS,() -> {
@@ -264,7 +275,7 @@ public class ClassAttendanceService {
                 if(realized && (filter.studentId()==null || !pupils.isEmpty()))completed++;
                 for(var row:pupils) {
                     var a=row.attendance();
-                    if(a==null) {if(realized && row.enrolled())pending++;continue;}
+                    if(a==null) {if(realized && row.requiredForAbsence())pending++;continue;}
                     if(filter.status()!=null && a.status()!=filter.status() || filter.source()!=null && a.source()!=filter.source())continue;
                     result.add(new HistoryRow(lesson,ops.requireSession(lesson).name(),userName(lesson.teacherId()),row.student(),a,userName(a.recordedBy())));
                     if(realized){if(a.status()==ClassAttendance.Status.PRESENT)present++;else absent++;}

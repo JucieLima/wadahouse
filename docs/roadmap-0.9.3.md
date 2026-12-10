@@ -38,21 +38,21 @@ As etapas agrupam entregas funcionalmente coerentes. Não representam seis vers�
 
 ## 3. Etapa 1 — Automação acadêmica e frequência
 
-**Status:** pendente · **Prioridade:** crítica.
+**Status:** implementação concluída; testes direcionados aprovados; suíte geral e homologação humana pendentes · **Prioridade:** crítica.
 
 ### Investigação e implementação
 
-- [ ] Reproduzir e identificar a causa do não encerramento automático das aulas regulares. Usar, quando disponíveis, logs, eventos e estado preservado da aula de 10/12; não modificar o banco operacional para investigar.
-- [ ] Comparar os fluxos de geração, início, coleta e encerramento de aulas regulares, extraordinárias e reposições. Verificar estado persistido, relógio, janela de coleta, cobertura operacional, pendências, agendador e filtros por tipo de aula.
-- [ ] Corrigir a causa comprovada, preservando os mecanismos de automação já homologados. Não refatorar todo o subsistema sem necessidade demonstrada.
-- [ ] Alterar a elegibilidade para presença de alunos matriculados durante a aula, conforme a regra abaixo.
-- [ ] Permitir identificação e registro biométrico dos recém-matriculados dentro da janela de coleta, sem duplicidades nem registros retroativos.
-- [ ] Atualizar a composição da lista de frequência e permitir lançamento manual autorizado para aluno matriculado durante a aula, inclusive após o fechamento da coleta, enquanto a aula estiver em andamento.
-- [ ] Preservar a elegibilidade para falta automática baseada na matrícula válida no início da aula, respeitando as demais condições de segurança.
-- [ ] Permitir encerramento automático após o horário previsto quando todas as frequências obrigatórias estiverem definidas e não houver pendências ou inconsistências impeditivas, sem exigir cobertura biométrica apenas para atribuir faltas inexistentes.
-- [ ] Preservar a proteção contra interrupções, reinícios, falta de cobertura e pendências. Não encerrar retroativamente de forma insegura, nem confundir ausência de erros com prova de disponibilidade.
-- [ ] Avaliar a detecção e o registro de descontinuidades significativas do relógio; não sincronizar o relógio do Windows pela aplicação.
-- [ ] Exibir motivo específico de impedimento do encerramento no Painel Geral e registrar informação diagnóstica útil, sem gerar avisos repetitivos.
+- [x] Reproduzir e identificar a causa do não encerramento automático das aulas regulares. Usar, quando disponíveis, logs, eventos e estado preservado da aula de 10/12; não modificar o banco operacional para investigar.
+- [x] Comparar os fluxos de geração, início, coleta e encerramento de aulas regulares, extraordinárias e reposições. Verificar estado persistido, relógio, janela de coleta, cobertura operacional, pendências, agendador e filtros por tipo de aula.
+- [x] Corrigir a causa comprovada, preservando os mecanismos de automação já homologados. Não refatorar todo o subsistema sem necessidade demonstrada.
+- [x] Alterar a elegibilidade para presença de alunos matriculados durante a aula, conforme a regra abaixo.
+- [x] Permitir identificação e registro biométrico dos recém-matriculados dentro da janela de coleta, sem duplicidades nem registros retroativos.
+- [x] Atualizar a composição da lista de frequência e permitir lançamento manual autorizado para aluno matriculado durante a aula, inclusive após o fechamento da coleta, enquanto a aula estiver em andamento.
+- [x] Preservar a elegibilidade para falta automática baseada na matrícula válida no início da aula, respeitando as demais condições de segurança.
+- [x] Permitir encerramento automático após o horário previsto quando todas as frequências obrigatórias estiverem definidas e não houver pendências ou inconsistências impeditivas, sem exigir cobertura biométrica apenas para atribuir faltas inexistentes.
+- [x] Preservar a proteção contra interrupções, reinícios, falta de cobertura e pendências. Não encerrar retroativamente de forma insegura, nem confundir ausência de erros com prova de disponibilidade.
+- [x] Avaliar a detecção e o registro de descontinuidades significativas do relógio; não sincronizar o relógio do Windows pela aplicação.
+- [x] Exibir motivo específico de impedimento do encerramento no Painel Geral e registrar informação diagnóstica útil, sem gerar avisos repetitivos.
 
 ### Regras de negócio a implementar
 
@@ -78,6 +78,8 @@ Consultar `docs/phase4-4-automation-and-terminal.md`, `docs/phase4-2-sessions-an
 **Humano:** executar a suíte geral no checkpoint da etapa e validar fisicamente início, presença do recém-matriculado, encerramento regular e comparação com aula extraordinária. A atribuição de faltas já foi verificada anteriormente; repetir fisicamente apenas se a alteração justificar e houver condições. Não exigir terceiro aluno ou digital adicional para homologar cenários que podem ser exercitados por testes automatizados isolados.
 
 **Aceitação:** causa do defeito explicada com evidências e correção validada; ciclo acadêmico regular, extraordinário e de reposição consistente; nova elegibilidade operacional; proteção contra faltas indevidas preservada. Registrar separadamente resultados automatizados e homologação física.
+
+Implementação: veto de cobertura incondicional e aviso de revisão que impedia reavaliação reproduzidos nos três tipos de aula e corrigidos. A correlação exata com a aula observada na outra VM aguarda os logs; não se presume causa de Windows/SDK/hardware. Resultados e roteiro único em `phase4-4-automation-and-terminal.md`, seção 0.9.3/Etapa 1. Nenhum instalador novo; Etapa 2 não iniciada.
 
 ## 4. Etapa 2 — Instalação, SDK e diagnóstico operacional
 
@@ -219,7 +221,7 @@ Antes da entrada em produção, orientar a academia sobre operação, backups e 
 
 ## 11. Acompanhamento
 
-- [ ] Etapa 1 — Automação acadêmica e frequência
+- [x] Etapa 1 — Implementação de automação acadêmica e frequência; testes direcionados aprovados e homologação humana pendente
 - [ ] Etapa 2 — Instalação, SDK e diagnóstico
 - [ ] Etapa 3 — Backup, recuperação e integridade biométrica
 - [ ] Etapa 4 — Gestão de faixas, graus e promoções

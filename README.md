@@ -1,5 +1,9 @@
 # WadaHouse
 
+## Desenvolvimento 0.9.3 — Etapa 1
+
+O ciclo acadêmico separa presença no instante da identificação de faltas pela matrícula no início programado. Frequências obrigatórias já definidas permitem concluir sem exigir cobertura para faltas inexistentes; interrupções e inconsistências continuam protegidas. [Regras, diagnóstico, testes e homologação manual](docs/phase4-4-automation-and-terminal.md#093--etapa-1-regularização-do-ciclo-acadêmico-10122026). [Roadmap e pendências](docs/roadmap-0.9.3.md).
+
 ## Distribuição Windows 0.9.2 — integridade biométrica, segurança e recuperação
 
 App-image com runtime privado e instalador EXE: [entrega, atualização, backup e diagnóstico](docs/windows-distribution-0.9.2.md). As referências [0.9.1](docs/windows-distribution-0.9.1.md) e [0.9.0](docs/windows-distribution-0.9.0.md) permanecem preservadas.

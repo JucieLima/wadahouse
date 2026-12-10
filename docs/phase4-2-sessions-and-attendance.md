@@ -29,8 +29,9 @@ organizacional com a turma. Isso não concede acesso às demais aulas dessa turm
 à gestão cadastral da turma, à biometria ou à correção administrativa de frequência.
 As permissões existentes continuam sendo verificadas nos serviços.
 
-A lista utiliza as matrículas válidas no início concreto da aula e participantes
-já registrados. Usa o ID existente do aluno, sem inventar número de matrícula.
+Na 0.9.3/Etapa 1, a lista mantém os matriculados no início concreto e participantes
+já registrados, incluindo também matrículas vigentes durante a aula em andamento.
+Somente o grupo elegível no início compõe as faltas automáticas. Usa o ID existente do aluno, sem inventar número de matrícula.
 Um identificador de matrícula permanente e exclusivo pode ser implementado depois.
 A origem biométrica permanece na edição de justificativa; correções administrativas
 mantêm os valores anteriores na auditoria. A revisão da aula e as revisões dos
@@ -271,10 +272,13 @@ informar justificativa e confirmar. O serviço valida estado, seleção, aluno a
 matrícula histórica, permissão e duplicidade. Justificativa é obrigatória em todos
 os lançamentos manuais, correções e inclusões históricas.
 
-A matrícula é válida se começou até o instante de início da aula e não terminou
-antes ou nesse instante. Usa-se o início concreto da aula, inclusive após
-reagendamento, e não apenas o status atual da matrícula ou sua data civil.
-Um aluno matriculado depois do começo não é incluído automaticamente.
+Na 0.9.3/Etapa 1, a matrícula de presença é válida se começou até o instante
+efetivo da identificação e não terminou antes ou nesse instante. O lançamento
+manual usa a vigência no instante da operação enquanto a aula estiver em andamento,
+inclusive após a coleta. Somente faltas automáticas usam a matrícula no início
+programado, inclusive após reagendamento. Aulas concluídas não recebem novos
+alunos por matrículas posteriores. Consulte o contrato atual de automação em
+`phase4-4-automation-and-terminal.md`.
 
 Sem matrícula válida, somente administrador/desenvolvedor pode confirmar a
 participação excepcional e justificar. O registro recebe `exceptional=true` e
