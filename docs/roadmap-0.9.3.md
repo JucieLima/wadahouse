@@ -79,7 +79,7 @@ Consultar `docs/phase4-4-automation-and-terminal.md`, `docs/phase4-2-sessions-an
 
 **Aceitação:** causa do defeito explicada com evidências e correção validada; ciclo acadêmico regular, extraordinário e de reposição consistente; nova elegibilidade operacional; proteção contra faltas indevidas preservada. Registrar separadamente resultados automatizados e homologação física.
 
-Implementação: veto de cobertura incondicional e aviso de revisão que impedia reavaliação reproduzidos nos três tipos de aula e corrigidos. A correlação exata com a aula observada na outra VM aguarda os logs; não se presume causa de Windows/SDK/hardware. Resultados e roteiro único em `phase4-4-automation-and-terminal.md`, seção 0.9.3/Etapa 1. Nenhum instalador novo; Etapa 2 não iniciada.
+Implementação: veto de cobertura incondicional e aviso de revisão que impedia reavaliação reproduzidos nos três tipos de aula e corrigidos. Logs da VM recebidos e correlacionados após a entrega: duas presenças antecipadas, mesmo processo no período, retrocesso temporal anterior e lacuna de 122,320 s entre capturas dentro da coleta. Corroboram a investigação, mas o log 0.9.2 não contém o motivo persistido do veto à sessão; não se presume causa de Windows/SDK/hardware. Resultados e roteiro único em `phase4-4-automation-and-terminal.md`, seção 0.9.3/Etapa 1. Nenhum instalador novo; Etapa 2 não iniciada.
 
 ## 4. Etapa 2 — Instalação, SDK e diagnóstico operacional
 
