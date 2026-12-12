@@ -2,7 +2,7 @@
 
 ## Desenvolvimento 0.9.3 — Etapa 1
 
-O ciclo acadêmico separa presença no instante da identificação de faltas pela matrícula no início programado. Frequências obrigatórias já definidas permitem concluir sem exigir cobertura para faltas inexistentes; interrupções e inconsistências continuam protegidas. [Regras, diagnóstico, testes e homologação manual](docs/phase4-4-automation-and-terminal.md#093--etapa-1-regularização-do-ciclo-acadêmico-10122026). [Roadmap e pendências](docs/roadmap-0.9.3.md).
+O ciclo acadêmico separa presença no instante da identificação de faltas pela matrícula no início programado. Após fechar a coleta comprovada e processar leituras tempestivas, apura faltas automaticamente; no término, conclui com as frequências obrigatórias definidas. Faltas podem ser corrigidas com justificativa enquanto a aula estiver em andamento. Timeouts normais, digitais desconhecidas e rejeições acadêmicas não invalidam ciclos operacionais confirmados; interrupções reais e inconsistências continuam protegidas. [Regras, diagnóstico, testes e homologação manual](docs/phase4-4-automation-and-terminal.md#093--refinamento-da-autonomia-acadêmica-12122026). [Roadmap e pendências](docs/roadmap-0.9.3.md).
 
 ## Distribuição Windows 0.9.2 — integridade biométrica, segurança e recuperação
 

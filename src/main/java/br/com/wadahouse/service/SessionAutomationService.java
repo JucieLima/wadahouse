@@ -54,7 +54,10 @@ public class SessionAutomationService {
                 String detail="Descontinuidade significativa do relógio: anterior="+since+", atual="+now+", intervalo civil="+wall+", intervalo monotônico="+elapsed+". Confira horários e registros; encerre manualmente.";
                 block(lesson,"CLOCK_DISCONTINUITY",true,detail);return null;
             }
-            if(gap && !now.isBefore(start)){block(lesson,"SCHEDULER_GAP",true,"Intervalo sem execução comprovada do agendador ("+wall.getSeconds()+" s). Confira as presenças e encerre manualmente.");return null;}
+            var window=CollectionWindow.of(lesson,time,repository.collectionTolerance(lesson));
+            String proofKey=window.from()+"/"+window.through();
+            boolean settled=repository.collectionSettled(lesson.id(),proofKey);
+            if(gap && !now.isBefore(start) && !(settled && since.isAfter(window.through()))){block(lesson,"SCHEDULER_GAP",true,"Intervalo sem execução comprovada do agendador ("+wall.getSeconds()+" s). Confira as presenças e encerre manualmente.");return null;}
             if(!now.isBefore(start.minus(Duration.ofMinutes(15))))repository.collectionTolerance(lesson);
             if(lesson.status()==TrainingSession.Status.SCHEDULED && !now.isBefore(start)){
                 if(start.isBefore(since) || !now.isBefore(end)){
@@ -68,15 +71,21 @@ public class SessionAutomationService {
                 repository.event(lesson.id(),"SYSTEM_STARTED",now,"Agendamento automático");
                 lesson=lessons.find(lesson.id()).orElseThrow();
             }
-            if(lesson.status()==TrainingSession.Status.IN_PROGRESS && !now.isBefore(end)){
-                if(availability.hasTemporalInconsistency())block(lesson,"TEMPORAL_INTEGRITY",true,"Relógio inconsistente durante os ciclos de identificação. Confira os horários e encerre manualmente.");
+            if(lesson.status()==TrainingSession.Status.IN_PROGRESS && now.isAfter(window.through())){
+                if(!settled && availability.hasTemporalInconsistency())block(lesson,"TEMPORAL_INTEGRITY",true,"Relógio inconsistente durante os ciclos de identificação. Confira os horários e encerre manualmente.");
                 else if(!ops.requireClass(lesson.classId()).active())block(lesson,"INACTIVE_CLASS",false,"Turma inativa. Reative após conferência ou encerre manualmente.");
-                else if(repository.blocks(lesson.id()))block(lesson,"PENDING_IDENTIFICATION",false,"Identificação biométrica pendente de atribuição. Resolva as candidatas no Painel Geral; o encerramento será reavaliado.");
+                else if(repository.blocks(lesson.id()))block(lesson,"PENDING_IDENTIFICATION",false,"Identificação biométrica pendente de atribuição. Resolva as candidatas no Painel Geral; a apuração e o encerramento serão reavaliados.");
+                else if(availability.awaiting(window))block(lesson,"CAPTURE_IN_FLIGHT",false,"Aguardando conclusão e processamento de uma captura iniciada na janela original de coleta.");
                 else{
                     var preview=attendance.previewClose(lesson.id());
-                    if(!preview.pending().isEmpty() && !availability.covers(CollectionWindow.of(lesson,time,repository.collectionTolerance(lesson))))
-                        block(lesson,"MISSING_COVERAGE",false,"Há "+preview.pending().size()+" frequência(s) obrigatória(s) indefinida(s) e falta comprovação integral da coleta. Nenhuma falta será atribuída automaticamente. Confira e defina as frequências ou encerre manualmente.");
-                    else attendance.closeAutomatically(lesson);
+                    if(!preview.pending().isEmpty() && !availability.covers(window))
+                        block(lesson,"MISSING_COVERAGE",false,"Há "+preview.pending().size()+" frequência(s) obrigatória(s) indefinida(s). "+availability.missingReason(window)+". Nenhuma falta será atribuída automaticamente. Confira as frequências; a condição será reavaliada.");
+                    else{
+                        if(!preview.pending().isEmpty())attendance.settleAutomatically(lesson);
+                        if(!settled)repository.event(lesson.id(),"SYSTEM_COLLECTION_SETTLED",now,proofKey);
+                        repository.resolve("closing:"+lesson.id());
+                        if(!now.isBefore(end))attendance.closeAutomatically(lessons.find(lesson.id()).orElseThrow());
+                    }
                 }
             }
             return null;

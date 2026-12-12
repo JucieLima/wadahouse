@@ -38,7 +38,7 @@ As etapas agrupam entregas funcionalmente coerentes. Não representam seis vers�
 
 ## 3. Etapa 1 — Automação acadêmica e frequência
 
-**Status:** implementação concluída; testes direcionados aprovados; suíte geral e homologação humana pendentes · **Prioridade:** crítica.
+**Status:** implementação inicial homologada parcialmente; refinamento da apuração e cobertura implementado; 175 cenários de serviço e dois testes gráficos aprovados; suíte geral e nova homologação física pendentes · **Prioridade:** crítica.
 
 ### Investigação e implementação
 
@@ -67,7 +67,7 @@ Separar elegibilidade de presença da elegibilidade de falta automática. Usar o
 
 A coleta antecipada permanece disponível a partir de 15 minutos antes do início até o limite calculado pelo percentual preservado da duração da aula (padrão 50%). Não criar matrícula pela leitura. Não reabrir ou modificar aulas encerradas no escopo desta versão. Alunos matriculados durante a aula que não participarem não devem receber faltas automáticas nem bloquear o encerramento somente por não possuírem frequência.
 
-**Encerramento:** atingido o término programado, sem pendências relevantes nem impedimentos de integridade, encerrar quando todas as frequências obrigatórias já estiverem definidas. Quando houver frequências obrigatórias indefinidas, exigir cobertura positiva integral da janela para atribuir faltas e encerrar. Caso contrário, manter a aula aberta para conferência. Não ignorar uma inconsistência temporal que comprometa a validade dos registros. Definir e testar explicitamente o tratamento de aulas sem alunos elegíveis, sem usar uma lista vazia como justificativa para mascarar defeitos de composição da frequência.
+**Apuração e encerramento (revisão de 12/12):** após o fechamento inclusivo da coleta e o processamento das identificações tempestivas, atribuir faltas obrigatórias indefinidas somente com cobertura positiva integral. Preservar presenças e excluir da falta automática matrículas posteriores ao início. Permitir correção manual autorizada e justificada enquanto em andamento. No término programado, concluir com frequências obrigatórias definidas e sem impedimentos de integridade. Coleta já apurada não é invalidada por indisponibilidade isolada do leitor ou lacuna do agendador inteiramente posterior. Preservar proteção contra interrupções durante a coleta, relógio inconsistente, ambiguidades e falhas acadêmicas. Digital desconhecida, timeout normal e resultados acadêmicos negativos não invalidam cobertura de ciclos nativos concluídos com consultas positivas. Não usar ausência de erros como comprovação nem mascarar falhas de composição como lista vazia.
 
 ### Referências e testes
 
@@ -80,6 +80,17 @@ Consultar `docs/phase4-4-automation-and-terminal.md`, `docs/phase4-2-sessions-an
 **Aceitação:** causa do defeito explicada com evidências e correção validada; ciclo acadêmico regular, extraordinário e de reposição consistente; nova elegibilidade operacional; proteção contra faltas indevidas preservada. Registrar separadamente resultados automatizados e homologação física.
 
 Implementação: veto de cobertura incondicional e aviso de revisão que impedia reavaliação reproduzidos nos três tipos de aula e corrigidos. Logs da VM recebidos e correlacionados após a entrega: duas presenças antecipadas, mesmo processo no período, retrocesso temporal anterior e lacuna de 122,320 s entre capturas dentro da coleta. Corroboram a investigação, mas o log 0.9.2 não contém o motivo persistido do veto à sessão; não se presume causa de Windows/SDK/hardware. Resultados e roteiro único em `phase4-4-automation-and-terminal.md`, seção 0.9.3/Etapa 1. Nenhum instalador novo; Etapa 2 não iniciada.
+
+### Refinamento de 12/12/2026
+
+- [x] Registrar homologação humana do fechamento regular (10/12, três presenças e uma falta) e da matrícula/presença durante aula extraordinária (12/12).
+- [x] Separar apuração no fechamento da coleta e conclusão no término; preservar correção justificada durante a aula e registrar consolidação atomicamente.
+- [x] Separar orçamento nativo das verificações positivas; aguardar capturas tempestivas; preservar timeout, digital desconhecida e rejeição acadêmica como resultados operacionais normais.
+- [x] Reavaliar impedimentos resolvíveis e considerar o impacto efetivo de interrupção posterior à apuração.
+- [x] Concluir testes direcionados: 175 cenários de serviço/integração e dois testes gráficos aprovados.
+- [x] Gerar JAR desta revisão com `-DskipTests`; hash e procedimento da cópia habitual registrados no contrato da fase 4.4.
+- [ ] Homologar fisicamente o refinamento e executar a suíte geral humana. Correlacionar os logs solicitados de 12/12 quando disponíveis; não presumir a causa específica de `MISSING_COVERAGE`.
+
 
 ## 4. Etapa 2 — Instalação, SDK e diagnóstico operacional
 

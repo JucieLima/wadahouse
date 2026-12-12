@@ -225,71 +225,77 @@ public final class BiometricAttendanceMonitor {
                 }
                 if(paused){if(snapshot.state()!=State.PAUSED){availability.interrupted("Monitor pausado");publish(State.PAUSED,info,snapshot.result(),"Monitor pausado. Captura cancelada e concluída.");}delay(150);continue;}
                 publish(State.WAITING,info,snapshot.result(),snapshot.result()==null?"Aguardando digital…":snapshot.message());
-                lease.information();
-                Instant captureFrom=time.now();
-                // The adapter stamps inside the native task, before completing this future.
-                // The device's own detect timeout bounds the idle wait, so no cancellation is needed to probe it.
-                synchronized(this){
-                    // Atomic with prepareExclusive(): no capture can be queued after a handoff request.
-                    if(handoffPending())break;
-                    capture=lease.identify(time::now);
-                }
-                cancellation=null;
-                while(!capture.isDone()) {
-                    try {lease.validate();if(!automaticRun && !attendance.monitorLessonValid(fixed))paused=true;}
-                    catch(SecurityException revoked){stopping=true;terminal=State.REVOKED;finalMessage="Sessão revogada ou substituída. Entre novamente e inicie outro monitor.";}
-                    if(!screenActive.getAsBoolean())stopping=true;
-                    if((stopping || paused) && cancellation==null)cancellation=lease.cancel();
-                    delay(100);
-                }
-                if(cancellation!=null)await(cancellation);
-                if(handoffPending())break;
-                OptionalLong id;
-                Instant identifiedAt;
-                try {var observation=await(capture);id=observation.templateId();identifiedAt=observation.identifiedAt();}
-                catch(BiometricException failure) {
-                    if(stopping || paused)continue;
-                    // No finger, a poor sample or a firmware capture error is an idle condition, not a dead reader.
-                    // Stopping here would leave the reader unavailable and the terminal silent until the next retry.
-                    if(failure.reason()==BiometricException.Reason.TIMEOUT || failure.reason()==BiometricException.Reason.CANCELED
-                            || failure.reason()==BiometricException.Reason.CAPTURE) {
-                        String idle=switch(failure.reason()) {
-                            case TIMEOUT -> "Tempo de espera esgotado. Aguardando nova digital…";
-                            case CANCELED -> "Captura cancelada. Aguardando nova digital…";
-                            default -> "Não foi possível ler a digital. Reposicione o dedo e tente novamente.";
-                        };
-                        log.debug("Ciclo de captura sem identificação: {} ({})",failure.reason(),failure.sdkCode());
-                        publishOccurrence(State.WAITING,info,null,idle);
-                        // A timeout alone is not availability evidence. Require a successful device query.
-                        lease.information();
-                        if(failure.reason()==BiometricException.Reason.TIMEOUT)availability.confirmed(captureFrom,time.now());
-                        else availability.interrupted("Captura "+(failure.reason()==BiometricException.Reason.CAPTURE?"não concluída":"cancelada"));
-                        delay(800);continue;
-                    }
-                    throw failure;
-                }
-                capture=null;
-                if(stopping || paused)continue;
+                Instant proofFrom=time.now();
+                availability.captureStarted(proofFrom);
                 try {
-                    valid(lease);
                     lease.information();
-                    if(id.isEmpty()){
-                        log.info("Identificação 1:N sem correspondência no leitor {}",info.serialNumber());
-                        publishIdentification(info,null,"Digital não reconhecida. Reposicione o dedo e tente novamente.");
+                    Instant captureFrom=time.now();
+                    var completedAt=new java.util.concurrent.atomic.AtomicReference<Instant>();
+                    // The adapter stamps inside the native task, before completing this future.
+                    // The device's own detect timeout bounds the idle wait, so no cancellation is needed to probe it.
+                    synchronized(this){
+                        // Atomic with prepareExclusive(): no capture can be queued after a handoff request.
+                        if(handoffPending())break;
+                        capture=lease.identify(time::now).whenComplete((result,error)->completedAt.set(time.now()));
                     }
-                    else {
-                        var evidence=lease.evidence(id.getAsLong(),identifiedAt,() -> valid(lease));
-                        var result=automaticRun?attendance.recordAutomaticBiometric(evidence):attendance.recordBiometric(evidence,fixed);
-                        log.info("Identificação 1:N concluída: template={} resultado={} aluno={}",id.getAsLong(),result.status(),
-                                result.student()==null?"-":result.student().id());
-                        publishIdentification(info,result,result.message());
+                    cancellation=null;
+                    while(!capture.isDone()) {
+                        try {lease.validate();if(!automaticRun && !attendance.monitorLessonValid(fixed))paused=true;}
+                        catch(SecurityException revoked){stopping=true;terminal=State.REVOKED;finalMessage="Sessão revogada ou substituída. Entre novamente e inicie outro monitor.";}
+                        if(!screenActive.getAsBoolean())stopping=true;
+                        if((stopping || paused) && cancellation==null)cancellation=lease.cancel();
+                        delay(100);
                     }
-                } catch(CaptureInterrupted interrupted) {
-                    // A pause/stop during the write rolls back through AcademicOperations;
-                    // it is a lifecycle request, not a permission revocation.
-                    continue;
-                }
-                availability.confirmed(captureFrom,time.now());
+                    if(cancellation!=null)await(cancellation);
+                    if(handoffPending())break;
+                    OptionalLong id;
+                    Instant identifiedAt;
+                    try {var observation=await(capture);id=observation.templateId();identifiedAt=observation.identifiedAt();}
+                    catch(BiometricException failure) {
+                        if(stopping || paused)continue;
+                        // No finger, a poor sample or a firmware capture error is an idle condition, not a dead reader.
+                        // Stopping here would leave the reader unavailable and the terminal silent until the next retry.
+                        if(failure.reason()==BiometricException.Reason.TIMEOUT || failure.reason()==BiometricException.Reason.CANCELED
+                                || failure.reason()==BiometricException.Reason.CAPTURE) {
+                            String idle=switch(failure.reason()) {
+                                case TIMEOUT -> "Tempo de espera esgotado. Aguardando nova digital…";
+                                case CANCELED -> "Captura cancelada. Aguardando nova digital…";
+                                default -> "Não foi possível ler a digital. Reposicione o dedo e tente novamente.";
+                            };
+                            log.debug("Ciclo de captura sem identificação: {} ({})",failure.reason(),failure.sdkCode());
+                            publishOccurrence(State.WAITING,info,null,idle);
+                            // A timeout alone is not availability evidence. Require a successful device query.
+                            lease.information();
+                            if(failure.reason()==BiometricException.Reason.TIMEOUT)availability.confirmed(proofFrom,captureFrom,completedAt.get(),time.now());
+                            else availability.interrupted("Captura "+(failure.reason()==BiometricException.Reason.CAPTURE?"não concluída":"cancelada"));
+                            delay(800);continue;
+                        }
+                        throw failure;
+                    }
+                    capture=null;
+                    if(stopping || paused)continue;
+                    try {
+                        valid(lease);
+                        lease.information(); // Validate the device identity before using its association.
+                        if(id.isEmpty()){
+                            log.info("Identificação 1:N sem correspondência no leitor {}",info.serialNumber());
+                            publishIdentification(info,null,"Digital não reconhecida. Reposicione o dedo e tente novamente.");
+                        }
+                        else {
+                            var evidence=lease.evidence(id.getAsLong(),identifiedAt,() -> valid(lease));
+                            var result=automaticRun?attendance.recordAutomaticBiometric(evidence):attendance.recordBiometric(evidence,fixed);
+                            log.info("Identificação 1:N concluída: template={} resultado={} aluno={}",id.getAsLong(),result.status(),
+                                    result.student()==null?"-":result.student().id());
+                            publishIdentification(info,result,result.message());
+                        }
+                    } catch(CaptureInterrupted interrupted) {
+                        // A pause/stop during the write rolls back through AcademicOperations;
+                        // it is a lifecycle request, not a permission revocation.
+                        continue;
+                    }
+                    lease.information(); // Reconfirm availability after academic processing, regardless of its outcome.
+                    availability.confirmed(proofFrom,captureFrom,identifiedAt,time.now());
+                } finally { availability.captureFinished(); }
                 // Prevent aggressive loops, also when a device immediately repeats a held finger.
                 for(int i=0;i<10 && !stopping && !paused && !handoffPending();i++){lease.validate();delay(100);}
             }

@@ -51,4 +51,6 @@ public class AttendanceAutomationRepository {
     public record Interval(Instant from,Instant through,boolean healthy) { }
     public List<Interval> intervals(String boot){return jdbc.query("SELECT * FROM biometric_availability WHERE boot=? ORDER BY from_at",(r,n)->new Interval(Instant.parse(r.getString("from_at")),Instant.parse(r.getString("through_at")),r.getBoolean("healthy")),boot);}
     public void event(long session,String action,Instant at,String detail){jdbc.update("INSERT INTO attendance_automation_event(session_id,action,occurred_at,detail) VALUES(?,?,?,?)",session,action,at.toString(),detail);}
+    public boolean collectionSettled(long session,String window){return jdbc.queryForObject("SELECT count(*) FROM attendance_automation_event WHERE session_id=? AND action='SYSTEM_COLLECTION_SETTLED' AND detail=?",Integer.class,session,window)>0;}
+
 }

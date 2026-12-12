@@ -177,7 +177,7 @@
         </VBox>
         <VBox id="lesson-rosterPage" fx:id="rosterPage" spacing="10">
             <Label text="Frequência da aula" styleClass="card-title"/>
-            <Label text="Sem registro não significa ausência. Matriculados durante a aula podem receber presença enquanto ela estiver em andamento; somente os matriculados no início são elegíveis para falta automática. Alterações são confirmadas ao salvar." wrapText="true" styleClass="muted"/>
+            <Label text="Sem registro não significa ausência. Matriculados durante a aula podem receber presença enquanto ela estiver em andamento; somente os matriculados no início são elegíveis para falta automática após a coleta comprovada. Faltas podem ser corrigidas com justificativa enquanto a aula estiver em andamento. Alterações são confirmadas ao salvar." wrapText="true" styleClass="muted"/>
             <TableView id="lesson-roster" fx:id="roster" styleClass="content-table">
                 <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
                 <placeholder><Label text="Nenhum aluno elegível ou frequência registrada nesta aula."/></placeholder>

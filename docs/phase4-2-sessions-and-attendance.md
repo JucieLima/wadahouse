@@ -614,3 +614,8 @@ Comandos, com o mesmo argumento de cache temporário descrito anteriormente:
 ```
 
 Dados operacionais e digitais reais não foram utilizados na validação.
+
+
+### Contrato vigente de apuração automática — 0.9.3, 12/12/2026
+
+Faltas do grupo matriculado no início são apuradas após o fechamento da coleta e o processamento tempestivo, somente com comprovação operacional integral. A aula permanece em andamento até o término programado; uma falta pode ser corrigida com autorização, revisão e justificativa nesse intervalo. Matrículas durante a aula permitem presença e não geram faltas automáticas. Após conclusão, o histórico permanece protegido. Critérios operacionais e validação: `phase4-4-automation-and-terminal.md`, seção de refinamento de 12/12.

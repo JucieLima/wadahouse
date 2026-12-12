@@ -140,12 +140,19 @@ public class ClassAttendanceService {
             return outcome(old==null?BiometricStatus.RECORDED:BiometricStatus.ALREADY_PRESENT,pupil,lesson,"Atribuição de presença salva.");
         });
     }
+    void settleAutomatically(TrainingSession lesson){
+        // Internal SYSTEM caller holds the academic transaction and has proved coverage and drained reads.
+        var pending=previewInside(lesson).pending();
+        String reason="Automação SYSTEM: coleta integral comprovada; falta apurada após o fechamento da coleta";
+        for(var pupil:pending)registerInside(lesson,pupil,ClassAttendance.Status.ABSENT,ClassAttendance.Source.MANUAL,reason,false,false,null);
+        automation.event(lesson.id(),"SYSTEM_ABSENCES_SETTLED",time.now(),"Faltas apuradas="+pending.size()+"; somente matrículas vigentes no início programado");
+    }
     void closeAutomatically(TrainingSession lesson){
         // The caller holds the academic lock and has checked temporal integrity and pending identities.
-        int missing=previewInside(lesson).pending().size();
+        if(!previewInside(lesson).pending().isEmpty())throw new IllegalStateException("Apure as frequências obrigatórias antes do encerramento automático.");
         long eligible=rosterInside(lesson).stream().filter(r->r.requiredForAbsence() && r.student().active()).count();
-        String detail=eligible==0?"Nenhum aluno ativo matriculado no início; encerramento sem atribuir faltas":missing==0?"Todas as frequências obrigatórias já definidas; nenhuma falta automática necessária":"Coleta integral comprovada para atribuir "+missing+" falta(s) elegível(is)";
-        closeSession(lesson.id(),lesson.revision(),missing>0,"Automação SYSTEM: "+detail);
+        String detail=eligible==0?"Nenhum aluno ativo matriculado no início; encerramento sem atribuir faltas":"Todas as frequências obrigatórias já definidas; nenhuma falta automática necessária";
+        closeSession(lesson.id(),lesson.revision(),false,"Automação SYSTEM: "+detail);
         automation.event(lesson.id(),"SYSTEM_COMPLETED",time.now(),detail);
     }
     private BiometricResult outcome(BiometricStatus status,Student pupil,TrainingSession lesson,String message) {

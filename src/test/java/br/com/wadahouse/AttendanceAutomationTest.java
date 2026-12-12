@@ -49,9 +49,7 @@ class AttendanceAutomationTest {
         return c;
     }
     TrainingSession overlapping(TrainingClass c,String start,String end){return f.sessions.create(new TrainingSessionService.Draft(c.id(),clock.today(),LocalTime.parse(start),LocalTime.parse(end),f.teacher,TrainingSession.Type.EXTRAORDINARY,null,"Sobreposição conferida",false),new HashSet<>(f.repo.sessions(clock.today(),clock.today()).stream().map(TrainingSession::id).toList()));}
-    @org.junit.jupiter.params.ParameterizedTest
-    @org.junit.jupiter.params.provider.EnumSource(TrainingSession.Type.class)
-    void completeAttendanceClosesAtEndForEveryLessonTypeWithoutAbsenceCoverage(TrainingSession.Type type){
+    TrainingSession typedLesson(TrainingSession.Type type){
         TrainingSession lesson;
         if(type==TrainingSession.Type.REGULAR){
             f.classes.saveSchedule(null,f.group.id(),clock.today().getDayOfWeek(),LocalTime.of(9,40),LocalTime.of(9,50));
@@ -64,6 +62,12 @@ class AttendanceAutomationTest {
                 lesson=f.sessions.create(new TrainingSessionService.Draft(f.group.id(),clock.today(),LocalTime.of(9,40),LocalTime.of(9,50),f.teacher,type,original.id(),"Reposição autorizada",false),Set.of());
             }else lesson=original;
         }
+        return lesson;
+    }
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.EnumSource(TrainingSession.Type.class)
+    void completeAttendanceClosesAtEndForEveryLessonTypeWithoutAbsenceCoverage(TrainingSession.Type type){
+        TrainingSession lesson=typedLesson(type);
         var second=f.context.getBean(StudentService.class).save(new Student(null,"Segundo aluno da aula regular","","",null,null,null,true));f.classes.enroll(f.group.id(),second.id(),"");
         clock.at("09:24");lifecycle.reconcile();tickAt("09:40");
         for(long pupil:List.of(f.pupil.id(),second.id()))f.attendance.recordManual(lesson.id(),f.current(lesson.id()).revision(),pupil,ClassAttendance.Status.PRESENT,"Presença já conferida",false);
@@ -373,4 +377,125 @@ class AttendanceAutomationTest {
         assertThat(f.repo.attendance(l.id())).containsExactly(manual);assertThat(repository.pending()).isEmpty();
         assertThat(f.repo.events(l.id())).filteredOn(e->e.action().equals("PENDING_ASSIGNED")).singleElement().satisfies(e->{assertThat(e.actorId()).isEqualTo(manual.recordedBy());assertThat(e.occurredAt()).isNotNull();assertThat(e.justification()).contains("Identificação #"+pending.id());});
     }
+    @org.junit.jupiter.params.ParameterizedTest @org.junit.jupiter.params.provider.EnumSource(TrainingSession.Type.class)
+    void collectionAssignsAbsencesBeforeEndAndAllowsJustifiedCorrection(TrainingSession.Type type){
+        var l=typedLesson(type);tickAt("09:40");prove(l);tickAt("09:45:01");
+        assertThat(f.current(l.id()).status()).isEqualTo(TrainingSession.Status.IN_PROGRESS);
+        var absence=f.repo.attendance(l.id(),f.pupil.id()).orElseThrow();
+        assertThat(absence.status()).isEqualTo(ClassAttendance.Status.ABSENT);
+        clock.at("09:47");f.attendance.correct(absence.id(),absence.revision(),ClassAttendance.Status.PRESENT,"Presença conferida pelo responsável");
+        tickAt("09:50");assertThat(f.current(l.id()).status()).isEqualTo(TrainingSession.Status.COMPLETED);
+        assertThat(f.repo.attendance(l.id(),f.pupil.id()).orElseThrow().status()).isEqualTo(ClassAttendance.Status.PRESENT);
+    }
+    @Test void outageAndSchedulerGapAfterSettledCollectionDoNotInvalidateAbsences(){
+        var l=lesson();tickAt("19:00");prove(l);tickAt("19:30:01");
+        assertThat(f.repo.attendance(l.id())).hasSize(1);
+        clock.at("19:35");availability.interrupted("USB desconectado após apuração");
+        clock.at("20:00");lifecycle.tick();
+        assertThat(f.current(l.id()).status()).isEqualTo(TrainingSession.Status.COMPLETED);
+    }
+
+    Student requiredStudent(){var p=f.context.getBean(StudentService.class).save(new Student(null,"Outro aluno obrigatório","","",null,null,null,true));f.classes.enroll(f.group.id(),p.id(),"");return p;}
+    void proveUntil(TrainingSession l,Instant until){
+        var w=CollectionWindow.of(l,clock,50);
+        new org.springframework.transaction.support.TransactionTemplate(f.context.getBean(org.springframework.transaction.PlatformTransactionManager.class)).executeWithoutResult(tx->{
+            for(var from=w.from();from.isBefore(until);){var end=from.plusSeconds(30);if(end.isAfter(until))end=until;availability.confirmed(from,end);from=end;}
+        });
+    }
+    @org.junit.jupiter.params.ParameterizedTest @org.junit.jupiter.params.provider.ValueSource(longs={4,6})
+    void nativeBudgetExcludesSuccessfulQueriesButStillBoundsVerification(long verificationSeconds){
+        lesson();clock.at("18:45");f.start(null);var from=clock.now();
+        var advanced=new java.util.concurrent.atomic.AtomicBoolean();
+        org.mockito.Mockito.when(f.reader.information()).thenAnswer(i->{if(advanced.compareAndSet(false,true))clock.instant=clock.now().plusSeconds(verificationSeconds);return CompletableFuture.completedFuture(new br.com.wadahouse.service.biometric.BiometricReader.Information("Teste","test","mock-43"));});
+        clock.instant=from.plusSeconds(32);f.pending.get().complete(OptionalLong.empty());f.waitFor(()->f.captures.get()>=2);
+        assertThat(availability.covers(new CollectionWindow(from,from.plusSeconds(32)))).isEqualTo(verificationSeconds<=5);
+        assertThat(f.jdbc.queryForObject("SELECT count(*) FROM biometric_availability WHERE healthy=0",Integer.class)).isEqualTo(verificationSeconds<=5?0:1);
+    }
+    @Test void slowPositivePreflightDoesNotCreateArtificialBetweenCycleGap(){
+        lesson();clock.at("18:45");var from=clock.now();availability.confirmed(from,from);
+        var queries=new java.util.concurrent.atomic.AtomicInteger();
+        org.mockito.Mockito.when(f.reader.information()).thenAnswer(i->{if(queries.incrementAndGet()==2)clock.instant=clock.now().plusSeconds(3);return CompletableFuture.completedFuture(new br.com.wadahouse.service.biometric.BiometricReader.Information("Teste","test","mock-43"));});
+        f.start(null);f.pending.get().complete(OptionalLong.empty());f.waitFor(()->f.captures.get()>=2);
+        assertThat(availability.covers(new CollectionWindow(from,from.plusSeconds(2)))).isTrue();
+    }
+    @Test void deadlineIdentificationIsDrainedBeforeAnyAutomaticAbsence(){
+        var l=lesson();var absent=requiredStudent();tickAt("19:00");clock.at("19:29:50");proveUntil(l,clock.now());f.start(null);
+        var query=new CompletableFuture<br.com.wadahouse.service.biometric.BiometricReader.Information>();var queried=new java.util.concurrent.atomic.AtomicBoolean();org.mockito.Mockito.when(f.reader.information()).thenAnswer(i->{queried.set(true);return query;});
+        clock.at("19:30");f.scan(900001);f.waitFor(queried::get);
+        tickAt("19:30:01");assertThat(f.repo.attendance(l.id(),absent.id())).isEmpty();
+        assertThat(repository.notices()).anyMatch(n->n.message().contains("CAPTURE_IN_FLIGHT"));
+        query.complete(new br.com.wadahouse.service.biometric.BiometricReader.Information("Teste","test","mock-43"));f.waitFor(()->f.captures.get()>=2);
+        tickAt("19:30:02");assertThat(f.repo.attendance(l.id(),absent.id()).orElseThrow().status()).isEqualTo(ClassAttendance.Status.ABSENT);
+        assertThat(f.repo.attendance(l.id(),f.pupil.id()).orElseThrow().source()).isEqualTo(ClassAttendance.Source.BIOMETRIC);
+        tickAt("20:00");assertThat(f.current(l.id()).status()).isEqualTo(TrainingSession.Status.COMPLETED);
+    }
+    @org.junit.jupiter.params.ParameterizedTest @org.junit.jupiter.params.provider.ValueSource(booleans={false,true})
+    void wholeWindowOfNormalTimeoutsAndUnknownFingersRemainsOperational(boolean mixed){
+        var l=f.create(f.group.id(),"19:00","19:02");var absent=requiredStudent();
+        var late=requiredStudent();enrollmentAt(late.id(),"19:00:00.500");
+        clock.at("18:45");lifecycle.reconcile();f.start(null);
+        for(int cycle=1;cycle<=33;cycle++){
+            clock.instant=clock.now().plusSeconds(30);
+            if(cycle==30)tickAt("19:00");
+            if(mixed && cycle==30)f.scan(900001);
+            else if(mixed && cycle%3==0)f.pending.get().complete(OptionalLong.empty());
+            else f.pending.get().completeExceptionally(new br.com.wadahouse.service.biometric.BiometricException(br.com.wadahouse.service.biometric.BiometricException.Reason.TIMEOUT,"identificar","ERROR_CAPTURE_TIMEOUT"));
+            int next=cycle+1;f.waitFor(()->f.captures.get()>=next);
+        }
+        tickAt("19:01:30");
+        assertThat(f.current(l.id()).status()).isEqualTo(TrainingSession.Status.IN_PROGRESS);
+        assertThat(f.repo.attendance(l.id(),absent.id()).orElseThrow().status()).isEqualTo(ClassAttendance.Status.ABSENT);
+        assertThat(f.repo.attendance(l.id(),f.pupil.id()).orElseThrow().status()).isEqualTo(mixed?ClassAttendance.Status.PRESENT:ClassAttendance.Status.ABSENT);
+        assertThat(f.repo.attendance(l.id(),late.id())).isEmpty();
+        assertThat(f.jdbc.queryForObject("SELECT count(*) FROM biometric_availability WHERE healthy=0",Integer.class)).isZero();
+        tickAt("19:02");assertThat(f.current(l.id()).status()).isEqualTo(TrainingSession.Status.COMPLETED);
+    }
+    @org.junit.jupiter.params.ParameterizedTest @org.junit.jupiter.params.provider.EnumSource(value=ClassAttendanceService.BiometricStatus.class,names={"NO_ENROLLMENT","ALREADY_PRESENT","UNASSOCIATED","NO_LESSON"})
+    void academicRejectionsDoNotInvalidateDeviceAvailability(ClassAttendanceService.BiometricStatus expected){
+        var l=lesson();tickAt("19:00");clock.at("19:10");long template=900001;
+        if(expected==ClassAttendanceService.BiometricStatus.NO_ENROLLMENT)enrollmentAt(f.pupil.id(),"19:11");
+        if(expected==ClassAttendanceService.BiometricStatus.ALREADY_PRESENT)present(l);
+        if(expected==ClassAttendanceService.BiometricStatus.UNASSOCIATED)template=999999;
+        if(expected==ClassAttendanceService.BiometricStatus.NO_LESSON)clock.at("19:40");
+        var from=clock.now();f.start(null);f.scan(template);f.result(expected);clock.instant=clock.now().plusNanos(1);f.waitFor(()->f.captures.get()>=2);
+        assertThat(availability.covers(new CollectionWindow(from,from))).isTrue();
+        assertThat(f.jdbc.queryForObject("SELECT count(*) FROM biometric_availability WHERE healthy=0",Integer.class)).isZero();
+    }
+    @Test void settlementAuditFailureRollsBackAbsencesAndCheckpoint(){
+        var l=lesson();tickAt("19:00");prove(l);
+        f.jdbc.execute("CREATE TRIGGER reject_settlement BEFORE INSERT ON attendance_automation_event WHEN NEW.action='SYSTEM_ABSENCES_SETTLED' BEGIN SELECT RAISE(ABORT,'test rollback'); END");
+        assertThatThrownBy(()->tickAt("19:30:01")).isInstanceOf(RuntimeException.class);
+        assertThat(f.repo.attendance(l.id())).isEmpty();
+        assertThat(f.jdbc.queryForObject("SELECT count(*) FROM attendance_automation_event WHERE action='SYSTEM_COLLECTION_SETTLED'",Integer.class)).isZero();
+        assertThat(repository.notices()).anyMatch(n->n.message().contains("AUTOMATION_FAILURE"));
+    }
+
+    @Test void resolvingAmbiguityReevaluatesSettlementWithoutNewFingerprint(){
+        var l=lesson();var other=overlapping(otherClass(),"19:00","20:00");tickAt("19:00");prove(l);
+        var pending=repository.pend(f.pupil.id(),f.pupil.fullName(),"mock-43",900001,clock.now(),List.of(l.id(),other.id()));
+        tickAt("19:30:01");assertThat(f.repo.attendance(l.id())).isEmpty();assertThat(f.repo.attendance(other.id())).isEmpty();
+        f.attendance.resolveIdentification(pending,l.id(),"Aula escolhida após conferência autorizada");tickAt("19:30:02");
+        assertThat(f.repo.attendance(l.id(),f.pupil.id()).orElseThrow().status()).isEqualTo(ClassAttendance.Status.PRESENT);
+        assertThat(f.repo.attendance(other.id(),f.pupil.id()).orElseThrow().status()).isEqualTo(ClassAttendance.Status.ABSENT);
+        tickAt("20:00");assertThat(f.current(l.id()).status()).isEqualTo(TrainingSession.Status.COMPLETED);assertThat(f.current(other.id()).status()).isEqualTo(TrainingSession.Status.COMPLETED);
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest @org.junit.jupiter.params.provider.ValueSource(longs={3,6})
+    void boundedTelemetryCommitIsNotAnArtificialIdleGap(long seconds){
+        clock.at("18:45");var from=clock.now();var delegate=org.mockito.Mockito.spy(new AttendanceAutomationRepository(f.jdbc,f.repo));
+        var delayed=new java.util.concurrent.atomic.AtomicBoolean();
+        org.mockito.Mockito.doAnswer(i->{var result=i.callRealMethod();if(delayed.compareAndSet(false,true))clock.instant=clock.now().plusSeconds(seconds);return result;}).when(delegate).availability(org.mockito.ArgumentMatchers.anyString(),org.mockito.ArgumentMatchers.any(),org.mockito.ArgumentMatchers.any(),org.mockito.ArgumentMatchers.eq(true),org.mockito.ArgumentMatchers.anyString());
+        var proof=new OperationalAvailability(delegate,clock);clock.instant=from.plusSeconds(30);proof.confirmed(from,clock.now());
+        clock.instant=clock.now().plusSeconds(1);var next=clock.now();clock.instant=next.plusSeconds(30);proof.confirmed(next,clock.now());
+        assertThat(proof.covers(new CollectionWindow(from,clock.now()))).isEqualTo(seconds<=5);
+    }
+
+    @Test void telemetryNoticePersistenceFailureCannotLeaveUsableCoverage(){
+        clock.at("18:45");var from=clock.now();var delegate=org.mockito.Mockito.spy(new AttendanceAutomationRepository(f.jdbc,f.repo));
+        org.mockito.Mockito.doThrow(new org.springframework.dao.DataAccessResourceFailureException("test telemetry failure")).when(delegate).resolve("reader");
+        var proof=new OperationalAvailability(delegate,clock);
+        assertThatThrownBy(()->proof.confirmed(from,from.plusSeconds(30))).isInstanceOf(org.springframework.dao.DataAccessResourceFailureException.class);
+        assertThat(proof.covers(new CollectionWindow(from,from.plusSeconds(30)))).isFalse();
+    }
+
 }
